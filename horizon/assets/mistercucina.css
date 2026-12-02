@@ -3742,3 +3742,151 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
     --page-margin: max(var(--mc-gutter), var(--safe-area-inset-left, 0px), var(--safe-area-inset-right, 0px));
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Design system alignment (Figma: variables "Brand · MisterCucina",   */
+/* text styles "MisterCucina/*", components "Bottone", "Card prodotto") */
+/* Headings Bold, eyebrows Bold 14 / 10% / uppercase, buttons SemiBold  */
+/* 15 with 14×28 padding, cards radius 10 with a Bold 32 price.         */
+/* ------------------------------------------------------------------ */
+
+.mc-h2,
+.mc-h3 {
+  font-size: clamp(24px, 1.7vw, 32px);
+  font-weight: 700;
+  line-height: 1.31;
+  letter-spacing: 0;
+}
+
+.mc-h2--center,
+.mc-h2--highlight {
+  font-size: clamp(28px, 2.1vw, 40px);
+  line-height: 1.2;
+}
+
+.mc-h2--xl {
+  font-size: clamp(32px, 2.5vw, 48px);
+  line-height: 1.15;
+}
+
+.mc-eyebrow,
+.mc-hero__eyebrow,
+.mc-plp-banner__eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mc-hero__title,
+.mc-slide-card__title,
+.mc-promo-products__title,
+.mc-look__title,
+.mc-curated__card-title,
+.mc-usp-band__title,
+.mc-newsletter__title,
+.mc-plp-banner__title,
+.mc-pdp__title,
+.mc-countdown__title,
+.mc-countdown__text {
+  font-weight: 700;
+}
+
+.mc-hero__tile--main .mc-hero__title {
+  font-size: clamp(32px, 2.7vw, 52px);
+  line-height: 1.25;
+}
+
+.mc-usp-band__title {
+  font-size: clamp(24px, 1.7vw, 32px);
+  line-height: 1.31;
+}
+
+.mc-usp-band__item-title,
+.mc-usps__title,
+.mc-footer__help-title {
+  font-size: clamp(18px, 1.15vw, 22px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.mc-dept__title {
+  font-size: clamp(20px, 1.25vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.mc-feature__quote blockquote {
+  font-size: clamp(22px, 1.7vw, 32px);
+  font-weight: 700;
+  line-height: 1.31;
+}
+
+/* Buttons (Bottone / Primario, Bottone / Secondario) */
+.mc-btn {
+  min-height: 43px;
+  padding: 0 28px;
+  font-weight: 600;
+}
+
+.mc-btn--sm {
+  min-height: 36px;
+  padding: 0 18px;
+}
+
+.mc-newsletter__button,
+.mc-look__cta,
+.mc-countdown__button {
+  font-weight: 600;
+}
+
+/* Product card (Card prodotto · griglia) */
+.mc-card__title {
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.mc-card__amount {
+  font-size: clamp(24px, 1.7vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.mc-card__price--compact .mc-card__amount {
+  font-size: clamp(22px, 1.45vw, 28px);
+}
+
+.mc-card__sku,
+.mc-card__vat,
+.mc-card__lowest,
+.mc-energy {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+.mc-card__pct,
+.mc-pdp__saving {
+  background: var(--mc-save-bg);
+}
+
+/* Navigation, chips, marquee, tabs: SemiBold */
+#header-component .menu-list__link,
+.mc-chip,
+.mc-marquee,
+.mc-tabs__tab,
+.mc-pill,
+.mc-reviews-widget__line strong {
+  font-weight: 600;
+}
+
+.mc-marquee {
+  font-size: 14px;
+}
+
+.mc-tabs__tab {
+  color: var(--mc-text);
+}
