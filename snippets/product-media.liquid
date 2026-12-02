@@ -36,6 +36,8 @@
       assign fetch_priority = 'high'
     endif
     assign focal_point_style = '--focal-point: ' | append: media.presentation.focal_point | append: ';'
+    # MisterCucina: native width, so the product page never enlarges a small photo (it would look pixelated)
+    assign focal_point_style = focal_point_style | append: ' --mc-native-width: ' | append: media.preview_image.width | append: 'px;'
   %}
   {{
     media.preview_image

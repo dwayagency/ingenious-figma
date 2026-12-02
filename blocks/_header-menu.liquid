@@ -190,6 +190,11 @@
       </li>
     {% endcapture %}
 
+    {%- comment -%} MisterCucina: Figma megamenu on desktop (Horizon's menu stays for tablets) {%- endcomment -%}
+    {%- if settings.mc_mega_enabled -%}
+      {% render 'mc-megamenu', linklist: block_settings.menu %}
+    {%- endif -%}
+
     <header-menu
       ref="headerMenu"
       class="header-menu"

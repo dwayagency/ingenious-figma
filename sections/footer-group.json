@@ -11,14 +11,6 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
-    "mc_newsletter": {
-      "type": "mc-newsletter",
-      "settings": {
-        "title": "Promo e offerte,|fino al <i>-10%</i>",
-        "button": "Iscriviti",
-        "consent": "Iscrivendoti accetti i Termini d'uso e la Privacy Policy."
-      }
-    },
     "mc_footer_contacts": {
       "type": "mc-footer-contacts",
       "settings": {}
@@ -94,7 +86,6 @@
     }
   },
   "order": [
-    "mc_newsletter",
     "mc_footer_contacts",
     "mc_footer",
     "mc_offers_tab"

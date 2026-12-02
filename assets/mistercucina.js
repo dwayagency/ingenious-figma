@@ -217,6 +217,118 @@ function initWarranty(root) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Megamenu                                                            */
+/* ------------------------------------------------------------------ */
+
+/** @param {HTMLElement} root */
+function initMegamenu(root) {
+  const triggers = /** @type {HTMLElement[]} */ (Array.from(root.querySelectorAll('[data-mc-mega-open]')));
+  const panels = /** @type {HTMLElement[]} */ (Array.from(root.querySelectorAll('[data-mc-mega-panel]')));
+  const backdrop = root.querySelector('[data-mc-mega-backdrop]');
+  const header = root.closest('#header-component') || root.closest('header');
+  let openTimer = 0;
+  let closeTimer = 0;
+  let current = '';
+
+  const place = () => {
+    const bottom = header ? header.getBoundingClientRect().bottom : root.getBoundingClientRect().bottom;
+    document.documentElement.style.setProperty('--mc-mega-top', `${Math.max(0, Math.round(bottom))}px`);
+  };
+
+  const activateCat = (/** @type {string} */ key) => {
+    root.querySelectorAll('[data-mc-mega-pane]').forEach((pane) => {
+      if (pane instanceof HTMLElement) pane.hidden = pane.dataset.mcMegaPane !== key;
+    });
+    root.querySelectorAll('.mc-mega__row').forEach((row) => {
+      if (row instanceof HTMLElement) row.classList.toggle('is-active', row.dataset.mcMegaCat === key);
+    });
+  };
+
+  const close = () => {
+    clearTimeout(openTimer);
+    current = '';
+    panels.forEach((p) => (p.hidden = true));
+    if (backdrop instanceof HTMLElement) backdrop.hidden = true;
+    triggers.forEach((t) => {
+      t.classList.remove('is-active');
+      if (t.hasAttribute('aria-expanded')) t.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  const open = (/** @type {HTMLElement} */ trigger) => {
+    clearTimeout(closeTimer);
+    const name = trigger.dataset.mcMegaOpen || '';
+    place();
+    panels.forEach((p) => (p.hidden = p.dataset.mcMegaPanel !== name));
+    if (backdrop instanceof HTMLElement) backdrop.hidden = false;
+    triggers.forEach((t) => {
+      const active = t === trigger;
+      t.classList.toggle('is-active', active);
+      if (t.hasAttribute('aria-expanded')) t.setAttribute('aria-expanded', String(active && t.dataset.mcMegaOpen === name));
+    });
+    if (name === 'cats') activateCat(trigger.dataset.mcMegaCat || '1-1');
+    current = name;
+  };
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('mouseenter', () => {
+      clearTimeout(openTimer);
+      openTimer = window.setTimeout(() => open(trigger), current ? 0 : 120);
+    });
+    trigger.addEventListener('mouseleave', () => clearTimeout(openTimer));
+    if (trigger instanceof HTMLButtonElement) {
+      trigger.addEventListener('click', () => (trigger.classList.contains('is-active') && current ? close() : open(trigger)));
+    }
+    trigger.addEventListener('focus', () => open(trigger));
+  });
+
+  root.querySelectorAll('.mc-mega__row').forEach((row) => {
+    const activate = () => row instanceof HTMLElement && activateCat(row.dataset.mcMegaCat || '');
+    row.addEventListener('mouseenter', activate);
+    row.addEventListener('focus', activate);
+  });
+
+  root.addEventListener('mouseleave', () => {
+    clearTimeout(openTimer);
+    closeTimer = window.setTimeout(close, 250);
+  });
+  root.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+  backdrop?.addEventListener('click', close);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && current) close();
+  });
+  window.addEventListener('scroll', () => current && place(), { passive: true });
+  window.addEventListener('resize', () => current && place());
+
+  // Brand search and A–Z
+  const search = root.querySelector('[data-mc-brand-search]');
+  const list = root.querySelector('[data-mc-brand-list]');
+  search?.addEventListener('input', () => {
+    if (!(search instanceof HTMLInputElement) || !list) return;
+    const q = search.value.trim().toLowerCase();
+    list.querySelectorAll('.mc-mega__az-group').forEach((group) => {
+      let any = false;
+      group.querySelectorAll('li[data-mc-brand]').forEach((li) => {
+        const match = !q || (li.getAttribute('data-mc-brand') || '').includes(q);
+        if (li instanceof HTMLElement) li.hidden = !match;
+        any = any || match;
+      });
+      if (group instanceof HTMLElement) group.hidden = !any;
+    });
+  });
+  root.querySelectorAll('[data-mc-letter], [data-mc-brand-all]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const id = (link.getAttribute('href') || '').slice(1);
+      const target = id && document.getElementById(id);
+      const panel = root.querySelector('[data-mc-mega-panel="brands"]');
+      if (!target || !(panel instanceof HTMLElement)) return;
+      event.preventDefault();
+      panel.scrollTo({ top: target.offsetTop - 16, behavior: 'smooth' });
+    });
+  });
+}
+
+/* ------------------------------------------------------------------ */
 /* Add to cart                                                         */
 /* ------------------------------------------------------------------ */
 
@@ -336,6 +448,7 @@ const initialisers = /** @type {Array<[string, (el: HTMLElement) => void]>} */ (
   ['[data-mc-look]', initLook],
   ['[data-mc-offers-tab]', initOffersTab],
   ['[data-mc-warranty]', initWarranty],
+  ['[data-mc-mega]', initMegamenu],
 ]);
 
 /** @param {ParentNode} scope */
