@@ -1,0 +1,117 @@
+{%- comment -%}
+  "Set incasso completo" (Figma section 14, shop the look bundle): grey panel with eyebrow, title, three
+  product cards (category, name, price, spec) and "Aggiungi tutto"; lifestyle photo on the right.
+  Products have no variants (each size / colour is its own product), so the spec is plain text from
+  the metafield custom.dimensione_colore or the block setting.
+{%- endcomment -%}
+
+{%- liquid
+  assign items = section.blocks | where: 'type', 'item'
+  assign ids = ''
+  for block in items
+    assign p = block.settings.product
+    if p != blank and p.available and p.has_only_default_variant
+      assign ids = ids | append: p.selected_or_first_available_variant.id | append: ','
+    endif
+  endfor
+  capture demo_raw
+    render 'mc-demo-products', set: 'set'
+  endcapture
+  assign demo_lines = demo_raw | strip | newline_to_br | split: '<br />'
+-%}
+
+<div class="mc-bundle">
+  <div class="mc-bundle__panel">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="mc-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h2 class="mc-h2 mc-h2--center">{{ section.settings.title | escape }}</h2>
+
+    <ul class="mc-bundle__items" role="list">
+      {%- for block in items -%}
+        {%- liquid
+          assign p = block.settings.product
+          assign demo = demo_lines[forloop.index0] | strip | split: '|'
+          assign spec = p.metafields.custom.dimensione_colore.value | default: block.settings.spec
+        -%}
+        <li class="mc-bundle__item" {{ block.shopify_attributes }}>
+          <a class="mc-bundle__media" href="{{ p.url | default: routes.all_products_collection_url }}">
+            {%- if p.featured_image -%}
+              {{ p.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', sizes: '200px', alt: p.title }}
+            {%- else -%}
+              <img src="{{ demo[10] | default: 'mc-prod-forno-electrolux-fr53x.jpg' | asset_url }}" alt="" loading="lazy" width="600" height="600">
+            {%- endif -%}
+          </a>
+          <p class="mc-bundle__cat">{{ block.settings.category | default: demo[8] | escape }}</p>
+          <p class="mc-bundle__name">{{ p.title | default: demo[1] | escape }}</p>
+          <p class="mc-bundle__price">
+            {%- if p -%}{{ p.price | money }}{%- else -%}{{ demo[3] | plus: 0 | money }}{%- endif -%}
+          </p>
+          {%- if spec != blank -%}
+            <p class="mc-bundle__spec">{{ spec | escape }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if ids != blank -%}
+      <button type="button" class="mc-btn mc-btn--primary" data-mc-add-many="{{ ids | remove_last: ',' }}">
+        <span class="mc-btn__label">{{ section.settings.button | escape }}</span>
+      </button>
+    {%- else -%}
+      <a class="mc-btn mc-btn--primary" href="{{ section.settings.link | default: routes.all_products_collection_url }}">
+        {{- section.settings.button | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="mc-bundle__media-main">
+    {% render 'mc-image',
+      image: section.settings.image,
+      demo: section.settings.demo_image,
+      alt: section.settings.title,
+      sizes: '(min-width: 990px) 50vw, 100vw'
+    %}
+    <span class="mc-bundle__dot" style="--x: 45%; --y: 34%;" aria-hidden="true"></span>
+    <span class="mc-bundle__dot" style="--x: 56%; --y: 45%;" aria-hidden="true"></span>
+    <span class="mc-bundle__dot mc-bundle__dot--navy" style="--x: 40%; --y: 64%;" aria-hidden="true"></span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Set incasso",
+  "tag": "section",
+  "class": "mc-section mc-section--bundle",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "componi la tua cucina" },
+    { "type": "text", "id": "title", "label": "Titolo", "default": "Set incasso completo" },
+    { "type": "text", "id": "button", "label": "Pulsante", "default": "Aggiungi tutto" },
+    { "type": "url", "id": "link", "label": "Link (senza prodotti)" },
+    { "type": "image_picker", "id": "image", "label": "Immagine" },
+    { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)", "default": "mc-set-incasso.jpg" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Prodotto",
+      "limit": 4,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Prodotto" },
+        { "type": "text", "id": "category", "label": "Categoria", "default": "Forni" },
+        { "type": "text", "id": "spec", "label": "Finitura / misura", "info": "Usata se il metafield custom.dimensione_colore è vuoto.", "default": "Inox / 60 cm" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Set incasso",
+      "blocks": [
+        { "type": "item", "settings": { "category": "Forni", "spec": "Inox / 60 cm" } },
+        { "type": "item", "settings": { "category": "Piani cottura", "spec": "Nero / 65 cm" } },
+        { "type": "item", "settings": { "category": "Cappe", "spec": "Inox / 90 cm" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

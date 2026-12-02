@@ -1,0 +1,85 @@
+{%- comment -%}
+  Highlight heading + category card slider (Figma "Cucinare con stile"). Words in italics in the heading
+  get the pink highlight. Cards: photo, tag, title, "Acquista" button. Arrows + progress bar.
+{%- endcomment -%}
+
+<div class="mc-container mc-carousel" data-mc-carousel>
+  <div class="mc-center-heading">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="mc-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h2 class="mc-h2 mc-h2--highlight">{{ section.settings.title }}</h2>
+  </div>
+
+  <ul class="mc-carousel__track mc-slider-cards" role="list" data-mc-track>
+    {%- for block in section.blocks -%}
+      <li class="mc-slide-card" {{ block.shopify_attributes }}>
+        <a class="mc-slide-card__link" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+          {% render 'mc-image',
+            image: block.settings.image,
+            demo: block.settings.demo_image,
+            alt: block.settings.title,
+            class: 'mc-slide-card__img',
+            sizes: '(min-width: 990px) 22vw, 75vw',
+            width: 900
+          %}
+          {%- if block.settings.tag != blank -%}
+            <span class="mc-slide-card__tag">{{ block.settings.tag | escape }}</span>
+          {%- endif -%}
+          <span class="mc-slide-card__body">
+            <span class="mc-slide-card__title">{{ block.settings.title | escape }}</span>
+            <span class="mc-btn mc-btn--light mc-btn--sm">{{ block.settings.button | escape }}</span>
+          </span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+
+  <div class="mc-carousel__controls">
+    <div class="mc-carousel__progress" aria-hidden="true"><span data-mc-progress></span></div>
+    {% render 'mc-carousel-arrows' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Slider categorie",
+  "tag": "section",
+  "class": "mc-section mc-section--category-slider",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "Cucinare con stile" },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Titolo",
+      "info": "Il testo in corsivo viene evidenziato in rosa.",
+      "default": "Scopri la nostra selezione di <em>forni & piani</em><br>dalle <em>cucine</em> alle cappe"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Immagine" },
+        { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)" },
+        { "type": "text", "id": "tag", "label": "Etichetta", "default": "forni" },
+        { "type": "text", "id": "title", "label": "Titolo", "default": "Forni" },
+        { "type": "text", "id": "button", "label": "Pulsante", "default": "Acquista" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Slider categorie",
+      "blocks": [
+        { "type": "card", "settings": { "tag": "forni", "title": "Forni", "demo_image": "mc-slide-forni.jpg" } },
+        { "type": "card", "settings": { "tag": "induzione", "title": "Piani a induzione", "demo_image": "mc-slide-induzione.jpg" } },
+        { "type": "card", "settings": { "tag": "cappe", "title": "Cappe design", "demo_image": "mc-slide-cappe.jpg" } },
+        { "type": "card", "settings": { "tag": "freddo", "title": "Frigoriferi", "demo_image": "mc-slide-freddo.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

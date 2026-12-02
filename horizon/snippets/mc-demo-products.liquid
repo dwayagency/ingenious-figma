@@ -1,0 +1,32 @@
+{%- doc -%}
+  Demo product data from the Figma homepage, used only while a section has no collection selected.
+  Format per line: vendor|title|sku|price_cents|compare_cents|rating|count|energy_class|label|availability|image_asset
+
+  @param {string} set - 'protagonisti', 'cottura', 'freddo' or 'set'
+{%- enddoc -%}
+
+{%- case set -%}
+  {%- when 'cottura' -%}
+    Electrolux|Electrolux FR53R Rustico|FR53R|32152||4.1|346|A+||disponibile|mc-prod-forno-electrolux-fr53r.jpg
+    Bosch|Bosch CEG732XB1 Microonde|CEG732XB1|107420||4.7|408|||disponibile|mc-prod-microonde-bosch-ceg732.jpg
+    Bosch|Bosch CTL7181B0 Caffè|CTL7181B0|218364||4.5|190|||disponibile|mc-prod-caffe-bosch-ctl7181.jpg
+  {%- when 'freddo' -%}
+    Haier|Haier HSR3918ENPB|HSR3918ENPB|70587||4.8|305|E||disponibile|mc-prod-frigo-haier-hsr3918.jpg
+    Electrolux|Electrolux KTS5LE14S|KTS5LE14S|39518||4.5|398|E||disponibile|mc-prod-frigo-electrolux-kts5.jpg
+    Haier|Haier Cube 83|CUBE 83|132485||4.7|40|E||disponibile|mc-prod-frigo-haier-cube.jpg
+  {%- when 'set' -%}
+    Electrolux|Electrolux FR53X Forno|FR53X|31150||||A+|Forni|disponibile|mc-prod-forno-electrolux-fr53x.jpg
+    Franke|Franke FSM 654 Induzione|FSM 654|44286|||||Piani cottura|disponibile|mc-prod-induzione-franke-fsm654.jpg
+    Elica|Elica Cruise IX 90|CRUISE IX 90|28825||||A|Cappe|disponibile|mc-prod-cappa-elica-cruise.jpg
+  {%- else -%}
+    Electrolux|Electrolux FR53X Rustico|FR53X|31150||4.7|352|A+||disponibile|mc-prod-forno-electrolux-fr53x.jpg
+    Foster|Foster 7126047 Forno 60 cm|7126047|136518||4.6|375|A+|Novità|disponibile|mc-prod-forno-foster.jpg
+    Franke|Franke FSM 654 Induzione|FSM 654|44286||4.6|199|||disponibile|mc-prod-induzione-franke-fsm654.jpg
+    Neff|Neff T27CIQ8S0 Gas 75 cm|T27CIQ8S0|49300||4.4|373||Novità|disponibile|mc-prod-piano-foster-veronika.jpg
+    Elica|Elica Cruise IX 90 cm|CRUISE IX 90|28825||4.1|26|A||disponibile|mc-prod-cappa-elica-cruise.jpg
+    Bosch|Bosch Serie 4 KBN96VFE0|KBN96VFE0|118917||4.8|289|E|Più scelto!|disponibile|mc-prod-frigo-bosch-kbn96.jpg
+    Electrolux|Electrolux ESL5315LO|ESL5315LO|37088||4.4|213|D||disponibile|mc-prod-lavastoviglie-electrolux.jpg
+    Bosch|Bosch Serie 8 BFL7221B1|BFL7221B1|77912|84900|4.2|19||Novità|disponibile|mc-prod-microonde-bosch-bfl7221.jpg
+    Franke|Franke Mythos FMY 45|FMY 45|164212|179900|4.8|321|||disponibile|mc-prod-caffe-franke-mythos.jpg
+    Smeg|Smeg Concerto CX91GMBL|CX91GMBL|77836||4.6|287|A||disponibile|mc-prod-cucina-smeg-concerto.jpg
+{%- endcase -%}

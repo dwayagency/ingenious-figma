@@ -1,0 +1,28 @@
+{%- doc -%}
+  Review stars (Figma component `Stelle recensioni`), with score and review count.
+
+  @param {number} rating - Score, e.g. 4.6
+  @param {number} [scale_max] - Max score (default 5)
+  @param {number} [count] - Number of reviews
+  @param {string} [size] - 's' or 'm' (default)
+{%- enddoc -%}
+
+{%- liquid
+  assign max = scale_max | default: 5 | times: 1.0
+  assign value = rating | times: 1.0
+  assign normalized = value | divided_by: max | times: 5
+  assign percent = normalized | divided_by: 5 | times: 100 | round: 1
+  assign label = normalized | round: 1 | append: '' | replace: '.', ','
+-%}
+<span class="mc-stars mc-stars--{{ size | default: 'm' }}">
+  <span
+    class="mc-stars__icons"
+    style="--mc-stars-fill: {{ percent }}%;"
+    role="img"
+    aria-label="{{ label }} su 5"
+  ></span>
+  <span class="mc-stars__score">{{ label }}</span>
+  {%- if count != blank -%}
+    <span class="mc-stars__count">({{ count }} recensioni)</span>
+  {%- endif -%}
+</span>

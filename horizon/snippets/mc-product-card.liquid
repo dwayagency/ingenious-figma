@@ -1,0 +1,83 @@
+{%- doc -%}
+  Full MisterCucina product card for the homepage grids and sliders (Figma `Card prodotto · griglia`).
+
+  @param {object} [product] - Product
+  @param {string} [demo] - Demo data, see mc-product-card-info
+  @param {boolean} [compact] - Smaller layout (sliders)
+  @param {string} [sizes] - Image sizes attribute
+{%- enddoc -%}
+
+{%- liquid
+  if product
+    assign image = product.featured_image
+    assign title = product.title
+    assign url = product.url
+    assign variant = product.selected_or_first_available_variant
+    assign price = variant.price
+    assign compare = variant.compare_at_price | default: 0
+    assign custom_label = product.metafields.custom.etichetta.value
+    assign is_new = false
+    for tag in product.tags
+      assign t = tag | handleize
+      if t == 'novita' or t == 'novit' or t == 'new' or t == 'nuovo'
+        assign is_new = true
+      endif
+    endfor
+  elsif demo != blank
+    assign d = demo | split: '|'
+    assign title = d[1]
+    assign price = d[3] | plus: 0
+    assign compare = d[4] | plus: 0
+    assign custom_label = d[8]
+    assign demo_image = d[10]
+    assign url = routes.all_products_collection_url
+    assign is_new = false
+    if custom_label == 'Novità'
+      assign is_new = true
+      assign custom_label = ''
+    endif
+  endif
+
+  assign sizes_attr = sizes | default: '(min-width: 990px) 20vw, 50vw'
+  assign discount_pct = 0
+  if compare > price
+    assign discount_pct = compare | minus: price | times: 100.0 | divided_by: compare | round
+  endif
+-%}
+
+<article class="mc-card{% if compact %} mc-card--compact{% endif %}" data-mc-card>
+  <a class="mc-card__media" href="{{ url }}" tabindex="-1" aria-hidden="true">
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 600
+        | image_tag: loading: 'lazy', sizes: sizes_attr, widths: '240, 360, 480, 600', alt: title, class: 'mc-card__img'
+      }}
+    {%- elsif demo_image != blank -%}
+      <img
+        class="mc-card__img"
+        src="{{ demo_image | asset_url }}"
+        alt="{{ title | escape }}"
+        loading="lazy"
+        width="600"
+        height="600"
+      >
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'mc-card__img mc-card__img--placeholder' }}
+    {%- endif -%}
+  </a>
+
+  <div class="mc-card__badges">
+    {%- if discount_pct > 0 -%}
+      <span class="mc-badge mc-badge--sale">-{{ discount_pct }}%</span>
+    {%- endif -%}
+    {%- if custom_label != blank -%}
+      <span class="mc-badge mc-badge--label">{{ custom_label | escape }}</span>
+    {%- endif -%}
+    {%- if is_new -%}
+      <span class="mc-badge mc-badge--label">Novità</span>
+    {%- endif -%}
+  </div>
+
+  {% render 'mc-product-card-info', product: product, demo: demo, compact: compact %}
+</article>

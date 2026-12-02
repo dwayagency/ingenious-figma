@@ -1,0 +1,97 @@
+{%- comment -%}
+  Promo marquee (Figma `Header / Barra annunci` › `Marquee promo`): orange row, messages separated by ✦,
+  scrolling right to left. Pauses on hover and with prefers-reduced-motion.
+{%- endcomment -%}
+
+{%- liquid
+  assign messages = section.blocks | where: 'type', 'message'
+-%}
+
+{%- capture items -%}
+  {%- for block in messages -%}
+    <span class="mc-marquee__item" {{ block.shopify_attributes }}>
+      {%- if block.settings.link != blank -%}
+        <a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+      {%- else -%}
+        {{ block.settings.text | escape }}
+      {%- endif -%}
+    </span>
+    <span class="mc-marquee__sep" aria-hidden="true">✦</span>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div
+  class="mc-marquee"
+  style="--mc-marquee-bg: {{ section.settings.background }}; --mc-marquee-fg: {{ section.settings.text_color }}; --mc-marquee-speed: {{ section.settings.speed }}s;"
+>
+  {%- if messages.size > 0 -%}
+    <div class="mc-marquee__track">
+      <div class="mc-marquee__group">{{ items }}{{ items }}</div>
+      <div class="mc-marquee__group" aria-hidden="true">{{ items }}{{ items }}</div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "MC · Barra promo",
+  "tag": "div",
+  "class": "mc-section mc-section--marquee",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Sfondo",
+      "default": "#ca442e"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Testo",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Durata di un giro",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "unit": "s",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Messaggio",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Testo",
+          "default": "Promo Bosch -50%"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "presets": [
+    {
+      "name": "MC · Barra promo",
+      "blocks": [
+        { "type": "message", "settings": { "text": "Promo Bosch -50%" } },
+        { "type": "message", "settings": { "text": "Black Week: fino al -30% sul lavaggio" } },
+        { "type": "message", "settings": { "text": "Estensione garanzia 1 anno gratuita" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

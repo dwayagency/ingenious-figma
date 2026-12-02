@@ -1,0 +1,38 @@
+{%- doc -%}
+  Review platform widget (Feedaty by default): platform name, 5 stars, score/5 and number of reviews.
+  Values come from Theme settings › MisterCucina.
+
+  @param {string} [variant] - 'inline' (pre-header) or 'box' (trust bar)
+{%- enddoc -%}
+
+{%- liquid
+  assign platform = settings.mc_reviews_platform | default: 'Feedaty'
+  assign score = settings.mc_reviews_score | default: '4,8'
+  assign count = settings.mc_reviews_count | default: '1.250'
+  assign score_num = score | replace: ',', '.' | times: 1.0
+  assign tag = 'span'
+  if settings.mc_reviews_url != blank
+    assign tag = 'a'
+  endif
+-%}
+<{{ tag }}
+  class="mc-reviews-widget mc-reviews-widget--{{ variant | default: 'inline' }}"
+  {% if tag == 'a' %}
+    href="{{ settings.mc_reviews_url }}" target="_blank" rel="noopener"
+  {% endif %}
+>
+  {%- if variant == 'box' -%}
+    <span class="mc-reviews-widget__score-big">{{ score }}</span>
+    <span class="mc-reviews-widget__col">
+      {% render 'mc-stars', rating: score_num, size: 's' %}
+      <span class="mc-reviews-widget__line">
+        <strong>{{ platform }}</strong> {{ count }} recensioni verificate
+      </span>
+    </span>
+  {%- else -%}
+    <strong class="mc-reviews-widget__platform">{{ platform }}</strong>
+    {% render 'mc-stars', rating: score_num, size: 's' %}
+    <span class="mc-reviews-widget__score">/5</span>
+    <span class="mc-reviews-widget__count">· {{ count }} recensioni</span>
+  {%- endif -%}
+</{{ tag }}>

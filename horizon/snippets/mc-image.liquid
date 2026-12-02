@@ -1,0 +1,44 @@
+{%- doc -%}
+  Image with a theme-asset fallback. Renders the merchant's image when set, otherwise the photo from
+  the Figma design that ships in the theme assets (so the homepage matches the design out of the box).
+
+  @param {object} [image] - Image from an image_picker setting
+  @param {string} [demo] - Theme asset file name used when image is blank (e.g. mc-hero-cucina.jpg)
+  @param {string} [alt] - Alt text
+  @param {string} [class] - Classes
+  @param {string} [sizes] - sizes attribute
+  @param {string} [loading] - 'lazy' (default) or 'eager'
+  @param {number} [width] - Max width to request (default 1600). Demo images always use object-fit in CSS.
+{%- enddoc -%}
+
+{%- liquid
+  assign w = width | default: 1600
+  assign load = loading | default: 'lazy'
+  assign sizes_attr = sizes | default: '100vw'
+  if load == 'eager'
+    assign priority = 'high'
+  else
+    assign priority = 'auto'
+  endif
+-%}
+{%- if image != blank -%}
+  {%- assign alt_text = image.alt | default: alt -%}
+  {{
+    image
+    | image_url: width: w
+    | image_tag: loading: load, sizes: sizes_attr, alt: alt_text, class: class, fetchpriority: priority
+  }}
+{%- elsif demo != blank -%}
+  <img
+    src="{{ demo | asset_url }}"
+    alt="{{ alt | escape }}"
+    class="{{ class }}"
+    loading="{{ load }}"
+    fetchpriority="{{ priority }}"
+    decoding="async"
+    width="{{ w }}"
+    height="{{ w }}"
+  >
+{%- else -%}
+  {{ 'hero-apparel-1' | placeholder_svg_tag: class }}
+{%- endif -%}

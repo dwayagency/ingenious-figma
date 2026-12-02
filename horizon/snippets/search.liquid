@@ -4,6 +4,7 @@
   @param {string} [style] - The style of the search action.
   @param {string} [class] - Additional classes for the search action.
   @param {string} [display_style] - The display style ('icon' or 'text').
+  @param {boolean} [mc_bar] - MisterCucina: show the pill search bar with the "Categorie" menu on desktop.
 
   @example
   {% render 'search', style: 'default', class: 'custom-class', display_style: 'icon' %}
@@ -11,8 +12,34 @@
 
 {% unless style == 'none' %}
   <search-button
-    class="search-action{% if display_style == 'text' %} search-action--text{% endif %}{% if class != blank %} {{ class | strip }}{% endif %}"
+    class="search-action{% if display_style == 'text' %} search-action--text{% endif %}{% if mc_bar %} mc-search{% endif %}{% if class != blank %} {{ class | strip }}{% endif %}"
   >
+    {%- if mc_bar -%}
+      {%- comment -%} MisterCucina pill search bar (Figma `Header / Principale`) {%- endcomment -%}
+      <div class="mc-searchbar">
+        <details class="mc-searchbar__cats">
+          <summary class="mc-searchbar__cats-toggle">
+            Categorie
+            {% render 'mc-icon', name: 'chevron-down', size: 16 %}
+          </summary>
+          <ul class="mc-searchbar__cats-list" role="list">
+            {%- for link in linklists['main-menu'].links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </details>
+        <button
+          type="button"
+          on:click="#search-modal/showDialog"
+          class="button-unstyled mc-searchbar__field"
+          aria-label="{{ 'content.search_input_label' | t }}"
+          aria-haspopup="dialog"
+        >
+          <span class="mc-searchbar__placeholder">Cerca forni, frigoriferi, cappe…</span>
+          {% render 'mc-icon', name: 'search', size: 22 %}
+        </button>
+      </div>
+    {%- endif -%}
     <button
       on:click="#search-modal/showDialog"
       class="button-unstyled header-actions__action{% if display_style == 'text' %} header-actions__text-style{% endif %}"

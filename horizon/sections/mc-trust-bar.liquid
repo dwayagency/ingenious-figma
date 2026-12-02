@@ -1,0 +1,63 @@
+{%- comment -%}
+  Trust band under the hero (Figma `Fascia fiducia · Feedaty + categorie`): review box + category chips
+  (grey tiles with a product photo and the category name). The row scrolls on small screens.
+{%- endcomment -%}
+
+<div class="mc-trust">
+  <div class="mc-container mc-trust__inner">
+    {%- if section.settings.show_reviews -%}
+      {% render 'mc-reviews-widget', variant: 'box' %}
+    {%- endif -%}
+    <ul class="mc-trust__chips mc-scroll-row" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="mc-chip" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+            <span class="mc-chip__media">
+              {% render 'mc-image',
+                image: block.settings.image,
+                demo: block.settings.demo_image,
+                alt: block.settings.label,
+                sizes: '48px',
+                width: 120
+              %}
+            </span>
+            <span class="mc-chip__label">{{ block.settings.label | escape }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Fascia fiducia",
+  "tag": "section",
+  "class": "mc-section mc-section--trust",
+  "settings": [
+    { "type": "checkbox", "id": "show_reviews", "label": "Mostra il box recensioni", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "chip",
+      "name": "Categoria",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Nome", "default": "Forni" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Immagine" },
+        { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Fascia fiducia",
+      "blocks": [
+        { "type": "chip", "settings": { "label": "Forni", "demo_image": "mc-prod-forno-electrolux-fr53x.jpg" } },
+        { "type": "chip", "settings": { "label": "Piani cottura", "demo_image": "mc-prod-induzione-franke-fsm654.jpg" } },
+        { "type": "chip", "settings": { "label": "Cappe", "demo_image": "mc-prod-cappa-parete.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

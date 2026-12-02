@@ -1,0 +1,33 @@
+{%- comment -%}
+  "Offerte per te" side tab (Figma `Button dialog`): fixed vertical orange tab on the right edge, with a
+  counter and a close button. Links to the offers collection. Closing hides it for the session.
+{%- endcomment -%}
+
+{%- if section.settings.enabled -%}
+  <div class="mc-offers-tab" data-mc-offers-tab hidden>
+    <a class="mc-offers-tab__link" href="{{ section.settings.link | default: routes.all_products_collection_url }}">
+      {%- if section.settings.count > 0 -%}
+        <span class="mc-offers-tab__count">{{ section.settings.count }}</span>
+      {%- endif -%}
+      <span class="mc-offers-tab__label">{{ section.settings.label | escape }}</span>
+    </a>
+    <button type="button" class="mc-offers-tab__close" data-mc-offers-close aria-label="Chiudi">
+      {% render 'mc-icon', name: 'close', size: 16 %}
+    </button>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Linguetta offerte",
+  "tag": "div",
+  "class": "mc-section--offers-tab",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Mostra", "default": true },
+    { "type": "text", "id": "label", "label": "Testo", "default": "Offerte per te" },
+    { "type": "range", "id": "count", "label": "Numero nel badge", "min": 0, "max": 20, "step": 1, "default": 4 },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "MC · Linguetta offerte" }]
+}
+{% endschema %}

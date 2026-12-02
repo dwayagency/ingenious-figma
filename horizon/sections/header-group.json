@@ -11,33 +11,72 @@
   "type": "header",
   "name": "t:names.header",
   "sections": {
-    "header_announcements_9jGBFp": {
-      "type": "header-announcements",
+    "mc_promo_marquee": {
+      "type": "mc-promo-marquee",
       "blocks": {
-        "announcement_BxgCk9": {
-          "type": "_announcement",
+        "msg_1": {
+          "type": "message",
           "settings": {
-            "text": "Welcome to our store",
-            "font": "var(--font-subheading--family)",
-            "font_size": "0.75rem",
-            "letter_spacing": "normal",
-            "case": "none"
-          },
-          "blocks": {}
+            "text": "Promo Bosch -50%"
+          }
+        },
+        "msg_2": {
+          "type": "message",
+          "settings": {
+            "text": "Black Week: fino al -30% sul lavaggio"
+          }
+        },
+        "msg_3": {
+          "type": "message",
+          "settings": {
+            "text": "Estensione garanzia 1 anno gratuita"
+          }
         }
       },
       "block_order": [
-        "announcement_BxgCk9"
+        "msg_1",
+        "msg_2",
+        "msg_3"
       ],
-      "name": "t:names.announcement_bar",
       "settings": {
-        "speed": 5,
-        "section_width": "page-width",
-        "background_color": "{{ settings.color_palette.background }}",
-        "divider_width": 1,
-        "divider_color": "{{ settings.color_palette.color2 }}",
-        "padding-block-start": 15,
-        "padding-block-end": 15
+        "background": "#ca442e",
+        "text_color": "#ffffff",
+        "speed": 40
+      }
+    },
+    "mc_pre_header": {
+      "type": "mc-pre-header",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Assistenza",
+            "link": "/pages/contact"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Spedizioni",
+            "link": "/policies/shipping-policy"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Contattaci",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3"
+      ],
+      "settings": {
+        "show_reviews": true,
+        "show_socials": true
       }
     },
     "header_section": {
@@ -59,17 +98,18 @@
           "settings": {
             "menu": "main-menu",
             "type_font_primary_size": "0.875rem",
-            "menu_font_style": "inverse",
+            "menu_font_style": "regular",
             "type_font_primary_link": "body",
             "type_case_primary_link": "none",
-            "menu_style": "featured_products",
+            "menu_style": "collection_images",
             "featured_products_aspect_ratio": "4 / 5",
             "featured_collections_aspect_ratio": "16 / 9",
             "image_border_radius": 0,
             "navigation_bar": false,
             "drawer_accordion": false,
             "drawer_accordion_expand_first": false,
-            "drawer_dividers": false
+            "drawer_dividers": false,
+            "text_color": "#ffffff"
           },
           "blocks": {}
         }
@@ -77,32 +117,42 @@
       "settings": {
         "logo_position": "left",
         "menu_position": "left",
-        "menu_row": "top",
+        "menu_row": "bottom",
         "show_search": true,
-        "search_position": "right",
+        "search_position": "left",
         "search_row": "top",
-        "show_country": true,
+        "show_country": false,
         "country_selector_style": false,
-        "show_language": true,
+        "show_language": false,
         "localization_font": "heading",
         "localization_font_size": "0.875rem",
         "localization_position": "right",
         "localization_row": "top",
         "section_width": "page-width",
         "section_height": "standard",
-        "enable_sticky_header": "always",
+        "enable_sticky_header": "scroll-up",
         "divider_width": 0,
         "divider_size": "page-width",
         "border_width": 0,
-        "background_color_top": "{{ settings.color_palette.background }}",
+        "background_color_top": "#1b2140",
         "enable_transparent_header_home": false,
         "enable_transparent_header_product": false,
-        "enable_transparent_header_collection": false
+        "enable_transparent_header_collection": false,
+        "actions_display_style": "icon",
+        "actions_font_size": "0.875rem",
+        "actions_font": "body",
+        "text_color_top": "#ffffff",
+        "background_color_bottom": "#1b2140",
+        "text_color_bottom": "#ffffff",
+        "bubble_style": "custom",
+        "bubble_background_color": "#ca442e",
+        "bubble_text_color": "#ffffff"
       }
     }
   },
   "order": [
-    "header_announcements_9jGBFp",
+    "mc_promo_marquee",
+    "mc_pre_header",
     "header_section"
   ]
 }

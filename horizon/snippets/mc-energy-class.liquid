@@ -1,0 +1,62 @@
+{%- doc -%}
+  EU energy class arrow + "Scheda classe energetica" link.
+
+  Reads custom.classe_energetica (text, e.g. "A+", "D") and custom.scheda_energetica
+  (file reference or URL) unless `energy_class` is passed.
+
+  @param {object} [product] - Product
+  @param {string} [energy_class] - Forced class (demo cards)
+{%- enddoc -%}
+
+{%- liquid
+  assign klass = energy_class
+  assign label_url = ''
+  if product
+    if klass == blank
+      assign klass = product.metafields.custom.classe_energetica.value
+    endif
+    if label_url == blank
+      assign label_field = product.metafields.custom.scheda_energetica.value
+      assign label_url = label_field.url | default: label_field
+    endif
+  endif
+  assign klass = klass | strip | upcase
+
+  case klass
+    when 'A+++', 'A'
+      assign color = '#00a651'
+    when 'A++', 'B'
+      assign color = '#50b848'
+    when 'A+', 'C'
+      assign color = '#bed630'
+    when 'D'
+      assign color = '#fff200'
+    when 'E'
+      assign color = '#fdb913'
+    when 'F'
+      assign color = '#f37021'
+    else
+      assign color = '#ed1c24'
+  endcase
+
+  assign text_color = '#ffffff'
+  if klass == 'A+' or klass == 'C' or klass == 'D' or klass == 'E'
+    assign text_color = '#1b2140'
+  endif
+-%}
+{%- if klass != blank -%}
+  <span class="mc-energy">
+    <span
+      class="mc-energy__badge"
+      style="--mc-energy-color: {{ color }}; --mc-energy-text: {{ text_color }};"
+      title="Classe energetica {{ klass }}"
+    >
+      {{- klass -}}
+    </span>
+    {%- if label_url != blank -%}
+      <a class="mc-energy__link" href="{{ label_url }}" target="_blank" rel="noopener">Scheda classe energetica</a>
+    {%- else -%}
+      <span class="mc-energy__link">Scheda classe energetica</span>
+    {%- endif -%}
+  </span>
+{%- endif -%}

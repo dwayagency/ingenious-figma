@@ -1,0 +1,11 @@
+{%- doc -%}
+  Round previous / next arrows for MisterCucina carousels (driven by mistercucina.js, data-mc-carousel).
+{%- enddoc -%}
+<div class="mc-arrows">
+  <button type="button" class="mc-arrow" data-mc-prev aria-label="Precedente">
+    {% render 'mc-icon', name: 'chevron-left', size: 18 %}
+  </button>
+  <button type="button" class="mc-arrow" data-mc-next aria-label="Successivo">
+    {% render 'mc-icon', name: 'chevron-right', size: 18 %}
+  </button>
+</div>

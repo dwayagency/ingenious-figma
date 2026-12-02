@@ -1,0 +1,53 @@
+{%- comment -%}
+  "Ricerche popolari" (Figma section 13): pills with a small product photo and a label, in a row that
+  scrolls and fades out on the right. Without a link, a pill searches for its label.
+{%- endcomment -%}
+
+<div class="mc-container">
+  <h2 class="mc-h2 mc-h2--center">{{ section.settings.title | escape }}</h2>
+  <ul class="mc-pills mc-scroll-row mc-scroll-row--fade" role="list">
+    {%- for block in section.blocks -%}
+      {%- capture search_url -%}{{ routes.search_url }}?q={{ block.settings.label | url_encode }}&type=product{%- endcapture -%}
+      <li {{ block.shopify_attributes }}>
+        <a class="mc-pill" href="{{ block.settings.link | default: search_url }}">
+          <span class="mc-pill__media">
+            {% render 'mc-image', image: block.settings.image, demo: block.settings.demo_image, alt: '', sizes: '48px', width: 120 %}
+          </span>
+          <span>{{ block.settings.label | escape }}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Ricerche popolari",
+  "tag": "section",
+  "class": "mc-section mc-section--pills",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titolo", "default": "Ricerche popolari" }
+  ],
+  "blocks": [
+    {
+      "type": "pill",
+      "name": "Ricerca",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Testo", "default": "Forni a vapore" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Vuoto = pagina di ricerca con questo testo." },
+        { "type": "image_picker", "id": "image", "label": "Immagine" },
+        { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Ricerche popolari",
+      "blocks": [
+        { "type": "pill", "settings": { "label": "Forni a vapore", "demo_image": "mc-prod-forno-foster.jpg" } },
+        { "type": "pill", "settings": { "label": "Piani a induzione", "demo_image": "mc-prod-induzione-franke-fsm654.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

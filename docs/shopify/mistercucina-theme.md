@@ -1,0 +1,94 @@
+# MisterCucina · Horizon theme (branch `template-shopify-mistercucina`)
+
+The Figma design of MisterCucina (file `jvPNNsPKD8nbvPFUqfd2WH`, page `MISTERCUCINA` `1:2`, homepage `1:1443`)
+implemented on top of Shopify **Horizon 4.5** in `horizon/`. Pushing `horizon/**` to this branch syncs the theme to
+`tema-mc-installabile` (see `.github/workflows/sync-horizon-installable.yml`).
+
+Previews of the homepage with the demo content (rendered locally, Horizon header shown as a placeholder):
+[desktop](../screenshots/theme/mistercucina-home-preview.jpg) · [mobile](../screenshots/theme/mistercucina-home-preview-mobile.jpg).
+Regenerate them with `npm i --no-save liquidjs && node scripts/mc-theme-preview.js /tmp/mc-preview`.
+
+## What changed in Horizon
+
+All new files are prefixed `mc-` (or `mistercucina`). Edits to Horizon's own files are small and marked with a
+"MisterCucina" comment.
+
+| Area | Files |
+|---|---|
+| Brand layer | `snippets/mc-brand-styles.liquid` (tokens, Albert Sans `@font-face`, font overrides), `assets/mistercucina.css`, `assets/mistercucina.js`, `assets/mc-albert-sans-*.woff2`, `assets/mc-logo-{bianco,blu,arancio}.svg` |
+| Wiring | `layout/theme.liquid` (renders `mc-brand-styles`), `snippets/stylesheets.liquid`, `snippets/scripts.liquid` |
+| Theme settings | `config/settings_schema.json`: new group **MisterCucina** (contacts, Feedaty score, socials, availability texts, energy class / rating / 30-day price toggles). `config/settings_data.json`: navy/orange palette, pill buttons, orange sale badge, preset "MisterCucina" |
+| Header | `sections/header-group.json`: `mc-promo-marquee` + `mc-pre-header` + Horizon header (navy, logo left, search, menu on the second row). `blocks/_header-logo.liquid`: white MisterCucina logo when no logo is uploaded. `snippets/search.liquid`: pill search bar with "Categorie" (main menu) on desktop. `snippets/header-actions.liquid`: "Contattaci" link and "Accedi / Registrati" label; the cart is a white circle (CSS) |
+| Footer | `sections/footer-group.json`: `mc-newsletter`, `mc-footer-contacts`, `mc-footer`, `mc-offers-tab` |
+| Homepage | `templates/index.json`: 17 `mc-*` sections in the Figma order, with the Figma copy |
+| Product cards | `blocks/mc-product-info.liquid` (added to `_product-card`), used in `templates/collection.json`, `templates/search.json` and the PDP recommendations; homepage grids use `snippets/mc-product-card.liquid` |
+| Product page | `templates/product.json`: `mc-pdp-summary`, variant picker, `mc-garanzia`, buy buttons, `mc-pdp-assurance`, description |
+
+## Sections (homepage order)
+
+| Section | Figma | Notes |
+|---|---|---|
+| `mc-hero-grid` | Hero `1:1446` | Tile 1 large, tile 2 tall, tiles 3–4 stacked |
+| `mc-trust-bar` | `294:22582` | Feedaty box + category chips |
+| `mc-countdown` | `268:31237` | End date/time in the settings; hides itself when the promo has ended |
+| `mc-product-tabs` | `1:1596` | One collection per tab, 5 columns |
+| `mc-category-slider` | `1:1748` | Italics in the title = pink highlight |
+| `mc-usp-band` | `1:1842` | Navy band |
+| `mc-testimonial-feature` | `1:1857` | Photo + floating product card + quotes |
+| `mc-department-cards` | `1:1897` | Thumbnails and count from the collection when set |
+| `mc-curated` | `1:2003` | Tabs switch the cards (card setting "Scheda" 1–3) |
+| `mc-reviews` | `1:2057` | Placeholder customer names, replace with real reviews |
+| `mc-promo-products` | `1:2127` / `1:2139` | Banner + product rows (one collection per row) |
+| `mc-shop-the-look` | `1:2253` | Up to 3 hotspots per look (product + x/y %); "Acquista il look" adds all products |
+| `mc-popular-searches` | `1:2374` | Pills link to the search page when no link is set |
+| `mc-bundle` | `1:2422` | "Aggiungi tutto" adds the selected products. No variant selectors: the spec is text |
+| `mc-brand-logos` | `1:2478` | SVG logos bundled for Bosch, Beko, Candy, Electrolux, Elica, Foster, Franke, Haier, Indesit, Neff, Samsung, Smeg, Whirlpool |
+| `mc-usp-icons` | `1:2486` | |
+| `mc-instagram` | `1:2530` | Static photos (no Instagram feed app) |
+
+Every image setting has a fallback "Immagine di esempio (file del tema)": the AI photos and product photos from the
+Figma file ship in `assets/mc-*.jpg|png` so the homepage looks like the design before anything is uploaded. Product
+grids without a collection show the demo products of the design (`snippets/mc-demo-products.liquid`); their buttons
+link to `/collections/all`.
+
+## Data the theme reads
+
+| Shown | Source |
+|---|---|
+| Brand logo | `product.vendor` (logo from `snippets/mc-brand-logo.liquid`, otherwise the name in bold) |
+| Code | `variant.sku` → "Cod. …" |
+| Stars | standard metafields `reviews.rating` and `reviews.rating_count` (filled by review apps) |
+| Availability light | `custom.disponibilita` (`disponibile` / `ordinazione` / `non_disponibile`), otherwise inventory: not available → red, available with stock ≤ 0 → yellow, else green. Texts in Theme settings › MisterCucina |
+| Discount | `compare_at_price` > `price`: "-X%" badge, struck price, "Risparmi …" |
+| Label | `custom.etichetta` (e.g. "Più scelto!"); tag `novita` → "Novità" |
+| Energy class | `custom.classe_energetica` (A+++…G) + `custom.scheda_energetica` (file or URL) |
+| PDP series line | `custom.serie`, otherwise the product type |
+| 30-day lowest price | `custom.prezzo_minimo_30_giorni` (money) |
+| Bundle spec | `custom.dimensione_colore` (e.g. "Inox / 60 cm") |
+| Garanzia+ | a separate product (e.g. "Garanzia+ 3 anni", no shipping) chosen in the block; hidden on products tagged `no-garanzia` |
+
+Create these metafield definitions in Settings › Custom data › Products so they can be edited in the admin.
+
+## Set-up checklist
+
+1. Upload the theme from `tema-mc-installabile` (or `horizon/`) and publish a preview.
+2. Menus: `main-menu` with the B2C tree (Tutte le categorie, Cottura, Cappe, Freddo, Lavaggio, Lavelli e
+   miscelatori, Piccoli elettrodomestici, Accessori, Marche, Offerte). A link whose URL contains `offerte` is orange.
+3. Collections used by the homepage links: `forni`, `piani-cottura`, `cappe`, `frigoriferi`, `lavastoviglie`,
+   `microonde`, `macchine-caffe`, `cottura`, `freddo`, `lavaggio`, `offerte`. Pick them in the sections (tabs, rows,
+   departments) to replace the demo products.
+4. Theme settings › MisterCucina: phone, contact page, Feedaty score/count/link, social URLs.
+5. Product page: choose the Garanzia+ product in the "MC · Garanzia+" block.
+6. Replace the placeholder content listed in [../figma/prototype.md](../figma/prototype.md) (phone, review names,
+   ratings, service prices, countdown date).
+
+## Limits and open points
+
+- **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.
+  To use Atyp Display, upload its WOFF2 files and add `@font-face` rules for "Atyp Display" in
+  `snippets/mc-brand-styles.liquid` (it is already first in the font stack).
+- Scalapay and PagoLight are text marks until the official logos are supplied.
+- The megamenu, cart drawer, cart page (with the invoice request), search, account and policy pages use Horizon's
+  components with the brand colours and fonts; the Figma boards 06–12 were not rebuilt one by one.
+- Not verified on a live store: the preview is a LiquidJS approximation. Run `shopify theme dev` on the store to check
+  the Horizon header, cart drawer and real products.

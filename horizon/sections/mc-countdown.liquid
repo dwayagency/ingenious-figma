@@ -1,0 +1,59 @@
+{%- comment -%}
+  Flash-sale countdown (Figma "Promo lampo in corso!"): navy panel with a diagonal edge, countdown
+  (days / hours / minutes / seconds) to the end date, message and orange button on a pink panel.
+  Hidden automatically when the end date has passed (unless "always visible" is on).
+{%- endcomment -%}
+
+{%- liquid
+  assign end_raw = section.settings.end_date | append: 'T' | append: section.settings.end_time | append: ':00'
+-%}
+
+<div class="mc-container">
+  <div
+    class="mc-countdown"
+    data-mc-countdown
+    data-end="{{ end_raw | escape }}"
+    data-keep="{{ section.settings.always_visible }}"
+  >
+    <div class="mc-countdown__label">
+      <p class="mc-countdown__title">{{ section.settings.title }}</p>
+    </div>
+    <div class="mc-countdown__body">
+      <div class="mc-countdown__timer" role="timer" aria-live="off">
+        {%- assign units = 'days:giorni,hours:ore,minutes:min,seconds:sec' | split: ',' -%}
+        {%- for unit in units -%}
+          {%- assign u = unit | split: ':' -%}
+          {%- unless forloop.first -%}<span class="mc-countdown__colon" aria-hidden="true">:</span>{%- endunless -%}
+          <span class="mc-countdown__unit">
+            <span class="mc-countdown__num" data-unit="{{ u[0] }}">00</span>
+            <span class="mc-countdown__cap">{{ u[1] }}</span>
+          </span>
+        {%- endfor -%}
+      </div>
+      <p class="mc-countdown__text">{{ section.settings.text }}</p>
+      {%- if section.settings.button != blank -%}
+        <a class="mc-btn mc-btn--accent mc-btn--caps mc-countdown__button" href="{{ section.settings.link | default: routes.all_products_collection_url }}">
+          {{- section.settings.button | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Promo lampo",
+  "tag": "section",
+  "class": "mc-section mc-section--countdown",
+  "settings": [
+    { "type": "inline_richtext", "id": "title", "label": "Titolo", "default": "Promo lampo<br>in corso!" },
+    { "type": "inline_richtext", "id": "text", "label": "Testo", "default": "Non perderti gli sconti del mese più black dell’anno" },
+    { "type": "text", "id": "button", "label": "Pulsante", "default": "Scopri le offerte" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "end_date", "label": "Data di fine (AAAA-MM-GG)", "default": "2026-12-31" },
+    { "type": "text", "id": "end_time", "label": "Ora di fine (HH:MM)", "default": "23:59" },
+    { "type": "checkbox", "id": "always_visible", "label": "Mostra anche a promo scaduta (contatore a zero)", "default": false }
+  ],
+  "presets": [{ "name": "MC · Promo lampo" }]
+}
+{% endschema %}

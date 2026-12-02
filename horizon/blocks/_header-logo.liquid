@@ -57,14 +57,25 @@
     {% endif %}
     data-testid="header-logo"
   >
-    {% render 'image',
-      image: settings.logo,
-      class: 'header-logo__image',
-      height: settings.logo_height,
-      alt_text_fallback: alt_text_fallback,
-      text_fallback: shop.name,
-      style: logo_style
-    %}
+    {%- if settings.logo == blank -%}
+      {%- comment -%} MisterCucina: brand logo from docs/DESIGN until a logo is uploaded in Theme settings {%- endcomment -%}
+      <img
+        src="{{ 'mc-logo-bianco.svg' | asset_url }}"
+        alt="{{ alt_text_fallback | escape }}"
+        class="header-logo__image mc-header-logo"
+        width="225"
+        height="42"
+      >
+    {%- else -%}
+      {% render 'image',
+        image: settings.logo,
+        class: 'header-logo__image',
+        height: settings.logo_height,
+        alt_text_fallback: alt_text_fallback,
+        text_fallback: shop.name,
+        style: logo_style
+      %}
+    {%- endif -%}
   </span>
 
   {% if use_inverse_logo %}

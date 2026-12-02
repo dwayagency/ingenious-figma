@@ -1,0 +1,57 @@
+{%- comment -%}
+  Service USPs (Figma section 16): three centred columns with a line icon, title, text and a link.
+{%- endcomment -%}
+
+<div class="mc-container">
+  <ul class="mc-usps" role="list">
+    {%- for block in section.blocks -%}
+      <li class="mc-usps__item" {{ block.shopify_attributes }}>
+        <span class="mc-usps__icon">
+          {% render 'mc-image', image: block.settings.icon, demo: block.settings.demo_icon, alt: '', sizes: '60px', width: 160 %}
+        </span>
+        <h3 class="mc-usps__title">{{ block.settings.title | escape }}</h3>
+        <p class="mc-usps__text">{{ block.settings.text | escape }}</p>
+        {%- if block.settings.link_label != blank -%}
+          <a class="mc-usps__link" href="{{ block.settings.link | default: '#' }}">
+            {{ block.settings.link_label | escape }}
+            {% render 'mc-icon', name: 'chevron-right', size: 16 %}
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Servizi",
+  "tag": "section",
+  "class": "mc-section mc-section--usps",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "usp",
+      "name": "Servizio",
+      "limit": 4,
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icona" },
+        { "type": "text", "id": "demo_icon", "label": "Icona di esempio (file del tema)" },
+        { "type": "text", "id": "title", "label": "Titolo", "default": "Consegna al piano +24 €" },
+        { "type": "textarea", "id": "text", "label": "Testo" },
+        { "type": "text", "id": "link_label", "label": "Testo link", "default": "Scopri" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Servizi",
+      "blocks": [
+        { "type": "usp", "settings": { "title": "Consegna al piano +24 €", "demo_icon": "mc-icon-consegna.png" } },
+        { "type": "usp", "settings": { "title": "Reso entro 14 giorni", "demo_icon": "mc-icon-reso.png", "link_label": "Diritto di recesso" } },
+        { "type": "usp", "settings": { "title": "Pagamenti sicuri", "demo_icon": "mc-icon-pagamenti.png", "link_label": "Metodi di pagamento" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

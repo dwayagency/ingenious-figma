@@ -76,6 +76,9 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
 - **Warranty, payments, energy class (2026-11-24, all sites):** `Garanzia+` logo and boxes in PDP / minicart / cart
   page, instalments (Klarna, Scalapay, PagoLight) and Apple Pay / Amazon Pay on the PDP, EU energy-class badge on every
   product card. See [docs/figma/garanzia-pagamenti-energia.md](docs/figma/garanzia-pagamenti-energia.md).
+- **MisterCucina Horizon theme (2026-12-02, this branch):** `horizon/` is the Horizon 4.5 theme restyled from the
+  MisterCucina Figma page (header, footer, homepage `mc-*` sections, product cards, PDP blocks). Files, data sources and
+  set-up: [docs/shopify/mistercucina-theme.md](docs/shopify/mistercucina-theme.md).
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is

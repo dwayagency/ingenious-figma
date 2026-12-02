@@ -1,0 +1,115 @@
+{%- comment -%}
+  Tabbed product grid (Figma "I protagonisti della cucina": Novità / In evidenza / Più venduti).
+  Each tab shows a collection in a 5-column grid of MisterCucina cards. Without a collection the
+  tab shows the demo products from the design.
+{%- endcomment -%}
+
+{%- assign tabs = section.blocks | where: 'type', 'tab' -%}
+
+<div class="mc-container" data-mc-tabs>
+  <div class="mc-heading-row">
+    <h2 class="mc-h2">{{ section.settings.title | escape }}</h2>
+    {%- if tabs.size > 1 -%}
+      <div class="mc-tabs" role="tablist" aria-label="{{ section.settings.title | escape }}">
+        {%- for block in tabs -%}
+          <button
+            type="button"
+            class="mc-tabs__tab"
+            role="tab"
+            id="McTab-{{ block.id }}"
+            aria-controls="McPanel-{{ block.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-mc-tab
+            {{ block.shopify_attributes }}
+          >
+            {{- block.settings.label | escape -}}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- for block in tabs -%}
+    <div
+      class="mc-tabs__panel"
+      role="tabpanel"
+      id="McPanel-{{ block.id }}"
+      aria-labelledby="McTab-{{ block.id }}"
+      data-mc-panel
+      {% unless forloop.first %}
+        hidden
+      {% endunless %}
+    >
+      <ul class="mc-grid mc-grid--{{ section.settings.columns }}" role="list">
+        {%- if block.settings.collection != blank and block.settings.collection.products_count > 0 -%}
+          {%- for product in block.settings.collection.products limit: section.settings.limit -%}
+            <li>{% render 'mc-product-card', product: product %}</li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- capture demo_raw -%}{% render 'mc-demo-products', set: block.settings.demo_set %}{%- endcapture -%}
+          {%- assign demo_lines = demo_raw | strip | newline_to_br | split: '<br />' -%}
+          {%- for line in demo_lines limit: section.settings.limit -%}
+            {%- assign demo = line | strip -%}
+            {%- if demo != blank -%}
+              <li>{% render 'mc-product-card', demo: demo %}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "MC · Prodotti a schede",
+  "tag": "section",
+  "class": "mc-section mc-section--product-tabs",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titolo", "default": "I protagonisti della cucina" },
+    { "type": "range", "id": "limit", "label": "Prodotti per scheda", "min": 4, "max": 20, "step": 1, "default": 10 },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Colonne (desktop)",
+      "options": [
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" }
+      ],
+      "default": "5"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Scheda",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Nome", "default": "Novità" },
+        { "type": "collection", "id": "collection", "label": "Collezione" },
+        {
+          "type": "select",
+          "id": "demo_set",
+          "label": "Prodotti di esempio (senza collezione)",
+          "options": [
+            { "value": "protagonisti", "label": "I protagonisti della cucina" },
+            { "value": "cottura", "label": "Il meglio della cottura" },
+            { "value": "freddo", "label": "Il meglio del freddo" }
+          ],
+          "default": "protagonisti"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Prodotti a schede",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "Novità" } },
+        { "type": "tab", "settings": { "label": "In evidenza" } },
+        { "type": "tab", "settings": { "label": "Più venduti" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
