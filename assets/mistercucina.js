@@ -501,6 +501,42 @@ document.addEventListener('click', (event) => {
 });
 
 /* ------------------------------------------------------------------ */
+/* Search: open the results panel right on top of the header bar       */
+/* ------------------------------------------------------------------ */
+
+function placeSearchPanel() {
+  const bar = document.querySelector('#header-component .mc-searchbar');
+  const modal = document.getElementById('search-modal');
+  if (!(bar instanceof HTMLElement) || !(modal instanceof HTMLElement)) return;
+  const rect = bar.getBoundingClientRect();
+  if (!rect.width) {
+    modal.style.removeProperty('--mc-search-left');
+    modal.style.removeProperty('--mc-search-width');
+    modal.style.removeProperty('--mc-search-top');
+    modal.style.removeProperty('--mc-search-shift');
+    return;
+  }
+  const end = document.querySelector('#header-component header-actions');
+  const right = end instanceof HTMLElement ? end.getBoundingClientRect().right : rect.right;
+  modal.style.setProperty('--mc-search-left', `${Math.round(rect.left)}px`);
+  modal.style.setProperty('--mc-search-width', `${Math.round(Math.max(rect.width, right - rect.left))}px`);
+  modal.style.setProperty('--mc-search-top', `${Math.round(rect.top - 4)}px`);
+  modal.style.setProperty('--mc-search-shift', '0px');
+}
+
+document.addEventListener(
+  'click',
+  (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('.mc-search, .search-action')) placeSearchPanel();
+  },
+  true
+);
+window.addEventListener('resize', () => {
+  if (document.querySelector('#search-modal .search-modal__content[open]')) placeSearchPanel();
+});
+
+/* ------------------------------------------------------------------ */
 /* Category landing: best sellers sorted by sales                      */
 /* ------------------------------------------------------------------ */
 
