@@ -97,11 +97,29 @@
       </section>
     {%- endif -%}
 
-    {%- if section.settings.show_brands and c.all_vendors.size > 0 -%}
+    {%- liquid
+      # Brands in the order they appear among the collection's first products (its sort order, e.g. best
+      # sellers), then the remaining vendors alphabetically.
+      assign vendor_list = '|'
+      for product in c.products limit: 50
+        assign key = '|' | append: product.vendor | append: '|'
+        unless vendor_list contains key or product.vendor == blank
+          assign vendor_list = vendor_list | append: product.vendor | append: '|'
+        endunless
+      endfor
+      for vendor in c.all_vendors
+        assign key = '|' | append: vendor | append: '|'
+        unless vendor_list contains key
+          assign vendor_list = vendor_list | append: vendor | append: '|'
+        endunless
+      endfor
+      assign brands = vendor_list | remove_first: '|' | split: '|'
+    -%}
+    {%- if section.settings.show_brands and brands.size > 0 -%}
       <section class="mc-cat__block mc-cat__block--brands">
         <h2 class="mc-cat__h3">Le marche di {{ c.title | escape }}</h2>
         <ul class="mc-cat__brands" role="list">
-          {%- for vendor in c.all_vendors limit: section.settings.brands_count -%}
+          {%- for vendor in brands limit: section.settings.brands_count -%}
             <li>
               <a class="mc-cat__brand" href="{{ c.url }}?filter.p.vendor={{ vendor | url_encode }}" aria-label="{{ vendor | escape }}">
                 {% render 'mc-brand-logo', vendor: vendor, size: 'l' %}
