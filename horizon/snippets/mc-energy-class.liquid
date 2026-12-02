@@ -2,8 +2,7 @@
   EU energy class arrow + "Scheda classe energetica" link.
 
   Reads icecat.filter_energy_class (Icecat import, e.g. "A+", single value or list), then
-  custom.classe_energetica, and custom.scheda_energetica (file reference or URL) for the label link,
-  unless `energy_class` is passed.
+  custom.classe_energetica, unless `energy_class` is passed. "Scheda classe energetica" is plain text.
 
   @param {object} [product] - Product
   @param {string} [energy_class] - Forced class (demo cards)
@@ -11,7 +10,6 @@
 
 {%- liquid
   assign klass = energy_class
-  assign label_url = ''
   if product
     if klass == blank
       # Icecat import (also used by the collection filter), then the custom fallback.
@@ -24,10 +22,6 @@
       else
         assign klass = energy_field.value
       endif
-    endif
-    if label_url == blank
-      assign label_field = product.metafields.custom.scheda_energetica.value
-      assign label_url = label_field.url | default: label_field
     endif
   endif
   assign klass = klass | strip | upcase | remove: 'CLASSE ' | strip
@@ -63,10 +57,6 @@
     >
       {{- klass -}}
     </span>
-    {%- if label_url != blank -%}
-      <a class="mc-energy__link" href="{{ label_url }}" target="_blank" rel="noopener">Scheda classe energetica</a>
-    {%- else -%}
-      <span class="mc-energy__link">Scheda classe energetica</span>
-    {%- endif -%}
+    <span class="mc-energy__link">Scheda classe energetica</span>
   </span>
 {%- endif -%}

@@ -194,6 +194,101 @@
         "label": "Mostra le stelle delle recensioni",
         "default": true,
         "info": "Legge i metafield standard reviews.rating e reviews.rating_count."
+      },
+      {
+        "type": "header",
+        "content": "Megamenu"
+      },
+      {
+        "type": "paragraph",
+        "content": "Usa il menu dell'header: 1° livello = gruppi (Grandi elettrodomestici…), 2° = categorie, 3° = sottocategorie. Le tipologie (4° livello) vengono dal metafield custom.sottocategorie della collezione della sottocategoria."
+      },
+      {
+        "type": "checkbox",
+        "id": "mc_mega_enabled",
+        "label": "Usa il megamenu MisterCucina su desktop",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "mc_mega_all_label",
+        "label": "Voce che apre il megamenu",
+        "default": "Tutte le categorie"
+      },
+      {
+        "type": "image_picker",
+        "id": "mc_mega_promo_image",
+        "label": "Foto promo"
+      },
+      {
+        "type": "text",
+        "id": "mc_mega_promo_eyebrow",
+        "label": "Promo · occhiello",
+        "default": "Collezione cucina 2026"
+      },
+      {
+        "type": "text",
+        "id": "mc_mega_promo_title",
+        "label": "Promo · titolo",
+        "default": "La cucina|dei tuoi sogni",
+        "info": "Usa | per andare a capo."
+      },
+      {
+        "type": "text",
+        "id": "mc_mega_promo_button",
+        "label": "Promo · pulsante",
+        "default": "Scopri la collezione"
+      },
+      {
+        "type": "url",
+        "id": "mc_mega_promo_link",
+        "label": "Promo · link"
+      },
+      {
+        "type": "checkbox",
+        "id": "mc_mega_brands",
+        "label": "Mostra la voce \"Marche\"",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "mc_mega_top_brands",
+        "label": "Marche più cercate (separate da virgola)",
+        "default": "Smeg, Bosch, Electrolux, Franke, Elica, Neff, Samsung, Whirlpool, Candy, Beko, Haier"
+      },
+      {
+        "type": "text",
+        "id": "mc_mega_featured_brand",
+        "label": "Marca in evidenza",
+        "default": "Smeg"
+      },
+      {
+        "type": "text",
+        "id": "mc_mega_featured_title",
+        "label": "Marca in evidenza · titolo",
+        "default": "Settimana Smeg: fino al -15% su cucine e forni"
+      },
+      {
+        "type": "text",
+        "id": "mc_mega_featured_button",
+        "label": "Marca in evidenza · pulsante",
+        "default": "Scopri Smeg →"
+      },
+      {
+        "type": "url",
+        "id": "mc_mega_featured_link",
+        "label": "Marca in evidenza · link"
+      },
+      {
+        "type": "text",
+        "id": "mc_menu_offers_label",
+        "label": "Voce \"Offerte\" (arancio)",
+        "default": "Offerte"
+      },
+      {
+        "type": "url",
+        "id": "mc_menu_offers_link",
+        "label": "Link \"Offerte\""
       }
     ]
   },

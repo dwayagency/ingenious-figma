@@ -1,0 +1,252 @@
+{%- doc -%}
+  MisterCucina desktop navigation + megamenu (Figma boards 06 "Menu · Tutte le categorie" and 06b
+  "Menu · Marche"). Mobile keeps Horizon's drawer.
+
+  Menu levels: 1 = groups (Grandi elettrodomestici, Piccoli elettrodomestici, Accessori),
+  2 = categories (Cottura…), 3 = sub-categories (Forni…). The types under a sub-category (Forni
+  multifunzione…) come from the metafield custom.sottocategorie (list of collections) of the
+  sub-category's collection.
+
+  Nav row: "Tutte le categorie", the categories of the first group, the other groups, "Marche",
+  "Offerte".
+
+  @param {object} linklist - The header menu (link_list setting)
+{%- enddoc -%}
+
+{%- liquid
+  assign menu = linklist
+  if menu.links == nil
+    assign menu = linklists[linklist]
+  endif
+  assign all_label = settings.mc_mega_all_label | default: 'Tutte le categorie'
+  assign offers_label = settings.mc_menu_offers_label
+  assign offers_link = settings.mc_menu_offers_link | default: routes.all_products_collection_url
+  assign promo_link = settings.mc_mega_promo_link | default: routes.all_products_collection_url
+-%}
+
+{%- if menu.links.size > 0 -%}
+  <div class="mc-mega" data-mc-mega>
+    <nav class="mc-mega__nav" aria-label="Menu principale">
+      <ul class="mc-mega__items" role="list">
+        <li>
+          <button
+            type="button"
+            class="mc-mega__item mc-mega__item--all"
+            data-mc-mega-open="cats"
+            data-mc-mega-cat="1-1"
+            aria-expanded="false"
+            aria-controls="McMegaCats"
+          >
+            {{- all_label | escape -}}
+          </button>
+        </li>
+        {%- for group in menu.links -%}
+          {%- assign g = forloop.index -%}
+          {%- if forloop.first -%}
+            {%- for cat in group.links -%}
+              <li>
+                <a class="mc-mega__item" href="{{ cat.url }}" data-mc-mega-open="cats" data-mc-mega-cat="{{ g }}-{{ forloop.index }}">
+                  {{- cat.title | escape -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            <li>
+              <a class="mc-mega__item" href="{{ group.url }}" data-mc-mega-open="cats" data-mc-mega-cat="{{ g }}-1">
+                {{- group.title | escape -}}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if settings.mc_mega_brands -%}
+          <li>
+            <button
+              type="button"
+              class="mc-mega__item"
+              data-mc-mega-open="brands"
+              aria-expanded="false"
+              aria-controls="McMegaBrands"
+            >
+              Marche
+            </button>
+          </li>
+        {%- endif -%}
+        {%- if offers_label != blank -%}
+          <li>
+            <a class="mc-mega__item mc-mega__item--accent" href="{{ offers_link }}">{{ offers_label | escape }}</a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    {%- comment -%} Panel 06 · Tutte le categorie {%- endcomment -%}
+    <div class="mc-mega__panel" id="McMegaCats" data-mc-mega-panel="cats" hidden>
+      <div class="mc-container mc-mega__cats">
+        <div class="mc-mega__side">
+          {%- for group in menu.links -%}
+            {%- assign g = forloop.index -%}
+            <p class="mc-mega__group">{{ group.title | escape }}</p>
+            <ul class="mc-mega__rows" role="list">
+              {%- for cat in group.links -%}
+                <li>
+                  <a class="mc-mega__row" href="{{ cat.url }}" data-mc-mega-cat="{{ g }}-{{ forloop.index }}">
+                    <span>{{ cat.title | escape }}</span>
+                    <span class="mc-mega__chev" aria-hidden="true">›</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endfor -%}
+        </div>
+
+        <div class="mc-mega__main">
+          {%- for group in menu.links -%}
+            {%- assign g = forloop.index -%}
+            {%- for cat in group.links -%}
+              <div class="mc-mega__pane" data-mc-mega-pane="{{ g }}-{{ forloop.index }}" hidden>
+                <div class="mc-mega__pane-head">
+                  <p class="mc-mega__cat-title">{{ cat.title | escape }}</p>
+                  <a class="mc-mega__all" href="{{ cat.url }}">Vedi tutto {{ cat.title | escape }} →</a>
+                </div>
+                <div class="mc-mega__cols">
+                  {%- for sub in cat.links -%}
+                    {%- liquid
+                      assign types = blank
+                      if sub.type == 'collection_link'
+                        assign types = sub.object.metafields.custom.sottocategorie.value
+                      endif
+                    -%}
+                    <div class="mc-mega__col">
+                      <a class="mc-mega__sub" href="{{ sub.url }}">{{ sub.title | escape }}</a>
+                      {%- if sub.links.size > 0 or types != blank -%}
+                        <ul class="mc-mega__types" role="list">
+                          {%- for type in sub.links limit: 8 -%}
+                            <li><a href="{{ type.url }}">{{ type.title | escape }}</a></li>
+                          {%- endfor -%}
+                          {%- if sub.links.size == 0 -%}
+                            {%- for type in types limit: 8 -%}
+                              <li><a href="{{ type.url }}">{{ type.title | escape }}</a></li>
+                            {%- endfor -%}
+                          {%- endif -%}
+                        </ul>
+                      {%- endif -%}
+                      <a class="mc-mega__more" href="{{ sub.url }}">Vedi tutti →</a>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endfor -%}
+        </div>
+
+        <a class="mc-mega__promo" href="{{ promo_link }}">
+          {% render 'mc-image',
+            image: settings.mc_mega_promo_image,
+            demo: 'mc-hero-cucina.jpg',
+            alt: settings.mc_mega_promo_title,
+            class: 'mc-mega__promo-img',
+            sizes: '340px',
+            width: 800
+          %}
+          <span class="mc-mega__promo-body">
+            {%- if settings.mc_mega_promo_eyebrow != blank -%}
+              <span class="mc-mega__promo-eyebrow">{{ settings.mc_mega_promo_eyebrow | escape }}</span>
+            {%- endif -%}
+            <span class="mc-mega__promo-title">{{ settings.mc_mega_promo_title | escape | replace: '|', '<br>' }}</span>
+            {%- if settings.mc_mega_promo_button != blank -%}
+              <span class="mc-mega__promo-btn">{{ settings.mc_mega_promo_button | escape }}</span>
+            {%- endif -%}
+          </span>
+        </a>
+      </div>
+    </div>
+
+    {%- comment -%} Panel 06b · Marche {%- endcomment -%}
+    {%- if settings.mc_mega_brands -%}
+      {%- liquid
+        assign top_brands = settings.mc_mega_top_brands | split: ','
+        assign vendors = shop.vendors | sort_natural
+        assign featured = settings.mc_mega_featured_brand | strip
+        assign featured_link = settings.mc_mega_featured_link
+        if featured_link == blank
+          assign featured_link = featured | url_for_vendor
+        endif
+      -%}
+      <div class="mc-mega__panel" id="McMegaBrands" data-mc-mega-panel="brands" hidden>
+        <div class="mc-container mc-mega__brands">
+          <div class="mc-mega__brands-main">
+            <div class="mc-mega__brands-head">
+              <p class="mc-mega__brands-title">Le marche più cercate</p>
+              <label class="mc-mega__search">
+                {% render 'mc-icon', name: 'search', size: 18 %}
+                <span class="visually-hidden">Cerca una marca</span>
+                <input type="search" placeholder="Cerca una marca…" data-mc-brand-search autocomplete="off">
+              </label>
+            </div>
+            <ul class="mc-mega__tiles" role="list">
+              {%- for brand in top_brands limit: 11 -%}
+                {%- assign b = brand | strip -%}
+                {%- if b != blank -%}
+                  <li>
+                    <a class="mc-mega__tile" href="{{ b | url_for_vendor }}" aria-label="{{ b | escape }}">
+                      {% render 'mc-brand-logo', vendor: b, size: 'l' %}
+                    </a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+              <li>
+                <a class="mc-mega__tile mc-mega__tile--all" href="#McMegaAZ" data-mc-brand-all>Tutte le marche →</a>
+              </li>
+            </ul>
+
+            <div class="mc-mega__az" id="McMegaAZ">
+              <div class="mc-mega__az-head">
+                <p class="mc-mega__az-title">Tutte le marche A–Z</p>
+                <nav class="mc-mega__letters" aria-label="Indice marche">
+                  {%- assign last_letter = '' -%}
+                  {%- for vendor in vendors -%}
+                    {%- assign letter = vendor | slice: 0 | upcase -%}
+                    {%- if letter != last_letter -%}
+                      <a href="#McBrand-{{ letter | handleize | default: 'x' }}" data-mc-letter>{{ letter }}</a>
+                      {%- assign last_letter = letter -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </nav>
+              </div>
+              <div class="mc-mega__az-list" data-mc-brand-list>
+                {%- assign last_letter = '' -%}
+                {%- for vendor in vendors -%}
+                  {%- assign letter = vendor | slice: 0 | upcase -%}
+                  {%- if letter != last_letter -%}
+                    {%- unless forloop.first -%}</ul></div>{%- endunless -%}
+                    <div class="mc-mega__az-group" id="McBrand-{{ letter | handleize | default: 'x' }}">
+                      <p class="mc-mega__az-letter">{{ letter }}</p>
+                      <ul role="list">
+                    {%- assign last_letter = letter -%}
+                  {%- endif -%}
+                  <li data-mc-brand="{{ vendor | downcase | escape }}"><a href="{{ vendor | url_for_vendor }}">{{ vendor | escape }}</a></li>
+                  {%- if forloop.last -%}</ul></div>{%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+
+          {%- if featured != blank -%}
+            <div class="mc-mega__featured">
+              <p class="mc-mega__featured-eyebrow">Marca in evidenza</p>
+              {% render 'mc-brand-logo', vendor: featured, size: 'l', class: 'mc-mega__featured-logo' %}
+              <p class="mc-mega__featured-title">{{ settings.mc_mega_featured_title | escape }}</p>
+              {%- if settings.mc_mega_featured_button != blank -%}
+                <a class="mc-btn mc-btn--primary mc-mega__featured-btn" href="{{ featured_link }}">
+                  {{- settings.mc_mega_featured_button | escape -}}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="mc-mega__backdrop" data-mc-mega-backdrop hidden></div>
+  </div>
+{%- endif -%}

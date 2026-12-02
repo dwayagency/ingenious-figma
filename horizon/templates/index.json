@@ -925,6 +925,14 @@
         "post_4",
         "post_5"
       ]
+    },
+    "newsletter": {
+      "type": "mc-newsletter",
+      "settings": {
+        "title": "Promo e offerte,|fino al <i>-10%</i>",
+        "button": "Iscriviti",
+        "consent": "Iscrivendoti accetti i Termini d'uso e la Privacy Policy."
+      }
     }
   },
   "order": [
@@ -944,6 +952,7 @@
     "set_incasso",
     "brand",
     "servizi",
+    "newsletter",
     "instagram"
   ]
 }
