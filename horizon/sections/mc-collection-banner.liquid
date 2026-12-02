@@ -1,0 +1,93 @@
+{%- comment -%}
+  Collection header (Figma board 02 PLP): breadcrumb, navy photo banner with "REPARTO · N PRODOTTI",
+  title and description, then a row of sub-category pills.
+  Photo: the collection image, otherwise the section image / demo photo.
+  Pills: metafield custom.sottocategorie (list of collections), otherwise the menu whose handle equals
+  the collection handle, otherwise the section's fallback menu.
+{%- endcomment -%}
+
+{%- liquid
+  assign c = collection
+  assign count = c.all_products_count | default: c.products_count
+  assign subs = c.metafields.custom.sottocategorie.value
+  assign menu = linklists[c.handle]
+  assign menu_links = menu.links.size | default: 0
+  if menu_links == 0 and section.settings.fallback_menu != blank
+    assign menu = linklists[section.settings.fallback_menu]
+    assign menu_links = menu.links.size | default: 0
+  endif
+-%}
+
+<div class="mc-container mc-plp-head">
+  <nav class="mc-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ c.title | escape }}</span>
+  </nav>
+
+  <div class="mc-plp-banner">
+    <div class="mc-plp-banner__media">
+      {%- if c.image != blank -%}
+        {{ c.image | image_url: width: 1600 | image_tag: loading: 'eager', sizes: '100vw', alt: c.title, class: 'mc-plp-banner__img' }}
+      {%- else -%}
+        {% render 'mc-image',
+          image: section.settings.image,
+          demo: section.settings.demo_image,
+          alt: c.title,
+          class: 'mc-plp-banner__img',
+          loading: 'eager',
+          sizes: '100vw'
+        %}
+      {%- endif -%}
+    </div>
+    <div class="mc-plp-banner__content">
+      <p class="mc-plp-banner__eyebrow">
+        {{ section.settings.eyebrow | escape }}
+        {%- if count > 0 %} · {{ count }} prodotti{% endif -%}
+      </p>
+      <h1 class="mc-plp-banner__title">{{ c.title | escape }}</h1>
+      {%- if c.description != blank -%}
+        <div class="mc-plp-banner__text">{{ c.description | strip_html | truncatewords: 40 }}</div>
+      {%- elsif section.settings.fallback_text != blank -%}
+        <p class="mc-plp-banner__text">{{ section.settings.fallback_text | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if subs != blank or menu_links > 0 -%}
+    <ul class="mc-plp-pills mc-scroll-row" role="list">
+      <li><a class="mc-plp-pill is-active" href="{{ c.url }}">Tutti</a></li>
+      {%- if subs != blank -%}
+        {%- for sub in subs limit: 12 -%}
+          <li><a class="mc-plp-pill" href="{{ sub.url }}">{{ sub.title | escape }}</a></li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for link in menu.links limit: 12 -%}
+          <li><a class="mc-plp-pill" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "MC · Testata categoria",
+  "tag": "section",
+  "class": "mc-section mc-section--plp-head",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "Reparto" },
+    { "type": "image_picker", "id": "image", "label": "Immagine (se la collezione non ne ha una)" },
+    { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)", "default": "mc-hero-cucina.jpg" },
+    { "type": "textarea", "id": "fallback_text", "label": "Testo (se la collezione non ha descrizione)" },
+    {
+      "type": "link_list",
+      "id": "fallback_menu",
+      "label": "Menu sottocategorie di riserva",
+      "info": "Prima si usano il metafield custom.sottocategorie e il menu con lo stesso handle della collezione."
+    }
+  ],
+  "enabled_on": { "templates": ["collection"] },
+  "presets": [{ "name": "MC · Testata categoria" }]
+}
+{% endschema %}
