@@ -111,6 +111,10 @@ Create these metafield definitions in Settings › Custom data › Products so t
   hamburger below 990 px. Header › Menu block: **"Menu"** is the desktop megamenu, **"Menu mobile (MisterCucina)"** is
   an optional separate menu for phones and tablets (1st level = rows, 2nd = accordions, 3rd = types). Empty = the
   desktop menu (categories of the first group, then the other groups).
+- 4th menu level (Figma tree Grandi elettrodomestici › Cottura › Forni › Forni multifunzione): Shopify menus have 3
+  levels, so `snippets/mc-menu-types.liquid` takes the types from the sub-category's own children, then from the
+  **"Menu tipologie (4° livello)"** (Theme settings › MisterCucina › Megamenu: 1st-level items = sub-categories, matched
+  by collection URL or name; children = types), then from the metafield `custom.sottocategorie`. Desktop and mobile.
 - The newsletter is a homepage section placed before Instagram (no longer in the footer group).
 - Energy class: `icecat.filter_energy_class` (then `custom.classe_energetica`); "Scheda classe energetica" is plain
   text.

@@ -1,0 +1,61 @@
+{%- doc -%}
+  Outputs the 4th menu level (types) of a sub-category link as <li> items, as in the Figma tree
+  Grandi elettrodomestici › Cottura › Forni › Forni multifunzione.
+
+  Shopify menus have 3 levels, so the types come from, in order:
+  1. the sub-category's own child links (when the menu has room for them);
+  2. the "Menu tipologie (4° livello)" chosen in Theme settings › MisterCucina › Megamenu: its 1st-level
+     items are sub-categories (matched by link URL, then by name) and their children are the types;
+  3. the metafield custom.sottocategorie (list of collections) of the sub-category's collection.
+
+  @param {object} sub - Menu link of the sub-category
+  @param {number} [limit] - Max items (default 8)
+{%- enddoc -%}
+
+{%- liquid
+  assign max = limit | default: 8
+  assign shown = false
+  assign types_menu = linklists[settings.mc_mega_types_menu]
+-%}
+
+{%- if sub.links.size > 0 -%}
+  {%- assign shown = true -%}
+  {%- for item in sub.links limit: max -%}
+    <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+  {%- endfor -%}
+{%- endif -%}
+
+{%- if shown == false and types_menu.links.size > 0 -%}
+  {%- liquid
+    assign match = nil
+    for entry in types_menu.links
+      if entry.url == sub.url
+        assign match = entry
+        break
+      endif
+    endfor
+    if match == nil
+      assign sub_key = sub.title | handleize
+      for entry in types_menu.links
+        assign entry_key = entry.title | handleize
+        if entry_key == sub_key
+          assign match = entry
+          break
+        endif
+      endfor
+    endif
+  -%}
+  {%- if match != nil and match.links.size > 0 -%}
+    {%- assign shown = true -%}
+    {%- for item in match.links limit: max -%}
+      <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if shown == false and sub.type == 'collection_link' -%}
+  {%- assign meta_types = sub.object.metafields.custom.sottocategorie.value -%}
+  {%- for item in meta_types limit: max -%}
+    <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+  {%- endfor -%}
+{%- endif -%}

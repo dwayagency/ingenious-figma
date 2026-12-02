@@ -25,24 +25,14 @@
 
     <div class="mc-mm__accordions">
       {%- for child in node.links -%}
-        {%- liquid
-          assign types = blank
-          if child.links.size == 0 and child.type == 'collection_link'
-            assign types = child.object.metafields.custom.sottocategorie.value
-          endif
-        -%}
+        {%- capture types_html -%}{% render 'mc-menu-types', sub: child, limit: 12 %}{%- endcapture -%}
         <details class="mc-mm__acc" {% if forloop.first %}open{% endif %}>
           <summary>
             {{ child.title | escape }}
             <span class="mc-mm__pm" aria-hidden="true"></span>
           </summary>
           <ul class="mc-mm__types" role="list">
-            {%- for item in child.links limit: 12 -%}
-              <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
-            {%- endfor -%}
-            {%- for item in types limit: 12 -%}
-              <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
-            {%- endfor -%}
+            {{ types_html }}
             <li><a class="mc-mm__more" href="{{ child.url }}">Vedi tutto in {{ child.title | escape }} →</a></li>
           </ul>
         </details>

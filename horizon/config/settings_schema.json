@@ -201,7 +201,7 @@
       },
       {
         "type": "paragraph",
-        "content": "Usa il menu dell'header: 1° livello = gruppi (Grandi elettrodomestici…), 2° = categorie, 3° = sottocategorie. Le tipologie (4° livello) vengono dal metafield custom.sottocategorie della collezione della sottocategoria."
+        "content": "Usa il menu dell'header: 1° livello = gruppi (Grandi elettrodomestici…), 2° = categorie, 3° = sottocategorie. Il 4° livello (tipologie) viene dal \"Menu tipologie\" qui sotto o dal metafield custom.sottocategorie della collezione."
       },
       {
         "type": "checkbox",
@@ -214,6 +214,12 @@
         "id": "mc_mega_all_label",
         "label": "Voce che apre il megamenu",
         "default": "Tutte le categorie"
+      },
+      {
+        "type": "link_list",
+        "id": "mc_mega_types_menu",
+        "label": "Menu tipologie (4° livello)",
+        "info": "Shopify permette 3 livelli di menu. Per il 4° crea un menu in cui ogni voce è una sottocategoria del menu principale (es. Forni → collezione b2c-forni) e sotto metti le sue tipologie (Forni multifunzione, Forni a vapore…). Usato da megamenu desktop e menu mobile."
       },
       {
         "type": "image_picker",
