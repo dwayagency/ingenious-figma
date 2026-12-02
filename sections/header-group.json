@@ -108,8 +108,7 @@
             "navigation_bar": false,
             "drawer_accordion": false,
             "drawer_accordion_expand_first": false,
-            "drawer_dividers": false,
-            "text_color": "#ffffff"
+            "drawer_dividers": false
           },
           "blocks": {}
         }
