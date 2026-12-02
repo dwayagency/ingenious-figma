@@ -5522,7 +5522,8 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
 
 @media screen and (min-width: 990px) {
   #header-component:not([data-menu-style='drawer']) .header__columns:has(.mc-search) {
-    --header-template-columns: minmax(0, 1fr) auto auto;
+    --header-template-columns: minmax(0, 1fr) auto 0;
+    column-gap: 0;
   }
 
   #header-component .header__column--left:has(.mc-search) {
@@ -5989,4 +5990,31 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
     width: 100%;
     min-width: 0;
   }
+}
+
+/* Card badges on one line: discount on the left, text labels (Offerta, Novità, custom) on the right.
+   Horizon's own sale badge is hidden on cards with the MisterCucina details. */
+.mc-card__badges,
+.mc-card--in-horizon .mc-card__badges {
+  right: 10px;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.mc-card__badges .mc-badge--sale {
+  margin-inline-end: auto;
+}
+
+.mc-card__badges .mc-badge {
+  flex: none;
+  white-space: nowrap;
+}
+
+.mc-badge--offer {
+  background: var(--mc-orange);
+}
+
+product-card:has(.mc-card--in-horizon) .product-badges {
+  display: none;
 }
