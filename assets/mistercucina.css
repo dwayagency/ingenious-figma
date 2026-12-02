@@ -4139,3 +4139,13 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
 .mc-curated__card-media::after {
   background: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / 0.28));
 }
+
+/* Horizon galleries scroll (slideshow-slides), which isolates a blended <img>.
+   Blend the whole slideshow over the grey card area instead. */
+product-card:has(.mc-card--in-horizon) .card-gallery img {
+  mix-blend-mode: normal;
+}
+
+product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
+  mix-blend-mode: multiply;
+}
