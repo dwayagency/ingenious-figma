@@ -570,7 +570,8 @@
           "settings": {
             "title": "Il meglio della cottura",
             "limit": 9,
-            "demo_set": "cottura"
+            "demo_set": "cottura",
+            "collection": "b2c-cottura"
           }
         },
         "row_2": {
@@ -578,7 +579,8 @@
           "settings": {
             "title": "Il meglio del freddo",
             "limit": 9,
-            "demo_set": "freddo"
+            "demo_set": "freddo",
+            "collection": "b2c-freddo"
           }
         }
       },
