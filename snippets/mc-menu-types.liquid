@@ -6,7 +6,10 @@
   1. the sub-category's own child links (when the menu has room for them);
   2. the "Menu tipologie (4° livello)" chosen in Theme settings › MisterCucina › Megamenu: its 1st-level
      items are sub-categories (matched by link URL, then by name) and their children are the types;
-  3. the metafield custom.sottocategorie (list of collections) of the sub-category's collection.
+  3. the metafield custom.sottocategorie (list of collections) of the sub-category's collection;
+  4. the built-in B2C tree (snippet mc-menu-tree, client document "Albero B2C").
+  Types whose collection has no products are hidden unless Theme settings › MisterCucina ›
+  "Mostra tipologie senza prodotti" is on.
 
   @param {object} sub - Menu link of the sub-category
   @param {number} [limit] - Max items (default 8)
@@ -55,7 +58,32 @@
 
 {%- if shown == false and sub.type == 'collection_link' -%}
   {%- assign meta_types = sub.object.metafields.custom.sottocategorie.value -%}
+  {%- if meta_types != blank -%}{%- assign shown = true -%}{%- endif -%}
   {%- for item in meta_types limit: max -%}
     <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+  {%- endfor -%}
+{%- endif -%}
+
+{%- if shown == false -%}
+  {%- liquid
+    if sub.type == 'collection_link'
+      assign sub_handle = sub.object.handle
+    else
+      assign sub_handle = sub.url | split: '/collections/' | last | split: '?' | first | split: '/' | first
+    endif
+    capture tree_handles
+      render 'mc-menu-tree', handle: sub_handle
+    endcapture
+    assign tree_handles = tree_handles | strip | split: ','
+    assign count = 0
+  -%}
+  {%- for h in tree_handles -%}
+    {%- assign c = collections[h] -%}
+    {%- if c != blank and count < max -%}
+      {%- if c.products_count > 0 or settings.mc_mega_show_empty_types -%}
+        <li><a href="{{ c.url }}">{{ c.title | escape }}</a></li>
+        {%- assign count = count | plus: 1 -%}
+      {%- endif -%}
+    {%- endif -%}
   {%- endfor -%}
 {%- endif -%}

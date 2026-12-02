@@ -219,7 +219,14 @@
         "type": "link_list",
         "id": "mc_mega_types_menu",
         "label": "Menu tipologie (4° livello)",
-        "info": "Shopify permette 3 livelli di menu. Per il 4° crea un menu in cui ogni voce è una sottocategoria del menu principale (es. Forni → collezione b2c-forni) e sotto metti le sue tipologie (Forni multifunzione, Forni a vapore…). Usato da megamenu desktop e menu mobile."
+        "info": "Facoltativo: il tema include già l'albero B2C a 4 livelli (documento \"Albero B2C\"). Per cambiarlo crea un menu in cui ogni voce è una sottocategoria (es. Forni → collezione b2c-forni) con sotto le sue tipologie."
+      },
+      {
+        "type": "checkbox",
+        "id": "mc_mega_show_empty_types",
+        "label": "Mostra tipologie senza prodotti",
+        "default": false,
+        "info": "Se il 4° livello viene dall'albero B2C integrato, le collezioni ancora vuote sono nascoste."
       },
       {
         "type": "image_picker",
