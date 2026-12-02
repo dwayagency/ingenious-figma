@@ -95,6 +95,24 @@ Create these metafield definitions in Settings › Custom data › Products so t
   `€311,50`), main menu with the B2C tree, social URLs, payment providers (footer icons), the pages and policies linked
   from the footer (Chi siamo, FAQ, Garanzia, Marche, Accessibilità, Pagamenti, shipping / refund / terms policies).
 
+## Header, megamenu (2026-12-02)
+
+- Only the main header is sticky (`enable_sticky_header: always`); the promo marquee and the pre-header scroll away.
+  Horizon 4.5 scrolls `.page-wrapper`, not the window.
+- `snippets/mc-megamenu.liquid` (rendered by `blocks/_header-menu.liquid` on desktop; tablets and mobile keep
+  Horizon's menu and drawer) reproduces Figma boards 06 and 06b:
+  - nav row: "Tutte le categorie", the categories of the first menu group, the other groups, "Marche", "Offerte";
+  - "Tutte le categorie": groups and categories on the left, the open category with its sub-categories (3rd menu
+    level) and their types (metafield `custom.sottocategorie` of the sub-category's collection) in the centre, a
+    promo photo on the right;
+  - "Marche": top brand tiles (bundled logos), brand search, A–Z list from the store's vendors, featured brand.
+  - Settings: Theme settings › MisterCucina › Megamenu.
+- The newsletter is a homepage section placed before Instagram (no longer in the footer group).
+- Energy class: `icecat.filter_energy_class` (then `custom.classe_energetica`); "Scheda classe energetica" is plain
+  text.
+- Product page photos are shown at most at their uploaded size: the Icecat photos are about 570–700 px wide, so on
+  large and retina screens they still look soft. Upload larger originals (≥ 1600 px) for sharp images.
+
 ## Limits and open points
 
 - **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.
