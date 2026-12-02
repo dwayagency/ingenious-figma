@@ -107,6 +107,10 @@ Create these metafield definitions in Settings › Custom data › Products so t
     promo photo on the right;
   - "Marche": top brand tiles (bundled logos), brand search, A–Z list from the store's vendors, featured brand.
   - Settings: Theme settings › MisterCucina › Megamenu.
+- Mobile menu (`snippets/mc-mobile-menu.liquid` + `mc-mobile-menu-view.liquid`, Figma M06 / M08), opened by the
+  hamburger below 990 px. Header › Menu block: **"Menu"** is the desktop megamenu, **"Menu mobile (MisterCucina)"** is
+  an optional separate menu for phones and tablets (1st level = rows, 2nd = accordions, 3rd = types). Empty = the
+  desktop menu (categories of the first group, then the other groups).
 - The newsletter is a homepage section placed before Instagram (no longer in the footer group).
 - Energy class: `icecat.filter_energy_class` (then `custom.classe_energetica`); "Scheda classe energetica" is plain
   text.
