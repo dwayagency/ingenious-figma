@@ -180,7 +180,7 @@
         "id": "mc_show_energy_class",
         "label": "Mostra la classe energetica",
         "default": true,
-        "info": "Legge il metafield custom.classe_energetica (es. A+, A, D) e custom.scheda_energetica (file o URL)."
+        "info": "Legge il metafield icecat.filter_energy_class (es. A+, A, D), in alternativa custom.classe_energetica; il link alla scheda da custom.scheda_energetica (file o URL)."
       },
       {
         "type": "checkbox",
