@@ -2,21 +2,36 @@
   Collection header (Figma board 02 PLP): breadcrumb, navy photo banner with "REPARTO · N PRODOTTI",
   title and description, then a row of sub-category pills.
   Photo: the collection image, otherwise the section image / demo photo.
+  Not rendered when the page is a category landing (snippet mc-collection-mode, section mc-category-landing).
+  Breadcrumb and eyebrow follow the hierarchy metafields (parent collection).
   Pills: metafield custom.sottocategorie (list of collections), otherwise the collections whose hierarchy
-  metafields point to this one (snippet mc-hierarchy-map), otherwise the menu whose handle equals
+  metafields point to this one (snippet mc-hierarchy-map; on a sottocategoria, its siblings), otherwise the menu whose handle equals
   the collection handle, otherwise the section's fallback menu, otherwise the children of the collection's
   item in the header menu, otherwise the built-in B2C tree (types of a sub-category).
 {%- endcomment -%}
 
+{%- capture mc_map -%}{% render 'mc-hierarchy-map' %}{%- endcapture -%}
+{%- capture mc_mode -%}{% render 'mc-collection-mode', collection: collection, map: mc_map %}{%- endcapture -%}
+{%- unless mc_mode contains 'landing' -%}
 {%- liquid
   assign c = collection
   assign count = c.all_products_count | default: c.products_count
   assign subs = c.metafields.custom.sottocategorie.value
   assign hier = nil
+  # Hierarchy (metafields): parent shown in the eyebrow; pills = children, or siblings for a sottocategoria
+  assign parent = c.metafields.plc.categoria.value | first
+  if parent == blank
+    assign parent = c.metafields.custom.famiglia.value
+  endif
+  if parent == blank and c.metafields.custom.e_una_famiglia.value == true
+    assign parent = c.metafields.custom.reparto.value
+  endif
+  assign eyebrow = section.settings.eyebrow
+  if parent != blank
+    assign eyebrow = parent.title
+  endif
+  assign siblings_of = nil
   if subs == blank
-    capture mc_map
-      render 'mc-hierarchy-map'
-    endcapture
     assign prefix = c.handle | append: '>'
     assign hier_list = ''
     assign pairs = mc_map | split: ','
@@ -29,6 +44,19 @@
     endfor
     if hier_list != blank
       assign hier = hier_list | remove_first: ',' | split: ','
+    elsif c.metafields.custom.e_una_sottocategoria.value == true and parent != blank
+      assign prefix = parent.handle | append: '>'
+      for pair in pairs
+        assign head = pair | slice: 0, prefix.size
+        if head == prefix
+          assign child = pair | remove_first: prefix
+          assign hier_list = hier_list | append: ',' | append: child
+        endif
+      endfor
+      if hier_list != blank
+        assign hier = hier_list | remove_first: ',' | split: ','
+        assign siblings_of = parent
+      endif
     endif
   endif
   assign menu = linklists[c.handle]
@@ -40,11 +68,7 @@
 -%}
 
 <div class="mc-container mc-plp-head">
-  <nav class="mc-breadcrumb" aria-label="Breadcrumb">
-    <a href="{{ routes.root_url }}">Home</a>
-    <span aria-hidden="true">/</span>
-    <span aria-current="page">{{ c.title | escape }}</span>
-  </nav>
+  {% render 'mc-collection-breadcrumb', collection: c %}
 
   <div class="mc-plp-banner">
     <div class="mc-plp-banner__media">
@@ -63,7 +87,7 @@
     </div>
     <div class="mc-plp-banner__content">
       <p class="mc-plp-banner__eyebrow">
-        {{ section.settings.eyebrow | escape }}
+        {{ eyebrow | escape }}
         {%- if count > 0 %} · {{ count }} prodotti{% endif -%}
       </p>
       <h1 class="mc-plp-banner__title">{{ c.title | escape }}</h1>
@@ -111,7 +135,11 @@
 
   {%- if subs != blank or hier != nil or menu_links > 0 or node_links != nil or tree_handles != nil -%}
     <ul class="mc-plp-pills mc-scroll-row" role="list">
-      <li><a class="mc-plp-pill is-active" href="{{ c.url }}">Tutti</a></li>
+      {%- if siblings_of != nil -%}
+        <li><a class="mc-plp-pill" href="{{ siblings_of.url }}">Tutti</a></li>
+      {%- else -%}
+        <li><a class="mc-plp-pill is-active" href="{{ c.url }}">Tutti</a></li>
+      {%- endif -%}
       {%- if subs != blank -%}
         {%- for sub in subs limit: 12 -%}
           <li><a class="mc-plp-pill" href="{{ sub.url }}">{{ sub.title | escape }}</a></li>
@@ -120,7 +148,7 @@
         {%- for h in hier limit: 16 -%}
           {%- assign t = collections[h] -%}
           {%- if t != blank -%}
-            <li><a class="mc-plp-pill" href="{{ t.url }}">{{ t.title | escape }}</a></li>
+            <li><a class="mc-plp-pill{% if t.handle == c.handle %} is-active{% endif %}" href="{{ t.url }}"{% if t.handle == c.handle %} aria-current="page"{% endif %}>{{ t.title | escape }}</a></li>
           {%- endif -%}
         {%- endfor -%}
       {%- elsif menu_links > 0 -%}
@@ -144,6 +172,7 @@
     </ul>
   {%- endif -%}
 </div>
+{%- endunless -%}
 
 {% schema %}
 {
@@ -151,7 +180,7 @@
   "tag": "section",
   "class": "mc-section mc-section--plp-head",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "Reparto" },
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "Reparto", "info": "Usato quando la collezione non ha un padre nei metafield (categoria, famiglia o reparto)." },
     { "type": "image_picker", "id": "image", "label": "Immagine (se la collezione non ne ha una)" },
     { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)", "default": "mc-hero-cucina.jpg" },
     { "type": "textarea", "id": "fallback_text", "label": "Testo (se la collezione non ha descrizione)" },

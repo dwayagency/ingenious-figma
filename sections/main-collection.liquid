@@ -22,6 +22,9 @@
   }
 {% endjavascript %}
 
+{%- comment -%} MisterCucina: category landings (board 07) replace the product grid, see snippet mc-collection-mode {%- endcomment -%}
+{%- capture mc_mode -%}{% render 'mc-collection-mode', collection: collection %}{%- endcapture -%}
+{%- unless mc_mode contains 'landing' -%}
 {% comment %} We always render this full-width, as the child blocks have width: page/full settings {% endcomment %}
 {% liquid
   if section.settings.background_color != blank
@@ -90,6 +93,7 @@
     </div>
   </results-list>
 </collection-component>
+{%- endunless -%}
 
 {% schema %}
 {

@@ -9,6 +9,10 @@
  */
 {
   "sections": {
+    "mc_category_landing": {
+      "type": "mc-category-landing",
+      "settings": {}
+    },
     "main": {
       "type": "main-collection",
       "blocks": {
@@ -101,6 +105,7 @@
     }
   },
   "order": [
+    "mc_category_landing",
     "mc_collection_banner",
     "main"
   ]

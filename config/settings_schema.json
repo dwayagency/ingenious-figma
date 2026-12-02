@@ -223,6 +223,13 @@
       },
       {
         "type": "checkbox",
+        "id": "mc_collection_landing",
+        "label": "Pagina categoria livello 1 (Figma 07)",
+        "default": true,
+        "info": "Reparti, famiglie e categorie (metafield custom.e_un_reparto / e_una_famiglia / e_una_categoria) mostrano le sottocategorie a schede; le sottocategorie mostrano l'elenco prodotti (Figma 02)."
+      },
+      {
+        "type": "checkbox",
         "id": "mc_mega_show_empty_types",
         "label": "Mostra tipologie senza prodotti",
         "default": false,

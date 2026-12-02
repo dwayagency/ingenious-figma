@@ -1,0 +1,30 @@
+{%- doc -%}
+  Breadcrumb of a collection following the hierarchy metafields:
+  Home / Reparto (custom.reparto) / Famiglia (custom.famiglia) / Categoria (plc.categoria) / collection.
+
+  @param {object} collection - The collection
+{%- enddoc -%}
+
+{%- liquid
+  assign m = collection.metafields.custom
+  assign rep = m.reparto.value
+  assign fam = m.famiglia.value
+  assign cat = collection.metafields.plc.categoria.value | first
+-%}
+<nav class="mc-breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ routes.root_url }}">Home</a>
+  {%- if rep != blank and rep.handle != collection.handle -%}
+    <span aria-hidden="true">/</span>
+    <a href="{{ rep.url }}">{{ rep.title | escape }}</a>
+  {%- endif -%}
+  {%- if fam != blank and fam.handle != collection.handle -%}
+    <span aria-hidden="true">/</span>
+    <a href="{{ fam.url }}">{{ fam.title | escape }}</a>
+  {%- endif -%}
+  {%- if cat != blank and cat.handle != collection.handle -%}
+    <span aria-hidden="true">/</span>
+    <a href="{{ cat.url }}">{{ cat.title | escape }}</a>
+  {%- endif -%}
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ collection.title | escape }}</span>
+</nav>
