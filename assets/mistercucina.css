@@ -4108,3 +4108,34 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
   font-weight: 500;
   line-height: 23px;
 }
+
+/* ------------------------------------------------------------------ */
+/* Image overlays exactly as in Figma (navy #1B2140 layers)            */
+/* ------------------------------------------------------------------ */
+
+.mc-hero__tile::after,
+.mc-hero__tile--top-center::after,
+.mc-hero__tile--top-left::after {
+  background: none;
+}
+
+.mc-hero__tile--main::after {
+  background: rgb(var(--mc-navy-rgb) / 0.1);
+}
+
+.mc-hero__tile--tall::after {
+  background: rgb(var(--mc-navy-rgb) / 0.53);
+}
+
+.mc-slide-card__link::after,
+.mc-look--promo::after {
+  background: rgb(var(--mc-navy-rgb) / 0.3);
+}
+
+.mc-promo-products__banner::after {
+  background: radial-gradient(ellipse at center, rgb(var(--mc-navy-rgb) / 0.72) 0%, rgb(var(--mc-navy-rgb) / 0.45) 55%, rgb(var(--mc-navy-rgb) / 0) 100%);
+}
+
+.mc-curated__card-media::after {
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / 0.28));
+}
