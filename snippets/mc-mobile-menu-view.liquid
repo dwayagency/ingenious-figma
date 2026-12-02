@@ -1,0 +1,56 @@
+{%- doc -%}
+  One level-2 view of the MisterCucina mobile menu (Figma M08 "Menu · categoria").
+
+  @param {object} node - Menu link (category or group)
+  @param {string} key - View key
+  @param {string} [eyebrow] - Text above the title (the parent group)
+  @param {string} [promo] - Promo card markup
+{%- enddoc -%}
+
+<div class="mc-mm__view" data-mc-mm-view="{{ key }}" hidden>
+  <div class="mc-mm__bar mc-mm__bar--light">
+    <button type="button" class="mc-mm__back" data-mc-mm-back>
+      {% render 'mc-icon', name: 'chevron-left', size: 18 %}
+      Tutte le categorie
+    </button>
+    <button type="button" class="mc-mm__close mc-mm__close--dark" data-mc-mm-close aria-label="Chiudi">
+      {% render 'mc-icon', name: 'close', size: 24 %}
+    </button>
+  </div>
+  <div class="mc-mm__scroll">
+    {%- if eyebrow != blank -%}
+      <p class="mc-mm__eyebrow">{{ eyebrow | escape }}</p>
+    {%- endif -%}
+    <p class="mc-mm__title">{{ node.title | escape }}</p>
+
+    <div class="mc-mm__accordions">
+      {%- for child in node.links -%}
+        {%- liquid
+          assign types = blank
+          if child.links.size == 0 and child.type == 'collection_link'
+            assign types = child.object.metafields.custom.sottocategorie.value
+          endif
+        -%}
+        <details class="mc-mm__acc" {% if forloop.first %}open{% endif %}>
+          <summary>
+            {{ child.title | escape }}
+            <span class="mc-mm__pm" aria-hidden="true"></span>
+          </summary>
+          <ul class="mc-mm__types" role="list">
+            {%- for item in child.links limit: 12 -%}
+              <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+            {%- endfor -%}
+            {%- for item in types limit: 12 -%}
+              <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+            {%- endfor -%}
+            <li><a class="mc-mm__more" href="{{ child.url }}">Vedi tutto in {{ child.title | escape }} →</a></li>
+          </ul>
+        </details>
+      {%- endfor -%}
+    </div>
+
+    <a class="mc-btn mc-btn--accent mc-btn--block mc-mm__all" href="{{ node.url }}">Vedi tutto {{ node.title | escape }}</a>
+
+    {{ promo }}
+  </div>
+</div>

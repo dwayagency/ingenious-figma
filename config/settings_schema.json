@@ -289,6 +289,12 @@
         "type": "url",
         "id": "mc_menu_offers_link",
         "label": "Link \"Offerte\""
+      },
+      {
+        "type": "link_list",
+        "id": "mc_mobile_secondary_menu",
+        "label": "Menu mobile · link secondari",
+        "info": "Link grigi sotto le categorie (es. Chi siamo, Spedizioni, Contatti, Assistenza)."
       }
     ]
   },
