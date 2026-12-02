@@ -1,0 +1,130 @@
+handle,titolo,livello,padre_handle,reparto,famiglia,categoria,prodotti
+b2c-grande-elettrodomestico,Grande elettrodomestico,Reparto,,,,,6209
+b2c-cottura,Cottura,Famiglia,b2c-grande-elettrodomestico,b2c-grande-elettrodomestico,,,1894
+b2c-forni,Forni,Categoria,b2c-cottura,b2c-grande-elettrodomestico,b2c-cottura,,911
+b2c-forni-multifunzione,Forni multifunzione,Sottocategoria,b2c-forni,b2c-grande-elettrodomestico,b2c-cottura,b2c-forni,523
+b2c-forni-a-vapore,Forni a vapore,Sottocategoria,b2c-forni,b2c-grande-elettrodomestico,b2c-cottura,b2c-forni,131
+b2c-forni-combinati-microonde,Forni combinati microonde,Sottocategoria,b2c-forni,b2c-grande-elettrodomestico,b2c-cottura,b2c-forni,1
+b2c-forni-a-microonde,Forni a microonde,Sottocategoria,b2c-forni,b2c-grande-elettrodomestico,b2c-cottura,b2c-forni,256
+b2c-piani-cottura,Piani cottura,Categoria,b2c-cottura,b2c-grande-elettrodomestico,b2c-cottura,,805
+b2c-piani-a-gas,Piani a gas,Sottocategoria,b2c-piani-cottura,b2c-grande-elettrodomestico,b2c-cottura,b2c-piani-cottura,496
+b2c-piani-a-induzione,Piani a induzione,Sottocategoria,b2c-piani-cottura,b2c-grande-elettrodomestico,b2c-cottura,b2c-piani-cottura,215
+b2c-piani-elettrici,Piani elettrici,Sottocategoria,b2c-piani-cottura,b2c-grande-elettrodomestico,b2c-cottura,b2c-piani-cottura,21
+b2c-piani-misti,Piani misti,Sottocategoria,b2c-piani-cottura,b2c-grande-elettrodomestico,b2c-cottura,b2c-piani-cottura,17
+b2c-piani-con-cappa-integrata,Piani con cappa integrata,Sottocategoria,b2c-piani-cottura,b2c-grande-elettrodomestico,b2c-cottura,b2c-piani-cottura,46
+b2c-cucine-a-libera-installazione,Cucine a libera installazione,Categoria,b2c-cottura,b2c-grande-elettrodomestico,b2c-cottura,,164
+b2c-cucine-con-piano-a-gas,Cucine con piano a gas,Sottocategoria,b2c-cucine-a-libera-installazione,b2c-grande-elettrodomestico,b2c-cottura,b2c-cucine-a-libera-installazione,138
+b2c-cucine-con-piano-a-induzione,Cucine con piano a induzione,Sottocategoria,b2c-cucine-a-libera-installazione,b2c-grande-elettrodomestico,b2c-cottura,b2c-cucine-a-libera-installazione,22
+b2c-cucine-con-piano-misto,Cucine con piano misto,Sottocategoria,b2c-cucine-a-libera-installazione,b2c-grande-elettrodomestico,b2c-cottura,b2c-cucine-a-libera-installazione,2
+b2c-macchine-caffe-e-cassetti-da-incasso,Macchine caffè e cassetti da incasso,Categoria,b2c-cottura,b2c-grande-elettrodomestico,b2c-cottura,,14
+b2c-macchine-caffe-da-incasso,Macchine caffè da incasso,Sottocategoria,b2c-macchine-caffe-e-cassetti-da-incasso,b2c-grande-elettrodomestico,b2c-cottura,b2c-macchine-caffe-e-cassetti-da-incasso,0
+b2c-cassetti-scaldavivande,Cassetti scaldavivande,Sottocategoria,b2c-macchine-caffe-e-cassetti-da-incasso,b2c-grande-elettrodomestico,b2c-cottura,b2c-macchine-caffe-e-cassetti-da-incasso,12
+b2c-cassetti-sottovuoto,Cassetti sottovuoto,Sottocategoria,b2c-macchine-caffe-e-cassetti-da-incasso,b2c-grande-elettrodomestico,b2c-cottura,b2c-macchine-caffe-e-cassetti-da-incasso,0
+b2c-cassetti-vapore,Cassetti vapore,Sottocategoria,b2c-macchine-caffe-e-cassetti-da-incasso,b2c-grande-elettrodomestico,b2c-cottura,b2c-macchine-caffe-e-cassetti-da-incasso,0
+b2c-cassetti-statici,Cassetti statici,Sottocategoria,b2c-macchine-caffe-e-cassetti-da-incasso,b2c-grande-elettrodomestico,b2c-cottura,b2c-macchine-caffe-e-cassetti-da-incasso,2
+b2c-cappe,Cappe,Famiglia,b2c-grande-elettrodomestico,b2c-grande-elettrodomestico,,,583
+b2c-cappe-aspiranti-e-filtranti,Cappe aspiranti e filtranti,Categoria,b2c-cappe,b2c-grande-elettrodomestico,b2c-cappe,,583
+b2c-cappe-a-parete,Cappe a parete,Sottocategoria,b2c-cappe-aspiranti-e-filtranti,b2c-grande-elettrodomestico,b2c-cappe,b2c-cappe-aspiranti-e-filtranti,260
+b2c-cappe-a-isola,Cappe a isola,Sottocategoria,b2c-cappe-aspiranti-e-filtranti,b2c-grande-elettrodomestico,b2c-cappe,b2c-cappe-aspiranti-e-filtranti,61
+b2c-cappe-a-inserimento,Cappe a inserimento,Sottocategoria,b2c-cappe-aspiranti-e-filtranti,b2c-grande-elettrodomestico,b2c-cappe,b2c-cappe-aspiranti-e-filtranti,41
+b2c-cappe-a-soffitto,Cappe a soffitto,Sottocategoria,b2c-cappe-aspiranti-e-filtranti,b2c-grande-elettrodomestico,b2c-cappe,b2c-cappe-aspiranti-e-filtranti,23
+b2c-gruppi-incasso,Gruppi incasso,Sottocategoria,b2c-cappe-aspiranti-e-filtranti,b2c-grande-elettrodomestico,b2c-cappe,b2c-cappe-aspiranti-e-filtranti,163
+b2c-cappe-da-piano-downdraft,Cappe da piano (downdraft),Sottocategoria,b2c-cappe-aspiranti-e-filtranti,b2c-grande-elettrodomestico,b2c-cappe,b2c-cappe-aspiranti-e-filtranti,9
+b2c-cappe-sospese,Cappe sospese,Sottocategoria,b2c-cappe-aspiranti-e-filtranti,b2c-grande-elettrodomestico,b2c-cappe,b2c-cappe-aspiranti-e-filtranti,16
+b2c-freddo,Freddo,Famiglia,b2c-grande-elettrodomestico,b2c-grande-elettrodomestico,,,1388
+b2c-frigoriferi,Frigoriferi,Categoria,b2c-freddo,b2c-grande-elettrodomestico,b2c-freddo,,1098
+b2c-frigoriferi-monoporta,Frigoriferi monoporta,Sottocategoria,b2c-frigoriferi,b2c-grande-elettrodomestico,b2c-freddo,b2c-frigoriferi,109
+b2c-frigoriferi-con-cella-freezer,Frigoriferi con cella freezer,Sottocategoria,b2c-frigoriferi,b2c-grande-elettrodomestico,b2c-freddo,b2c-frigoriferi,0
+b2c-frigoriferi-combinati,Frigoriferi combinati,Sottocategoria,b2c-frigoriferi,b2c-grande-elettrodomestico,b2c-freddo,b2c-frigoriferi,790
+b2c-frigoriferi-side-by-side,Frigoriferi side by side,Sottocategoria,b2c-frigoriferi,b2c-grande-elettrodomestico,b2c-freddo,b2c-frigoriferi,139
+b2c-frigoriferi-multiporta,Frigoriferi multiporta,Sottocategoria,b2c-frigoriferi,b2c-grande-elettrodomestico,b2c-freddo,b2c-frigoriferi,0
+b2c-congelatori,Congelatori,Categoria,b2c-freddo,b2c-grande-elettrodomestico,b2c-freddo,,202
+b2c-congelatori-verticali,Congelatori verticali,Sottocategoria,b2c-congelatori,b2c-grande-elettrodomestico,b2c-freddo,b2c-congelatori,202
+b2c-congelatori-sottotop,Congelatori sottotop,Sottocategoria,b2c-congelatori,b2c-grande-elettrodomestico,b2c-freddo,b2c-congelatori,0
+b2c-cantine-vino,Cantine vino,Categoria,b2c-freddo,b2c-grande-elettrodomestico,b2c-freddo,,84
+b2c-cantine-da-incasso-a-colonna,Cantine da incasso a colonna,Sottocategoria,b2c-cantine-vino,b2c-grande-elettrodomestico,b2c-freddo,b2c-cantine-vino,4
+b2c-cantine-sottotop,Cantine sottotop,Sottocategoria,b2c-cantine-vino,b2c-grande-elettrodomestico,b2c-freddo,b2c-cantine-vino,42
+b2c-cantine-a-libera-installazione,Cantine a libera installazione,Sottocategoria,b2c-cantine-vino,b2c-grande-elettrodomestico,b2c-freddo,b2c-cantine-vino,38
+b2c-abbattitori-e-ice-maker,Abbattitori e ice maker,Categoria,b2c-freddo,b2c-grande-elettrodomestico,b2c-freddo,,4
+b2c-abbattitori-di-temperatura,Abbattitori di temperatura,Sottocategoria,b2c-abbattitori-e-ice-maker,b2c-grande-elettrodomestico,b2c-freddo,b2c-abbattitori-e-ice-maker,1
+b2c-ice-maker,Ice maker,Sottocategoria,b2c-abbattitori-e-ice-maker,b2c-grande-elettrodomestico,b2c-freddo,b2c-abbattitori-e-ice-maker,3
+b2c-lavaggio,Lavaggio,Famiglia,b2c-grande-elettrodomestico,b2c-grande-elettrodomestico,,,1401
+b2c-lavastoviglie,Lavastoviglie,Categoria,b2c-lavaggio,b2c-grande-elettrodomestico,b2c-lavaggio,,427
+b2c-lavastoviglie-a-scomparsa-totale,Lavastoviglie a scomparsa totale,Sottocategoria,b2c-lavastoviglie,b2c-grande-elettrodomestico,b2c-lavaggio,b2c-lavastoviglie,276
+b2c-lavastoviglie-a-scomparsa-parziale,Lavastoviglie a scomparsa parziale,Sottocategoria,b2c-lavastoviglie,b2c-grande-elettrodomestico,b2c-lavaggio,b2c-lavastoviglie,30
+b2c-lavastoviglie-a-libera-installazione,Lavastoviglie a libera installazione,Sottocategoria,b2c-lavastoviglie,b2c-grande-elettrodomestico,b2c-lavaggio,b2c-lavastoviglie,111
+b2c-lavatrici,Lavatrici,Categoria,b2c-lavaggio,b2c-grande-elettrodomestico,b2c-lavaggio,,602
+b2c-lavatrici-a-carica-frontale,Lavatrici a carica frontale,Sottocategoria,b2c-lavatrici,b2c-grande-elettrodomestico,b2c-lavaggio,b2c-lavatrici,539
+b2c-lavatrici-a-carica-dallalto,Lavatrici a carica dall'alto,Sottocategoria,b2c-lavatrici,b2c-grande-elettrodomestico,b2c-lavaggio,b2c-lavatrici,62
+b2c-asciugatrici,Asciugatrici,Categoria,b2c-lavaggio,b2c-grande-elettrodomestico,b2c-lavaggio,,261
+b2c-asciugatrici-a-pompa-di-calore,Asciugatrici a pompa di calore,Sottocategoria,b2c-asciugatrici,b2c-grande-elettrodomestico,b2c-lavaggio,b2c-asciugatrici,253
+b2c-asciugatrici-a-condensazione,Asciugatrici a condensazione,Sottocategoria,b2c-asciugatrici,b2c-grande-elettrodomestico,b2c-lavaggio,b2c-asciugatrici,6
+b2c-lavasciuga,Lavasciuga,Categoria,b2c-lavaggio,b2c-grande-elettrodomestico,b2c-lavaggio,,111
+b2c-lavelli-e-miscelatori,Lavelli e miscelatori,Famiglia,b2c-grande-elettrodomestico,b2c-grande-elettrodomestico,,,942
+b2c-lavelli,Lavelli,Categoria,b2c-lavelli-e-miscelatori,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,,532
+b2c-lavelli-in-acciaio-inox,Lavelli in acciaio inox,Sottocategoria,b2c-lavelli,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,b2c-lavelli,328
+b2c-lavelli-in-sintetico-composito,Lavelli in sintetico/composito,Sottocategoria,b2c-lavelli,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,b2c-lavelli,74
+b2c-lavelli-in-ceramica,Lavelli in ceramica,Sottocategoria,b2c-lavelli,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,b2c-lavelli,0
+b2c-lavelli-pvd,Lavelli PVD,Sottocategoria,b2c-lavelli,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,b2c-lavelli,0
+b2c-lavelli-bagno,Lavelli bagno,Sottocategoria,b2c-lavelli,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,b2c-lavelli,0
+b2c-miscelatori,Miscelatori,Categoria,b2c-lavelli-e-miscelatori,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,,410
+b2c-miscelatori-monocomando,Miscelatori monocomando,Sottocategoria,b2c-miscelatori,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,b2c-miscelatori,333
+b2c-miscelatori-abbattibili-sottofinestra,Miscelatori abbattibili sottofinestra,Sottocategoria,b2c-miscelatori,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,b2c-miscelatori,0
+b2c-miscelatori-a-3-vie,Miscelatori a 3 vie,Sottocategoria,b2c-miscelatori,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,b2c-miscelatori,0
+b2c-sistemi-filtranti,Sistemi filtranti,Sottocategoria,b2c-miscelatori,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,b2c-miscelatori,77
+b2c-miscelatori-old-style,Miscelatori old style,Sottocategoria,b2c-miscelatori,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,b2c-miscelatori,0
+b2c-miscelatori-bagno,Miscelatori bagno,Sottocategoria,b2c-miscelatori,b2c-grande-elettrodomestico,b2c-lavelli-e-miscelatori,b2c-miscelatori,0
+b2c-piccolo-elettrodomestico,Piccolo elettrodomestico,Reparto,,,,,1747
+b2c-preparazione-cibi,Preparazione cibi,Famiglia,b2c-piccolo-elettrodomestico,b2c-piccolo-elettrodomestico,,,596
+b2c-planetarie-e-robot-da-cucina,Planetarie e robot da cucina,Categoria,b2c-preparazione-cibi,b2c-piccolo-elettrodomestico,b2c-preparazione-cibi,,58
+b2c-planetarie,Planetarie,Sottocategoria,b2c-planetarie-e-robot-da-cucina,b2c-piccolo-elettrodomestico,b2c-preparazione-cibi,b2c-planetarie-e-robot-da-cucina,0
+b2c-robot-da-cucina-e-cook-processor,Robot da cucina e cook processor,Sottocategoria,b2c-planetarie-e-robot-da-cucina,b2c-piccolo-elettrodomestico,b2c-preparazione-cibi,b2c-planetarie-e-robot-da-cucina,58
+b2c-frullatori-e-mixer,Frullatori e mixer,Categoria,b2c-preparazione-cibi,b2c-piccolo-elettrodomestico,b2c-preparazione-cibi,,464
+b2c-frullatori,Frullatori,Sottocategoria,b2c-frullatori-e-mixer,b2c-piccolo-elettrodomestico,b2c-preparazione-cibi,b2c-frullatori-e-mixer,393
+b2c-chopper-e-tritatutto,Chopper e tritatutto,Sottocategoria,b2c-frullatori-e-mixer,b2c-piccolo-elettrodomestico,b2c-preparazione-cibi,b2c-frullatori-e-mixer,71
+b2c-frullatori-a-immersione,Frullatori a immersione,Sottocategoria,b2c-frullatori-e-mixer,b2c-piccolo-elettrodomestico,b2c-preparazione-cibi,b2c-frullatori-e-mixer,0
+b2c-colazione-e-caffe,Colazione e caffè,Famiglia,b2c-piccolo-elettrodomestico,b2c-piccolo-elettrodomestico,,,1151
+b2c-macchine-da-caffe,Macchine da caffè,Categoria,b2c-colazione-e-caffe,b2c-piccolo-elettrodomestico,b2c-colazione-e-caffe,,641
+b2c-macchine-caffe-automatiche,Macchine caffè automatiche,Sottocategoria,b2c-macchine-da-caffe,b2c-piccolo-elettrodomestico,b2c-colazione-e-caffe,b2c-macchine-da-caffe,200
+b2c-macchine-espresso,Macchine espresso,Sottocategoria,b2c-macchine-da-caffe,b2c-piccolo-elettrodomestico,b2c-colazione-e-caffe,b2c-macchine-da-caffe,380
+b2c-macinacaffe,Macinacaffè,Sottocategoria,b2c-macchine-da-caffe,b2c-piccolo-elettrodomestico,b2c-colazione-e-caffe,b2c-macchine-da-caffe,14
+b2c-colazione,Colazione,Categoria,b2c-colazione-e-caffe,b2c-piccolo-elettrodomestico,b2c-colazione-e-caffe,,139
+b2c-tostapane,Tostapane,Sottocategoria,b2c-colazione,b2c-piccolo-elettrodomestico,b2c-colazione-e-caffe,b2c-colazione,73
+b2c-bollitori,Bollitori,Sottocategoria,b2c-colazione,b2c-piccolo-elettrodomestico,b2c-colazione-e-caffe,b2c-colazione,66
+b2c-cottura-da-banco,Cottura da banco,Famiglia,b2c-piccolo-elettrodomestico,b2c-piccolo-elettrodomestico,,,354
+b2c-friggitrici-ad-aria,Friggitrici ad aria,Categoria,b2c-cottura-da-banco,b2c-piccolo-elettrodomestico,b2c-cottura-da-banco,,157
+b2c-macchine-per-sottovuoto,Macchine per sottovuoto,Categoria,b2c-cottura-da-banco,b2c-piccolo-elettrodomestico,b2c-cottura-da-banco,,42
+b2c-accessori,Accessori,Reparto,,,,,842
+b2c-accessori-per-elettrodomestici,Accessori per elettrodomestici,Famiglia,b2c-accessori,b2c-accessori,,,646
+b2c-accessori-forni,Accessori forni,Categoria,b2c-accessori-per-elettrodomestici,b2c-accessori,b2c-accessori-per-elettrodomestici,,35
+b2c-teglie-e-griglie,Teglie e griglie,Sottocategoria,b2c-accessori-forni,b2c-accessori,b2c-accessori-per-elettrodomestici,b2c-accessori-forni,13
+b2c-guide-telescopiche,Guide telescopiche,Sottocategoria,b2c-accessori-forni,b2c-accessori,b2c-accessori-per-elettrodomestici,b2c-accessori-forni,9
+b2c-pietre-per-pizza,Pietre per pizza,Sottocategoria,b2c-accessori-forni,b2c-accessori,b2c-accessori-per-elettrodomestici,b2c-accessori-forni,2
+b2c-set-cottura-a-vapore,Set cottura a vapore,Sottocategoria,b2c-accessori-forni,b2c-accessori,b2c-accessori-per-elettrodomestici,b2c-accessori-forni,2
+b2c-accessori-piani-cottura,Accessori piani cottura,Categoria,b2c-accessori-per-elettrodomestici,b2c-accessori,b2c-accessori-per-elettrodomestici,,106
+b2c-pentole-e-padelle,Pentole e padelle,Sottocategoria,b2c-accessori-piani-cottura,b2c-accessori,b2c-accessori-per-elettrodomestici,b2c-accessori-piani-cottura,1
+b2c-wok-e-griglie,Wok e griglie,Sottocategoria,b2c-accessori-piani-cottura,b2c-accessori,b2c-accessori-per-elettrodomestici,b2c-accessori-piani-cottura,3
+b2c-kit-di-installazione,Kit di installazione,Sottocategoria,b2c-accessori-piani-cottura,b2c-accessori,b2c-accessori-per-elettrodomestici,b2c-accessori-piani-cottura,38
+b2c-accessori-cappe,Accessori cappe,Categoria,b2c-accessori-per-elettrodomestici,b2c-accessori,b2c-accessori-per-elettrodomestici,,194
+b2c-filtri-a-carbone,Filtri a carbone,Sottocategoria,b2c-accessori-cappe,b2c-accessori,b2c-accessori-per-elettrodomestici,b2c-accessori-cappe,106
+b2c-kit-ricircolo,Kit ricircolo,Sottocategoria,b2c-accessori-cappe,b2c-accessori,b2c-accessori-per-elettrodomestici,b2c-accessori-cappe,1
+b2c-canali-e-raccordi,Canali e raccordi,Sottocategoria,b2c-accessori-cappe,b2c-accessori,b2c-accessori-per-elettrodomestici,b2c-accessori-cappe,23
+b2c-camini-e-prolunghe,Camini e prolunghe,Sottocategoria,b2c-accessori-cappe,b2c-accessori,b2c-accessori-per-elettrodomestici,b2c-accessori-cappe,0
+b2c-accessori-per-lavelli-e-miscelatori,Accessori per lavelli e miscelatori,Famiglia,b2c-accessori,b2c-accessori,,,174
+b2c-accessori-lavelli,Accessori lavelli,Categoria,b2c-accessori-per-lavelli-e-miscelatori,b2c-accessori,b2c-accessori-per-lavelli-e-miscelatori,,163
+b2c-vaschette-e-cestelli,Vaschette e cestelli,Sottocategoria,b2c-accessori-lavelli,b2c-accessori,b2c-accessori-per-lavelli-e-miscelatori,b2c-accessori-lavelli,53
+b2c-taglieri,Taglieri,Sottocategoria,b2c-accessori-lavelli,b2c-accessori,b2c-accessori-per-lavelli-e-miscelatori,b2c-accessori-lavelli,47
+b2c-scolapiatti,Scolapiatti,Sottocategoria,b2c-accessori-lavelli,b2c-accessori,b2c-accessori-per-lavelli-e-miscelatori,b2c-accessori-lavelli,0
+b2c-dispenser-sapone,Dispenser sapone,Sottocategoria,b2c-accessori-lavelli,b2c-accessori,b2c-accessori-per-lavelli-e-miscelatori,b2c-accessori-lavelli,0
+b2c-piletta-e-scarichi,Piletta e scarichi,Sottocategoria,b2c-accessori-lavelli,b2c-accessori,b2c-accessori-per-lavelli-e-miscelatori,b2c-accessori-lavelli,52
+b2c-accessori-miscelatori,Accessori miscelatori,Categoria,b2c-accessori-per-lavelli-e-miscelatori,b2c-accessori,b2c-accessori-per-lavelli-e-miscelatori,,11
+b2c-cartucce-filtranti,Cartucce filtranti,Sottocategoria,b2c-accessori-miscelatori,b2c-accessori,b2c-accessori-per-lavelli-e-miscelatori,b2c-accessori-miscelatori,0
+b2c-ricambi,Ricambi,Sottocategoria,b2c-accessori-miscelatori,b2c-accessori,b2c-accessori-per-lavelli-e-miscelatori,b2c-accessori-miscelatori,11
+b2c-componenti-cucina,Componenti cucina,Famiglia,b2c-accessori,b2c-accessori,,,22
+b2c-organizzazione,Organizzazione,Categoria,b2c-componenti-cucina,b2c-accessori,b2c-componenti-cucina,,22
+b2c-pattumiere-e-raccolta-differenziata,Pattumiere e raccolta differenziata,Sottocategoria,b2c-organizzazione,b2c-accessori,b2c-componenti-cucina,b2c-organizzazione,0
+b2c-cestelleria,Cestelleria,Sottocategoria,b2c-organizzazione,b2c-accessori,b2c-componenti-cucina,b2c-organizzazione,0
+b2c-portaposate,Portaposate,Sottocategoria,b2c-organizzazione,b2c-accessori,b2c-componenti-cucina,b2c-organizzazione,0
+b2c-portaspezie-e-portarotolo,Portaspezie e portarotolo,Sottocategoria,b2c-organizzazione,b2c-accessori,b2c-componenti-cucina,b2c-organizzazione,0
+b2c-ganci-e-mensole,Ganci e mensole,Sottocategoria,b2c-organizzazione,b2c-accessori,b2c-componenti-cucina,b2c-organizzazione,0
+b2c-barre-attrezzate-e-accessori,Barre attrezzate e accessori,Sottocategoria,b2c-organizzazione,b2c-accessori,b2c-componenti-cucina,b2c-organizzazione,0
