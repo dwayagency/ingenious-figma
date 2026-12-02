@@ -3890,3 +3890,49 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
 .mc-tabs__tab {
   color: var(--mc-text);
 }
+
+/* Narrower desktops (1280–1600 px) */
+.mc-searchbar__placeholder {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mc-searchbar__field {
+  min-width: 0;
+}
+
+.mc-searchbar__cats-toggle {
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.mc-countdown__label {
+  padding-inline: clamp(24px, 2.9vw, 56px) clamp(48px, 3.5vw, 72px);
+}
+
+.mc-countdown__title {
+  font-size: clamp(24px, 2.2vw, 42px);
+}
+
+.mc-card {
+  container-type: inline-size;
+}
+
+.mc-stars {
+  white-space: nowrap;
+}
+
+@container (max-width: 270px) {
+  .mc-stars__count {
+    display: none;
+  }
+
+  .mc-availability {
+    font-size: 12px;
+  }
+
+  .mc-card__amount {
+    font-size: 24px;
+  }
+}
