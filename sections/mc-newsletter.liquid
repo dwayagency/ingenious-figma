@@ -6,7 +6,7 @@
 
 <div class="mc-newsletter">
   <div class="mc-container mc-newsletter__inner">
-    <h2 class="mc-newsletter__title">{{ section.settings.title }}</h2>
+    <h2 class="mc-newsletter__title">{{ section.settings.title | replace: '|', '<br>' }}</h2>
     <div class="mc-newsletter__form-wrap">
       {%- form 'customer', id: 'McNewsletter', class: 'mc-newsletter__form' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
@@ -47,7 +47,7 @@
       "id": "title",
       "label": "Titolo",
       "info": "Il testo in corsivo diventa arancio.",
-      "default": "Promo e offerte, fino al <i>-10%</i>"
+      "default": "Promo e offerte,|fino al <i>-10%</i>"
     },
     {
       "type": "text",

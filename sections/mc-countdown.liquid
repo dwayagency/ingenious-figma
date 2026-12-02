@@ -16,7 +16,7 @@
     data-keep="{{ section.settings.always_visible }}"
   >
     <div class="mc-countdown__label">
-      <p class="mc-countdown__title">{{ section.settings.title }}</p>
+      <p class="mc-countdown__title">{{ section.settings.title | replace: '|', '<br>' }}</p>
     </div>
     <div class="mc-countdown__body">
       <div class="mc-countdown__timer" role="timer" aria-live="off">
@@ -30,7 +30,7 @@
           </span>
         {%- endfor -%}
       </div>
-      <p class="mc-countdown__text">{{ section.settings.text }}</p>
+      <p class="mc-countdown__text">{{ section.settings.text | replace: '|', '<br>' }}</p>
       {%- if section.settings.button != blank -%}
         <a class="mc-btn mc-btn--accent mc-btn--caps mc-countdown__button" href="{{ section.settings.link | default: routes.all_products_collection_url }}">
           {{- section.settings.button | escape -}}
@@ -46,8 +46,8 @@
   "tag": "section",
   "class": "mc-section mc-section--countdown",
   "settings": [
-    { "type": "inline_richtext", "id": "title", "label": "Titolo", "default": "Promo lampo in corso!" },
-    { "type": "inline_richtext", "id": "text", "label": "Testo", "default": "Non perderti gli sconti del mese più black dell’anno" },
+    { "type": "inline_richtext", "id": "title", "label": "Titolo", "info": "Usa | per andare a capo.", "default": "Promo lampo|in corso!" },
+    { "type": "inline_richtext", "id": "text", "label": "Testo", "info": "Usa | per andare a capo.", "default": "Non perderti gli sconti del|mese più black dell’anno" },
     { "type": "text", "id": "button", "label": "Pulsante", "default": "Scopri le offerte" },
     { "type": "url", "id": "link", "label": "Link" },
     { "type": "text", "id": "end_date", "label": "Data di fine (AAAA-MM-GG)", "default": "2026-12-31" },

@@ -48,9 +48,9 @@
           {%- endif -%}
           {%- if block.settings.title != blank -%}
             {%- if forloop.first -%}
-              <h1 class="mc-hero__title">{{ block.settings.title }}</h1>
+              <h1 class="mc-hero__title">{{ block.settings.title | replace: '|', '<br>' }}</h1>
             {%- else -%}
-              <h2 class="mc-hero__title">{{ block.settings.title }}</h2>
+              <h2 class="mc-hero__title">{{ block.settings.title | replace: '|', '<br>' }}</h2>
             {%- endif -%}
           {%- endif -%}
           {%- if block.settings.subtitle != blank -%}

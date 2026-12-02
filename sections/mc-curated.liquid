@@ -14,7 +14,7 @@
     {%- if section.settings.eyebrow != blank -%}
       <p class="mc-eyebrow">{{ section.settings.eyebrow | escape }}</p>
     {%- endif -%}
-    <h2 class="mc-h2 mc-h2--xl">{{ section.settings.title }}</h2>
+    <h2 class="mc-h2 mc-h2--xl">{{ section.settings.title | replace: '|', '<br>' }}</h2>
     {%- if section.settings.text != blank -%}
       <p class="mc-curated__desc">{{ section.settings.text | escape }}</p>
     {%- endif -%}
@@ -94,7 +94,7 @@
   "class": "mc-section mc-section--curated",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "edizione speciale" },
-    { "type": "inline_richtext", "id": "title", "label": "Titolo", "default": "La cucina su misura" },
+    { "type": "inline_richtext", "id": "title", "label": "Titolo", "info": "Usa | per andare a capo.", "default": "La cucina|su misura" },
     { "type": "textarea", "id": "text", "label": "Testo" },
     { "type": "text", "id": "button", "label": "Pulsante", "default": "Vedi tutti" },
     { "type": "url", "id": "link", "label": "Link pulsante" }

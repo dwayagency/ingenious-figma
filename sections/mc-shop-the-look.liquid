@@ -89,7 +89,7 @@
             {%- if block.settings.eyebrow != blank -%}
               <span class="mc-look__pill">{{ block.settings.eyebrow | escape }}</span>
             {%- endif -%}
-            <span class="mc-look__title">{{ block.settings.title }}</span>
+            <span class="mc-look__title">{{ block.settings.title | replace: '|', '<br>' }}</span>
             <span class="mc-look__text">{{ block.settings.text | escape }}</span>
           </span>
           {%- if block.settings.button != blank -%}
@@ -145,7 +145,7 @@
         { "type": "image_picker", "id": "image", "label": "Immagine" },
         { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)" },
         { "type": "text", "id": "eyebrow", "label": "Etichetta", "default": "fino a esaurimento" },
-        { "type": "inline_richtext", "id": "title", "label": "Titolo", "default": "-30% sulle cappe" },
+        { "type": "inline_richtext", "id": "title", "label": "Titolo", "info": "Usa | per andare a capo.", "default": "-30% sulle|cappe" },
         { "type": "textarea", "id": "text", "label": "Testo" },
         { "type": "text", "id": "button", "label": "Pulsante", "default": "Scopri le cappe" },
         { "type": "url", "id": "link", "label": "Link" }
