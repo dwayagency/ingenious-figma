@@ -42,9 +42,39 @@
     >
       <ul class="mc-grid mc-grid--{{ section.settings.columns }}" role="list">
         {%- if block.settings.collection != blank and block.settings.collection.products_count > 0 -%}
-          {%- for product in block.settings.collection.products limit: section.settings.limit -%}
-            <li>{% render 'mc-product-card', product: product %}</li>
-          {%- endfor -%}
+          {%- liquid
+            # The first 50 products of the collection, ordered as the tab asks.
+            assign tab_products = block.settings.collection.products
+            if block.settings.sort == 'newest'
+              assign tab_products = tab_products | sort: 'created_at' | reverse
+            endif
+            assign shown = 0
+          -%}
+          {%- if block.settings.sort == 'sale' -%}
+            {%- for product in tab_products -%}
+              {%- if product.compare_at_price > product.price and shown < section.settings.limit -%}
+                <li>{% render 'mc-product-card', product: product %}</li>
+                {%- assign shown = shown | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- for product in tab_products -%}
+              {%- unless product.compare_at_price > product.price -%}
+                {%- if shown < section.settings.limit -%}
+                  <li>{% render 'mc-product-card', product: product %}</li>
+                  {%- assign shown = shown | plus: 1 -%}
+                {%- endif -%}
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for product in tab_products -%}
+              {%- if shown < section.settings.limit -%}
+                {%- if block.settings.sort != 'available' or product.available -%}
+                  <li>{% render 'mc-product-card', product: product %}</li>
+                  {%- assign shown = shown | plus: 1 -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
         {%- else -%}
           {%- capture demo_raw -%}{% render 'mc-demo-products', set: block.settings.demo_set %}{%- endcapture -%}
           {%- assign demo_lines = demo_raw | strip | newline_to_br | split: '<br />' -%}
@@ -87,6 +117,19 @@
       "settings": [
         { "type": "text", "id": "label", "label": "Nome", "default": "Novità" },
         { "type": "collection", "id": "collection", "label": "Collezione" },
+        {
+          "type": "select",
+          "id": "sort",
+          "label": "Ordine dei prodotti",
+          "options": [
+            { "value": "collection", "label": "Ordine della collezione" },
+            { "value": "newest", "label": "Più recenti" },
+            { "value": "sale", "label": "Prima le offerte" },
+            { "value": "available", "label": "Solo disponibili" }
+          ],
+          "default": "collection",
+          "info": "Per \"Più venduti\" usa l'ordine della collezione e impostalo su \"Più venduti\" nell'admin."
+        },
         {
           "type": "select",
           "id": "demo_set",

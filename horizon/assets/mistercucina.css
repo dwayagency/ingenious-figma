@@ -3941,3 +3941,170 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
   font-size: clamp(22px, 2vw, 42px);
   white-space: nowrap;
 }
+
+/* ------------------------------------------------------------------ */
+/* Figma values: trust band (294:22582) and hero tiles (1:1446)         */
+/* ------------------------------------------------------------------ */
+
+.mc-trust {
+  padding-block: 16px;
+  background: var(--mc-page);
+}
+
+.mc-trust__inner {
+  gap: 20px;
+}
+
+.mc-trust__chips {
+  gap: 8px;
+}
+
+.mc-trust .mc-reviews-widget--box {
+  min-width: 300px;
+  min-height: 70px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--mc-surface);
+}
+
+.mc-trust .mc-reviews-widget__score-big {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.mc-trust .mc-reviews-widget__line {
+  font-size: 13px;
+}
+
+.mc-trust .mc-reviews-widget__line strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mc-chip {
+  height: 70px;
+  padding: 0 11px;
+  border-radius: 12px;
+  background: var(--mc-surface);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mc-chip__media {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--mc-page);
+}
+
+/* Hero: small tiles Bold 22 / 32, price line Medium 15 / 24, 24 px padding */
+.mc-hero__tile--small .mc-hero__content {
+  gap: 0;
+  padding: 24px;
+}
+
+.mc-hero__tile--small .mc-hero__title {
+  font-size: clamp(18px, 1.15vw, 22px);
+  line-height: 1.45;
+}
+
+.mc-hero__subtitle {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+/* Tall tile: "novità" SemiBold 16 uppercase, title Bold 32 / 42 */
+.mc-hero__tile--tall .mc-hero__content {
+  padding-top: 31px;
+}
+
+.mc-hero__tile--tall .mc-hero__eyebrow {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 25px;
+  letter-spacing: 0;
+}
+
+.mc-hero__tile--tall .mc-hero__title {
+  margin: 12px 0 20px;
+  font-size: clamp(24px, 1.67vw, 32px);
+  line-height: 1.31;
+}
+
+.mc-hero__tile--main .mc-hero__content {
+  padding: 32px;
+}
+
+.mc-hero__button {
+  min-height: 43px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Figma values: "La cucina su misura" (1:2003) */
+.mc-curated__text .mc-h2--xl {
+  margin-bottom: 12px;
+  font-size: clamp(30px, 2.1vw, 40px);
+  line-height: 1.2;
+}
+
+.mc-curated__desc {
+  max-width: 405px;
+  margin-bottom: 32px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.mc-curated__tabs {
+  margin-bottom: 32px;
+  border-left: 2px solid rgb(var(--mc-navy-rgb) / 0.1);
+}
+
+.mc-curated__tab {
+  margin-left: -2px;
+  padding: 8px 12px;
+  border-left: 2px solid transparent;
+  color: var(--mc-text);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.mc-curated__tab[aria-pressed='true'] {
+  border-left-color: var(--mc-navy);
+  font-weight: 600;
+}
+
+.mc-curated__text .mc-btn--wide {
+  justify-content: flex-start;
+  min-width: 196px;
+  min-height: 48px;
+  padding: 0 33px;
+  border: 1px solid var(--mc-navy);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 30px;
+}
+
+.mc-curated__card-title {
+  font-size: clamp(20px, 1.46vw, 28px);
+  font-weight: 700;
+  line-height: 1.36;
+}
+
+.mc-curated__product-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.mc-curated__product-price {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 23px;
+}
