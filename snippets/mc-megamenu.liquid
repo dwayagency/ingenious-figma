@@ -3,9 +3,9 @@
   "Menu · Marche"). Mobile keeps Horizon's drawer.
 
   Menu levels: 1 = groups (Grandi elettrodomestici, Piccoli elettrodomestici, Accessori),
-  2 = categories (Cottura…), 3 = sub-categories (Forni…). The types under a sub-category (Forni
-  multifunzione…) come from the metafield custom.sottocategorie (list of collections) of the
-  sub-category's collection.
+  2 = categories (Cottura…), 3 = sub-categories (Forni…). The 4th level, the types under a sub-category
+  (Forni multifunzione…), comes from snippet mc-menu-types (child links, the "Menu tipologie" menu or
+  the metafield custom.sottocategorie).
 
   Nav row: "Tutte le categorie", the categories of the first group, the other groups, "Marche",
   "Offerte".
@@ -110,25 +110,11 @@
                 </div>
                 <div class="mc-mega__cols">
                   {%- for sub in cat.links -%}
-                    {%- liquid
-                      assign types = blank
-                      if sub.type == 'collection_link'
-                        assign types = sub.object.metafields.custom.sottocategorie.value
-                      endif
-                    -%}
+                    {%- capture types_html -%}{% render 'mc-menu-types', sub: sub, limit: 8 %}{%- endcapture -%}
                     <div class="mc-mega__col">
                       <a class="mc-mega__sub" href="{{ sub.url }}">{{ sub.title | escape }}</a>
-                      {%- if sub.links.size > 0 or types != blank -%}
-                        <ul class="mc-mega__types" role="list">
-                          {%- for type in sub.links limit: 8 -%}
-                            <li><a href="{{ type.url }}">{{ type.title | escape }}</a></li>
-                          {%- endfor -%}
-                          {%- if sub.links.size == 0 -%}
-                            {%- for type in types limit: 8 -%}
-                              <li><a href="{{ type.url }}">{{ type.title | escape }}</a></li>
-                            {%- endfor -%}
-                          {%- endif -%}
-                        </ul>
+                      {%- if types_html != blank -%}
+                        <ul class="mc-mega__types" role="list">{{ types_html }}</ul>
                       {%- endif -%}
                       <a class="mc-mega__more" href="{{ sub.url }}">Vedi tutti →</a>
                     </div>
