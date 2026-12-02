@@ -30,7 +30,7 @@
             "eyebrow": "novità",
             "title": "Piani a induzione",
             "button": "Acquista",
-            "link": "/collections/piani-cottura",
+            "link": "/collections/b2c-piani-a-induzione",
             "text_position": "top-center",
             "demo_image": "mc-hero-induzione.jpg"
           }
@@ -41,7 +41,7 @@
             "title": "Fino al -30%|sui forni",
             "subtitle": "Da 299 €",
             "button": "Scopri",
-            "link": "/collections/forni",
+            "link": "/collections/b2c-forni",
             "text_position": "top-left",
             "demo_image": "mc-hero-forni.jpg"
           }
@@ -52,7 +52,7 @@
             "title": "Macchine caffè|da incasso",
             "subtitle": "Da 1.499 €",
             "button": "Scopri",
-            "link": "/collections/macchine-caffe",
+            "link": "/collections/b2c-macchine-da-caffe",
             "text_position": "top-left",
             "demo_image": "mc-hero-caffe.jpg"
           }
@@ -75,7 +75,7 @@
           "type": "chip",
           "settings": {
             "label": "Forni",
-            "link": "/collections/forni",
+            "link": "/collections/b2c-forni",
             "demo_image": "mc-prod-forno-electrolux-fr53x.jpg"
           }
         },
@@ -83,7 +83,7 @@
           "type": "chip",
           "settings": {
             "label": "Piani cottura",
-            "link": "/collections/piani-cottura",
+            "link": "/collections/b2c-piani-cottura",
             "demo_image": "mc-prod-induzione-franke-fsm654.jpg"
           }
         },
@@ -91,7 +91,7 @@
           "type": "chip",
           "settings": {
             "label": "Cappe",
-            "link": "/collections/cappe",
+            "link": "/collections/b2c-cappe",
             "demo_image": "mc-prod-cappa-parete.jpg"
           }
         },
@@ -99,7 +99,7 @@
           "type": "chip",
           "settings": {
             "label": "Frigoriferi",
-            "link": "/collections/frigoriferi",
+            "link": "/collections/b2c-frigoriferi",
             "demo_image": "mc-prod-frigo-bosch-kbn96.jpg"
           }
         },
@@ -107,7 +107,7 @@
           "type": "chip",
           "settings": {
             "label": "Lavastoviglie",
-            "link": "/collections/lavastoviglie",
+            "link": "/collections/b2c-lavastoviglie",
             "demo_image": "mc-prod-lavastoviglie-electrolux.jpg"
           }
         },
@@ -115,7 +115,7 @@
           "type": "chip",
           "settings": {
             "label": "Microonde",
-            "link": "/collections/microonde",
+            "link": "/collections/b2c-forni-a-microonde",
             "demo_image": "mc-prod-microonde-bosch-bfl7221.jpg"
           }
         },
@@ -123,7 +123,7 @@
           "type": "chip",
           "settings": {
             "label": "Macchine caffè",
-            "link": "/collections/macchine-caffe",
+            "link": "/collections/b2c-macchine-da-caffe",
             "demo_image": "mc-prod-caffe-franke-mythos.jpg"
           }
         }
@@ -144,7 +144,7 @@
         "title": "Promo lampo|in corso!",
         "text": "Non perderti gli sconti del|mese più black dell’anno",
         "button": "Scopri le offerte",
-        "link": "/collections/offerte",
+        "link": "/collections/all",
         "end_date": "2026-12-31",
         "end_time": "23:59",
         "always_visible": false
@@ -199,7 +199,7 @@
             "tag": "forni",
             "title": "Forni",
             "button": "Acquista",
-            "link": "/collections/forni",
+            "link": "/collections/b2c-forni",
             "demo_image": "mc-slide-forni.jpg"
           }
         },
@@ -209,7 +209,7 @@
             "tag": "induzione",
             "title": "Piani a induzione",
             "button": "Acquista",
-            "link": "/collections/piani-cottura",
+            "link": "/collections/b2c-piani-a-induzione",
             "demo_image": "mc-slide-induzione.jpg"
           }
         },
@@ -219,7 +219,7 @@
             "tag": "cappe",
             "title": "Cappe design",
             "button": "Acquista",
-            "link": "/collections/cappe",
+            "link": "/collections/b2c-cappe",
             "demo_image": "mc-slide-cappe.jpg"
           }
         },
@@ -229,7 +229,7 @@
             "tag": "freddo",
             "title": "Frigoriferi",
             "button": "Acquista",
-            "link": "/collections/frigoriferi",
+            "link": "/collections/b2c-frigoriferi",
             "demo_image": "mc-slide-freddo.jpg"
           }
         },
@@ -239,7 +239,7 @@
             "tag": "lavaggio",
             "title": "Lavastoviglie",
             "button": "Acquista",
-            "link": "/collections/lavastoviglie",
+            "link": "/collections/b2c-lavastoviglie",
             "demo_image": "mc-slide-lavastoviglie.jpg"
           }
         },
@@ -249,7 +249,7 @@
             "tag": "caffè",
             "title": "Macchine caffè",
             "button": "Acquista",
-            "link": "/collections/macchine-caffe",
+            "link": "/collections/b2c-macchine-da-caffe",
             "demo_image": "mc-hero-caffe.jpg"
           }
         }
@@ -342,7 +342,7 @@
             "title": "Cottura",
             "meta": "24 prodotti · da 223 €",
             "button": "Scopri",
-            "link": "/collections/cottura",
+            "link": "/collections/b2c-cottura",
             "demo_image": "mc-reparto-cottura.jpg",
             "demo_thumbs": "mc-prod-forno-electrolux-fr53x.jpg,mc-prod-forno-foster.jpg,mc-prod-forno-electrolux-fr53r.jpg"
           }
@@ -353,7 +353,7 @@
             "title": "Freddo",
             "meta": "18 prodotti · da 395 €",
             "button": "Scopri",
-            "link": "/collections/freddo",
+            "link": "/collections/b2c-freddo",
             "demo_image": "mc-reparto-freddo.jpg",
             "demo_thumbs": "mc-prod-frigo-bosch-kbn96.jpg,mc-prod-frigo-electrolux-kts5.jpg,mc-prod-frigo-haier-sbs.jpg"
           }
@@ -364,7 +364,7 @@
             "title": "Aspirazione",
             "meta": "15 prodotti · da 202 €",
             "button": "Scopri",
-            "link": "/collections/cappe",
+            "link": "/collections/b2c-cappe",
             "demo_image": "mc-reparto-aspirazione.jpg",
             "demo_thumbs": "mc-prod-cappa-elica-cruise.jpg,mc-prod-cappa-parete.jpg,mc-prod-cappa-isola.jpg"
           }
@@ -375,7 +375,7 @@
             "title": "Lavaggio",
             "meta": "12 prodotti · da 349 €",
             "button": "Scopri",
-            "link": "/collections/lavaggio",
+            "link": "/collections/b2c-lavaggio",
             "demo_image": "mc-reparto-lavaggio.jpg",
             "demo_thumbs": "mc-prod-lavastoviglie-electrolux.jpg,mc-prod-lavastoviglie-45.jpg,mc-prod-lavastoviglie-candy.jpg"
           }
@@ -425,7 +425,7 @@
             "demo_title": "Foster Veronika 76",
             "demo_price": "739,32 €",
             "demo_thumb": "mc-prod-piano-foster-veronika.jpg",
-            "link": "/collections/cottura"
+            "link": "/collections/b2c-cottura"
           }
         },
         "card_5": {
@@ -437,7 +437,7 @@
             "demo_title": "Haier Side by Side",
             "demo_price": "739,32 €",
             "demo_thumb": "mc-prod-frigo-haier-sbs.jpg",
-            "link": "/collections/freddo"
+            "link": "/collections/b2c-freddo"
           }
         },
         "card_6": {
@@ -449,7 +449,7 @@
             "demo_title": "Bosch Serie 4 KBN96VFE0",
             "demo_price": "1.189,17 €",
             "demo_thumb": "mc-prod-frigo-bosch-kbn96.jpg",
-            "link": "/collections/freddo"
+            "link": "/collections/b2c-freddo"
           }
         },
         "card_7": {
@@ -461,7 +461,7 @@
             "demo_title": "Electrolux KTS5LE14S",
             "demo_price": "395,18 €",
             "demo_thumb": "mc-prod-frigo-electrolux-kts5.jpg",
-            "link": "/collections/frigoriferi"
+            "link": "/collections/b2c-frigoriferi"
           }
         },
         "card_8": {
@@ -473,7 +473,7 @@
             "demo_title": "Electrolux ESL5315LO",
             "demo_price": "370,88 €",
             "demo_thumb": "mc-prod-lavastoviglie-electrolux.jpg",
-            "link": "/collections/lavaggio"
+            "link": "/collections/b2c-lavaggio"
           }
         },
         "card_9": {
@@ -485,7 +485,7 @@
             "demo_title": "Lavastoviglie Candy",
             "demo_price": "349,00 €",
             "demo_thumb": "mc-prod-lavastoviglie-candy.jpg",
-            "link": "/collections/lavastoviglie"
+            "link": "/collections/b2c-lavastoviglie"
           }
         }
       },
@@ -562,7 +562,7 @@
         "eyebrow": "di tendenza",
         "title": "Forni|multifunzione",
         "button": "Scopri la collezione",
-        "link": "/collections/forni"
+        "link": "/collections/b2c-forni-multifunzione"
       },
       "blocks": {
         "row_1": {
@@ -621,7 +621,7 @@
             "title": "-30% sulle|cappe",
             "text": "Aspirazione potente e silenziosa, acciaio inox e vetro.",
             "button": "Scopri le cappe",
-            "link": "/collections/cappe"
+            "link": "/collections/b2c-cappe"
           }
         },
         "look_3": {
@@ -661,21 +661,24 @@
           "type": "pill",
           "settings": {
             "label": "Forni a vapore",
-            "demo_image": "mc-prod-forno-foster.jpg"
+            "demo_image": "mc-prod-forno-foster.jpg",
+            "link": "/collections/b2c-forni-a-vapore"
           }
         },
         "pill_2": {
           "type": "pill",
           "settings": {
             "label": "Piani a induzione",
-            "demo_image": "mc-prod-induzione-franke-fsm654.jpg"
+            "demo_image": "mc-prod-induzione-franke-fsm654.jpg",
+            "link": "/collections/b2c-piani-a-induzione"
           }
         },
         "pill_3": {
           "type": "pill",
           "settings": {
             "label": "Cappe a isola",
-            "demo_image": "mc-prod-cappa-isola.jpg"
+            "demo_image": "mc-prod-cappa-isola.jpg",
+            "link": "/collections/b2c-cappe-a-isola"
           }
         },
         "pill_4": {
@@ -689,14 +692,16 @@
           "type": "pill",
           "settings": {
             "label": "Frigo combinati",
-            "demo_image": "mc-prod-frigo-incasso.jpg"
+            "demo_image": "mc-prod-frigo-incasso.jpg",
+            "link": "/collections/b2c-frigoriferi-combinati"
           }
         },
         "pill_6": {
           "type": "pill",
           "settings": {
             "label": "Accessori",
-            "demo_image": "mc-prod-lavello.jpg"
+            "demo_image": "mc-prod-lavello.jpg",
+            "link": "/collections/b2c-accessori"
           }
         },
         "pill_7": {
@@ -710,14 +715,16 @@
           "type": "pill",
           "settings": {
             "label": "Macchine caffè",
-            "demo_image": "mc-prod-caffe-electrolux.jpg"
+            "demo_image": "mc-prod-caffe-electrolux.jpg",
+            "link": "/collections/b2c-macchine-da-caffe"
           }
         },
         "pill_9": {
           "type": "pill",
           "settings": {
             "label": "Microonde",
-            "demo_image": "mc-prod-microonde-electrolux.jpg"
+            "demo_image": "mc-prod-microonde-electrolux.jpg",
+            "link": "/collections/b2c-forni-a-microonde"
           }
         }
       },

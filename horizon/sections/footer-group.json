@@ -37,7 +37,7 @@
           "type": "menu",
           "settings": {
             "title": "Categorie",
-            "fallback_links": "Novità | /collections/novita\nPiù venduti | /collections/piu-venduti\nCottura | /collections/cottura\nFreddo | /collections/freddo\nLavaggio | /collections/lavaggio\nPiccoli elettrodomestici | /collections/piccoli-elettrodomestici"
+            "fallback_links": "Novità | /collections/all\nPiù venduti | /collections/all\nCottura | /collections/b2c-cottura\nFreddo | /collections/b2c-freddo\nLavaggio | /collections/b2c-lavaggio\nPiccoli elettrodomestici | /collections/b2c-colazione-e-caffe"
           }
         },
         "col_assistenza": {
