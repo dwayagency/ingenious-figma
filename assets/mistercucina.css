@@ -5437,3 +5437,14 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
 .mc-cat__products > li > .mc-card {
   height: 100%;
 }
+
+/* Category landing: sub-category pills with an orange border and semibold text */
+.mc-cat__pill {
+  border-color: var(--mc-orange);
+  font-weight: 600;
+}
+
+.mc-cat__pill:hover {
+  border-color: var(--mc-orange);
+  background: var(--mc-soft);
+}
