@@ -1,0 +1,26 @@
+name: Sync installable theme
+
+on:
+  push:
+    branches:
+      - template-shopify-mistercucina
+    paths:
+      - "horizon/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-tema-mc-installabile
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish horizon into tema-mc-installabile
+        run: ./scripts/sync-horizon-installable.sh
