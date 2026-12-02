@@ -6,6 +6,8 @@
   collection's image (otherwise its first product's photo), best sellers = the collection's products sorted by
   sales (loaded from the alternate template collection.mc-best when the collection's own sort is different),
   brands from its products, guide from custom.guida_titolo / custom.guida_testo.
+  The template uses this section twice: "Parte: sopra" (head, cards, best sellers, "Tutti i prodotti in …"
+  title) before the product grid with filters (main-collection) and "Parte: sotto" (brands, guide) after it.
   Shown only when snippet mc-collection-mode says "landing"; otherwise the section renders nothing and the
   page is the PLP (mc-collection-banner + main-collection).
   Children come from the hierarchy metafields (snippet mc-hierarchy-map):
@@ -29,12 +31,13 @@
       endif
     endfor
     assign children = child_list | remove_first: ',' | split: ','
-    assign sort_param = section.settings.all_sort | default: 'best-selling'
     assign guide_title = c.metafields.custom.guida_titolo.value
     assign guide_text = c.metafields.custom.guida_testo.value
   -%}
 
-  <div class="mc-container mc-cat">
+  {%- assign part = section.settings.part | default: 'top' -%}
+  <div class="mc-container mc-cat mc-cat--{{ part }}">
+    {%- if part == 'top' -%}
     <header class="mc-cat__head">
       {% render 'mc-collection-breadcrumb', collection: c %}
       <h1 class="mc-cat__title">{{ c.title | escape }}</h1>
@@ -83,7 +86,7 @@
       <section class="mc-cat__block">
         <div class="mc-cat__block-head">
           <h2 class="mc-cat__h2">{{ section.settings.best_title | default: 'I più venduti in' | escape }} {{ c.title | escape }}</h2>
-          <a class="mc-cat__all" href="{{ c.url }}?sort_by={{ sort_param }}">Vedi tutti →</a>
+          <a class="mc-cat__all" href="#McAllProducts">Vedi tutti →</a>
         </div>
         <ul
           class="mc-cat__products"
@@ -99,6 +102,13 @@
         </ul>
       </section>
     {%- endif -%}
+
+    {%- if section.settings.show_all_title -%}
+      <h2 class="mc-cat__h2 mc-cat__all-title" id="McAllProducts">
+        {{- section.settings.all_title | default: 'Tutti i prodotti in' | escape }} {{ c.title | escape -}}
+      </h2>
+    {%- endif -%}
+    {%- else -%}
 
     {%- liquid
       # Brands in the order they appear among the collection's first products (its sort order, e.g. best
@@ -139,6 +149,7 @@
         <div class="mc-cat__guide-text">{{ guide_text | newline_to_br }}</div>
       </section>
     {%- endif -%}
+    {%- endif -%}
   </div>
 {%- endif -%}
 
@@ -152,21 +163,21 @@
       "type": "paragraph",
       "content": "Appare sulle collezioni Reparto, Famiglia e Categoria (metafield custom.e_un_reparto / e_una_famiglia / e_una_categoria) che hanno sottocollezioni con prodotti. Sulle Sottocategorie, o con ordinamento e filtri attivi, la pagina mostra l'elenco prodotti."
     },
+    {
+      "type": "select",
+      "id": "part",
+      "label": "Parte",
+      "options": [
+        { "value": "top", "label": "Sopra la griglia: testata, sottocategorie, più venduti" },
+        { "value": "bottom", "label": "Sotto la griglia: marche e guida" }
+      ],
+      "default": "top"
+    },
     { "type": "checkbox", "id": "show_best", "label": "Mostra i più venduti", "default": true },
     { "type": "text", "id": "best_title", "label": "Titolo più venduti", "default": "I più venduti in" },
     { "type": "range", "id": "best_count", "label": "Prodotti", "min": 4, "max": 10, "step": 1, "default": 5 },
-    {
-      "type": "select",
-      "id": "all_sort",
-      "label": "Ordinamento di \"Vedi tutti\"",
-      "options": [
-        { "value": "best-selling", "label": "Più venduti" },
-        { "value": "manual", "label": "In evidenza" },
-        { "value": "created-descending", "label": "Novità" },
-        { "value": "price-ascending", "label": "Prezzo crescente" }
-      ],
-      "default": "best-selling"
-    },
+    { "type": "checkbox", "id": "show_all_title", "label": "Titolo sopra tutti i prodotti", "default": true },
+    { "type": "text", "id": "all_title", "label": "Testo del titolo", "default": "Tutti i prodotti in" },
     { "type": "checkbox", "id": "show_brands", "label": "Mostra le marche", "default": true },
     { "type": "range", "id": "brands_count", "label": "Marche", "min": 3, "max": 12, "step": 1, "default": 6 },
     {

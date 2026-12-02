@@ -11,7 +11,9 @@
   "sections": {
     "mc_category_landing": {
       "type": "mc-category-landing",
-      "settings": {}
+      "settings": {
+        "part": "top"
+      }
     },
     "main": {
       "type": "main-collection",
@@ -102,11 +104,18 @@
         "eyebrow": "Reparto",
         "demo_image": "mc-hero-cucina.jpg"
       }
+    },
+    "mc_category_landing_bottom": {
+      "type": "mc-category-landing",
+      "settings": {
+        "part": "bottom"
+      }
     }
   },
   "order": [
     "mc_category_landing",
     "mc_collection_banner",
-    "main"
+    "main",
+    "mc_category_landing_bottom"
   ]
 }

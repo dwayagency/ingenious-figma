@@ -5448,3 +5448,23 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
   border-color: var(--mc-orange);
   background: var(--mc-soft);
 }
+
+/* Category landing split around the product grid (main-collection) */
+.mc-cat--top {
+  padding-bottom: 0;
+}
+
+.mc-cat--bottom {
+  padding-top: 0;
+}
+
+.mc-cat--bottom .mc-cat__block:first-child,
+.mc-cat--bottom .mc-cat__guide:first-child {
+  margin-top: 24px;
+}
+
+.mc-cat__all-title {
+  margin-top: 56px;
+  margin-bottom: 8px;
+  scroll-margin-top: 140px;
+}
