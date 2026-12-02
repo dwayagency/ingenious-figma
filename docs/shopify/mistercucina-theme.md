@@ -82,6 +82,19 @@ Create these metafield definitions in Settings › Custom data › Products so t
 6. Replace the placeholder content listed in [../figma/prototype.md](../figma/prototype.md) (phone, review names,
    ratings, service prices, countdown date).
 
+## Notes from the live store (2026-12-02, `mistercucina-azh6x0ib.myshopify.com`)
+
+- **Shopify rejects `<br>` in `inline_richtext`** (and documents only bold, italic and link). A rejected section file
+  also drops every JSON template that uses it, silently. Titles therefore use **`|` as the line-break marker**
+  (replaced with `<br>` in Liquid) and italics are `<i>`.
+- Homepage and footer links point to the store's collections (`/collections/b2c-*`).
+- The collection page has a new header section `mc-collection-banner` (breadcrumb, photo banner, sub-category pills
+  from the metafield `custom.sottocategorie` or the menu with the collection's handle), side filters and bordered cards.
+- Cart drawer opens after "Aggiungi al carrello" (`auto_open_cart_drawer`); Horizon's quick-add icon is off.
+- Store settings still to change in the admin: currency format `{{amount_with_comma_separator}} €` (the store shows
+  `€311,50`), main menu with the B2C tree, social URLs, payment providers (footer icons), the pages and policies linked
+  from the footer (Chi siamo, FAQ, Garanzia, Marche, Accessibilità, Pagamenti, shipping / refund / terms policies).
+
 ## Limits and open points
 
 - **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.
