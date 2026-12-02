@@ -4139,8 +4139,3 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
 .mc-curated__card-media::after {
   background: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / 0.28));
 }
-
-/* Horizon's gallery wrappers isolate the image, so multiply needs the grey on them too */
-product-card:has(.mc-card--in-horizon) .card-gallery *:not(img):not(svg):not(path):not([class*='badge']) {
-  background-color: var(--mc-surface);
-}
