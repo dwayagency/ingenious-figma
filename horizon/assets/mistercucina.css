@@ -3699,3 +3699,23 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
     padding: 8px;
   }
 }
+
+/* Mobile header: Horizon's .header-actions__action would show the contact link over the logo */
+#header-component .mc-header-contact {
+  display: none;
+}
+
+@media screen and (min-width: 990px) {
+  #header-component .mc-header-contact {
+    display: inline-flex;
+  }
+}
+
+/* Availability dot stays on the first line when the label wraps */
+.mc-availability {
+  align-items: flex-start;
+}
+
+.mc-availability__dot {
+  margin-top: 0.15em;
+}
