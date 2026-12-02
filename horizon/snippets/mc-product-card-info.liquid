@@ -74,8 +74,12 @@
     <a href="{{ url }}" class="mc-card__title-link">{{ title | escape }}</a>
   </h3>
 
-  {%- if settings.mc_show_rating and rating != blank -%}
-    {% render 'mc-stars', rating: rating, scale_max: rating_max, count: rating_count, size: 's' %}
+  {%- if settings.mc_show_rating -%}
+    <div class="mc-card__slot mc-card__slot--rating">
+      {%- if rating != blank -%}
+        {% render 'mc-stars', rating: rating, scale_max: rating_max, count: rating_count, size: 's' %}
+      {%- endif -%}
+    </div>
   {%- endif -%}
 
   {%- if is_demo -%}
@@ -87,29 +91,33 @@
   <div class="mc-card__spacer"></div>
 
   <div class="mc-card__price{% if on_sale %} mc-card__price--sale{% endif %}{% if compact %} mc-card__price--compact{% endif %}">
-    {%- if on_sale -%}
-      <div class="mc-card__price-was">
+    <div class="mc-card__price-was">
+      {%- if on_sale -%}
         <s>{{ compare | money }}</s>
         <span class="mc-card__pct">-{{ discount_pct }}%</span>
-      </div>
-    {%- endif -%}
+      {%- endif -%}
+    </div>
     <div class="mc-card__price-now">
       <span class="mc-card__amount">{{ price | money }}</span>
       <span class="mc-card__vat">IVA inclusa</span>
     </div>
-    {%- if on_sale -%}
-      <span class="mc-card__saving">Risparmi {{ saving | money }}</span>
-    {%- elsif settings.mc_show_lowest_price -%}
-      <span class="mc-card__lowest">Prezzo più basso degli ultimi 30 giorni</span>
-    {%- endif -%}
+    <div class="mc-card__price-after">
+      {%- if on_sale -%}
+        <span class="mc-card__saving">Risparmi {{ saving | money }}</span>
+      {%- elsif settings.mc_show_lowest_price -%}
+        <span class="mc-card__lowest">Prezzo più basso degli ultimi 30 giorni</span>
+      {%- endif -%}
+    </div>
   </div>
 
   {%- if settings.mc_show_energy_class -%}
-    {%- if is_demo -%}
-      {% render 'mc-energy-class', energy_class: energy %}
-    {%- else -%}
-      {% render 'mc-energy-class', product: product %}
-    {%- endif -%}
+    <div class="mc-card__slot mc-card__slot--energy">
+      {%- if is_demo -%}
+        {% render 'mc-energy-class', energy_class: energy %}
+      {%- else -%}
+        {% render 'mc-energy-class', product: product %}
+      {%- endif -%}
+    </div>
   {%- endif -%}
 
   {%- if show_button -%}
