@@ -504,9 +504,18 @@ body {
     align-items: center;
     width: clamp(360px, 26vw, 480px);
     height: 48px;
+    overflow: hidden;
     border-radius: var(--mc-radius-pill);
     background: #fff;
     color: var(--mc-navy);
+  }
+
+  .mc-searchbar__cats[open] {
+    overflow: visible;
+  }
+
+  .mc-searchbar:has(.mc-searchbar__cats[open]) {
+    overflow: visible;
   }
 
   .mc-search > .header-actions__action {
@@ -593,10 +602,18 @@ body {
   text-decoration: none;
 }
 
+.account-button:has(.mc-account-label) {
+  display: inline-flex;
+  align-items: center;
+}
+
 .mc-account-label {
   display: none;
   margin-inline-start: 8px;
+  color: inherit;
   font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 @media screen and (min-width: 990px) {
@@ -1342,7 +1359,8 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
   line-height: 1.3;
 }
 
-.mc-h2--highlight em {
+.mc-h2--highlight em,
+.mc-h2--highlight i {
   padding: 0 8px;
   background: var(--mc-soft);
   font-style: normal;
@@ -2422,7 +2440,8 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
   line-height: 1.2;
 }
 
-.mc-newsletter__title em {
+.mc-newsletter__title em,
+.mc-newsletter__title i {
   color: var(--mc-orange);
   font-style: normal;
 }
@@ -3482,3 +3501,47 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
 .mc-assurance__sub {
   color: var(--mc-text-2);
 }
+
+/* ------------------------------------------------------------------ */
+/* Line breaks of the Figma titles (inline_richtext has no <br>)        */
+/* ------------------------------------------------------------------ */
+
+.mc-countdown__title {
+  max-width: 8.5em;
+}
+
+.mc-h2--highlight {
+  max-width: 16em;
+  margin-inline: auto;
+}
+
+.mc-usp-band__title {
+  max-width: 11em;
+}
+
+.mc-curated .mc-h2--xl {
+  max-width: 5.5em;
+}
+
+.mc-promo-products__title {
+  max-width: 6.5em;
+}
+
+.mc-look__title {
+  max-width: 5.5em;
+}
+
+.mc-newsletter__title {
+  max-width: 9em;
+}
+
+.mc-hero__tile--small .mc-hero__title {
+  max-width: 8.5em;
+}
+
+@media screen and (max-width: 989px) {
+  .mc-usp-band__title {
+    margin-inline: auto;
+  }
+}
+
