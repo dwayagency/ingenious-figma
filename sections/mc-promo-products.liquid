@@ -1,0 +1,104 @@
+{%- comment -%}
+  Promo image + product carousels (Figma section 11): large photo card on the left ("Forni
+  multifunzione") and, on the right, one or more product rows ("Il meglio della cottura", "Il meglio
+  del freddo"), each a slider of 3 cards with arrows.
+{%- endcomment -%}
+
+{%- assign rows = section.blocks | where: 'type', 'row' -%}
+
+<div class="mc-container mc-promo-products">
+  <a class="mc-promo-products__banner" href="{{ section.settings.link | default: routes.all_products_collection_url }}">
+    {% render 'mc-image',
+      image: section.settings.image,
+      demo: section.settings.demo_image,
+      alt: section.settings.title,
+      class: 'mc-promo-products__img',
+      sizes: '(min-width: 990px) 42vw, 100vw',
+      width: 1400
+    %}
+    <span class="mc-promo-products__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="mc-hero__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+      <span class="mc-promo-products__title">{{ section.settings.title }}</span>
+      {%- if section.settings.button != blank -%}
+        <span class="mc-btn mc-btn--light">{{ section.settings.button | escape }}</span>
+      {%- endif -%}
+    </span>
+  </a>
+
+  <div class="mc-promo-products__rows">
+    {%- for block in rows -%}
+      <div class="mc-carousel mc-promo-products__row" data-mc-carousel {{ block.shopify_attributes }}>
+        <div class="mc-heading-row">
+          <h2 class="mc-h3">{{ block.settings.title | escape }}</h2>
+          {% render 'mc-carousel-arrows' %}
+        </div>
+        <ul class="mc-carousel__track mc-products-row" role="list" data-mc-track>
+          {%- if block.settings.collection != blank and block.settings.collection.products_count > 0 -%}
+            {%- for product in block.settings.collection.products limit: block.settings.limit -%}
+              <li>{% render 'mc-product-card', product: product, compact: true, sizes: '(min-width: 990px) 15vw, 60vw' %}</li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- capture demo_raw -%}{% render 'mc-demo-products', set: block.settings.demo_set %}{%- endcapture -%}
+            {%- assign demo_lines = demo_raw | strip | newline_to_br | split: '<br />' -%}
+            {%- for line in demo_lines -%}
+              {%- assign demo = line | strip -%}
+              {%- if demo != blank -%}
+                <li>{% render 'mc-product-card', demo: demo, compact: true %}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Promo + prodotti",
+  "tag": "section",
+  "class": "mc-section mc-section--promo-products",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Immagine" },
+    { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)", "default": "mc-forni-multifunzione.jpg" },
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "di tendenza" },
+    { "type": "inline_richtext", "id": "title", "label": "Titolo", "default": "Forni<br>multifunzione" },
+    { "type": "text", "id": "button", "label": "Pulsante", "default": "Scopri la collezione" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Riga prodotti",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titolo", "default": "Il meglio della cottura" },
+        { "type": "collection", "id": "collection", "label": "Collezione" },
+        { "type": "range", "id": "limit", "label": "Prodotti", "min": 3, "max": 12, "step": 1, "default": 9 },
+        {
+          "type": "select",
+          "id": "demo_set",
+          "label": "Prodotti di esempio (senza collezione)",
+          "options": [
+            { "value": "cottura", "label": "Il meglio della cottura" },
+            { "value": "freddo", "label": "Il meglio del freddo" },
+            { "value": "protagonisti", "label": "I protagonisti della cucina" }
+          ],
+          "default": "cottura"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Promo + prodotti",
+      "blocks": [
+        { "type": "row", "settings": { "title": "Il meglio della cottura", "demo_set": "cottura" } },
+        { "type": "row", "settings": { "title": "Il meglio del freddo", "demo_set": "freddo" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -57,6 +57,147 @@
     ]
   },
   {
+    "name": "MisterCucina",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Impostazioni del brand MisterCucina (design Figma \"Ingenious Holding Shopify\", pagina MISTERCUCINA)."
+      },
+      {
+        "type": "header",
+        "content": "Contatti"
+      },
+      {
+        "type": "text",
+        "id": "mc_hours",
+        "label": "Orari servizio clienti",
+        "default": "Lun–Ven 9:00–18:00"
+      },
+      {
+        "type": "text",
+        "id": "mc_phone",
+        "label": "Telefono",
+        "default": "Numero da definire"
+      },
+      {
+        "type": "text",
+        "id": "mc_email",
+        "label": "Email",
+        "default": "info@mistercucina.com"
+      },
+      {
+        "type": "text",
+        "id": "mc_address",
+        "label": "Sede",
+        "default": "Mosciano Sant'Angelo (TE)"
+      },
+      {
+        "type": "url",
+        "id": "mc_contact_url",
+        "label": "Pagina Contattaci"
+      },
+      {
+        "type": "header",
+        "content": "Recensioni (Feedaty)"
+      },
+      {
+        "type": "text",
+        "id": "mc_reviews_platform",
+        "label": "Piattaforma",
+        "default": "Feedaty",
+        "info": "Mostra la piattaforma con il punteggio più alto (Feedaty o Trustpilot)."
+      },
+      {
+        "type": "text",
+        "id": "mc_reviews_score",
+        "label": "Punteggio",
+        "default": "4,8"
+      },
+      {
+        "type": "text",
+        "id": "mc_reviews_count",
+        "label": "Numero recensioni",
+        "default": "1.250"
+      },
+      {
+        "type": "url",
+        "id": "mc_reviews_url",
+        "label": "Link alla pagina recensioni"
+      },
+      {
+        "type": "header",
+        "content": "Social"
+      },
+      {
+        "type": "url",
+        "id": "mc_social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "mc_social_x",
+        "label": "X"
+      },
+      {
+        "type": "url",
+        "id": "mc_social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "mc_social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "mc_social_pinterest",
+        "label": "Pinterest"
+      },
+      {
+        "type": "header",
+        "content": "Card prodotto"
+      },
+      {
+        "type": "text",
+        "id": "mc_availability_ready",
+        "label": "Disponibile (verde)",
+        "default": "Disponibile · consegna in 3/5 giorni"
+      },
+      {
+        "type": "text",
+        "id": "mc_availability_backorder",
+        "label": "Su ordinazione (giallo)",
+        "default": "Su ordinazione · circa 30 giorni"
+      },
+      {
+        "type": "text",
+        "id": "mc_availability_unavailable",
+        "label": "Non disponibile (rosso)",
+        "default": "Non disponibile"
+      },
+      {
+        "type": "checkbox",
+        "id": "mc_show_energy_class",
+        "label": "Mostra la classe energetica",
+        "default": true,
+        "info": "Legge il metafield custom.classe_energetica (es. A+, A, D) e custom.scheda_energetica (file o URL)."
+      },
+      {
+        "type": "checkbox",
+        "id": "mc_show_lowest_price",
+        "label": "Mostra \"Prezzo più basso degli ultimi 30 giorni\"",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "mc_show_rating",
+        "label": "Mostra le stelle delle recensioni",
+        "default": true,
+        "info": "Legge i metafield standard reviews.rating e reviews.rating_count."
+      }
+    ]
+  },
+  {
     "name": "t:names.colors",
     "settings": [
       {

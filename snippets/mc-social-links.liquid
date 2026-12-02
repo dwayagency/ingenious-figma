@@ -1,0 +1,27 @@
+{%- doc -%}
+  Social icons from Theme settings › MisterCucina. Icons without a URL are skipped; in the theme editor
+  they are shown so the row can be previewed.
+
+  @param {string} [class] - Extra classes
+  @param {number} [size] - Icon size
+{%- enddoc -%}
+
+{%- liquid
+  assign networks = 'facebook,x,instagram,tiktok,pinterest' | split: ','
+  assign icon_size = size | default: 18
+-%}
+<ul class="mc-socials{% if class != blank %} {{ class }}{% endif %}" role="list">
+  {%- for network in networks -%}
+    {%- liquid
+      assign key = 'mc_social_' | append: network
+      assign link = settings[key]
+    -%}
+    {%- if link != blank or request.design_mode -%}
+      <li>
+        <a href="{{ link | default: '#' }}" target="_blank" rel="noopener" aria-label="{{ network | capitalize }}">
+          {% render 'mc-icon', name: network, size: icon_size %}
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

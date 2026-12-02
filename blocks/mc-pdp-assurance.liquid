@@ -1,0 +1,30 @@
+{%- doc -%}
+  Delivery / returns box under the buy buttons (Figma board 03 PDP): grey rounded box with two lines.
+{%- enddoc -%}
+
+<div class="mc-assurance" {{ block.shopify_attributes }}>
+  <p class="mc-assurance__main">{{ block.settings.line_1 }}</p>
+  <p class="mc-assurance__sub">{{ block.settings.line_2 }}</p>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Consegna e reso",
+  "tag": null,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "line_1",
+      "label": "Riga 1",
+      "default": "Consegna stimata in 3/5 giorni lavorativi · Spedizione gratuita sopra i 99 €"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "line_2",
+      "label": "Riga 2",
+      "default": "Reso entro 14 giorni · Pagamenti sicuri · Assistenza post-vendita dedicata"
+    }
+  ],
+  "presets": [{ "name": "MC · Consegna e reso" }]
+}
+{% endschema %}

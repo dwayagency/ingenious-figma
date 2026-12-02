@@ -1,0 +1,71 @@
+{%- comment -%}
+  "Seguici su Instagram" (Figma section 18): grey band, heading with the @handle link on the right and a
+  row of square photos with an avatar, account name and Instagram icon. The row bleeds off the right
+  edge and scrolls on touch devices.
+{%- endcomment -%}
+
+{%- liquid
+  assign profile_url = section.settings.profile_url | default: settings.mc_social_instagram
+-%}
+
+<div class="mc-instagram">
+  <div class="mc-container mc-heading-row">
+    <h2 class="mc-h2">{{ section.settings.title | escape }}</h2>
+    {%- if section.settings.handle != blank -%}
+      <a class="mc-link-underline mc-instagram__handle" href="{{ profile_url | default: '#' }}" target="_blank" rel="noopener">
+        {{- section.settings.handle | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+  <ul class="mc-instagram__row mc-scroll-row" role="list">
+    {%- for block in section.blocks -%}
+      <li class="mc-instagram__card" {{ block.shopify_attributes }}>
+        <a href="{{ block.settings.link | default: profile_url | default: '#' }}" target="_blank" rel="noopener">
+          <span class="mc-instagram__media">
+            {% render 'mc-image', image: block.settings.image, demo: block.settings.demo_image, alt: section.settings.account, sizes: '(min-width: 990px) 20vw, 70vw', width: 800 %}
+          </span>
+          <span class="mc-instagram__footer">
+            <span class="mc-instagram__avatar{% cycle '', ' mc-instagram__avatar--navy' %}" aria-hidden="true"></span>
+            <span class="mc-instagram__account">{{ section.settings.account | escape }}</span>
+            {% render 'mc-icon', name: 'instagram', size: 18 %}
+          </span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Instagram",
+  "tag": "section",
+  "class": "mc-section mc-section--instagram",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titolo", "default": "Seguici su Instagram" },
+    { "type": "text", "id": "handle", "label": "Handle", "default": "@mistercucina" },
+    { "type": "text", "id": "account", "label": "Nome account", "default": "mistercucina" },
+    { "type": "url", "id": "profile_url", "label": "Link profilo", "info": "Vuoto = Instagram di Impostazioni tema › MisterCucina." }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Post",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Immagine" },
+        { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)" },
+        { "type": "url", "id": "link", "label": "Link al post" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Instagram",
+      "blocks": [
+        { "type": "post", "settings": { "demo_image": "mc-instagram-1.jpg" } },
+        { "type": "post", "settings": { "demo_image": "mc-instagram-2.jpg" } },
+        { "type": "post", "settings": { "demo_image": "mc-instagram-3.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

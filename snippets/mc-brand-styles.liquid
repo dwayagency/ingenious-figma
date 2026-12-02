@@ -1,0 +1,75 @@
+{%- doc -%}
+  MisterCucina brand layer, rendered in <head> after the Horizon variables so it can override them.
+
+  - Fonts: the brand font is Atyp Display (Semibold / Medium / Regular). It is not in the Shopify font
+    library, so the theme ships Albert Sans (SIL OFL) as the stand-in used in the Figma file. To switch to
+    Atyp Display, upload `mc-atyp-display-<weight>.woff2` to the theme assets and add the @font-face rules
+    below: the stack already lists "Atyp Display" first.
+  - Colours: tokens from docs/brand/brand-tokens.md (collection `Brand · MisterCucina` in Figma).
+{%- enddoc -%}
+
+{% style %}
+  @font-face {
+    font-family: 'Albert Sans';
+    src: url('{{ 'mc-albert-sans-400.woff2' | asset_url }}') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Albert Sans';
+    src: url('{{ 'mc-albert-sans-500.woff2' | asset_url }}') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Albert Sans';
+    src: url('{{ 'mc-albert-sans-600.woff2' | asset_url }}') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Albert Sans';
+    src: url('{{ 'mc-albert-sans-700.woff2' | asset_url }}') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    /* Brand · MisterCucina */
+    --mc-navy: #1b2140;
+    --mc-navy-rgb: 27 33 64;
+    --mc-orange: #ca442e;
+    --mc-orange-dark: #b13a26;
+    --mc-grey: #9e9e9e;
+    --mc-soft: #f8e4e0;
+    --mc-text: #1b2140;
+    --mc-text-2: #5f6275;
+    --mc-page: #fdfdfd;
+    --mc-surface: #f3f3f5;
+    --mc-border: #e4e4e8;
+    --mc-white: #ffffff;
+    --mc-status-available: #1e9e5a;
+    --mc-status-backorder: #f2a900;
+    --mc-status-unavailable: #d93025;
+    --mc-star: #f5a623;
+    --mc-star-empty: #d9d9d9;
+    --mc-radius-card: 8px;
+    --mc-radius-pill: 999px;
+    --mc-container: 1650px;
+    --mc-gutter: clamp(16px, 7vw, 135px);
+
+    --mc-font: 'Atyp Display', 'Albert Sans', {{ settings.type_body_font.fallback_families }};
+    --font-body--family: var(--mc-font);
+    --font-subheading--family: var(--mc-font);
+    --font-heading--family: var(--mc-font);
+    --font-accent--family: var(--mc-font);
+    --font-body--weight: 400;
+    --font-subheading--weight: 500;
+    --font-heading--weight: 600;
+    --font-accent--weight: 600;
+  }
+{% endstyle %}

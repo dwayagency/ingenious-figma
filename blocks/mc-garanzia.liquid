@@ -1,0 +1,104 @@
+{%- doc -%}
+  Garanzia+ box (Figma `Garanzia+ · box`): shield logo, "CONSIGLIATO" tag, title, three benefits and two
+  options: legal warranty (2 years, included) and Garanzia+ 3 years. Choosing Garanzia+ and pressing the
+  button adds the warranty product (a separate, non-shipping product) to the cart.
+{%- enddoc -%}
+
+{%- liquid
+  assign warranty = block.settings.warranty_product
+  assign warranty_variant = warranty.selected_or_first_available_variant
+  if warranty
+    assign warranty_price = warranty_variant.price | money
+    assign per_month = warranty_variant.price | divided_by: 36 | money
+  else
+    assign warranty_price = block.settings.fallback_price
+    assign per_month = ''
+  endif
+  assign product = closest.product
+  assign hide = false
+  if product and block.settings.hide_on_tag != blank and product.tags contains block.settings.hide_on_tag
+    assign hide = true
+  endif
+-%}
+
+{%- unless hide -%}
+  <div class="mc-warranty" data-mc-warranty {{ block.shopify_attributes }}>
+    <div class="mc-warranty__head">
+      {% render 'mc-warranty-logo' %}
+      <span class="mc-warranty__tag">Consigliato</span>
+    </div>
+    <p class="mc-warranty__title">{{ block.settings.title | escape }}</p>
+    <ul class="mc-warranty__benefits" role="list">
+      {%- assign benefits = block.settings.benefits | newline_to_br | split: '<br />' -%}
+      {%- for benefit in benefits -%}
+        {%- assign b = benefit | strip -%}
+        {%- if b != blank -%}
+          <li>{% render 'mc-icon', name: 'check', size: 16 %}{{ b | escape }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    <div class="mc-warranty__options" role="radiogroup" aria-label="Garanzia">
+      <label class="mc-warranty__option">
+        <input type="radio" name="mc-warranty-{{ block.id }}" value="legal">
+        <span class="mc-warranty__radio" aria-hidden="true"></span>
+        <span class="mc-warranty__option-text">Garanzia di legge · 2 anni</span>
+        <span class="mc-warranty__option-price">inclusa</span>
+      </label>
+      <label class="mc-warranty__option">
+        <input type="radio" name="mc-warranty-{{ block.id }}" value="plus" checked>
+        <span class="mc-warranty__radio" aria-hidden="true"></span>
+        <span class="mc-warranty__option-text">Garanzia+ 3 anni</span>
+        <span class="mc-warranty__option-price">
+          + {{ warranty_price }}
+          {%- if per_month != blank -%}
+            <small>{{ per_month }}/mese</small>
+          {%- endif -%}
+        </span>
+      </label>
+    </div>
+    {%- if warranty and warranty.available -%}
+      <button
+        type="button"
+        class="mc-btn mc-btn--primary mc-btn--sm mc-warranty__add"
+        data-mc-add-to-cart
+        data-variant-id="{{ warranty_variant.id }}"
+        data-label-added="Garanzia+ aggiunta"
+      >
+        <span class="mc-btn__label">+ Aggiungi Garanzia+</span>
+      </button>
+    {%- elsif request.design_mode -%}
+      <p class="mc-warranty__note">Scegli il prodotto "Garanzia+" nelle impostazioni del blocco per attivare il pulsante.</p>
+    {%- endif -%}
+  </div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "MC · Garanzia+",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "warranty_product",
+      "label": "Prodotto Garanzia+",
+      "info": "Crea un prodotto \"Garanzia+ 3 anni\" (senza spedizione) e selezionalo qui."
+    },
+    { "type": "text", "id": "fallback_price", "label": "Prezzo mostrato senza prodotto", "default": "89,99 €" },
+    { "type": "text", "id": "title", "label": "Titolo", "default": "Proteggi il tuo elettrodomestico per 3 anni in più" },
+    {
+      "type": "textarea",
+      "id": "benefits",
+      "label": "Vantaggi (uno per riga)",
+      "default": "Riparazione o sostituzione\nTecnico a domicilio\nZero franchigia"
+    },
+    {
+      "type": "text",
+      "id": "hide_on_tag",
+      "label": "Nascondi sui prodotti con il tag",
+      "default": "no-garanzia",
+      "info": "Es. accessori e ricambi."
+    }
+  ],
+  "presets": [{ "name": "MC · Garanzia+" }]
+}
+{% endschema %}

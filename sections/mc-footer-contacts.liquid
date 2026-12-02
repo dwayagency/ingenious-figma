@@ -1,0 +1,76 @@
+{%- comment -%}
+  Contact strip above the footer (Figma `Footer / Contatti`): customer service hours, phone, email,
+  head office. Values come from Theme settings › MisterCucina unless overridden here.
+{%- endcomment -%}
+
+{%- liquid
+  assign hours = section.settings.hours | default: settings.mc_hours
+  assign phone = section.settings.phone | default: settings.mc_phone
+  assign email = section.settings.email | default: settings.mc_email
+  assign address = section.settings.address | default: settings.mc_address
+  assign phone_digits = phone | remove: ' ' | remove: '.' | remove: '-'
+  assign phone_first = phone_digits | slice: 0
+  assign phone_is_number = false
+  if '+0123456789' contains phone_first and phone_first != blank
+    assign phone_is_number = true
+  endif
+-%}
+
+<div class="mc-contacts">
+  <div class="mc-container mc-contacts__grid">
+    <div class="mc-contacts__item">
+      {% render 'mc-icon', name: 'chat', size: 22 %}
+      <div>
+        <p class="mc-contacts__title">Servizio clienti</p>
+        <p class="mc-contacts__text">{{ hours | escape }}</p>
+      </div>
+    </div>
+    <div class="mc-contacts__item">
+      {% render 'mc-icon', name: 'phone', size: 22 %}
+      <div>
+        <p class="mc-contacts__title">Chiamaci</p>
+        <p class="mc-contacts__text">
+          {%- if phone_is_number -%}
+            <a href="tel:{{ phone_digits }}">{{ phone | escape }}</a>
+          {%- else -%}
+            {{ phone | escape }}
+          {%- endif -%}
+        </p>
+      </div>
+    </div>
+    <div class="mc-contacts__item">
+      {% render 'mc-icon', name: 'send', size: 22 %}
+      <div>
+        <p class="mc-contacts__title">Scrivici</p>
+        <p class="mc-contacts__text"><a class="mc-link-underline" href="mailto:{{ email }}">{{ email | escape }}</a></p>
+      </div>
+    </div>
+    <div class="mc-contacts__item">
+      {% render 'mc-icon', name: 'pin', size: 22 %}
+      <div>
+        <p class="mc-contacts__title">Sede</p>
+        <p class="mc-contacts__text">{{ address | escape }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Contatti",
+  "tag": "div",
+  "class": "mc-section mc-section--contacts",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Lascia vuoto per usare i valori di Impostazioni tema › MisterCucina."
+    },
+    { "type": "text", "id": "hours", "label": "Orari" },
+    { "type": "text", "id": "phone", "label": "Telefono" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "text", "id": "address", "label": "Sede" }
+  ],
+  "enabled_on": { "groups": ["footer"] },
+  "presets": [{ "name": "MC · Contatti" }]
+}
+{% endschema %}

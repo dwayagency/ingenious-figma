@@ -63,6 +63,12 @@
   {% endif %}
   {{- block.shopify_attributes -}}
 >
+  {%- comment -%} MisterCucina: "Contattaci" link with pin icon (desktop) {%- endcomment -%}
+  {%- assign mc_contact_url = settings.mc_contact_url | default: '/pages/contact' -%}
+  <a class="header-actions__action mc-header-contact" href="{{ mc_contact_url }}">
+    {% render 'mc-icon', name: 'pin', size: 22 %}
+    <span>Contattaci</span>
+  </a>
   {% if shop.customer_accounts_enabled %}
     {% liquid
       assign account_actions_style = ''
@@ -108,6 +114,7 @@
           >
             {{ account_icon }}
           </span>
+          <span slot="signed-out-avatar" class="mc-account-label">Accedi / Registrati</span>
         {% endif %}
       </shopify-account>
     </div>

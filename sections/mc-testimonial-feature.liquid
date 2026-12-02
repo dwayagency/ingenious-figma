@@ -1,0 +1,97 @@
+{%- comment -%}
+  Image + featured product + quotes (Figma "I preferiti dai clienti"): lifestyle photo on the left with a
+  floating product card, quote slider on the right with "1/3" counter.
+{%- endcomment -%}
+
+{%- liquid
+  assign quotes = section.blocks | where: 'type', 'quote'
+  assign product = section.settings.product
+-%}
+
+<div class="mc-feature" data-mc-quotes>
+  <div class="mc-feature__media">
+    {% render 'mc-image',
+      image: section.settings.image,
+      demo: section.settings.demo_image,
+      alt: section.settings.eyebrow,
+      class: 'mc-feature__img',
+      sizes: '(min-width: 990px) 50vw, 100vw'
+    %}
+    <a class="mc-feature__product" href="{{ product.url | default: routes.all_products_collection_url }}">
+      <span class="mc-feature__product-media">
+        {%- if product.featured_image -%}
+          {{ product.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', sizes: '220px', alt: product.title }}
+        {%- else -%}
+          <img src="{{ 'mc-prod-cucina-smeg-concerto.jpg' | asset_url }}" alt="" loading="lazy" width="600" height="600">
+        {%- endif -%}
+      </span>
+      <span class="mc-feature__product-cat">{{ section.settings.product_category | escape }}</span>
+      <span class="mc-feature__product-title">{{ product.title | default: 'Smeg Concerto CX91GMBL' | escape }}</span>
+      <span class="mc-feature__product-price">
+        {%- if product -%}{{ product.price | money }}{%- else -%}778,36 €{%- endif -%}
+      </span>
+    </a>
+  </div>
+
+  <div class="mc-feature__body">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="mc-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <div class="mc-feature__quotes">
+      {%- for block in quotes -%}
+        <figure class="mc-feature__quote" data-mc-quote {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
+          <blockquote>“{{ block.settings.text | escape }}”</blockquote>
+          <figcaption>
+            <span class="mc-feature__author">{{ block.settings.author | escape }}</span>
+            <span class="mc-feature__city">{{ block.settings.city | escape }}</span>
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+    {%- if quotes.size > 1 -%}
+      <div class="mc-feature__nav">
+        <button type="button" class="mc-plain-arrow" data-mc-quote-prev aria-label="Recensione precedente">
+          {% render 'mc-icon', name: 'chevron-left', size: 18 %}
+        </button>
+        <span class="mc-feature__counter"><span data-mc-quote-index>1</span>/{{ quotes.size }}</span>
+        <button type="button" class="mc-plain-arrow" data-mc-quote-next aria-label="Recensione successiva">
+          {% render 'mc-icon', name: 'chevron-right', size: 18 %}
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Preferiti clienti",
+  "tag": "section",
+  "class": "mc-section mc-section--feature",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Immagine" },
+    { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)", "default": "mc-preferiti-clienti.jpg" },
+    { "type": "product", "id": "product", "label": "Prodotto in evidenza" },
+    { "type": "text", "id": "product_category", "label": "Categoria del prodotto", "default": "Cucine" },
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "I preferiti dai clienti" }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Recensione",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Testo" },
+        { "type": "text", "id": "author", "label": "Nome", "default": "Giulia R." },
+        { "type": "text", "id": "city", "label": "Città", "default": "Teramo" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Preferiti clienti",
+      "blocks": [
+        { "type": "quote", "settings": { "text": "Forno arrivato in due giorni e installato alla perfezione. Servizio impeccabile, lo consiglio a tutti.", "author": "Giulia R.", "city": "Teramo" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,80 @@
+{%- comment -%}
+  Pre-header (Figma `Header / Barra annunci`, second row): review widget on the left, service links and
+  social icons on the right, navy background with a thin divider above the header.
+{%- endcomment -%}
+
+<div class="mc-preheader">
+  <div class="mc-container mc-preheader__inner">
+    {%- if section.settings.show_reviews -%}
+      {% render 'mc-reviews-widget', variant: 'inline' %}
+    {%- endif -%}
+
+    <div class="mc-preheader__right">
+      <ul class="mc-preheader__links" role="list">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.link | default: '#' }}">{{ block.settings.label | escape }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if section.settings.show_socials -%}
+        {% render 'mc-social-links', size: 16 %}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Pre-header",
+  "tag": "div",
+  "class": "mc-section mc-section--preheader",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_reviews",
+      "label": "Mostra il widget recensioni",
+      "default": true,
+      "info": "Punteggio e numero recensioni in Impostazioni tema › MisterCucina."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_socials",
+      "label": "Mostra i social",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Testo",
+          "default": "Assistenza"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "presets": [
+    {
+      "name": "MC · Pre-header",
+      "blocks": [
+        { "type": "link", "settings": { "label": "Assistenza" } },
+        { "type": "link", "settings": { "label": "Spedizioni" } },
+        { "type": "link", "settings": { "label": "Contattaci" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

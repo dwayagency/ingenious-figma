@@ -1,0 +1,46 @@
+{%- doc -%}
+  Availability traffic light (Figma component `Disponibilità`).
+
+  Order of precedence:
+  1. `state` passed in (demo cards)
+  2. product metafield custom.disponibilita: disponibile | ordinazione | non_disponibile
+  3. inventory: not available → red, available with stock ≤ 0 (continue selling) → yellow, otherwise green
+
+  @param {object} [product] - Product
+  @param {string} [state] - Forced state
+  @param {string} [size] - 's' or 'm'
+{%- enddoc -%}
+
+{%- liquid
+  assign current = state
+  if current == blank and product
+    assign current = product.metafields.custom.disponibilita.value | downcase | strip
+    if current == blank
+      assign variant = product.selected_or_first_available_variant
+      if product.available == false
+        assign current = 'non_disponibile'
+      elsif variant.inventory_management != blank and variant.inventory_quantity <= 0
+        assign current = 'ordinazione'
+      else
+        assign current = 'disponibile'
+      endif
+    endif
+  endif
+
+  case current
+    when 'ordinazione', 'su_ordinazione', 'backorder'
+      assign modifier = 'backorder'
+      assign label = settings.mc_availability_backorder | default: 'Su ordinazione · circa 30 giorni'
+    when 'non_disponibile', 'unavailable', 'esaurito'
+      assign modifier = 'unavailable'
+      assign label = settings.mc_availability_unavailable | default: 'Non disponibile'
+    else
+      assign modifier = 'available'
+      assign label = settings.mc_availability_ready | default: 'Disponibile · consegna in 3/5 giorni'
+  endcase
+
+-%}
+<span class="mc-availability mc-availability--{{ modifier }} mc-availability--{{ size | default: 'm' }}">
+  <span class="mc-availability__dot" aria-hidden="true"></span>
+  <span class="mc-availability__label">{{ label }}</span>
+</span>

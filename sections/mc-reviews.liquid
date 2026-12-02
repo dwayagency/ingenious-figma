@@ -1,0 +1,84 @@
+{%- comment -%}
+  "Dicono di noi" (Figma section 10): grey band with review cards (name, "Acquisto verificato", quote,
+  product photo, product name with thumbnail) in a slider with arrows.
+  Placeholder names: replace them with real reviews (see docs/figma/ai-photos.md).
+{%- endcomment -%}
+
+<div class="mc-reviews">
+  <div class="mc-container mc-carousel" data-mc-carousel>
+    <div class="mc-heading-row">
+      <h2 class="mc-h2">{{ section.settings.title | escape }}</h2>
+      {% render 'mc-carousel-arrows' %}
+    </div>
+    <ul class="mc-carousel__track mc-reviews__track" role="list" data-mc-track>
+      {%- for block in section.blocks -%}
+        {%- assign product = block.settings.product -%}
+        <li class="mc-review" {{ block.shopify_attributes }}>
+          <div class="mc-review__top">
+            <div class="mc-review__text">
+              <p class="mc-review__head">
+                <span class="mc-review__name">{{ block.settings.name | escape }}</span>
+                {%- if block.settings.verified -%}
+                  <span class="mc-review__verified">Acquisto verificato</span>
+                {%- endif -%}
+              </p>
+              <blockquote class="mc-review__quote">“{{ block.settings.text | escape }}”</blockquote>
+            </div>
+            <span class="mc-review__media">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', sizes: '160px', alt: product.title }}
+              {%- else -%}
+                {% render 'mc-image', image: block.settings.image, demo: block.settings.demo_image, alt: block.settings.product_name, sizes: '160px', width: 400 %}
+              {%- endif -%}
+            </span>
+          </div>
+          <a class="mc-review__product" href="{{ product.url | default: block.settings.link | default: routes.all_products_collection_url }}">
+            <span class="mc-review__thumb">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 100 | image_tag: loading: 'lazy', sizes: '40px', alt: '' }}
+              {%- else -%}
+                {% render 'mc-image', image: block.settings.image, demo: block.settings.demo_image, alt: '', sizes: '40px', width: 100 %}
+              {%- endif -%}
+            </span>
+            {{ block.settings.product_name | default: product.title | escape }}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Dicono di noi",
+  "tag": "section",
+  "class": "mc-section mc-section--reviews",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titolo", "default": "Dicono di noi" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Recensione",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Nome", "default": "Laura M." },
+        { "type": "checkbox", "id": "verified", "label": "Acquisto verificato", "default": true },
+        { "type": "textarea", "id": "text", "label": "Testo" },
+        { "type": "product", "id": "product", "label": "Prodotto" },
+        { "type": "text", "id": "product_name", "label": "Nome prodotto (testo)" },
+        { "type": "url", "id": "link", "label": "Link (senza prodotto)" },
+        { "type": "image_picker", "id": "image", "label": "Immagine prodotto (senza prodotto)" },
+        { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Dicono di noi",
+      "blocks": [
+        { "type": "review", "settings": { "name": "Laura M.", "text": "Consegna veloce e prodotto perfetto. Il prezzo migliore che ho trovato online: consigliato!", "product_name": "Forno Electrolux FR53X", "demo_image": "mc-prod-forno-electrolux-fr53x.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

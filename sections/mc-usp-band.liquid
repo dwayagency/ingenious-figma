@@ -1,0 +1,55 @@
+{%- comment -%}
+  Navy USP band (Figma "Qualità, assistenza e grandi marche"): title on the left, three items with icon,
+  title and text.
+{%- endcomment -%}
+
+<div class="mc-usp-band">
+  <div class="mc-container mc-usp-band__inner">
+    <h2 class="mc-usp-band__title">{{ section.settings.title }}</h2>
+    <ul class="mc-usp-band__items" role="list">
+      {%- for block in section.blocks -%}
+        <li class="mc-usp-band__item" {{ block.shopify_attributes }}>
+          <span class="mc-usp-band__icon">
+            {% render 'mc-image', image: block.settings.icon, demo: block.settings.demo_icon, alt: '', sizes: '40px', width: 120 %}
+          </span>
+          <p class="mc-usp-band__item-title">{{ block.settings.title | escape }}</p>
+          <p class="mc-usp-band__item-text">{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Fascia vantaggi blu",
+  "tag": "section",
+  "class": "mc-section mc-section--usp-band",
+  "settings": [
+    { "type": "inline_richtext", "id": "title", "label": "Titolo", "default": "Qualità, assistenza<br>e grandi marche" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Vantaggio",
+      "limit": 4,
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icona (bianca)" },
+        { "type": "text", "id": "demo_icon", "label": "Icona di esempio (file del tema)" },
+        { "type": "text", "id": "title", "label": "Titolo", "default": "Grandi marche" },
+        { "type": "textarea", "id": "text", "label": "Testo" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Fascia vantaggi blu",
+      "blocks": [
+        { "type": "item", "settings": { "title": "Grandi marche", "demo_icon": "mc-icon-marche.png" } },
+        { "type": "item", "settings": { "title": "Installazione", "demo_icon": "mc-icon-installazione.png" } },
+        { "type": "item", "settings": { "title": "Ritiro dell'usato", "demo_icon": "mc-icon-ritiro.png" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

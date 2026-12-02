@@ -1,0 +1,73 @@
+{%- doc -%}
+  MisterCucina product card details for Horizon product cards (collection, search, product lists).
+  Add it inside a "Product card" after the card gallery: it renders brand logo, SKU, title, stars,
+  availability, price with savings, "IVA inclusa", energy class and add to cart, plus the discount /
+  label badges over the photo.
+{%- enddoc -%}
+
+{%- liquid
+  assign product = closest.product
+  if product
+    assign variant = product.selected_or_first_available_variant
+    assign price = variant.price
+    assign compare = variant.compare_at_price | default: 0
+    assign custom_label = product.metafields.custom.etichetta.value
+    assign discount_pct = 0
+    if compare > price
+      assign discount_pct = compare | minus: price | times: 100.0 | divided_by: compare | round
+    endif
+    assign is_new = false
+    for tag in product.tags
+      assign t = tag | handleize
+      if t == 'novita' or t == 'novit' or t == 'new' or t == 'nuovo'
+        assign is_new = true
+      endif
+    endfor
+  endif
+-%}
+
+<div class="mc-card mc-card--in-horizon" {{ block.shopify_attributes }}>
+  {%- if product -%}
+    <div class="mc-card__badges">
+      {%- if discount_pct > 0 -%}
+        <span class="mc-badge mc-badge--sale">-{{ discount_pct }}%</span>
+      {%- endif -%}
+      {%- if custom_label != blank -%}
+        <span class="mc-badge mc-badge--label">{{ custom_label | escape }}</span>
+      {%- endif -%}
+      {%- if is_new -%}
+        <span class="mc-badge mc-badge--label">Novità</span>
+      {%- endif -%}
+    </div>
+    {% render 'mc-product-card-info', product: product, show_button: block.settings.show_button %}
+  {%- else -%}
+    {% render 'mc-product-card-info',
+      demo: 'Electrolux|Electrolux FR53X Rustico|FR53X|31150||4.7|352|A+||disponibile|',
+      show_button: block.settings.show_button
+    %}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "MC · Dettagli card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Logo marca (vendor), codice (SKU), stelle (reviews.rating), disponibilità, prezzo con risparmio, classe energetica (custom.classe_energetica) e Aggiungi al carrello."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "label": "Mostra \"Aggiungi al carrello\"",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Dettagli card"
+    }
+  ]
+}
+{% endschema %}

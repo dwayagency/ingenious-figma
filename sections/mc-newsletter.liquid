@@ -1,0 +1,67 @@
+{%- comment -%}
+  Newsletter band (Figma section "Promo e offerte, fino al -10%"): navy band, title with the discount in
+  orange (wrap it in italics in the editor), pill email field and pink "Iscriviti" button.
+  Subscribes customers with the tag "newsletter" (Shopify customer form).
+{%- endcomment -%}
+
+<div class="mc-newsletter">
+  <div class="mc-container mc-newsletter__inner">
+    <h2 class="mc-newsletter__title">{{ section.settings.title }}</h2>
+    <div class="mc-newsletter__form-wrap">
+      {%- form 'customer', id: 'McNewsletter', class: 'mc-newsletter__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="mc-newsletter__msg" role="status">Grazie! Sei iscritto alla newsletter.</p>
+        {%- else -%}
+          <label class="visually-hidden" for="McNewsletterEmail">La tua email</label>
+          <input
+            id="McNewsletterEmail"
+            class="mc-newsletter__input"
+            type="email"
+            name="contact[email]"
+            autocomplete="email"
+            placeholder="La tua email"
+            required
+          >
+          <button type="submit" class="mc-newsletter__button">{{ section.settings.button | escape }}</button>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <p class="mc-newsletter__msg mc-newsletter__msg--error" role="alert">{{ form.errors.messages['email'] | default: 'Controlla l’indirizzo email.' }}</p>
+        {%- endif -%}
+      {%- endform -%}
+      {%- if section.settings.consent != blank -%}
+        <div class="mc-newsletter__consent">{{ section.settings.consent }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Newsletter",
+  "tag": "section",
+  "class": "mc-section mc-section--newsletter",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Titolo",
+      "info": "Il testo in corsivo diventa arancio.",
+      "default": "Promo e offerte,<br>fino al <em>-10%</em>"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Pulsante",
+      "default": "Iscriviti"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "consent",
+      "label": "Testo consenso",
+      "default": "Iscrivendoti accetti i Termini d'uso e la Privacy Policy."
+    }
+  ],
+  "presets": [{ "name": "MC · Newsletter" }]
+}
+{% endschema %}

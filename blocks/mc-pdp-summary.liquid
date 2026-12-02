@@ -1,0 +1,118 @@
+{%- doc -%}
+  MisterCucina product summary for the product page (Figma board 03 PDP): brand logo + series line,
+  title, stars + review count + SKU, price with struck compare-at price and discount pill, savings chip
+  and 30-day lowest price, "IVA inclusa", availability light with low-stock note, instalments row.
+{%- enddoc -%}
+
+{%- liquid
+  assign product = closest.product
+  assign variant = product.selected_or_first_available_variant
+  assign price = variant.price
+  assign compare = variant.compare_at_price | default: 0
+  assign on_sale = false
+  if compare > price
+    assign on_sale = true
+    assign saving = compare | minus: price
+    assign pct = saving | times: 100.0 | divided_by: compare | round
+  endif
+  assign rating_field = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value
+  assign series = product.metafields.custom.serie.value | default: product.type
+  assign lowest = product.metafields.custom.prezzo_minimo_30_giorni.value
+  assign instalments = block.settings.instalments | at_least: 2
+  assign instalment_amount = price | divided_by: instalments
+  assign low_stock = false
+  if variant.inventory_management != blank and variant.inventory_quantity > 0 and variant.inventory_quantity <= block.settings.low_stock_threshold
+    assign low_stock = true
+    assign stock_percent = variant.inventory_quantity | times: 100 | divided_by: block.settings.low_stock_threshold | at_most: 100
+  endif
+-%}
+
+<div class="mc-pdp" {{ block.shopify_attributes }}>
+  <div class="mc-pdp__brand">
+    {%- if product.vendor != blank -%}
+      <a href="{{ product.vendor | url_for_vendor }}" class="mc-pdp__brand-link">
+        {% render 'mc-brand-logo', vendor: product.vendor, size: 'l' %}
+      </a>
+    {%- endif -%}
+    {%- if series != blank -%}
+      <span class="mc-pdp__series">{{ series | escape }}</span>
+    {%- endif -%}
+  </div>
+
+  <h1 class="mc-pdp__title">{{ product.title | escape }}</h1>
+
+  <div class="mc-pdp__meta">
+    {%- if settings.mc_show_rating and rating_field != blank -%}
+      {% render 'mc-stars', rating: rating_field.rating, scale_max: rating_field.scale_max %}
+      {%- if rating_count != blank -%}
+        <a class="mc-pdp__reviews-link" href="#recensioni">{{ rating_count }} recensioni</a>
+      {%- endif -%}
+      <span class="mc-pdp__sep" aria-hidden="true"></span>
+    {%- endif -%}
+    {%- if variant.sku != blank -%}
+      <span class="mc-pdp__sku">Cod. {{ variant.sku | escape }}</span>
+    {%- endif -%}
+  </div>
+
+  <div class="mc-pdp__price{% if on_sale %} mc-pdp__price--sale{% endif %}">
+    <span class="mc-pdp__amount">{{ price | money }}</span>
+    {%- if on_sale -%}
+      <s class="mc-pdp__compare">{{ compare | money }}</s>
+      <span class="mc-pdp__pct">-{{ pct }}%</span>
+    {%- endif -%}
+  </div>
+
+  {%- if on_sale -%}
+    <div class="mc-pdp__saving-row">
+      <span class="mc-pdp__saving">Risparmi {{ saving | money }}</span>
+      {%- if lowest != blank -%}
+        <span class="mc-pdp__lowest">Prezzo più basso degli ultimi 30 giorni: {{ lowest | money }}</span>
+      {%- endif -%}
+    </div>
+  {%- elsif settings.mc_show_lowest_price -%}
+    <p class="mc-pdp__lowest">Prezzo più basso degli ultimi 30 giorni</p>
+  {%- endif -%}
+
+  <p class="mc-pdp__vat">IVA inclusa</p>
+
+  {%- if block.settings.show_instalments -%}
+    <p class="mc-pdp__instalments">
+      Oppure <strong>{{ instalments }} rate da {{ instalment_amount | money }}</strong> senza interessi con
+      <span class="mc-pay-mark mc-pay-mark--klarna">Klarna.</span>
+      <span class="mc-pay-mark mc-pay-mark--scalapay">scalapay</span>
+      <span class="mc-pay-mark mc-pay-mark--pagolight">PagoLight</span>
+    </p>
+  {%- endif -%}
+
+  <div class="mc-pdp__availability">
+    {% render 'mc-availability', product: product %}
+    {%- if low_stock -%}
+      <span class="mc-pdp__low-stock">Solo {{ variant.inventory_quantity }} pezzi rimasti</span>
+    {%- endif -%}
+  </div>
+  {%- if low_stock -%}
+    <div class="mc-pdp__stock-bar" aria-hidden="true"><span style="width: {{ stock_percent }}%;"></span></div>
+  {%- endif -%}
+
+  {%- if settings.mc_show_energy_class -%}
+    {% render 'mc-energy-class', product: product %}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "MC · Riepilogo prodotto",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Marca (vendor), serie (custom.serie o tipo prodotto), stelle (reviews.rating), prezzo con risparmio, prezzo minimo 30 giorni (custom.prezzo_minimo_30_giorni), disponibilità e rate."
+    },
+    { "type": "checkbox", "id": "show_instalments", "label": "Mostra il pagamento a rate", "default": true },
+    { "type": "range", "id": "instalments", "label": "Numero di rate", "min": 2, "max": 12, "step": 1, "default": 3 },
+    { "type": "range", "id": "low_stock_threshold", "label": "Mostra \"Solo X pezzi rimasti\" sotto", "min": 1, "max": 20, "step": 1, "default": 5 }
+  ],
+  "presets": [{ "name": "MC · Riepilogo prodotto" }]
+}
+{% endschema %}

@@ -1,0 +1,99 @@
+{%- comment -%}
+  "Acquista per reparto" (Figma section 8): cards with a large lifestyle photo, three product thumbnails,
+  department name, product count / starting price and a "Scopri" button. Horizontal slider with arrows.
+  When a collection is chosen, the count and the thumbnails come from it.
+{%- endcomment -%}
+
+<div class="mc-container mc-carousel" data-mc-carousel>
+  <div class="mc-heading-row">
+    <h2 class="mc-h2">{{ section.settings.title | escape }}</h2>
+    {% render 'mc-carousel-arrows' %}
+  </div>
+
+  <ul class="mc-carousel__track mc-departments" role="list" data-mc-track>
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign collection = block.settings.collection
+        assign link = block.settings.link | default: collection.url | default: routes.all_products_collection_url
+        assign meta = block.settings.meta
+        if meta == blank and collection != blank
+          assign meta = collection.products_count | append: ' prodotti'
+        endif
+        assign thumbs = block.settings.demo_thumbs | split: ','
+      -%}
+      <li class="mc-dept" {{ block.shopify_attributes }}>
+        <a class="mc-dept__link" href="{{ link }}">
+          <span class="mc-dept__media">
+            <span class="mc-dept__main">
+              {% render 'mc-image',
+                image: block.settings.image,
+                demo: block.settings.demo_image,
+                alt: block.settings.title,
+                sizes: '(min-width: 990px) 18vw, 60vw',
+                width: 700
+              %}
+            </span>
+            <span class="mc-dept__thumbs">
+              {%- if collection != blank and collection.products_count > 0 -%}
+                {%- for product in collection.products limit: 3 -%}
+                  <span class="mc-dept__thumb">
+                    {{ product.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', sizes: '90px', alt: product.title }}
+                  </span>
+                {%- endfor -%}
+              {%- else -%}
+                {%- for thumb in thumbs limit: 3 -%}
+                  <span class="mc-dept__thumb">
+                    <img src="{{ thumb | strip | asset_url }}" alt="" loading="lazy" width="600" height="600">
+                  </span>
+                {%- endfor -%}
+              {%- endif -%}
+            </span>
+          </span>
+          <span class="mc-dept__footer">
+            <span>
+              <span class="mc-dept__title">{{ block.settings.title | escape }}</span>
+              <span class="mc-dept__meta">{{ meta | escape }}</span>
+            </span>
+            <span class="mc-btn mc-btn--primary mc-btn--sm">{{ block.settings.button | escape }}</span>
+          </span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Acquista per reparto",
+  "tag": "section",
+  "class": "mc-section mc-section--departments",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titolo", "default": "Acquista per reparto" }
+  ],
+  "blocks": [
+    {
+      "type": "department",
+      "name": "Reparto",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Nome", "default": "Cottura" },
+        { "type": "collection", "id": "collection", "label": "Collezione" },
+        { "type": "url", "id": "link", "label": "Link (se diverso dalla collezione)" },
+        { "type": "text", "id": "meta", "label": "Dettaglio", "info": "Es. \"24 prodotti · da 223 €\". Vuoto = numero di prodotti della collezione." },
+        { "type": "text", "id": "button", "label": "Pulsante", "default": "Scopri" },
+        { "type": "image_picker", "id": "image", "label": "Immagine" },
+        { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)" },
+        { "type": "text", "id": "demo_thumbs", "label": "Miniature di esempio (file del tema, separati da virgola)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Acquista per reparto",
+      "blocks": [
+        { "type": "department", "settings": { "title": "Cottura", "meta": "24 prodotti · da 223 €", "demo_image": "mc-reparto-cottura.jpg" } },
+        { "type": "department", "settings": { "title": "Freddo", "meta": "18 prodotti · da 395 €", "demo_image": "mc-reparto-freddo.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

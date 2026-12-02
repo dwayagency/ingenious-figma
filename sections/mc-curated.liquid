@@ -1,0 +1,139 @@
+{%- comment -%}
+  "La cucina su misura" (Figma section 9): text column with a tab list (Cottura / Freddo / Lavaggio) and
+  a button; two photo cards on the right with a product strip. Each card belongs to a tab (1–3); the
+  tab list switches the cards.
+{%- endcomment -%}
+
+{%- liquid
+  assign tabs = section.blocks | where: 'type', 'tab'
+  assign cards = section.blocks | where: 'type', 'card'
+-%}
+
+<div class="mc-container mc-curated" data-mc-curated>
+  <div class="mc-curated__text">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="mc-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h2 class="mc-h2 mc-h2--xl">{{ section.settings.title }}</h2>
+    {%- if section.settings.text != blank -%}
+      <p class="mc-curated__desc">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+    {%- if tabs.size > 0 -%}
+      <ul class="mc-curated__tabs" role="list">
+        {%- for block in tabs -%}
+          <li {{ block.shopify_attributes }}>
+            <button
+              type="button"
+              class="mc-curated__tab"
+              data-mc-curated-tab="{{ forloop.index }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              {{- block.settings.label | escape -}}
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if section.settings.button != blank -%}
+      <a class="mc-btn mc-btn--primary mc-btn--wide" href="{{ section.settings.link | default: routes.all_products_collection_url }}">
+        {{- section.settings.button | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="mc-curated__cards">
+    {%- for block in cards -%}
+      {%- liquid
+        assign product = block.settings.product
+        assign tab_index = block.settings.tab | default: 1
+        assign link = product.url | default: block.settings.link | default: routes.all_products_collection_url
+      -%}
+      <article
+        class="mc-curated__card"
+        data-mc-curated-card="{{ tab_index }}"
+        {% if tab_index != 1 %}
+          hidden
+        {% endif %}
+        {{ block.shopify_attributes }}
+      >
+        <div class="mc-curated__card-media">
+          {% render 'mc-image',
+            image: block.settings.image,
+            demo: block.settings.demo_image,
+            alt: block.settings.title,
+            sizes: '(min-width: 990px) 28vw, 90vw',
+            width: 1100
+          %}
+          <p class="mc-curated__card-title">{{ block.settings.title | escape }}</p>
+        </div>
+        <div class="mc-curated__strip">
+          <span class="mc-curated__thumb">
+            {%- if product.featured_image -%}
+              {{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', sizes: '50px', alt: product.title }}
+            {%- elsif block.settings.demo_thumb != blank -%}
+              <img src="{{ block.settings.demo_thumb | asset_url }}" alt="" loading="lazy" width="600" height="600">
+            {%- endif -%}
+          </span>
+          <span class="mc-curated__product">
+            <span class="mc-curated__product-title">{{ product.title | default: block.settings.demo_title | escape }}</span>
+            <span class="mc-curated__product-price">
+              {%- if product -%}{{ product.price | money }}{%- else -%}{{ block.settings.demo_price | escape }}{%- endif -%}
+            </span>
+          </span>
+          <a class="mc-btn mc-btn--light mc-btn--sm" href="{{ link }}">scopri</a>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · La cucina su misura",
+  "tag": "section",
+  "class": "mc-section mc-section--curated",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "edizione speciale" },
+    { "type": "inline_richtext", "id": "title", "label": "Titolo", "default": "La cucina<br>su misura" },
+    { "type": "textarea", "id": "text", "label": "Testo" },
+    { "type": "text", "id": "button", "label": "Pulsante", "default": "Vedi tutti" },
+    { "type": "url", "id": "link", "label": "Link pulsante" }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Scheda",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Nome", "default": "Cottura" }
+      ]
+    },
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "range", "id": "tab", "label": "Scheda", "min": 1, "max": 3, "step": 1, "default": 1 },
+        { "type": "text", "id": "title", "label": "Titolo", "default": "Selezione cottura" },
+        { "type": "image_picker", "id": "image", "label": "Immagine" },
+        { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)" },
+        { "type": "product", "id": "product", "label": "Prodotto" },
+        { "type": "url", "id": "link", "label": "Link (senza prodotto)" },
+        { "type": "header", "content": "Esempio (senza prodotto)" },
+        { "type": "text", "id": "demo_title", "label": "Nome prodotto" },
+        { "type": "text", "id": "demo_price", "label": "Prezzo" },
+        { "type": "text", "id": "demo_thumb", "label": "Miniatura (file del tema)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · La cucina su misura",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "Cottura" } },
+        { "type": "card", "settings": { "tab": 1, "title": "Selezione cottura", "demo_image": "mc-misura-cottura.jpg" } },
+        { "type": "card", "settings": { "tab": 1, "title": "Selezione freddo", "demo_image": "mc-misura-freddo.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

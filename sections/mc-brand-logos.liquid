@@ -1,0 +1,66 @@
+{%- comment -%}
+  "I nostri brand" (Figma section 15): eyebrow and a row of brand logos. The logo comes from the
+  bundled SVGs (snippet mc-brand-logo) unless an image is uploaded. Without a link, the logo opens the
+  vendor page (/collections/vendors?q=<brand>).
+{%- endcomment -%}
+
+<div class="mc-container mc-brands">
+  {%- if section.settings.eyebrow != blank -%}
+    <p class="mc-eyebrow mc-eyebrow--center">{{ section.settings.eyebrow | escape }}</p>
+  {%- endif -%}
+  <ul class="mc-brands__list" role="list">
+    {%- for block in section.blocks -%}
+      {%- assign brand_url = block.settings.brand | url_for_vendor -%}
+      <li {{ block.shopify_attributes }}>
+        <a class="mc-brands__item" href="{{ block.settings.link | default: brand_url }}" aria-label="{{ block.settings.brand | escape }}">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: block.settings.brand }}
+          {%- else -%}
+            {% render 'mc-brand-logo', vendor: block.settings.brand, size: 'l' %}
+          {%- endif -%}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "MC · I nostri brand",
+  "tag": "section",
+  "class": "mc-section mc-section--brands",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "I nostri brand" }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "text",
+          "id": "brand",
+          "label": "Nome brand",
+          "default": "Bosch",
+          "info": "Logo incluso per Bosch, Beko, Candy, Electrolux, Elica, Foster, Franke, Haier, Indesit, Neff, Samsung, Smeg, Whirlpool."
+        },
+        { "type": "image_picker", "id": "image", "label": "Logo (opzionale)" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · I nostri brand",
+      "blocks": [
+        { "type": "brand", "settings": { "brand": "Bosch" } },
+        { "type": "brand", "settings": { "brand": "Smeg" } },
+        { "type": "brand", "settings": { "brand": "Electrolux" } },
+        { "type": "brand", "settings": { "brand": "Franke" } },
+        { "type": "brand", "settings": { "brand": "Elica" } },
+        { "type": "brand", "settings": { "brand": "Foster" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

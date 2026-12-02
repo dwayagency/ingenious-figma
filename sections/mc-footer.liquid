@@ -1,0 +1,228 @@
+{%- comment -%}
+  MisterCucina footer (Figma `Footer`): help card with photo, three link columns, country, payment
+  icons, social icons, copyright and policy links.
+{%- endcomment -%}
+
+{%- liquid
+  assign columns = section.blocks | where: 'type', 'menu'
+-%}
+
+<div class="mc-footer">
+  <div class="mc-container">
+    <div class="mc-footer__top">
+      <div class="mc-footer__help">
+        <div class="mc-footer__help-media">
+          {% render 'mc-image',
+            image: section.settings.help_image,
+            demo: 'mc-prod-cucina-smeg-concerto.jpg',
+            alt: section.settings.help_title,
+            sizes: '170px',
+            width: 400
+          %}
+        </div>
+        <div class="mc-footer__help-body">
+          <p class="mc-footer__help-title">{{ section.settings.help_title | escape }}</p>
+          {%- if section.settings.help_button != blank -%}
+            {%- assign help_url = section.settings.help_link | default: settings.mc_contact_url | default: '/pages/contact' -%}
+            <a class="mc-btn mc-btn--primary" href="{{ help_url }}">{{ section.settings.help_button | escape }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="mc-footer__columns">
+        {%- for block in columns -%}
+          <nav class="mc-footer__col" aria-label="{{ block.settings.title | escape }}" {{ block.shopify_attributes }}>
+            <p class="mc-footer__col-title">{{ block.settings.title | escape }}</p>
+            <ul role="list">
+              {%- assign menu = linklists[block.settings.menu] -%}
+              {%- if block.settings.menu != blank and menu.links.size > 0 -%}
+                {%- for link in menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign fallback = block.settings.fallback_links | newline_to_br | split: '<br />' -%}
+                {%- for line in fallback -%}
+                  {%- assign item = line | strip | split: '|' -%}
+                  {%- if item[0] != blank -%}
+                    <li>
+                      <a
+                        href="{{ item[1] | strip | default: '#' }}"
+                        {% if item[2] contains 'accent' %}
+                          class="mc-footer__link--accent"
+                        {% endif %}
+                      >
+                        {{- item[0] | strip | escape -}}
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            </ul>
+          </nav>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="mc-footer__middle">
+      <div class="mc-footer__left">
+        {%- if localization.available_countries.size > 1 -%}
+          {%- form 'localization', class: 'mc-footer__country' -%}
+            <label class="visually-hidden" for="McFooterCountry">Paese</label>
+            <select id="McFooterCountry" name="country_code" onchange="this.form.submit()">
+              {%- for country in localization.available_countries -%}
+                <option
+                  value="{{ country.iso_code }}"
+                  {% if country.iso_code == localization.country.iso_code %}
+                    selected
+                  {% endif %}
+                >
+                  {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                </option>
+              {%- endfor -%}
+            </select>
+          {%- endform -%}
+        {%- else -%}
+          <p class="mc-footer__country mc-footer__country--static">
+            <span class="mc-flag-it" aria-hidden="true"></span>
+            {{ localization.country.name | default: 'Italia' }} ({{ localization.country.currency.iso_code | default: 'EUR' }}
+            {{ localization.country.currency.symbol | default: '€' -}}
+            )
+          </p>
+        {%- endif -%}
+
+        {%- if section.settings.show_payment_icons -%}
+          <ul class="mc-footer__payments" role="list" aria-label="Metodi di pagamento">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>{{ type | payment_type_svg_tag: class: 'mc-footer__payment' }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      {% render 'mc-social-links', class: 'mc-socials--round', size: 18 %}
+    </div>
+
+    <div class="mc-footer__bottom">
+      <p class="mc-footer__copy">
+        © {{ 'now' | date: '%Y' }}
+        {{ section.settings.copyright | default: shop.name | escape }}
+      </p>
+      <ul class="mc-footer__legal" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'legal_link' -%}
+            <li {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.link | default: '#' }}">{{ block.settings.label | escape }}</a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Footer",
+  "tag": "div",
+  "class": "mc-section mc-section--footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Box aiuto"
+    },
+    {
+      "type": "image_picker",
+      "id": "help_image",
+      "label": "Immagine"
+    },
+    {
+      "type": "text",
+      "id": "help_title",
+      "label": "Titolo",
+      "default": "Hai bisogno di aiuto nella scelta?"
+    },
+    {
+      "type": "text",
+      "id": "help_button",
+      "label": "Pulsante",
+      "default": "Contattaci"
+    },
+    {
+      "type": "url",
+      "id": "help_link",
+      "label": "Link pulsante"
+    },
+    {
+      "type": "header",
+      "content": "Fondo pagina"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Mostra i metodi di pagamento",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Testo copyright",
+      "default": "MisterCucina · Lo specialista degli elettrodomestici"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Colonna link",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titolo",
+          "default": "Azienda"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        },
+        {
+          "type": "textarea",
+          "id": "fallback_links",
+          "label": "Link (se il menu è vuoto)",
+          "info": "Una riga per link: Testo | URL. Aggiungi \"| accent\" per evidenziarlo in arancio."
+        }
+      ]
+    },
+    {
+      "type": "legal_link",
+      "name": "Link legale",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Testo",
+          "default": "Privacy policy"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "enabled_on": { "groups": ["footer"] },
+  "presets": [
+    {
+      "name": "MC · Footer",
+      "blocks": [
+        { "type": "menu", "settings": { "title": "Azienda" } },
+        { "type": "menu", "settings": { "title": "Categorie" } },
+        { "type": "menu", "settings": { "title": "Assistenza" } },
+        { "type": "legal_link", "settings": { "label": "Privacy policy" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

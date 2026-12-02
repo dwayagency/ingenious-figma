@@ -1,0 +1,134 @@
+{%- doc -%}
+  Body of the MisterCucina product card (Figma `Card prodotto · griglia`): brand logo, SKU, title,
+  stars, availability, price block (discount, savings, "IVA inclusa"), energy class, add to cart.
+
+  Works with a real product or with `demo` data (pipe separated) so the homepage looks like the design
+  before products are imported:
+  vendor|title|sku|price_cents|compare_cents|rating|count|energy_class|label|availability|image_asset
+
+  @param {object} [product] - Product
+  @param {string} [demo] - Demo data string
+  @param {boolean} [show_button] - Show "Aggiungi al carrello" (default true)
+  @param {boolean} [compact] - Smaller price (sliders)
+{%- enddoc -%}
+
+{%- liquid
+  assign is_demo = false
+  if product == blank and demo != blank
+    assign is_demo = true
+    assign d = demo | split: '|'
+    assign vendor = d[0]
+    assign title = d[1]
+    assign sku = d[2]
+    assign price = d[3] | plus: 0
+    assign compare = d[4] | plus: 0
+    assign rating = d[5]
+    assign rating_count = d[6]
+    assign energy = d[7]
+    assign availability_state = d[9]
+    assign url = routes.all_products_collection_url
+    assign available = true
+    if availability_state == 'non_disponibile'
+      assign available = false
+    endif
+  else
+    assign variant = product.selected_or_first_available_variant
+    assign vendor = product.vendor
+    assign title = product.title
+    assign sku = variant.sku
+    assign price = variant.price
+    assign compare = variant.compare_at_price | default: 0
+    assign url = product.url
+    assign available = product.available
+    assign rating_field = product.metafields.reviews.rating.value
+    if rating_field != blank
+      assign rating = rating_field.rating
+      assign rating_max = rating_field.scale_max
+    endif
+    assign rating_count = product.metafields.reviews.rating_count.value
+  endif
+
+  assign on_sale = false
+  if compare > price
+    assign on_sale = true
+    assign saving = compare | minus: price
+    assign discount_pct = saving | times: 100.0 | divided_by: compare | round
+  endif
+
+  if show_button == nil
+    assign show_button = true
+  endif
+-%}
+
+<div class="mc-card__info">
+  <div class="mc-card__meta">
+    {%- if vendor != blank -%}
+      {% render 'mc-brand-logo', vendor: vendor, size: 'm' %}
+    {%- endif -%}
+    {%- if sku != blank -%}
+      <span class="mc-card__sku">Cod. {{ sku | escape }}</span>
+    {%- endif -%}
+  </div>
+
+  <h3 class="mc-card__title">
+    <a href="{{ url }}" class="mc-card__title-link">{{ title | escape }}</a>
+  </h3>
+
+  {%- if settings.mc_show_rating and rating != blank -%}
+    {% render 'mc-stars', rating: rating, scale_max: rating_max, count: rating_count, size: 's' %}
+  {%- endif -%}
+
+  {%- if is_demo -%}
+    {% render 'mc-availability', state: availability_state, size: 's' %}
+  {%- else -%}
+    {% render 'mc-availability', product: product, size: 's' %}
+  {%- endif -%}
+
+  <div class="mc-card__spacer"></div>
+
+  <div class="mc-card__price{% if on_sale %} mc-card__price--sale{% endif %}{% if compact %} mc-card__price--compact{% endif %}">
+    {%- if on_sale -%}
+      <div class="mc-card__price-was">
+        <s>{{ compare | money }}</s>
+        <span class="mc-card__pct">-{{ discount_pct }}%</span>
+      </div>
+    {%- endif -%}
+    <div class="mc-card__price-now">
+      <span class="mc-card__amount">{{ price | money }}</span>
+      <span class="mc-card__vat">IVA inclusa</span>
+    </div>
+    {%- if on_sale -%}
+      <span class="mc-card__saving">Risparmi {{ saving | money }}</span>
+    {%- elsif settings.mc_show_lowest_price -%}
+      <span class="mc-card__lowest">Prezzo più basso degli ultimi 30 giorni</span>
+    {%- endif -%}
+  </div>
+
+  {%- if settings.mc_show_energy_class -%}
+    {%- if is_demo -%}
+      {% render 'mc-energy-class', energy_class: energy %}
+    {%- else -%}
+      {% render 'mc-energy-class', product: product %}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if show_button -%}
+    {%- if is_demo -%}
+      <a class="mc-btn mc-btn--accent mc-btn--block mc-card__atc" href="{{ url }}">Aggiungi al carrello</a>
+    {%- elsif available == false -%}
+      <button type="button" class="mc-btn mc-btn--muted mc-btn--block mc-card__atc" disabled>Non disponibile</button>
+    {%- elsif product.has_only_default_variant -%}
+      <button
+        type="button"
+        class="mc-btn mc-btn--accent mc-btn--block mc-card__atc"
+        data-mc-add-to-cart
+        data-variant-id="{{ variant.id }}"
+        data-label-added="Aggiunto!"
+      >
+        <span class="mc-btn__label">Aggiungi al carrello</span>
+      </button>
+    {%- else -%}
+      <a class="mc-btn mc-btn--accent mc-btn--block mc-card__atc" href="{{ url }}">Scegli</a>
+    {%- endif -%}
+  {%- endif -%}
+</div>

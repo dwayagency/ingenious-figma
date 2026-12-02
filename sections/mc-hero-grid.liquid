@@ -1,0 +1,123 @@
+{%- comment -%}
+  Hero banner grid (Figma section 1): one large slide on the left, one tall tile and two stacked tiles on
+  the right. Tile 1 = large, tile 2 = tall, tiles 3–4 = stacked. Text sits over the photo.
+{%- endcomment -%}
+
+<div class="mc-container">
+  <div class="mc-hero">
+    {%- for block in section.blocks limit: 4 -%}
+      {%- liquid
+        case forloop.index
+          when 1
+            assign variant = 'main'
+            assign sizes = '(min-width: 990px) 50vw, 100vw'
+            assign load = 'eager'
+          when 2
+            assign variant = 'tall'
+            assign sizes = '(min-width: 990px) 25vw, 100vw'
+            assign load = 'eager'
+          else
+            assign variant = 'small'
+            assign sizes = '(min-width: 990px) 25vw, 50vw'
+            assign load = 'lazy'
+        endcase
+        assign tag = 'div'
+        if block.settings.link != blank
+          assign tag = 'a'
+        endif
+      -%}
+      <{{ tag }}
+        class="mc-hero__tile mc-hero__tile--{{ variant }} mc-hero__tile--{{ block.settings.text_position }}"
+        {% if tag == 'a' %}
+          href="{{ block.settings.link }}"
+        {% endif %}
+        {{ block.shopify_attributes }}
+      >
+        {% render 'mc-image',
+          image: block.settings.image,
+          demo: block.settings.demo_image,
+          alt: block.settings.title,
+          class: 'mc-hero__img',
+          sizes: sizes,
+          loading: load,
+          width: 1800
+        %}
+        <div class="mc-hero__content">
+          {%- if block.settings.eyebrow != blank -%}
+            <p class="mc-hero__eyebrow">{{ block.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            {%- if forloop.first -%}
+              <h1 class="mc-hero__title">{{ block.settings.title }}</h1>
+            {%- else -%}
+              <h2 class="mc-hero__title">{{ block.settings.title }}</h2>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if block.settings.subtitle != blank -%}
+            <p class="mc-hero__subtitle">{{ block.settings.subtitle | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.button != blank -%}
+            <span class="mc-btn mc-btn--light mc-hero__button">{{ block.settings.button | escape }}</span>
+          {%- endif -%}
+        </div>
+      </{{ tag }}>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Hero a griglia",
+  "tag": "section",
+  "class": "mc-section mc-section--hero",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Tile 1 grande, tile 2 alto, tile 3 e 4 impilati a destra."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Immagine" },
+        {
+          "type": "text",
+          "id": "demo_image",
+          "label": "Immagine di esempio (file del tema)",
+          "info": "Usata finché non scegli un'immagine."
+        },
+        { "type": "text", "id": "eyebrow", "label": "Occhiello" },
+        { "type": "inline_richtext", "id": "title", "label": "Titolo", "default": "La cucina dei tuoi sogni" },
+        { "type": "text", "id": "subtitle", "label": "Sottotitolo" },
+        { "type": "text", "id": "button", "label": "Pulsante", "default": "Scopri" },
+        { "type": "url", "id": "link", "label": "Link" },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Posizione del testo",
+          "options": [
+            { "value": "bottom-left", "label": "In basso a sinistra" },
+            { "value": "top-center", "label": "In alto al centro" },
+            { "value": "top-left", "label": "In alto a sinistra (pulsante in basso)" }
+          ],
+          "default": "bottom-left"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Hero a griglia",
+      "blocks": [
+        { "type": "tile", "settings": { "eyebrow": "collezione cucina 2026", "title": "La cucina dei tuoi sogni", "button": "Scopri la collezione", "demo_image": "mc-hero-cucina.jpg" } },
+        { "type": "tile", "settings": { "eyebrow": "novità", "title": "Piani a induzione", "button": "Acquista", "text_position": "top-center", "demo_image": "mc-hero-induzione.jpg" } },
+        { "type": "tile", "settings": { "title": "Fino al -30% sui forni", "subtitle": "Da 299 €", "text_position": "top-left", "demo_image": "mc-hero-forni.jpg" } },
+        { "type": "tile", "settings": { "title": "Macchine caffè da incasso", "subtitle": "Da 1.499 €", "text_position": "top-left", "demo_image": "mc-hero-caffe.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
