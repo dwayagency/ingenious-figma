@@ -114,9 +114,11 @@
           >
             {{ account_icon }}
           </span>
-          <span slot="signed-out-avatar" class="mc-account-label">Accedi / Registrati</span>
         {% endif %}
       </shopify-account>
+      {%- unless customer -%}
+        <a class="mc-account-label" href="{{ routes.account_login_url }}">Accedi / Registrati</a>
+      {%- endunless -%}
     </div>
   {% endif %}
 

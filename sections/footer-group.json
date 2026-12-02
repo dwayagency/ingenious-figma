@@ -14,7 +14,7 @@
     "mc_newsletter": {
       "type": "mc-newsletter",
       "settings": {
-        "title": "Promo e offerte,<br>fino al <em>-10%</em>",
+        "title": "Promo e offerte, fino al <i>-10%</i>",
         "button": "Iscriviti",
         "consent": "Iscrivendoti accetti i Termini d'uso e la Privacy Policy."
       }
