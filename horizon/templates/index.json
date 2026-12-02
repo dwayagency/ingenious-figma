@@ -38,7 +38,7 @@
         "tile_3": {
           "type": "tile",
           "settings": {
-            "title": "Fino al -30% sui forni",
+            "title": "Fino al -30%|sui forni",
             "subtitle": "Da 299 €",
             "button": "Scopri",
             "link": "/collections/forni",
@@ -49,7 +49,7 @@
         "tile_4": {
           "type": "tile",
           "settings": {
-            "title": "Macchine caffè da incasso",
+            "title": "Macchine caffè|da incasso",
             "subtitle": "Da 1.499 €",
             "button": "Scopri",
             "link": "/collections/macchine-caffe",
@@ -141,8 +141,8 @@
     "countdown": {
       "type": "mc-countdown",
       "settings": {
-        "title": "Promo lampo in corso!",
-        "text": "Non perderti gli sconti del mese più black dell’anno",
+        "title": "Promo lampo|in corso!",
+        "text": "Non perderti gli sconti del|mese più black dell’anno",
         "button": "Scopri le offerte",
         "link": "/collections/offerte",
         "end_date": "2026-12-31",
@@ -190,7 +190,7 @@
       "type": "mc-category-slider",
       "settings": {
         "eyebrow": "Cucinare con stile",
-        "title": "Scopri la nostra selezione di <i>forni & piani</i> dalle <i>cucine</i> alle cappe"
+        "title": "Scopri la nostra selezione di <i>forni & piani</i>|dalle <i>cucine</i> alle cappe"
       },
       "blocks": {
         "card_1": {
@@ -266,7 +266,7 @@
     "usp_band": {
       "type": "mc-usp-band",
       "settings": {
-        "title": "Qualità, assistenza e grandi marche"
+        "title": "Qualità, assistenza|e grandi marche"
       },
       "blocks": {
         "item_1": {
@@ -392,7 +392,7 @@
       "type": "mc-curated",
       "settings": {
         "eyebrow": "edizione speciale",
-        "title": "La cucina su misura",
+        "title": "La cucina|su misura",
         "text": "Elettrodomestici scelti uno a uno dai nostri esperti per una cucina bella, efficiente e fatta per durare.",
         "button": "Vedi tutti",
         "link": "/collections/all"
@@ -560,7 +560,7 @@
       "settings": {
         "demo_image": "mc-forni-multifunzione.jpg",
         "eyebrow": "di tendenza",
-        "title": "Forni multifunzione",
+        "title": "Forni|multifunzione",
         "button": "Scopri la collezione",
         "link": "/collections/forni"
       },
@@ -618,7 +618,7 @@
           "settings": {
             "demo_image": "mc-look-cappe.jpg",
             "eyebrow": "fino a esaurimento",
-            "title": "-30% sulle cappe",
+            "title": "-30% sulle|cappe",
             "text": "Aspirazione potente e silenziosa, acciaio inox e vetro.",
             "button": "Scopri le cappe",
             "link": "/collections/cappe"

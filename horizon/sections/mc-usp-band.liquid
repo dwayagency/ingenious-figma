@@ -5,7 +5,7 @@
 
 <div class="mc-usp-band">
   <div class="mc-container mc-usp-band__inner">
-    <h2 class="mc-usp-band__title">{{ section.settings.title }}</h2>
+    <h2 class="mc-usp-band__title">{{ section.settings.title | replace: '|', '<br>' }}</h2>
     <ul class="mc-usp-band__items" role="list">
       {%- for block in section.blocks -%}
         <li class="mc-usp-band__item" {{ block.shopify_attributes }}>
@@ -26,7 +26,7 @@
   "tag": "section",
   "class": "mc-section mc-section--usp-band",
   "settings": [
-    { "type": "inline_richtext", "id": "title", "label": "Titolo", "default": "Qualità, assistenza e grandi marche" }
+    { "type": "inline_richtext", "id": "title", "label": "Titolo", "info": "Usa | per andare a capo.", "default": "Qualità, assistenza|e grandi marche" }
   ],
   "blocks": [
     {

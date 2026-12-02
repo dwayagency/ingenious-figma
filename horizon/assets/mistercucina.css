@@ -3503,45 +3503,23 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
 }
 
 /* ------------------------------------------------------------------ */
-/* Line breaks of the Figma titles (inline_richtext has no <br>)        */
+/* Header fixes seen on the live store                                 */
 /* ------------------------------------------------------------------ */
 
-.mc-countdown__title {
-  max-width: 8.5em;
+#header-component .header__column .mc-search {
+  margin-inline: clamp(16px, 2.5vw, 48px) 0;
 }
 
-.mc-h2--highlight {
-  max-width: 16em;
-  margin-inline: auto;
+#header-component .mc-account-label {
+  color: #fff;
 }
 
-.mc-usp-band__title {
-  max-width: 11em;
+/* Horizon stretches the last section of <main>: let the MC band fill it */
+.content-for-layout > .mc-section:last-child {
+  display: flex;
+  flex-direction: column;
 }
 
-.mc-curated .mc-h2--xl {
-  max-width: 5.5em;
+.content-for-layout > .mc-section:last-child > * {
+  flex: 1;
 }
-
-.mc-promo-products__title {
-  max-width: 6.5em;
-}
-
-.mc-look__title {
-  max-width: 5.5em;
-}
-
-.mc-newsletter__title {
-  max-width: 9em;
-}
-
-.mc-hero__tile--small .mc-hero__title {
-  max-width: 8.5em;
-}
-
-@media screen and (max-width: 989px) {
-  .mc-usp-band__title {
-    margin-inline: auto;
-  }
-}
-

@@ -20,7 +20,7 @@
       {%- if section.settings.eyebrow != blank -%}
         <span class="mc-hero__eyebrow">{{ section.settings.eyebrow | escape }}</span>
       {%- endif -%}
-      <span class="mc-promo-products__title">{{ section.settings.title }}</span>
+      <span class="mc-promo-products__title">{{ section.settings.title | replace: '|', '<br>' }}</span>
       {%- if section.settings.button != blank -%}
         <span class="mc-btn mc-btn--light">{{ section.settings.button | escape }}</span>
       {%- endif -%}
@@ -64,7 +64,7 @@
     { "type": "image_picker", "id": "image", "label": "Immagine" },
     { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)", "default": "mc-forni-multifunzione.jpg" },
     { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "di tendenza" },
-    { "type": "inline_richtext", "id": "title", "label": "Titolo", "default": "Forni multifunzione" },
+    { "type": "inline_richtext", "id": "title", "label": "Titolo", "info": "Usa | per andare a capo.", "default": "Forni|multifunzione" },
     { "type": "text", "id": "button", "label": "Pulsante", "default": "Scopri la collezione" },
     { "type": "url", "id": "link", "label": "Link" }
   ],
