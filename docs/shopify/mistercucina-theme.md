@@ -137,6 +137,29 @@ Create these metafield definitions in Settings › Custom data › Products so t
 - Product page photos are shown at most at their uploaded size: the Icecat photos are about 570–700 px wide, so on
   large and retina screens they still look soft. Upload larger originals (≥ 1600 px) for sharp images.
 
+## Collection templates (2026-12-02)
+
+One collection template (`templates/collection.json`) switches between the two Figma boards by itself,
+from the hierarchy metafields (snippet `mc-collection-mode`):
+
+| Collection | Figma board | Sections shown |
+|---|---|---|
+| Reparto, Famiglia, Categoria with sub-collections that have products | **07 · Categoria · Cottura (livello 1)** (`151:5431`) | `mc-category-landing` |
+| Sottocategoria, a Categoria without sub-collections (e.g. Lavasciuga), any collection with sort, filters or page > 1 | **02 · PLP** | `mc-collection-banner` + `main-collection` |
+
+- `mc-category-landing`: hierarchical breadcrumb (`mc-collection-breadcrumb`: Home / reparto / famiglia / categoria),
+  title and description, one card per child collection (collection image; otherwise a photo from the theme chosen by
+  handle, `mc-collection-photo`; otherwise the first product's photo) with its own children as pills, "I più venduti
+  in …" (first products of the collection), "Le marche di …" (`collection.all_vendors`, links filter the PLP by brand)
+  and the guide box from the collection metafields `custom.guida_titolo` / `custom.guida_testo` (definitions created
+  in the admin; filled for Cottura with the Figma copy; hidden when empty).
+- "Vedi tutti →" opens the same collection with `?sort_by=best-selling`, which shows the PLP (02) with filters.
+- PLP of a sub-category: breadcrumb from the metafields, eyebrow = parent collection (e.g. "FORNI · 523 PRODOTTI"),
+  pills = the siblings (current one active, "Tutti" goes to the parent).
+- `sections/main-collection.liquid` (Horizon) renders nothing on a landing ("MisterCucina" comment).
+- Switch off in Theme settings › MisterCucina › "Pagina categoria livello 1 (Figma 07)".
+- Upload collection images in the admin for the card photos: no store collection has one yet.
+
 ## Limits and open points
 
 - **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.

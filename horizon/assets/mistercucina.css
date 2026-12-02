@@ -5089,3 +5089,333 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
 .mc-mm__secondary a {
   display: block;
 }
+
+/* ------------------------------------------------------------------ */
+/* Category landing, levels Reparto / Famiglia / Categoria             */
+/* (Figma board 07 "Categoria · Cottura (livello 1)" 151:5431)          */
+/* ------------------------------------------------------------------ */
+
+.mc-cat {
+  padding-top: 28px;
+  padding-bottom: 72px;
+}
+
+.mc-cat__head {
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+}
+
+.mc-cat__head .mc-breadcrumb {
+  margin: 0;
+  flex-wrap: wrap;
+  line-height: 1.45;
+}
+
+.mc-cat__title {
+  margin: 0;
+  color: var(--mc-navy);
+  font-size: clamp(32px, 2.3vw, 44px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.mc-cat__text {
+  margin: 0;
+  color: var(--mc-text-2);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.mc-cat__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-cat__item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.mc-cat__card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--mc-navy);
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.mc-cat__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.mc-cat__img--product {
+  padding: 24px 24px 90px;
+  background: var(--mc-surface);
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+
+.mc-cat__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgb(var(--mc-navy-rgb) / 0.05) 0%,
+    rgb(var(--mc-navy-rgb) / 0.2) 40%,
+    rgb(var(--mc-navy-rgb) / 0.85) 100%
+  );
+}
+
+.mc-cat__card:hover .mc-cat__img {
+  transform: scale(1.03);
+}
+
+.mc-cat__label {
+  display: grid;
+  gap: 4px;
+  padding: 20px;
+}
+
+.mc-cat__name {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.25px;
+}
+
+.mc-cat__count {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.mc-cat__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-cat__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid var(--mc-border);
+  border-radius: 100px;
+  color: var(--mc-navy);
+  font-size: 13px;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.mc-cat__pill:hover {
+  border-color: var(--mc-navy);
+  background: var(--mc-surface);
+}
+
+.mc-cat__block {
+  margin-top: 48px;
+}
+
+.mc-cat__block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mc-cat__h2 {
+  margin: 0;
+  color: var(--mc-navy);
+  font-size: clamp(24px, 1.7vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.mc-cat__h3 {
+  margin: 0;
+  color: var(--mc-navy);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.25px;
+}
+
+.mc-cat__all {
+  flex: none;
+  color: var(--mc-text-2);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  text-decoration: none;
+}
+
+.mc-cat__all:hover {
+  color: var(--mc-navy);
+}
+
+.mc-cat__products {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-cat__block--brands .mc-cat__h3 {
+  margin-bottom: 16px;
+}
+
+.mc-cat__brands {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-cat__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 69px;
+  padding: 0 16px;
+  border: 1px solid var(--mc-border);
+  border-radius: 10px;
+  color: var(--mc-text-2);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.mc-cat__brand:hover {
+  border-color: var(--mc-navy);
+}
+
+.mc-cat__guide {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 64px;
+  margin-top: 48px;
+  padding: 40px 48px;
+  border-radius: 14px;
+  background: var(--mc-surface);
+}
+
+.mc-cat__guide-text {
+  max-width: 1000px;
+  color: var(--mc-text-2);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+@media screen and (max-width: 1199px) {
+  .mc-cat__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mc-cat__products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mc-cat__products > li:nth-child(n + 4) {
+    display: none;
+  }
+
+  .mc-cat__brands {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mc-cat__guide {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .mc-cat {
+    padding-top: 16px;
+    padding-bottom: 48px;
+  }
+
+  .mc-cat__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .mc-cat__card {
+    height: 180px;
+  }
+
+  .mc-cat__label {
+    padding: 14px;
+  }
+
+  .mc-cat__name {
+    font-size: 17px;
+  }
+
+  .mc-cat__pill {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .mc-cat__products {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(var(--mc-gutter) * -1);
+    padding-inline: var(--mc-gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .mc-cat__products > li,
+  .mc-cat__products > li:nth-child(n + 4) {
+    display: block;
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+
+  .mc-cat__brands {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mc-cat__brand {
+    height: 56px;
+  }
+
+  .mc-cat__guide {
+    padding: 24px 20px;
+  }
+}

@@ -1,0 +1,46 @@
+{%- doc -%}
+  Tells which Figma template a collection page uses. Outputs "landing" (board 07 "Categoria · livello 1":
+  sub-category cards, best sellers, brands, guide) for a Reparto, Famiglia or Categoria that has
+  sub-collections with products, when no sort, filter or page is requested. Outputs nothing otherwise:
+  the page is the board 02 PLP (banner, pills, filters and grid), as for every Sottocategoria.
+  "Vedi tutti" on the landing links to ?sort_by=…, which opens the PLP of the same collection.
+
+  @param {object} collection - The collection
+  @param {string} [map] - Output of mc-hierarchy-map (rendered here when missing)
+{%- enddoc -%}
+
+{%- liquid
+  assign c = collection
+  assign m = c.metafields.custom
+  assign ok = false
+  if settings.mc_collection_landing != false
+    if m.e_un_reparto.value == true or m.e_una_famiglia.value == true or m.e_una_categoria.value == true
+      assign ok = true
+    endif
+  endif
+  if ok and c.sort_by != blank
+    assign ok = false
+  endif
+  if ok and current_page > 1
+    assign ok = false
+  endif
+  if ok
+    for f in c.filters
+      if f.active_values.size > 0 or f.min_value.value != blank or f.max_value.value != blank
+        assign ok = false
+      endif
+    endfor
+  endif
+  if ok
+    if map == blank
+      capture map
+        render 'mc-hierarchy-map'
+      endcapture
+    endif
+    assign needle = ',' | append: c.handle | append: '>'
+    assign hay = ',' | append: map
+    if hay contains needle
+      echo 'landing'
+    endif
+  endif
+-%}

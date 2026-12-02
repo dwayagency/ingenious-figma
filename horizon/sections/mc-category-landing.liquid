@@ -1,0 +1,162 @@
+{%- comment -%}
+  Category landing (Figma board 07 "Categoria · Cottura (livello 1)") for Reparto, Famiglia and
+  Categoria collections: breadcrumb, title and description, one card per child collection (photo, name,
+  product count) with its own children as pills, best sellers, brands, buying guide.
+  Shown only when snippet mc-collection-mode says "landing"; otherwise the section renders nothing and the
+  page is the PLP (mc-collection-banner + main-collection).
+  Children come from the hierarchy metafields (snippet mc-hierarchy-map):
+  Reparto → famiglie, Famiglia → categorie, Categoria → sottocategorie.
+{%- endcomment -%}
+
+{%- capture mc_map -%}{% render 'mc-hierarchy-map' %}{%- endcapture -%}
+{%- capture mc_mode -%}{% render 'mc-collection-mode', collection: collection, map: mc_map %}{%- endcapture -%}
+
+{%- if mc_mode contains 'landing' -%}
+  {%- liquid
+    assign c = collection
+    assign pairs = mc_map | split: ','
+    assign prefix = c.handle | append: '>'
+    assign child_list = ''
+    for pair in pairs
+      assign head = pair | slice: 0, prefix.size
+      if head == prefix
+        assign child = pair | remove_first: prefix
+        assign child_list = child_list | append: ',' | append: child
+      endif
+    endfor
+    assign children = child_list | remove_first: ',' | split: ','
+    assign sort_param = section.settings.all_sort | default: 'best-selling'
+    assign guide_title = c.metafields.custom.guida_titolo.value
+    assign guide_text = c.metafields.custom.guida_testo.value
+  -%}
+
+  <div class="mc-container mc-cat">
+    <header class="mc-cat__head">
+      {% render 'mc-collection-breadcrumb', collection: c %}
+      <h1 class="mc-cat__title">{{ c.title | escape }}</h1>
+      {%- if c.description != blank -%}
+        <div class="mc-cat__text">{{ c.description | strip_html | truncatewords: 60 }}</div>
+      {%- endif -%}
+    </header>
+
+    <ul class="mc-cat__grid" role="list">
+      {%- for h in children -%}
+        {%- assign sub = collections[h] -%}
+        {%- if sub == blank -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign sub_prefix = h | append: '>'
+          capture demo
+            render 'mc-collection-photo', handle: h
+          endcapture
+          assign demo = demo | strip
+        -%}
+        <li class="mc-cat__item">
+          <a class="mc-cat__card" href="{{ sub.url }}">
+            {%- if sub.image != blank -%}
+              {{ sub.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 90vw', alt: sub.title, class: 'mc-cat__img' }}
+            {%- elsif demo != blank -%}
+              {% render 'mc-image', demo: demo, alt: sub.title, class: 'mc-cat__img', sizes: '(min-width: 990px) 25vw, 90vw', width: 900 %}
+            {%- elsif sub.products.first.featured_image != blank -%}
+              {{ sub.products.first.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 90vw', alt: sub.title, class: 'mc-cat__img mc-cat__img--product' }}
+            {%- endif -%}
+            <span class="mc-cat__label">
+              <span class="mc-cat__name">{{ sub.title | escape }}</span>
+              <span class="mc-cat__count">{{ sub.products_count }} prodotti</span>
+            </span>
+          </a>
+          {%- capture pills -%}
+            {%- for pair in pairs -%}
+              {%- assign head = pair | slice: 0, sub_prefix.size -%}
+              {%- if head == sub_prefix -%}
+                {%- assign gh = pair | remove_first: sub_prefix -%}
+                {%- assign g = collections[gh] -%}
+                {%- if g != blank -%}
+                  <li><a class="mc-cat__pill" href="{{ g.url }}">{{ g.title | escape }}</a></li>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if pills != blank -%}
+            <ul class="mc-cat__pills" role="list">{{ pills }}</ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.show_best and c.products.size > 0 -%}
+      <section class="mc-cat__block">
+        <div class="mc-cat__block-head">
+          <h2 class="mc-cat__h2">{{ section.settings.best_title | default: 'I più venduti in' | escape }} {{ c.title | escape }}</h2>
+          <a class="mc-cat__all" href="{{ c.url }}?sort_by={{ sort_param }}">Vedi tutti →</a>
+        </div>
+        <ul class="mc-cat__products" role="list">
+          {%- for product in c.products limit: section.settings.best_count -%}
+            <li>{% render 'mc-product-card', product: product, sizes: '(min-width: 990px) 20vw, 50vw' %}</li>
+          {%- endfor -%}
+        </ul>
+      </section>
+    {%- endif -%}
+
+    {%- if section.settings.show_brands and c.all_vendors.size > 0 -%}
+      <section class="mc-cat__block mc-cat__block--brands">
+        <h2 class="mc-cat__h3">Le marche di {{ c.title | escape }}</h2>
+        <ul class="mc-cat__brands" role="list">
+          {%- for vendor in c.all_vendors limit: section.settings.brands_count -%}
+            <li>
+              <a class="mc-cat__brand" href="{{ c.url }}?filter.p.vendor={{ vendor | url_encode }}" aria-label="{{ vendor | escape }}">
+                {% render 'mc-brand-logo', vendor: vendor, size: 'l' %}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </section>
+    {%- endif -%}
+
+    {%- if guide_text != blank -%}
+      <section class="mc-cat__guide">
+        <h2 class="mc-cat__h3">{{ guide_title | default: section.settings.guide_title | escape }}</h2>
+        <div class="mc-cat__guide-text">{{ guide_text | newline_to_br }}</div>
+      </section>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Categoria livello 1",
+  "tag": "section",
+  "class": "mc-section mc-section--cat",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Appare sulle collezioni Reparto, Famiglia e Categoria (metafield custom.e_un_reparto / e_una_famiglia / e_una_categoria) che hanno sottocollezioni con prodotti. Sulle Sottocategorie, o con ordinamento e filtri attivi, la pagina mostra l'elenco prodotti."
+    },
+    { "type": "checkbox", "id": "show_best", "label": "Mostra i più venduti", "default": true },
+    { "type": "text", "id": "best_title", "label": "Titolo più venduti", "default": "I più venduti in" },
+    { "type": "range", "id": "best_count", "label": "Prodotti", "min": 4, "max": 10, "step": 1, "default": 5 },
+    {
+      "type": "select",
+      "id": "all_sort",
+      "label": "Ordinamento di \"Vedi tutti\"",
+      "options": [
+        { "value": "best-selling", "label": "Più venduti" },
+        { "value": "manual", "label": "In evidenza" },
+        { "value": "created-descending", "label": "Novità" },
+        { "value": "price-ascending", "label": "Prezzo crescente" }
+      ],
+      "default": "best-selling"
+    },
+    { "type": "checkbox", "id": "show_brands", "label": "Mostra le marche", "default": true },
+    { "type": "range", "id": "brands_count", "label": "Marche", "min": 3, "max": 12, "step": 1, "default": 6 },
+    {
+      "type": "text",
+      "id": "guide_title",
+      "label": "Titolo guida (se manca custom.guida_titolo)",
+      "default": "Come scegliere",
+      "info": "Il box guida usa i metafield della collezione custom.guida_titolo e custom.guida_testo; senza testo non appare."
+    }
+  ],
+  "enabled_on": { "templates": ["collection"] },
+  "presets": [{ "name": "MC · Categoria livello 1" }]
+}
+{% endschema %}
