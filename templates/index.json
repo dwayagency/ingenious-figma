@@ -162,21 +162,27 @@
           "type": "tab",
           "settings": {
             "label": "Novità",
-            "demo_set": "protagonisti"
+            "demo_set": "protagonisti",
+            "collection": "b2c-cottura",
+            "sort": "newest"
           }
         },
         "tab_2": {
           "type": "tab",
           "settings": {
             "label": "In evidenza",
-            "demo_set": "protagonisti"
+            "demo_set": "protagonisti",
+            "collection": "b2c-cottura",
+            "sort": "sale"
           }
         },
         "tab_3": {
           "type": "tab",
           "settings": {
             "label": "Più venduti",
-            "demo_set": "protagonisti"
+            "demo_set": "protagonisti",
+            "collection": "b2c-cottura",
+            "sort": "collection"
           }
         }
       },
