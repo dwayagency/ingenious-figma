@@ -7,12 +7,15 @@
   2. the "Menu tipologie (4° livello)" chosen in Theme settings › MisterCucina › Megamenu: its 1st-level
      items are sub-categories (matched by link URL, then by name) and their children are the types;
   3. the metafield custom.sottocategorie (list of collections) of the sub-category's collection;
-  4. the built-in B2C tree (snippet mc-menu-tree, client document "Albero B2C").
+  4. the hierarchy metafields of the collections (snippet mc-hierarchy-map: collections whose
+     plc.categoria points to this one);
+  5. the built-in B2C tree (snippet mc-menu-tree, client document "Albero B2C").
   Types whose collection has no products are hidden unless Theme settings › MisterCucina ›
   "Mostra tipologie senza prodotti" is on.
 
   @param {object} sub - Menu link of the sub-category
   @param {number} [limit] - Max items (default 8)
+  @param {string} [map] - Output of mc-hierarchy-map ("parent>child" pairs)
 {%- enddoc -%}
 
 {%- liquid
@@ -64,13 +67,36 @@
   {%- endfor -%}
 {%- endif -%}
 
+{%- liquid
+  if sub.type == 'collection_link'
+    assign sub_handle = sub.object.handle
+  else
+    assign sub_handle = sub.url | split: '/collections/' | last | split: '?' | first | split: '/' | first
+  endif
+-%}
+
+{%- if shown == false and map != blank -%}
+  {%- liquid
+    assign prefix = sub_handle | append: '>'
+    assign count = 0
+    assign pairs = map | split: ','
+  -%}
+  {%- for pair in pairs -%}
+    {%- assign head = pair | slice: 0, prefix.size -%}
+    {%- if head == prefix and count < max -%}
+      {%- assign h = pair | remove_first: prefix -%}
+      {%- assign c = collections[h] -%}
+      {%- if c != blank -%}
+        <li><a href="{{ c.url }}">{{ c.title | escape }}</a></li>
+        {%- assign count = count | plus: 1 -%}
+        {%- assign shown = true -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
 {%- if shown == false -%}
   {%- liquid
-    if sub.type == 'collection_link'
-      assign sub_handle = sub.object.handle
-    else
-      assign sub_handle = sub.url | split: '/collections/' | last | split: '?' | first | split: '/' | first
-    endif
     capture tree_handles
       render 'mc-menu-tree', handle: sub_handle
     endcapture

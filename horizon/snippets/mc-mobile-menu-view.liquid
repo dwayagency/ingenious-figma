@@ -5,6 +5,7 @@
   @param {string} key - View key
   @param {string} [eyebrow] - Text above the title (the parent group)
   @param {string} [promo] - Promo card markup
+  @param {string} [map] - Output of mc-hierarchy-map
 {%- enddoc -%}
 
 <div class="mc-mm__view" data-mc-mm-view="{{ key }}" hidden>
@@ -25,7 +26,7 @@
 
     <div class="mc-mm__accordions">
       {%- for child in node.links -%}
-        {%- capture types_html -%}{% render 'mc-menu-types', sub: child, limit: 12 %}{%- endcapture -%}
+        {%- capture types_html -%}{% render 'mc-menu-types', sub: child, limit: 12, map: map %}{%- endcapture -%}
         <details class="mc-mm__acc" {% if forloop.first %}open{% endif %}>
           <summary>
             {{ child.title | escape }}

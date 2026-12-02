@@ -2,7 +2,8 @@
   Collection header (Figma board 02 PLP): breadcrumb, navy photo banner with "REPARTO · N PRODOTTI",
   title and description, then a row of sub-category pills.
   Photo: the collection image, otherwise the section image / demo photo.
-  Pills: metafield custom.sottocategorie (list of collections), otherwise the menu whose handle equals
+  Pills: metafield custom.sottocategorie (list of collections), otherwise the collections whose hierarchy
+  metafields point to this one (snippet mc-hierarchy-map), otherwise the menu whose handle equals
   the collection handle, otherwise the section's fallback menu, otherwise the children of the collection's
   item in the header menu, otherwise the built-in B2C tree (types of a sub-category).
 {%- endcomment -%}
@@ -11,6 +12,25 @@
   assign c = collection
   assign count = c.all_products_count | default: c.products_count
   assign subs = c.metafields.custom.sottocategorie.value
+  assign hier = nil
+  if subs == blank
+    capture mc_map
+      render 'mc-hierarchy-map'
+    endcapture
+    assign prefix = c.handle | append: '>'
+    assign hier_list = ''
+    assign pairs = mc_map | split: ','
+    for pair in pairs
+      assign head = pair | slice: 0, prefix.size
+      if head == prefix
+        assign child = pair | remove_first: prefix
+        assign hier_list = hier_list | append: ',' | append: child
+      endif
+    endfor
+    if hier_list != blank
+      assign hier = hier_list | remove_first: ',' | split: ','
+    endif
+  endif
   assign menu = linklists[c.handle]
   assign menu_links = menu.links.size | default: 0
   if menu_links == 0 and section.settings.fallback_menu != blank
@@ -60,7 +80,7 @@
     # this collection in the tree menu (main-menu by default), then the built-in B2C tree (mc-menu-tree).
     assign node_links = nil
     assign tree_handles = nil
-    if subs == blank and menu_links == 0
+    if subs == blank and hier == nil and menu_links == 0
       assign main = linklists[section.settings.tree_menu] | default: linklists['main-menu']
       for l1 in main.links
         if l1.url == c.url and l1.links.size > 0
@@ -89,12 +109,19 @@
     endif
   -%}
 
-  {%- if subs != blank or menu_links > 0 or node_links != nil or tree_handles != nil -%}
+  {%- if subs != blank or hier != nil or menu_links > 0 or node_links != nil or tree_handles != nil -%}
     <ul class="mc-plp-pills mc-scroll-row" role="list">
       <li><a class="mc-plp-pill is-active" href="{{ c.url }}">Tutti</a></li>
       {%- if subs != blank -%}
         {%- for sub in subs limit: 12 -%}
           <li><a class="mc-plp-pill" href="{{ sub.url }}">{{ sub.title | escape }}</a></li>
+        {%- endfor -%}
+      {%- elsif hier != nil -%}
+        {%- for h in hier limit: 16 -%}
+          {%- assign t = collections[h] -%}
+          {%- if t != blank -%}
+            <li><a class="mc-plp-pill" href="{{ t.url }}">{{ t.title | escape }}</a></li>
+          {%- endif -%}
         {%- endfor -%}
       {%- elsif menu_links > 0 -%}
         {%- for link in menu.links limit: 12 -%}

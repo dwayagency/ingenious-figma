@@ -115,12 +115,20 @@ Create these metafield definitions in Settings › Custom data › Products so t
   levels, so `snippets/mc-menu-types.liquid` takes the types from the sub-category's own children, then from the
   **"Menu tipologie (4° livello)"** (Theme settings › MisterCucina › Megamenu: 1st-level items = sub-categories, matched
   by collection URL or name; children = types), then from the metafield `custom.sottocategorie`, then from the
-  **built-in B2C tree** `snippets/mc-menu-tree.liquid` (client document "Albero B2C – solo struttura": 24
+  **collection hierarchy metafields** (below), then from the **built-in B2C tree** `snippets/mc-menu-tree.liquid` (client document "Albero B2C – solo struttura": 24
   sub-categories → 79 types, all mapped to the store's `b2c-*` collections). Types whose collection has no products
   are hidden unless Theme settings › MisterCucina › Megamenu › "Mostra tipologie senza prodotti" is on. Desktop and
   mobile. To change the tree, edit the `when` lines of `mc-menu-tree` (sub-category handle → type handles) or
   override it with the "Menu tipologie" menu.
-- Collection page pills (`mc-collection-banner`): metafield `custom.sottocategorie`, menu with the collection's
+- **Collection hierarchy metafields (2026-12-02)**, set on all 129 `b2c-*` collections through the Admin API
+  (classification: [mistercucina-collezioni-gerarchia.csv](mistercucina-collezioni-gerarchia.csv)):
+  `custom.e_un_reparto` / `e_una_famiglia` / `e_una_categoria` / `e_una_sottocategoria` (boolean, one true),
+  `custom.reparto` and `custom.famiglia` (collection), `plc.categoria` (list of collections, on sub-categories).
+  `snippets/mc-hierarchy-map.liquid` reads them once per page and turns them into parent › child pairs
+  (sub-category → its `plc.categoria`, category → `famiglia`, family → `reparto`); empty collections are skipped.
+  Children follow the order of the store's collection list (alphabetical), not the order of the client document.
+- Collection page pills (`mc-collection-banner`): metafield `custom.sottocategorie`, the hierarchy metafields
+  (Reparto → families, Famiglia → categories, Categoria → sub-categories), menu with the collection's
   handle, the section's fallback menu, then the children of the collection's item in the header menu (Cottura →
   Forni, Piani cottura…), then the built-in tree (Forni → Forni multifunzione…).
 - The newsletter is a homepage section placed before Instagram (no longer in the footer group).
