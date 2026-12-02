@@ -147,7 +147,7 @@ from the hierarchy metafields (snippet `mc-collection-mode`):
 
 | Collection | Figma board | Sections shown |
 |---|---|---|
-| Reparto, Famiglia, Categoria with sub-collections that have products | **07 · Categoria · Cottura (livello 1)** (`151:5431`) + all products with filters | `mc-category-landing` (part "sopra") + `main-collection` + `mc-category-landing` (part "sotto") |
+| Reparto, Famiglia, Categoria with sub-collections that have products | **07 · Categoria · Cottura (livello 1)** (`151:5431`) + 12 products | `mc-category-landing` (part "sopra" and part "sotto") |
 | Sottocategoria, a Categoria without sub-collections (e.g. Lavasciuga), any collection with sort, filters or page > 1 | **02 · PLP** | `mc-collection-banner` + `main-collection` |
 
 - `mc-category-landing`: hierarchical breadcrumb (`mc-collection-breadcrumb`: Home / reparto / famiglia / categoria),
@@ -158,9 +158,12 @@ from the hierarchy metafields (snippet `mc-collection-mode`):
   they appear among the collection's products, then the others; links filter the PLP by brand)
   and the guide box from the collection metafields `custom.guida_titolo` / `custom.guida_testo` (definitions created
   in the admin; filled for Cottura with the Figma copy; hidden when empty).
-- After "I più venduti" the landing shows "Tutti i prodotti in …" and Horizon's product grid with filters
-  (`main-collection`); brands and guide come after the grid. "Vedi tutti →" scrolls to the grid. Reloading the page
-  with filters, a sort or page > 1 shows the PLP layout (02) of the same collection.
+- After "I più venduti" the landing shows "Tutti i prodotti in …": 12 products of the collection (setting), no
+  filters, and the button "Scopri tutta la collezione", which opens the same collection with `?sort_by=<its default
+  sort>`: the PLP layout (02) with filters. Brands and guide follow. Filters, a sort or page > 1 always show the PLP.
+- Search (2026-12-02): the header bar spans from the logo to "Contattaci"; clicking it opens Horizon's predictive
+  search as a panel placed over the bar (`placeSearchPanel` in `assets/mistercucina.js`), restyled in
+  `assets/mistercucina.css` (pills for suggestions and collections first, products 4 per row, orange "Visualizza tutto").
 - PLP of a sub-category: breadcrumb from the metafields, eyebrow = parent collection (e.g. "FORNI · 523 PRODOTTI"),
   pills = the siblings (current one active, "Tutti" goes to the parent).
 - Switch off in Theme settings › MisterCucina › "Pagina categoria livello 1 (Figma 07)".

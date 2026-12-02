@@ -5742,8 +5742,21 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
 
 @media screen and (min-width: 990px) {
   #search-modal .predictive-search-results__wrapper-products {
-    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+/* Compact pills (suggestions, collections, pages) first, then the products */
+#search-modal .predictive-search-results__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#search-modal .predictive-search-results__inner > slideshow-component,
+#search-modal .predictive-search-results__inner > .predictive-search-results__wrapper-queries,
+#search-modal .predictive-search-results__inner > :has(> .predictive-search-results__wrapper-queries) {
+  order: -1;
 }
 
 #search-modal .predictive-search-results__card--product {
@@ -5919,4 +5932,61 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
 
 #search-modal .predictive-search__search-button:hover {
   background: var(--mc-navy);
+}
+
+/* Breadcrumbs wrap on several lines (phones) */
+.mc-breadcrumb {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  line-height: 1.45;
+}
+
+/* Category landing: 12 products + "Scopri tutta la collezione" */
+.mc-cat__products--all {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mc-cat__products--all > li:nth-child(n + 4) {
+  display: flex;
+}
+
+.mc-cat__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.mc-cat__more-btn {
+  min-width: 280px;
+  justify-content: center;
+}
+
+.mc-cat__block--all {
+  scroll-margin-top: 140px;
+}
+
+@media screen and (max-width: 1199px) {
+  .mc-cat__products--all {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .mc-cat__products.mc-cat__products--all {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    overflow: visible;
+  }
+
+  .mc-cat__products--all > li,
+  .mc-cat__products--all > li:nth-child(n + 4) {
+    display: flex;
+    flex: initial;
+  }
+
+  .mc-cat__more-btn {
+    width: 100%;
+    min-width: 0;
+  }
 }
