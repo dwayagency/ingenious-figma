@@ -4262,8 +4262,15 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
 .mc-mega__backdrop {
   position: fixed;
   z-index: 59;
-  inset: var(--mc-mega-top, 180px) 0 0;
+  top: 180px;
+  left: 0;
+  right: 0;
+  height: 100vh;
   background: rgb(17 17 17 / 0.55);
+}
+
+.mc-mega__item--all[aria-expanded='true'] {
+  color: #fff;
 }
 
 /* Panel 06 */

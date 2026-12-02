@@ -230,9 +230,17 @@ function initMegamenu(root) {
   let closeTimer = 0;
   let current = '';
 
+  // The sticky header can be the containing block of position: fixed children, so measure where the
+  // panel really lands and correct by the difference.
   const place = () => {
-    const bottom = header ? header.getBoundingClientRect().bottom : root.getBoundingClientRect().bottom;
-    document.documentElement.style.setProperty('--mc-mega-top', `${Math.max(0, Math.round(bottom))}px`);
+    const bottom = Math.max(0, Math.round(header ? header.getBoundingClientRect().bottom : root.getBoundingClientRect().bottom));
+    const layers = [...panels, backdrop].filter((el) => el instanceof HTMLElement && !el.hidden);
+    for (const el of /** @type {HTMLElement[]} */ (layers)) {
+      el.style.top = `${bottom}px`;
+      const offset = el.getBoundingClientRect().top - bottom;
+      if (Math.abs(offset) > 0.5) el.style.top = `${bottom - offset}px`;
+      if (el !== backdrop) el.style.maxHeight = `${window.innerHeight - bottom}px`;
+    }
   };
 
   const activateCat = (/** @type {string} */ key) => {
@@ -258,9 +266,9 @@ function initMegamenu(root) {
   const open = (/** @type {HTMLElement} */ trigger) => {
     clearTimeout(closeTimer);
     const name = trigger.dataset.mcMegaOpen || '';
-    place();
     panels.forEach((p) => (p.hidden = p.dataset.mcMegaPanel !== name));
     if (backdrop instanceof HTMLElement) backdrop.hidden = false;
+    place();
     triggers.forEach((t) => {
       const active = t === trigger;
       t.classList.toggle('is-active', active);
@@ -297,7 +305,8 @@ function initMegamenu(root) {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && current) close();
   });
-  window.addEventListener('scroll', () => current && place(), { passive: true });
+  // Horizon scrolls .page-wrapper, not the window: listen to every scroll.
+  document.addEventListener('scroll', () => current && place(), { passive: true, capture: true });
   window.addEventListener('resize', () => current && place());
 
   // Brand search and A–Z
