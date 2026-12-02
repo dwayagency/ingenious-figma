@@ -5392,8 +5392,6 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
   .mc-cat__products {
     display: flex;
     gap: 12px;
-    margin-inline: calc(var(--mc-gutter) * -1);
-    padding-inline: var(--mc-gutter);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
