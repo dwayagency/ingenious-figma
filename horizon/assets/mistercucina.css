@@ -5428,3 +5428,12 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
   line-clamp: 2;
   overflow-wrap: anywhere;
 }
+
+/* Equal-height cards in the category landing row: the spacer pushes prices and buttons to the same line */
+.mc-cat__products > li {
+  display: flex;
+}
+
+.mc-cat__products > li > .mc-card {
+  height: 100%;
+}
