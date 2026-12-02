@@ -1,0 +1,29 @@
+name: Sync installable theme
+
+on:
+  push:
+    branches:
+      - template-shopify-trovaincasso
+    paths:
+      - "horizon/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-tema-trovaincasso-installabile
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish horizon into tema-trovaincasso-installabile
+        env:
+          SOURCE_BRANCH: template-shopify-trovaincasso
+          TARGET_BRANCH: tema-trovaincasso-installabile
+        run: ./scripts/sync-horizon-installable.sh
