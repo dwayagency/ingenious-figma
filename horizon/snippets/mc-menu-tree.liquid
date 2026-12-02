@@ -1,0 +1,34 @@
+{%- doc -%}
+  Built-in B2C category tree (4th level), from "Albero B2C - solo struttura" (client document, 2026-12-02):
+  sub-category collection handle → its type collections, comma separated. Used when neither the menu nor the
+  metafield custom.sottocategorie provide the types (snippet mc-menu-types, collection header pills).
+
+  @param {string} handle - Sub-category collection handle (e.g. b2c-forni)
+{%- enddoc -%}
+
+{%- case handle -%}
+  {%- when 'b2c-forni' -%}b2c-forni-multifunzione,b2c-forni-a-vapore,b2c-forni-combinati-microonde,b2c-forni-a-microonde
+  {%- when 'b2c-piani-cottura' -%}b2c-piani-a-gas,b2c-piani-a-induzione,b2c-piani-elettrici,b2c-piani-misti,b2c-piani-con-cappa-integrata
+  {%- when 'b2c-cucine-a-libera-installazione' -%}b2c-cucine-con-piano-a-gas,b2c-cucine-con-piano-a-induzione,b2c-cucine-con-piano-misto
+  {%- when 'b2c-macchine-caffe-e-cassetti-da-incasso' -%}b2c-macchine-caffe-da-incasso,b2c-cassetti-scaldavivande,b2c-cassetti-sottovuoto,b2c-cassetti-vapore,b2c-cassetti-statici
+  {%- when 'b2c-cappe-aspiranti-e-filtranti' -%}b2c-cappe-a-parete,b2c-cappe-a-isola,b2c-cappe-a-inserimento,b2c-cappe-a-soffitto,b2c-gruppi-incasso,b2c-cappe-da-piano-downdraft,b2c-cappe-sospese
+  {%- when 'b2c-frigoriferi' -%}b2c-frigoriferi-monoporta,b2c-frigoriferi-con-cella-freezer,b2c-frigoriferi-combinati,b2c-frigoriferi-side-by-side,b2c-frigoriferi-multiporta
+  {%- when 'b2c-congelatori' -%}b2c-congelatori-verticali,b2c-congelatori-sottotop
+  {%- when 'b2c-cantine-vino' -%}b2c-cantine-da-incasso-a-colonna,b2c-cantine-sottotop,b2c-cantine-a-libera-installazione
+  {%- when 'b2c-abbattitori-e-ice-maker' -%}b2c-abbattitori-di-temperatura,b2c-ice-maker
+  {%- when 'b2c-lavastoviglie' -%}b2c-lavastoviglie-a-scomparsa-totale,b2c-lavastoviglie-a-scomparsa-parziale,b2c-lavastoviglie-a-libera-installazione
+  {%- when 'b2c-lavatrici' -%}b2c-lavatrici-a-carica-frontale,b2c-lavatrici-a-carica-dallalto
+  {%- when 'b2c-asciugatrici' -%}b2c-asciugatrici-a-pompa-di-calore,b2c-asciugatrici-a-condensazione
+  {%- when 'b2c-lavelli' -%}b2c-lavelli-in-acciaio-inox,b2c-lavelli-in-sintetico-composito,b2c-lavelli-in-ceramica,b2c-lavelli-pvd,b2c-lavelli-bagno
+  {%- when 'b2c-miscelatori' -%}b2c-miscelatori-monocomando,b2c-miscelatori-abbattibili-sottofinestra,b2c-miscelatori-a-3-vie,b2c-sistemi-filtranti,b2c-miscelatori-old-style,b2c-miscelatori-bagno
+  {%- when 'b2c-planetarie-e-robot-da-cucina' -%}b2c-planetarie,b2c-robot-da-cucina-e-cook-processor
+  {%- when 'b2c-frullatori-e-mixer' -%}b2c-frullatori,b2c-chopper-e-tritatutto,b2c-frullatori-a-immersione
+  {%- when 'b2c-macchine-da-caffe' -%}b2c-macchine-caffe-automatiche,b2c-macchine-espresso,b2c-macinacaffe
+  {%- when 'b2c-colazione' -%}b2c-tostapane,b2c-bollitori
+  {%- when 'b2c-accessori-forni' -%}b2c-teglie-e-griglie,b2c-guide-telescopiche,b2c-pietre-per-pizza,b2c-set-cottura-a-vapore
+  {%- when 'b2c-accessori-piani-cottura' -%}b2c-pentole-e-padelle,b2c-wok-e-griglie,b2c-kit-di-installazione
+  {%- when 'b2c-accessori-cappe' -%}b2c-filtri-a-carbone,b2c-kit-ricircolo,b2c-canali-e-raccordi,b2c-camini-e-prolunghe
+  {%- when 'b2c-accessori-lavelli' -%}b2c-vaschette-e-cestelli,b2c-taglieri,b2c-scolapiatti,b2c-dispenser-sapone,b2c-piletta-e-scarichi
+  {%- when 'b2c-accessori-miscelatori' -%}b2c-cartucce-filtranti,b2c-ricambi
+  {%- when 'b2c-organizzazione' -%}b2c-pattumiere-e-raccolta-differenziata,b2c-cestelleria,b2c-portaposate,b2c-portaspezie-e-portarotolo,b2c-ganci-e-mensole,b2c-barre-attrezzate-e-accessori
+{%- endcase -%}
