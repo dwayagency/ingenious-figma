@@ -5,7 +5,7 @@
   Menu levels: 1 = groups (Grandi elettrodomestici, Piccoli elettrodomestici, Accessori),
   2 = categories (Cottura…), 3 = sub-categories (Forni…). The 4th level, the types under a sub-category
   (Forni multifunzione…), comes from snippet mc-menu-types (child links, the "Menu tipologie" menu or
-  the metafield custom.sottocategorie or the built-in B2C tree snippet mc-menu-tree).
+  the metafield custom.sottocategorie, the collections' hierarchy metafields or the built-in tree).
 
   Nav row: "Tutte le categorie", the categories of the first group, the other groups, "Marche",
   "Offerte".
@@ -23,6 +23,7 @@
   assign offers_link = settings.mc_menu_offers_link | default: routes.all_products_collection_url
   assign promo_link = settings.mc_mega_promo_link | default: routes.all_products_collection_url
 -%}
+{%- capture mc_map -%}{% render 'mc-hierarchy-map' %}{%- endcapture -%}
 
 {%- if menu.links.size > 0 -%}
   <div class="mc-mega" data-mc-mega>
@@ -110,7 +111,7 @@
                 </div>
                 <div class="mc-mega__cols">
                   {%- for sub in cat.links -%}
-                    {%- capture types_html -%}{% render 'mc-menu-types', sub: sub, limit: 8 %}{%- endcapture -%}
+                    {%- capture types_html -%}{% render 'mc-menu-types', sub: sub, limit: 8, map: mc_map %}{%- endcapture -%}
                     <div class="mc-mega__col">
                       <a class="mc-mega__sub" href="{{ sub.url }}">{{ sub.title | escape }}</a>
                       {%- if types_html != blank -%}

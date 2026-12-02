@@ -1,0 +1,30 @@
+{%- doc -%}
+  Builds the collection hierarchy from the collection metafields set in the admin
+  (Reparto › Famiglia › Categoria › Sottocategoria) and outputs it as "parent>child" handle pairs
+  separated by commas:
+  - sub-category (custom.e_una_sottocategoria) → its categories in plc.categoria;
+  - category (custom.e_una_categoria) → its family in custom.famiglia;
+  - family (custom.e_una_famiglia) → its department in custom.reparto.
+  Collections without products are left out unless Theme settings › MisterCucina ›
+  "Mostra tipologie senza prodotti" is on. Render it once and pass the result to mc-menu-types.
+{%- enddoc -%}
+
+{%- liquid
+  assign pairs = ''
+  for c in collections
+    if c.products_count == 0 and settings.mc_mega_show_empty_types == false
+      continue
+    endif
+    assign m = c.metafields.custom
+    if m.e_una_sottocategoria.value == true
+      for parent in c.metafields.plc.categoria.value
+        assign pairs = pairs | append: ',' | append: parent.handle | append: '>' | append: c.handle
+      endfor
+    elsif m.e_una_categoria.value == true and m.famiglia.value != blank
+      assign pairs = pairs | append: ',' | append: m.famiglia.value.handle | append: '>' | append: c.handle
+    elsif m.e_una_famiglia.value == true and m.reparto.value != blank
+      assign pairs = pairs | append: ',' | append: m.reparto.value.handle | append: '>' | append: c.handle
+    endif
+  endfor
+  echo pairs | remove_first: ','
+-%}

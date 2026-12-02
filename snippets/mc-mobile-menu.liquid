@@ -12,6 +12,8 @@
     menu): rows = categories of the first group, then the other groups.
 {%- enddoc -%}
 
+{%- capture mc_map -%}{% render 'mc-hierarchy-map' %}{%- endcapture -%}
+
 {%- liquid
   assign menu = linklist
   if menu.links == nil
@@ -144,7 +146,7 @@
         {%- for item in menu.links -%}
           {%- if item.links.size > 0 -%}
             {%- assign key = 'd-' | append: forloop.index -%}
-            {% render 'mc-mobile-menu-view', node: item, key: key, eyebrow: '', promo: mm_promo %}
+            {% render 'mc-mobile-menu-view', node: item, key: key, eyebrow: '', promo: mm_promo, map: mc_map %}
           {%- endif -%}
         {%- endfor -%}
       {%- else -%}
@@ -153,11 +155,11 @@
         {%- if forloop.first -%}
           {%- for cat in group.links -%}
             {%- assign key = g | append: '-' | append: forloop.index -%}
-            {% render 'mc-mobile-menu-view', node: cat, key: key, eyebrow: group.title, promo: mm_promo %}
+            {% render 'mc-mobile-menu-view', node: cat, key: key, eyebrow: group.title, promo: mm_promo, map: mc_map %}
           {%- endfor -%}
         {%- else -%}
           {%- assign key = g | append: '' -%}
-          {% render 'mc-mobile-menu-view', node: group, key: key, eyebrow: '', promo: mm_promo %}
+          {% render 'mc-mobile-menu-view', node: group, key: key, eyebrow: '', promo: mm_promo, map: mc_map %}
         {%- endif -%}
       {%- endfor -%}
 
