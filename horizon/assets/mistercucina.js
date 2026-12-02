@@ -302,6 +302,11 @@ function initMegamenu(root) {
   });
   root.addEventListener('mouseenter', () => clearTimeout(closeTimer));
   backdrop?.addEventListener('click', close);
+  // The backdrop is inside the menu root, so moving onto it counts as leaving the menu.
+  backdrop?.addEventListener('mouseenter', () => {
+    clearTimeout(openTimer);
+    closeTimer = window.setTimeout(close, 250);
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && current) close();
   });
