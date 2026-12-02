@@ -1,0 +1,165 @@
+{%- doc -%}
+  MisterCucina mobile menu (Figma M06 "Menu" and M08 "Menu · categoria"). Opened by Horizon's
+  hamburger below 990 px (mistercucina.js), in place of Horizon's drawer.
+
+  Level 1 (M06): the categories of the first menu group, then the other groups, "Marche", "Offerte",
+  secondary links, "Accedi / Registrati" and the country.
+  Level 2 (M08): the chosen item with its children as accordions; inside each accordion the next menu
+  level, or the types from the metafield custom.sottocategorie of the child's collection.
+
+  @param {object} linklist - The header menu (link_list setting)
+{%- enddoc -%}
+
+{%- liquid
+  assign menu = linklist
+  if menu.links == nil
+    assign menu = linklists[linklist]
+  endif
+  assign offers_label = settings.mc_menu_offers_label
+  assign offers_link = settings.mc_menu_offers_link | default: routes.all_products_collection_url
+  assign secondary = linklists[settings.mc_mobile_secondary_menu]
+  assign promo_link = settings.mc_mega_promo_link | default: routes.all_products_collection_url
+-%}
+
+{%- capture mm_promo -%}
+  <a class="mc-mm__promo" href="{{ promo_link }}">
+    {% render 'mc-image',
+      image: settings.mc_mega_promo_image,
+      demo: 'mc-hero-cucina.jpg',
+      alt: settings.mc_mega_promo_title,
+      class: 'mc-mm__promo-img',
+      sizes: '320px',
+      width: 700
+    %}
+    <span class="mc-mm__promo-body">
+      <span class="mc-mm__promo-eyebrow">{{ settings.mc_mega_promo_eyebrow | escape }}</span>
+      <span class="mc-mm__promo-title">{{ settings.mc_mega_promo_title | escape | replace: '|', ' ' }}</span>
+    </span>
+  </a>
+{%- endcapture -%}
+
+{%- if menu.links.size > 0 -%}
+  <dialog class="mc-mm" data-mc-mobile-menu aria-label="Menu">
+    <div class="mc-mm__sheet">
+      {%- comment -%} Level 1 · M06 {%- endcomment -%}
+      <div class="mc-mm__view" data-mc-mm-view="root">
+        <div class="mc-mm__bar">
+          <a href="{{ routes.root_url }}" class="mc-mm__logo">
+            <img src="{{ 'mc-logo-bianco.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="150" height="28">
+          </a>
+          <button type="button" class="mc-mm__close" data-mc-mm-close aria-label="Chiudi">
+            {% render 'mc-icon', name: 'close', size: 24 %}
+          </button>
+        </div>
+        <div class="mc-mm__scroll">
+          <ul class="mc-mm__list" role="list">
+            {%- for group in menu.links -%}
+              {%- assign g = forloop.index -%}
+              {%- if forloop.first -%}
+                {%- for cat in group.links -%}
+                  <li>
+                    <button type="button" class="mc-mm__row" data-mc-mm-open="{{ g }}-{{ forloop.index }}">
+                      {{ cat.title | escape }}
+                      {% render 'mc-icon', name: 'chevron-right', size: 18 %}
+                    </button>
+                  </li>
+                {%- endfor -%}
+              {%- else -%}
+                <li>
+                  <button type="button" class="mc-mm__row" data-mc-mm-open="{{ g }}">
+                    {{ group.title | escape }}
+                    {% render 'mc-icon', name: 'chevron-right', size: 18 %}
+                  </button>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if settings.mc_mega_brands -%}
+              <li>
+                <button type="button" class="mc-mm__row" data-mc-mm-open="brands">
+                  Marche
+                  {% render 'mc-icon', name: 'chevron-right', size: 18 %}
+                </button>
+              </li>
+            {%- endif -%}
+            {%- if offers_label != blank -%}
+              <li>
+                <a class="mc-mm__row mc-mm__row--accent" href="{{ offers_link }}">
+                  {{ offers_label | escape }}
+                  {% render 'mc-icon', name: 'chevron-right', size: 18 %}
+                </a>
+              </li>
+            {%- endif -%}
+          </ul>
+
+          <ul class="mc-mm__secondary" role="list">
+            {%- if secondary.links.size > 0 -%}
+              {%- for link in secondary.links -%}
+                <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+              {%- endfor -%}
+            {%- else -%}
+              <li><a href="/pages/chi-siamo">Chi siamo</a></li>
+              <li><a href="/policies/shipping-policy">Spedizioni</a></li>
+              <li><a href="{{ settings.mc_contact_url | default: '/pages/contact' }}">Contatti</a></li>
+              <li><a href="{{ settings.mc_contact_url | default: '/pages/contact' }}">Assistenza</a></li>
+            {%- endif -%}
+          </ul>
+        </div>
+        <div class="mc-mm__foot">
+          {%- if customer -%}
+            <a class="mc-btn mc-btn--primary mc-btn--block" href="{{ routes.account_url }}">Il mio account</a>
+          {%- else -%}
+            <a class="mc-btn mc-btn--primary mc-btn--block" href="{{ routes.account_login_url }}">Accedi / Registrati</a>
+          {%- endif -%}
+          <p class="mc-mm__country">
+            <span class="mc-flag-it" aria-hidden="true"></span>
+            {{ localization.country.name | default: 'Italia' }} ({{ localization.country.currency.iso_code | default: 'EUR' }}
+            {{ localization.country.currency.symbol | default: '€' -}}
+            )
+          </p>
+        </div>
+      </div>
+
+      {%- comment -%} Level 2 · M08 (one view per category / group) {%- endcomment -%}
+      {%- for group in menu.links -%}
+        {%- assign g = forloop.index -%}
+        {%- if forloop.first -%}
+          {%- for cat in group.links -%}
+            {%- assign key = g | append: '-' | append: forloop.index -%}
+            {% render 'mc-mobile-menu-view', node: cat, key: key, eyebrow: group.title, promo: mm_promo %}
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign key = g | append: '' -%}
+          {% render 'mc-mobile-menu-view', node: group, key: key, eyebrow: '', promo: mm_promo %}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if settings.mc_mega_brands -%}
+        {%- assign vendors = shop.vendors | sort_natural -%}
+        <div class="mc-mm__view" data-mc-mm-view="brands" hidden>
+          <div class="mc-mm__bar mc-mm__bar--light">
+            <button type="button" class="mc-mm__back" data-mc-mm-back>
+              {% render 'mc-icon', name: 'chevron-left', size: 18 %}
+              Menu
+            </button>
+            <button type="button" class="mc-mm__close mc-mm__close--dark" data-mc-mm-close aria-label="Chiudi">
+              {% render 'mc-icon', name: 'close', size: 24 %}
+            </button>
+          </div>
+          <div class="mc-mm__scroll">
+            <p class="mc-mm__title">Marche</p>
+            <label class="mc-mega__search mc-mm__search">
+              {% render 'mc-icon', name: 'search', size: 18 %}
+              <span class="visually-hidden">Cerca una marca</span>
+              <input type="search" placeholder="Cerca una marca…" data-mc-mm-brand-search autocomplete="off">
+            </label>
+            <ul class="mc-mm__brands" role="list" data-mc-mm-brand-list>
+              {%- for vendor in vendors -%}
+                <li data-mc-brand="{{ vendor | downcase | escape }}"><a href="{{ vendor | url_for_vendor }}">{{ vendor | escape }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </dialog>
+{%- endif -%}

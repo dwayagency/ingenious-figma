@@ -26,6 +26,10 @@
         section: section
       %}
     </div>
+    {%- comment -%} MisterCucina: Figma mobile menu (M06 / M08), opened by the hamburger below 990 px {%- endcomment -%}
+    {%- if settings.mc_mega_enabled -%}
+      {% render 'mc-mobile-menu', linklist: block_settings.menu %}
+    {%- endif -%}
 
   {% when 'navigation_bar' %}
     {% if block_settings.navigation_bar == true %}

@@ -343,6 +343,57 @@ function initMegamenu(root) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Mobile menu                                                         */
+/* ------------------------------------------------------------------ */
+
+/** @param {HTMLElement} dialog */
+function initMobileMenu(dialog) {
+  if (!(dialog instanceof HTMLDialogElement)) return;
+  const views = /** @type {HTMLElement[]} */ (Array.from(dialog.querySelectorAll('[data-mc-mm-view]')));
+  const show = (/** @type {string} */ key) => views.forEach((v) => (v.hidden = v.dataset.mcMmView !== key));
+
+  const open = () => {
+    show('root');
+    if (!dialog.open) dialog.showModal();
+  };
+
+  // Horizon's hamburger opens this menu instead of Horizon's drawer below 990 px.
+  document.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const burger = target?.closest('#header-component .header__icon--menu');
+      if (!burger || !window.matchMedia('(max-width: 989px)').matches || !dialog.isConnected) return;
+      event.preventDefault();
+      event.stopPropagation();
+      open();
+    },
+    true
+  );
+
+  dialog.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target === dialog) return dialog.close();
+    const opener = target?.closest('[data-mc-mm-open]');
+    if (opener instanceof HTMLElement) {
+      show(opener.dataset.mcMmOpen || 'root');
+      return;
+    }
+    if (target?.closest('[data-mc-mm-back]')) return show('root');
+    if (target?.closest('[data-mc-mm-close]')) dialog.close();
+  });
+
+  const search = dialog.querySelector('[data-mc-mm-brand-search]');
+  search?.addEventListener('input', () => {
+    if (!(search instanceof HTMLInputElement)) return;
+    const q = search.value.trim().toLowerCase();
+    dialog.querySelectorAll('[data-mc-mm-brand-list] li').forEach((li) => {
+      if (li instanceof HTMLElement) li.hidden = !!q && !(li.dataset.mcBrand || '').includes(q);
+    });
+  });
+}
+
+/* ------------------------------------------------------------------ */
 /* Add to cart                                                         */
 /* ------------------------------------------------------------------ */
 
@@ -463,6 +514,7 @@ const initialisers = /** @type {Array<[string, (el: HTMLElement) => void]>} */ (
   ['[data-mc-offers-tab]', initOffersTab],
   ['[data-mc-warranty]', initWarranty],
   ['[data-mc-mega]', initMegamenu],
+  ['[data-mc-mobile-menu]', initMobileMenu],
 ]);
 
 /** @param {ParentNode} scope */
