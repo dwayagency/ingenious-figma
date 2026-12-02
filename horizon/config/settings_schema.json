@@ -231,9 +231,9 @@
       {
         "type": "checkbox",
         "id": "mc_mega_show_empty_types",
-        "label": "Mostra tipologie senza prodotti",
+        "label": "Mostra nel menu le collezioni senza prodotti",
         "default": false,
-        "info": "Se il 4° livello viene dall'albero B2C integrato, le collezioni ancora vuote sono nascoste."
+        "info": "Spento: megamenu, menu mobile, schede e pillole delle categorie nascondono a ogni livello le collezioni senza prodotti visibili nel negozio online."
       },
       {
         "type": "image_picker",

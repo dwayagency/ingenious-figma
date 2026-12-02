@@ -127,6 +127,9 @@ Create these metafield definitions in Settings › Custom data › Products so t
   `snippets/mc-hierarchy-map.liquid` reads them once per page and turns them into parent › child pairs
   (sub-category → its `plc.categoria`, category → `famiglia`, family → `reparto`); empty collections are skipped.
   Children follow the order of the store's collection list (alphabetical), not the order of the client document.
+- Empty collections (no product visible on the Online Store) are hidden at every level of the megamenu and the mobile
+  menu, in the landing cards and in the pills, unless Theme settings › MisterCucina › "Mostra nel menu le collezioni
+  senza prodotti" is on.
 - Collection page pills (`mc-collection-banner`): metafield `custom.sottocategorie`, the hierarchy metafields
   (Reparto → families, Famiglia → categories, Categoria → sub-categories), menu with the collection's
   handle, the section's fallback menu, then the children of the collection's item in the header menu (Cottura →
