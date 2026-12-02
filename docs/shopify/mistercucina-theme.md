@@ -147,7 +147,7 @@ from the hierarchy metafields (snippet `mc-collection-mode`):
 
 | Collection | Figma board | Sections shown |
 |---|---|---|
-| Reparto, Famiglia, Categoria with sub-collections that have products | **07 · Categoria · Cottura (livello 1)** (`151:5431`) | `mc-category-landing` |
+| Reparto, Famiglia, Categoria with sub-collections that have products | **07 · Categoria · Cottura (livello 1)** (`151:5431`) + all products with filters | `mc-category-landing` (part "sopra") + `main-collection` + `mc-category-landing` (part "sotto") |
 | Sottocategoria, a Categoria without sub-collections (e.g. Lavasciuga), any collection with sort, filters or page > 1 | **02 · PLP** | `mc-collection-banner` + `main-collection` |
 
 - `mc-category-landing`: hierarchical breadcrumb (`mc-collection-breadcrumb`: Home / reparto / famiglia / categoria),
@@ -158,10 +158,11 @@ from the hierarchy metafields (snippet `mc-collection-mode`):
   they appear among the collection's products, then the others; links filter the PLP by brand)
   and the guide box from the collection metafields `custom.guida_titolo` / `custom.guida_testo` (definitions created
   in the admin; filled for Cottura with the Figma copy; hidden when empty).
-- "Vedi tutti →" opens the same collection with `?sort_by=best-selling`, which shows the PLP (02) with filters.
+- After "I più venduti" the landing shows "Tutti i prodotti in …" and Horizon's product grid with filters
+  (`main-collection`); brands and guide come after the grid. "Vedi tutti →" scrolls to the grid. Reloading the page
+  with filters, a sort or page > 1 shows the PLP layout (02) of the same collection.
 - PLP of a sub-category: breadcrumb from the metafields, eyebrow = parent collection (e.g. "FORNI · 523 PRODOTTI"),
   pills = the siblings (current one active, "Tutti" goes to the parent).
-- `sections/main-collection.liquid` (Horizon) renders nothing on a landing ("MisterCucina" comment).
 - Switch off in Theme settings › MisterCucina › "Pagina categoria livello 1 (Figma 07)".
 - Every value comes from the collection and its metafields; nothing is fixed in the theme. Upload collection images in
   the admin for lifestyle card photos (as in Figma): no store collection has one yet, so the cards show a product photo.
