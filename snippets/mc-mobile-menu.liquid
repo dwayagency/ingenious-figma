@@ -59,6 +59,7 @@
           <ul class="mc-mm__list" role="list">
             {%- if direct -%}
               {%- for item in menu.links -%}
+                {%- if item.type == 'collection_link' and item.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
                 <li>
                   {%- if item.links.size > 0 -%}
                     <button type="button" class="mc-mm__row" data-mc-mm-open="d-{{ forloop.index }}">
@@ -75,9 +76,11 @@
               {%- endfor -%}
             {%- else -%}
             {%- for group in menu.links -%}
+              {%- if group.type == 'collection_link' and group.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
               {%- assign g = forloop.index -%}
               {%- if forloop.first -%}
                 {%- for cat in group.links -%}
+                  {%- if cat.type == 'collection_link' and cat.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
                   <li>
                     <button type="button" class="mc-mm__row" data-mc-mm-open="{{ g }}-{{ forloop.index }}">
                       {{ cat.title | escape }}
@@ -144,6 +147,7 @@
       {%- comment -%} Level 2 · M08 (one view per category / group) {%- endcomment -%}
       {%- if direct -%}
         {%- for item in menu.links -%}
+          {%- if item.type == 'collection_link' and item.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
           {%- if item.links.size > 0 -%}
             {%- assign key = 'd-' | append: forloop.index -%}
             {% render 'mc-mobile-menu-view', node: item, key: key, eyebrow: '', promo: mm_promo, map: mc_map %}
@@ -151,9 +155,11 @@
         {%- endfor -%}
       {%- else -%}
       {%- for group in menu.links -%}
+        {%- if group.type == 'collection_link' and group.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
         {%- assign g = forloop.index -%}
         {%- if forloop.first -%}
           {%- for cat in group.links -%}
+            {%- if cat.type == 'collection_link' and cat.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
             {%- assign key = g | append: '-' | append: forloop.index -%}
             {% render 'mc-mobile-menu-view', node: cat, key: key, eyebrow: group.title, promo: mm_promo, map: mc_map %}
           {%- endfor -%}

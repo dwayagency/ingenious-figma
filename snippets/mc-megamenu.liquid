@@ -42,9 +42,11 @@
           </button>
         </li>
         {%- for group in menu.links -%}
+          {%- if group.type == 'collection_link' and group.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
           {%- assign g = forloop.index -%}
           {%- if forloop.first -%}
             {%- for cat in group.links -%}
+              {%- if cat.type == 'collection_link' and cat.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
               <li>
                 <a class="mc-mega__item" href="{{ cat.url }}" data-mc-mega-open="cats" data-mc-mega-cat="{{ g }}-{{ forloop.index }}">
                   {{- cat.title | escape -}}
@@ -85,10 +87,12 @@
       <div class="mc-container mc-mega__cats">
         <div class="mc-mega__side">
           {%- for group in menu.links -%}
+            {%- if group.type == 'collection_link' and group.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
             {%- assign g = forloop.index -%}
             <p class="mc-mega__group">{{ group.title | escape }}</p>
             <ul class="mc-mega__rows" role="list">
               {%- for cat in group.links -%}
+                {%- if cat.type == 'collection_link' and cat.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
                 <li>
                   <a class="mc-mega__row" href="{{ cat.url }}" data-mc-mega-cat="{{ g }}-{{ forloop.index }}">
                     <span>{{ cat.title | escape }}</span>
@@ -102,8 +106,10 @@
 
         <div class="mc-mega__main">
           {%- for group in menu.links -%}
+            {%- if group.type == 'collection_link' and group.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
             {%- assign g = forloop.index -%}
             {%- for cat in group.links -%}
+              {%- if cat.type == 'collection_link' and cat.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
               <div class="mc-mega__pane" data-mc-mega-pane="{{ g }}-{{ forloop.index }}" hidden>
                 <div class="mc-mega__pane-head">
                   <p class="mc-mega__cat-title">{{ cat.title | escape }}</p>
@@ -111,6 +117,7 @@
                 </div>
                 <div class="mc-mega__cols">
                   {%- for sub in cat.links -%}
+                    {%- if sub.type == 'collection_link' and sub.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
                     {%- capture types_html -%}{% render 'mc-menu-types', sub: sub, limit: 8, map: mc_map %}{%- endcapture -%}
                     <div class="mc-mega__col">
                       <a class="mc-mega__sub" href="{{ sub.url }}">{{ sub.title | escape }}</a>

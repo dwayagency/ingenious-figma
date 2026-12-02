@@ -26,6 +26,7 @@
 
     <div class="mc-mm__accordions">
       {%- for child in node.links -%}
+        {%- if child.type == 'collection_link' and child.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
         {%- capture types_html -%}{% render 'mc-menu-types', sub: child, limit: 12, map: map %}{%- endcapture -%}
         <details class="mc-mm__acc" {% if forloop.first %}open{% endif %}>
           <summary>

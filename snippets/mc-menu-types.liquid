@@ -27,6 +27,7 @@
 {%- if sub.links.size > 0 -%}
   {%- assign shown = true -%}
   {%- for item in sub.links limit: max -%}
+    {%- if item.type == 'collection_link' and item.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
     <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
   {%- endfor -%}
 {%- endif -%}
@@ -54,6 +55,7 @@
   {%- if match != nil and match.links.size > 0 -%}
     {%- assign shown = true -%}
     {%- for item in match.links limit: max -%}
+      {%- if item.type == 'collection_link' and item.object.products_count == 0 and settings.mc_mega_show_empty_types != true -%}{%- continue -%}{%- endif -%}
       <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
     {%- endfor -%}
   {%- endif -%}
