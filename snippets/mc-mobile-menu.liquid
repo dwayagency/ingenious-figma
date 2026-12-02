@@ -7,7 +7,9 @@
   Level 2 (M08): the chosen item with its children as accordions; inside each accordion the next menu
   level, or the types from the metafield custom.sottocategorie of the child's collection.
 
-  @param {object} linklist - The header menu (link_list setting)
+  @param {object} linklist - The menu (link_list setting)
+  @param {boolean} [direct] - true for a dedicated mobile menu: its 1st level are the rows. false (desktop
+    menu): rows = categories of the first group, then the other groups.
 {%- enddoc -%}
 
 {%- liquid
@@ -53,6 +55,23 @@
         </div>
         <div class="mc-mm__scroll">
           <ul class="mc-mm__list" role="list">
+            {%- if direct -%}
+              {%- for item in menu.links -%}
+                <li>
+                  {%- if item.links.size > 0 -%}
+                    <button type="button" class="mc-mm__row" data-mc-mm-open="d-{{ forloop.index }}">
+                      {{ item.title | escape }}
+                      {% render 'mc-icon', name: 'chevron-right', size: 18 %}
+                    </button>
+                  {%- else -%}
+                    <a class="mc-mm__row{% if item.url contains 'offert' or item.title contains 'Offert' %} mc-mm__row--accent{% endif %}" href="{{ item.url }}">
+                      {{ item.title | escape }}
+                      {% render 'mc-icon', name: 'chevron-right', size: 18 %}
+                    </a>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            {%- else -%}
             {%- for group in menu.links -%}
               {%- assign g = forloop.index -%}
               {%- if forloop.first -%}
@@ -73,6 +92,7 @@
                 </li>
               {%- endif -%}
             {%- endfor -%}
+            {%- endif -%}
             {%- if settings.mc_mega_brands -%}
               <li>
                 <button type="button" class="mc-mm__row" data-mc-mm-open="brands">
@@ -81,7 +101,7 @@
                 </button>
               </li>
             {%- endif -%}
-            {%- if offers_label != blank -%}
+            {%- if offers_label != blank and direct != true -%}
               <li>
                 <a class="mc-mm__row mc-mm__row--accent" href="{{ offers_link }}">
                   {{ offers_label | escape }}
@@ -106,9 +126,9 @@
         </div>
         <div class="mc-mm__foot">
           {%- if customer -%}
-            <a class="mc-btn mc-btn--primary mc-btn--block" href="{{ routes.account_url }}">Il mio account</a>
+            <a class="mc-btn mc-btn--accent mc-btn--block" href="{{ routes.account_url }}">Il mio account</a>
           {%- else -%}
-            <a class="mc-btn mc-btn--primary mc-btn--block" href="{{ routes.account_login_url }}">Accedi / Registrati</a>
+            <a class="mc-btn mc-btn--accent mc-btn--block" href="{{ routes.account_login_url }}">Accedi / Registrati</a>
           {%- endif -%}
           <p class="mc-mm__country">
             <span class="mc-flag-it" aria-hidden="true"></span>
@@ -120,6 +140,14 @@
       </div>
 
       {%- comment -%} Level 2 · M08 (one view per category / group) {%- endcomment -%}
+      {%- if direct -%}
+        {%- for item in menu.links -%}
+          {%- if item.links.size > 0 -%}
+            {%- assign key = 'd-' | append: forloop.index -%}
+            {% render 'mc-mobile-menu-view', node: item, key: key, eyebrow: '', promo: mm_promo %}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
       {%- for group in menu.links -%}
         {%- assign g = forloop.index -%}
         {%- if forloop.first -%}
@@ -132,6 +160,8 @@
           {% render 'mc-mobile-menu-view', node: group, key: key, eyebrow: '', promo: mm_promo %}
         {%- endif -%}
       {%- endfor -%}
+
+      {%- endif -%}
 
       {%- if settings.mc_mega_brands -%}
         {%- assign vendors = shop.vendors | sort_natural -%}
