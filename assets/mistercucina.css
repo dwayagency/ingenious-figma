@@ -5468,3 +5468,50 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
   margin-bottom: 8px;
   scroll-margin-top: 140px;
 }
+
+/* Product cards: every field has a fixed slot, filled or empty, so all cards in a row have the same layout
+   (brand/code, 2-line title, rating, availability, old price, price, saving or 30-day line, energy class, button) */
+.mc-card__meta {
+  min-height: 22px;
+}
+
+.mc-card__slot--rating {
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+}
+
+.mc-card .mc-availability {
+  min-height: 21px;
+}
+
+.mc-card__price-was {
+  min-height: 20px;
+}
+
+.mc-card__price-after {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.mc-card__price-after .mc-card__saving {
+  margin-top: 0;
+}
+
+.mc-card__slot--energy {
+  display: flex;
+  align-items: center;
+  min-height: 22px;
+}
+
+.mc-card__spacer {
+  min-height: 0;
+}
+
+@container (max-width: 270px) {
+  .mc-card .mc-availability {
+    min-height: 38px;
+    align-items: flex-start;
+  }
+}
