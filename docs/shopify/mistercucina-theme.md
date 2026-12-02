@@ -148,9 +148,11 @@ from the hierarchy metafields (snippet `mc-collection-mode`):
 | Sottocategoria, a Categoria without sub-collections (e.g. Lavasciuga), any collection with sort, filters or page > 1 | **02 · PLP** | `mc-collection-banner` + `main-collection` |
 
 - `mc-category-landing`: hierarchical breadcrumb (`mc-collection-breadcrumb`: Home / reparto / famiglia / categoria),
-  title and description, one card per child collection (collection image; otherwise a photo from the theme chosen by
-  handle, `mc-collection-photo`; otherwise the first product's photo) with its own children as pills, "I più venduti
-  in …" (first products of the collection), "Le marche di …" (`collection.all_vendors`, links filter the PLP by brand)
+  title and description, one card per child collection (the child collection's image, otherwise its first product's
+  photo) with its own children as pills, "I più venduti in …" (the collection's products sorted by sales: when the
+  collection's own sort is different, `assets/mistercucina.js` loads them from the alternate template
+  `templates/collection.mc-best.liquid`, `?view=mc-best&sort_by=best-selling`), "Le marche di …" (vendors in the order
+  they appear among the collection's products, then the others; links filter the PLP by brand)
   and the guide box from the collection metafields `custom.guida_titolo` / `custom.guida_testo` (definitions created
   in the admin; filled for Cottura with the Figma copy; hidden when empty).
 - "Vedi tutti →" opens the same collection with `?sort_by=best-selling`, which shows the PLP (02) with filters.
@@ -158,7 +160,8 @@ from the hierarchy metafields (snippet `mc-collection-mode`):
   pills = the siblings (current one active, "Tutti" goes to the parent).
 - `sections/main-collection.liquid` (Horizon) renders nothing on a landing ("MisterCucina" comment).
 - Switch off in Theme settings › MisterCucina › "Pagina categoria livello 1 (Figma 07)".
-- Upload collection images in the admin for the card photos: no store collection has one yet.
+- Every value comes from the collection and its metafields; nothing is fixed in the theme. Upload collection images in
+  the admin for lifestyle card photos (as in Figma): no store collection has one yet, so the cards show a product photo.
 
 ## Limits and open points
 

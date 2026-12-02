@@ -501,6 +501,26 @@ document.addEventListener('click', (event) => {
 });
 
 /* ------------------------------------------------------------------ */
+/* Category landing: best sellers sorted by sales                      */
+/* ------------------------------------------------------------------ */
+
+/** @param {HTMLElement} list */
+function initBestSellers(list) {
+  const url = list.dataset.mcBest;
+  const count = Number(list.dataset.mcBestCount) || 5;
+  if (!url) return;
+  fetch(url, { headers: { Accept: 'text/html' } })
+    .then((response) => (response.ok ? response.text() : ''))
+    .then((html) => {
+      const template = document.createElement('template');
+      template.innerHTML = html;
+      const items = [...template.content.children].filter((el) => el.tagName === 'LI').slice(0, count);
+      if (items.length) list.replaceChildren(...items);
+    })
+    .catch(() => {});
+}
+
+/* ------------------------------------------------------------------ */
 /* Init                                                                */
 /* ------------------------------------------------------------------ */
 
@@ -515,6 +535,7 @@ const initialisers = /** @type {Array<[string, (el: HTMLElement) => void]>} */ (
   ['[data-mc-warranty]', initWarranty],
   ['[data-mc-mega]', initMegamenu],
   ['[data-mc-mobile-menu]', initMobileMenu],
+  ['[data-mc-best]', initBestSellers],
 ]);
 
 /** @param {ParentNode} scope */

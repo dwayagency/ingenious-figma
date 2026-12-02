@@ -1,0 +1,8 @@
+{%- comment -%}
+  MisterCucina: product cards of a collection, used by the category landing (section mc-category-landing)
+  to load the best sellers: /collections/<handle>?view=mc-best&sort_by=best-selling.
+{%- endcomment -%}
+{%- layout none -%}
+{%- for product in collection.products limit: 10 -%}
+  <li>{% render 'mc-product-card', product: product, sizes: '(min-width: 990px) 20vw, 72vw' %}</li>
+{%- endfor -%}

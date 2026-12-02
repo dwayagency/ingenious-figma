@@ -2,6 +2,10 @@
   Category landing (Figma board 07 "Categoria · Cottura (livello 1)") for Reparto, Famiglia and
   Categoria collections: breadcrumb, title and description, one card per child collection (photo, name,
   product count) with its own children as pills, best sellers, brands, buying guide.
+  Everything comes from the collection: children from the hierarchy metafields, card photo = the child
+  collection's image (otherwise its first product's photo), best sellers = the collection's products sorted by
+  sales (loaded from the alternate template collection.mc-best when the collection's own sort is different),
+  brands from its products, guide from custom.guida_titolo / custom.guida_testo.
   Shown only when snippet mc-collection-mode says "landing"; otherwise the section renders nothing and the
   page is the PLP (mc-collection-banner + main-collection).
   Children come from the hierarchy metafields (snippet mc-hierarchy-map):
@@ -43,19 +47,11 @@
       {%- for h in children -%}
         {%- assign sub = collections[h] -%}
         {%- if sub == blank -%}{%- continue -%}{%- endif -%}
-        {%- liquid
-          assign sub_prefix = h | append: '>'
-          capture demo
-            render 'mc-collection-photo', handle: h
-          endcapture
-          assign demo = demo | strip
-        -%}
+        {%- assign sub_prefix = h | append: '>' -%}
         <li class="mc-cat__item">
           <a class="mc-cat__card" href="{{ sub.url }}">
             {%- if sub.image != blank -%}
               {{ sub.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 90vw', alt: sub.title, class: 'mc-cat__img' }}
-            {%- elsif demo != blank -%}
-              {% render 'mc-image', demo: demo, alt: sub.title, class: 'mc-cat__img', sizes: '(min-width: 990px) 25vw, 90vw', width: 900 %}
             {%- elsif sub.products.first.featured_image != blank -%}
               {{ sub.products.first.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 90vw', alt: sub.title, class: 'mc-cat__img mc-cat__img--product' }}
             {%- endif -%}
@@ -89,7 +85,14 @@
           <h2 class="mc-cat__h2">{{ section.settings.best_title | default: 'I più venduti in' | escape }} {{ c.title | escape }}</h2>
           <a class="mc-cat__all" href="{{ c.url }}?sort_by={{ sort_param }}">Vedi tutti →</a>
         </div>
-        <ul class="mc-cat__products" role="list">
+        <ul
+          class="mc-cat__products"
+          role="list"
+          {% if c.default_sort_by != 'best-selling' %}
+            data-mc-best="{{ c.url }}?view=mc-best&sort_by=best-selling"
+            data-mc-best-count="{{ section.settings.best_count }}"
+          {% endif %}
+        >
           {%- for product in c.products limit: section.settings.best_count -%}
             <li>{% render 'mc-product-card', product: product, sizes: '(min-width: 990px) 20vw, 50vw' %}</li>
           {%- endfor -%}
