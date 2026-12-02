@@ -12,7 +12,8 @@
     "mc_category_landing": {
       "type": "mc-category-landing",
       "settings": {
-        "part": "top"
+        "part": "top",
+        "show_best": true
       }
     },
     "main": {
@@ -108,7 +109,8 @@
     "mc_category_landing_bottom": {
       "type": "mc-category-landing",
       "settings": {
-        "part": "bottom"
+        "part": "bottom",
+        "show_brands": true
       }
     }
   },
