@@ -1,0 +1,29 @@
+name: Sync installable theme
+
+on:
+  push:
+    branches:
+      - template-shopify-tamtamprice
+    paths:
+      - "horizon/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-tema-ttp-installabile
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish horizon into tema-ttp-installabile
+        env:
+          SOURCE_BRANCH: template-shopify-tamtamprice
+          TARGET_BRANCH: tema-ttp-installabile
+        run: ./scripts/sync-horizon-installable.sh
