@@ -28,7 +28,11 @@
     </div>
     {%- comment -%} MisterCucina: Figma mobile menu (M06 / M08), opened by the hamburger below 990 px {%- endcomment -%}
     {%- if settings.mc_mega_enabled -%}
-      {% render 'mc-mobile-menu', linklist: block_settings.menu %}
+      {%- if block_settings.mc_mobile_menu != blank -%}
+        {% render 'mc-mobile-menu', linklist: block_settings.mc_mobile_menu, direct: true %}
+      {%- else -%}
+        {% render 'mc-mobile-menu', linklist: block_settings.menu, direct: false %}
+      {%- endif -%}
     {%- endif -%}
 
   {% when 'navigation_bar' %}
@@ -972,6 +976,12 @@
       "id": "menu",
       "label": "t:settings.menu",
       "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "mc_mobile_menu",
+      "label": "Menu mobile (MisterCucina)",
+      "info": "Il menu sopra è quello desktop (megamenu). Scegli qui un menu diverso per telefoni e tablet: 1° livello = voci del menu, 2° = sottocategorie a fisarmonica, 3° = tipologie. Vuoto = stesso menu del desktop."
     },
     {
       "type": "header",
