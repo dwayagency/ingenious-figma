@@ -1,0 +1,240 @@
+{%- doc -%}
+  "Richiedi la fattura" for Horizon.
+
+  The cart drawer summary stays pinned, so the drawer only shows a link to the cart page.
+  The full form is rendered in the cart page summary, above checkout. Values are cart
+  attributes (order note_attributes). Horizon morph skips this subtree so a cart refresh
+  does not wipe what the customer is typing.
+
+  @param {string} [form_id] - Cart form id. Horizon uses `cart-form`.
+  @param {string} [id_prefix] - Makes ids unique if the snippet is rendered more than once.
+  @param {string} [placement] - `drawer` for the compact link, anything else for the form.
+  @param {string} [vies_endpoint] - Optional VAT check URL.
+  @param {string} [vies_mode] - `warn` (default) or `block`.
+{%- enddoc -%}
+
+{%- liquid
+  assign form_id = form_id | default: 'cart-form'
+  assign id_prefix = id_prefix | default: 'cart'
+  assign a = cart.attributes
+  assign requested = false
+  if a.fattura_richiesta == 'si'
+    assign requested = true
+  endif
+  assign type = a.fattura_tipo | default: 'privato'
+  assign sdi_value = a.fattura_codice_sdi
+  if sdi_value == '0000000'
+    assign sdi_value = ''
+  endif
+  assign privato_on = false
+  assign azienda_on = false
+  if requested and type != 'azienda'
+    assign privato_on = true
+  endif
+  if requested and type == 'azienda'
+    assign azienda_on = true
+  endif
+-%}
+
+{%- if placement == 'drawer' -%}
+  <a class="invoice-request invoice-request--prompt" href="{{ routes.cart_url }}#invoice-request">
+    <span class="invoice-request__copy">
+      <span class="invoice-request__title">Ti serve la fattura?</span>
+      <span class="invoice-request__hint">
+        {%- if requested -%}
+          Fattura richiesta. Puoi modificare i dati nel carrello.
+        {%- else -%}
+          Privato o azienda: inserisci i dati prima di pagare.
+        {%- endif -%}
+      </span>
+    </span>
+    <span class="invoice-request__action">{% if requested %}Modifica{% else %}Richiedila{% endif %}</span>
+  </a>
+{%- else -%}
+  <div
+    id="invoice-request"
+    class="invoice-request"
+    data-invoice-request
+    data-skip-node-update
+    data-skip-subtree-update
+    {% if vies_endpoint != blank %}
+      data-vies-endpoint="{{ vies_endpoint | escape }}"
+      data-vies-mode="{{ vies_mode | default: 'warn' }}"
+    {% endif %}
+  >
+    <label class="invoice-request__switch">
+      <input type="checkbox" data-ir-toggle data-skip-node-update {% if requested %}checked{% endif %}>
+      <span class="invoice-request__track" aria-hidden="true"></span>
+      <span class="invoice-request__title">Richiedo la fattura</span>
+    </label>
+
+    <div class="invoice-request__body" data-ir-body {% unless requested %}hidden{% endunless %}>
+      <fieldset class="invoice-request__segmented">
+        <legend class="visually-hidden">Tipo di cliente</legend>
+        <label>
+          <input
+            type="radio"
+            name="ir-type-{{ id_prefix }}"
+            value="privato"
+            data-ir-type
+            data-skip-node-update
+            {% if type != 'azienda' %}checked{% endif %}
+          >
+          <span>Privato</span>
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="ir-type-{{ id_prefix }}"
+            value="azienda"
+            data-ir-type
+            data-skip-node-update
+            {% if type == 'azienda' %}checked{% endif %}
+          >
+          <span>Azienda</span>
+        </label>
+      </fieldset>
+
+      <div data-ir-section="privato" {% unless privato_on %}hidden{% endunless %}>
+        <div class="invoice-request__field">
+          <label for="ir-name-{{ id_prefix }}">Nome e cognome</label>
+          <input
+            id="ir-name-{{ id_prefix }}"
+            type="text"
+            autocomplete="name"
+            data-ir-field="name"
+            data-skip-node-update
+            name="attributes[fattura_nome]"
+            form="{{ form_id }}"
+            value="{{ a.fattura_nome | escape }}"
+            {% unless privato_on %}disabled{% endunless %}
+          >
+          <p class="invoice-request__error" data-ir-error="name" hidden></p>
+        </div>
+        <div class="invoice-request__field">
+          <label for="ir-cf-{{ id_prefix }}">Codice fiscale</label>
+          <div class="invoice-request__input">
+            <input
+              id="ir-cf-{{ id_prefix }}"
+              type="text"
+              maxlength="16"
+              autocapitalize="characters"
+              spellcheck="false"
+              data-ir-field="taxCode"
+              data-skip-node-update
+              name="attributes[fattura_codice_fiscale]"
+              form="{{ form_id }}"
+              value="{{ a.fattura_codice_fiscale | escape }}"
+              {% unless privato_on %}disabled{% endunless %}
+            >
+            <span class="invoice-request__ok" data-ir-ok="taxCode" hidden>✓ valido</span>
+          </div>
+          <p class="invoice-request__error" data-ir-error="taxCode" hidden></p>
+        </div>
+        <p class="invoice-request__hint">Per i privati il codice destinatario SDI è 0000000: lo compiliamo noi.</p>
+      </div>
+
+      <div data-ir-section="azienda" {% unless azienda_on %}hidden{% endunless %}>
+        <div class="invoice-request__field">
+          <label for="ir-company-{{ id_prefix }}">Ragione sociale</label>
+          <input
+            id="ir-company-{{ id_prefix }}"
+            type="text"
+            autocomplete="organization"
+            data-ir-field="company"
+            data-skip-node-update
+            name="attributes[fattura_ragione_sociale]"
+            form="{{ form_id }}"
+            value="{{ a.fattura_ragione_sociale | escape }}"
+            {% unless azienda_on %}disabled{% endunless %}
+          >
+          <p class="invoice-request__error" data-ir-error="company" hidden></p>
+        </div>
+        <div class="invoice-request__field">
+          <label for="ir-vat-{{ id_prefix }}">Partita IVA</label>
+          <div class="invoice-request__input">
+            <input
+              id="ir-vat-{{ id_prefix }}"
+              type="text"
+              inputmode="numeric"
+              maxlength="13"
+              placeholder="IT01234567890"
+              data-ir-field="vat"
+              data-skip-node-update
+              name="attributes[fattura_partita_iva]"
+              form="{{ form_id }}"
+              value="{{ a.fattura_partita_iva | escape }}"
+              {% unless azienda_on %}disabled{% endunless %}
+            >
+            <span class="invoice-request__ok" data-ir-ok="vat" hidden>✓ valida</span>
+          </div>
+          <p class="invoice-request__error" data-ir-error="vat" hidden></p>
+        </div>
+        <div class="invoice-request__row">
+          <div class="invoice-request__field">
+            <label for="ir-sdi-{{ id_prefix }}">Codice SDI</label>
+            <input
+              id="ir-sdi-{{ id_prefix }}"
+              type="text"
+              maxlength="7"
+              autocapitalize="characters"
+              spellcheck="false"
+              data-ir-field="sdi"
+              data-skip-node-update
+              name="attributes[fattura_codice_sdi]"
+              form="{{ form_id }}"
+              value="{{ sdi_value | escape }}"
+              {% unless azienda_on %}disabled{% endunless %}
+            >
+            <p class="invoice-request__error" data-ir-error="sdi" hidden></p>
+          </div>
+          <div class="invoice-request__field">
+            <label for="ir-pec-{{ id_prefix }}">oppure PEC</label>
+            <input
+              id="ir-pec-{{ id_prefix }}"
+              type="email"
+              autocomplete="email"
+              data-ir-field="pec"
+              data-skip-node-update
+              name="attributes[fattura_pec]"
+              form="{{ form_id }}"
+              value="{{ a.fattura_pec | escape }}"
+              {% unless azienda_on %}disabled{% endunless %}
+            >
+            <p class="invoice-request__error" data-ir-error="pec" hidden></p>
+          </div>
+        </div>
+        <div class="invoice-request__field">
+          <label for="ir-ccf-{{ id_prefix }}">Codice fiscale dell'azienda <span>(se diverso dalla partita IVA)</span></label>
+          <input
+            id="ir-ccf-{{ id_prefix }}"
+            type="text"
+            maxlength="16"
+            autocapitalize="characters"
+            spellcheck="false"
+            data-ir-field="taxCode"
+            data-skip-node-update
+            name="attributes[fattura_codice_fiscale]"
+            form="{{ form_id }}"
+            value="{{ a.fattura_codice_fiscale | escape }}"
+            {% unless azienda_on %}disabled{% endunless %}
+          >
+          <p class="invoice-request__error" data-ir-error="taxCode" hidden></p>
+        </div>
+        <p class="invoice-request__status" data-ir-status aria-live="polite"></p>
+      </div>
+
+      <p class="invoice-request__hint">
+        L'indirizzo di fatturazione è quello inserito al checkout. I pagamenti rapidi (Shop Pay, PayPal, Apple Pay) sono nascosti quando richiedi la fattura.
+      </p>
+    </div>
+    <input
+      type="hidden"
+      name="attributes[fattura_richiesta]"
+      form="{{ form_id }}"
+      value="{% if requested %}si{% endif %}"
+      data-ir-hidden-requested
+      data-skip-node-update
+    >
+  </div>
+{%- endif -%}

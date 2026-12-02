@@ -288,6 +288,11 @@
   defer="defer"
 ></script>
 
+{%- if template.name == 'cart' -%}
+  <script src="{{ 'invoice-core.js' | asset_url }}" defer></script>
+  <script src="{{ 'invoice-request.js' | asset_url }}" defer></script>
+{%- endif -%}
+
 <script>
   const supportsNativePopover = 'popover' in HTMLElement.prototype;
   const Theme = {

@@ -3,6 +3,7 @@
 
   @param {string} [accelerated_checkout_buttons_layout] - { 'vertical' } Forced layout of the additional checkout buttons, instead of relying on platform's layout.
   @param {string} [section_id] - The section ID for cart discount component.
+  @param {string} [invoice_placement] - `drawer` shows the link to the cart-page form. Omit it on the cart page.
 {%- enddoc -%}
 
 {% render 'text-component-shimmer-styles' %}
@@ -250,6 +251,14 @@
       {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
     </div>
   </div>
+</div>
+
+<div class="cart__invoice">
+  {% render 'invoice-request',
+    form_id: 'cart-form',
+    id_prefix: section_id,
+    placement: invoice_placement
+  %}
 </div>
 
 <div class="cart__ctas">
