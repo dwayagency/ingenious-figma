@@ -5417,3 +5417,14 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
     padding: 24px 20px;
   }
 }
+
+/* Product card titles: at most 2 lines with an ellipsis, always 2 lines tall so prices and buttons line up */
+.mc-card__title {
+  display: -webkit-box;
+  min-height: calc(2em * 1.55);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}
