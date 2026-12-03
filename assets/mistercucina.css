@@ -6434,3 +6434,27 @@ product-card:has(.mc-card--in-horizon) .product-badges {
     font-size: 17px;
   }
 }
+
+/* Cart page: the extended summary (right column) had the page margin as padding on both sides
+   (134 px at 1920), leaving ~130 px for the content. Wider column, 40 px left padding, the right
+   padding still aligns the content with the page edge. */
+@media screen and (min-width: 750px) {
+  .section--page-width .cart-page.cart-page:has(.cart-summary--extend) {
+    grid-template-columns: minmax(0, 1fr) calc(var(--page-margin) + clamp(300px, 26vw, 440px));
+  }
+
+  .cart-page .cart-summary--extend .cart-summary__inner {
+    width: 100%;
+    padding: 32px var(--page-margin) 48px 40px;
+  }
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .section--page-width .cart-page.cart-page:has(.cart-summary--extend) {
+    column-gap: 32px;
+  }
+
+  .cart-page .cart-summary--extend .cart-summary__inner {
+    padding-inline-start: 24px;
+  }
+}
