@@ -189,6 +189,17 @@ default `templates/page.json`, which now starts with the same section limited to
 setting (`marche`). On those pages a small CSS rule hides the standard page section, so the page works without changing
 its template in the admin.
 
+## Social links and theme-editor changes (2026-12-03)
+
+- **Social icons** (pre-header and footer, snippet `mc-social-links`): each network uses Theme settings › MisterCucina ›
+  Social; when that field is empty it uses the store's **Settings › Brand › Social links**
+  (`shop.brand.metafields.social_links`, `twitter` for X). Networks: Facebook, X, Instagram, TikTok, YouTube, LinkedIn,
+  Pinterest. Icons without a link are not shown.
+- **Sync and the theme editor:** Shopify commits editor changes to `tema-mc-installabile` (settings_data.json,
+  templates/*.json, section groups). `scripts/sync-horizon-installable.sh` now keeps those files when they changed on
+  the target since the last sync and `horizon/` did not change them. If both changed, `horizon/` wins and the job logs a
+  warning, so copy editor changes into `horizon/` before editing the same JSON here.
+
 ## Limits and open points
 
 - **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.
