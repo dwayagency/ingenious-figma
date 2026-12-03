@@ -32,7 +32,7 @@
             "title": "Piani a induzione",
             "subtitle": "",
             "button": "Acquista",
-            "link": "/collections/b2c-piani-a-induzione",
+            "link": "shopify://collections/b2c-piani-a-induzione",
             "text_position": "top-center"
           }
         },
