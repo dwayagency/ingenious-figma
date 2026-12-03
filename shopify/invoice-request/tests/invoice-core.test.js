@@ -40,6 +40,15 @@ test('partita IVA: check digit, IT prefix, office code', () => {
   assert.equal(C.validateVat('IT0123456001A').valid, false);
 });
 
+test('partita IVA: plain message for office code and check digit errors', () => {
+  const office = C.validateVat('12345678901');   // office 890 does not exist (and wrong check digit)
+  const digit = C.validateVat('01234560018');    // wrong check digit
+  assert.equal(office.valid, false);
+  assert.match(office.error, /controlla di aver scritto bene le 11 cifre/);
+  assert.equal(office.error, digit.error);
+  assert.doesNotMatch(office.error, /ufficio/);
+});
+
 test('partita IVA: check digit algorithm', () => {
   assert.equal(C._vatCheckDigit('0123456001'), 7);
   assert.equal(C._vatCheckDigit('0123456789'), 7);

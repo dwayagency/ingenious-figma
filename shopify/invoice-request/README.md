@@ -55,7 +55,7 @@ So the data is collected in the cart as **cart attributes**. Shopify copies them
 | Field | Rule |
 |---|---|
 | Codice fiscale (privato) | 16 characters, structure, **check character**, omocodia. An 11-digit numeric code is checked as a partita IVA. |
-| Partita IVA | 11 digits (`IT` prefix accepted), **check digit**, provincial office code (001–100, 120, 121, 888, 999). |
+| Partita IVA | 11 digits (`IT` prefix accepted), **check digit**, provincial office code (001–100, 120, 121, 888, 999). Both errors show the same plain message: "Questa partita IVA non risulta corretta: controlla di aver scritto bene le 11 cifre." |
 | Codice SDI | 7 letters/digits. Private customers: `0000000` set automatically. |
 | PEC | Email syntax (whether it is a real PEC box cannot be checked). |
 | Company | Ragione sociale required, plus SDI **or** PEC. Company codice fiscale optional, checked if filled. |
