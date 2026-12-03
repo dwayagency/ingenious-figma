@@ -6370,6 +6370,11 @@ product-card:has(.mc-card--in-horizon) .product-badges {
     height: 20px;
   }
 
+  /* M06b: 9 logos (3 rows) + "Tutte le marche" across the row */
+  .mc-bp__tiles li:nth-child(n + 10):not(.mc-bp__tile-all) {
+    display: none;
+  }
+
   .mc-bp__tile-all {
     grid-column: 1 / -1;
   }
@@ -6383,15 +6388,14 @@ product-card:has(.mc-card--in-horizon) .product-badges {
     padding-top: 20px;
   }
 
+  .mc-bp__az {
+    scroll-margin-top: 100px;
+  }
+
   .mc-bp__az-head {
-    position: sticky;
-    top: 0;
-    z-index: 2;
     display: grid;
-    gap: 10px;
-    margin: 0 calc(-1 * var(--mc-gutter)) 12px;
-    padding: 10px var(--mc-gutter);
-    background: #fff;
+    gap: 12px;
+    margin-bottom: 12px;
   }
 
   .mc-bp__letters {
@@ -6417,7 +6421,7 @@ product-card:has(.mc-card--in-horizon) .product-badges {
 
   .mc-bp__group {
     margin-bottom: 4px;
-    scroll-margin-top: 70px;
+    scroll-margin-top: 100px;
   }
 
   .mc-bp__letter {
