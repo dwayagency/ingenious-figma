@@ -213,14 +213,6 @@
                 "hide_on_tag": "no-garanzia"
               },
               "blocks": {}
-            },
-            "mc_pdp_assurance": {
-              "type": "mc-pdp-assurance",
-              "settings": {
-                "line_1": "Consegna stimata in 3/5 giorni lavorativi · Spedizione gratuita sopra i 99 €",
-                "line_2": "Reso entro 14 giorni · Pagamenti sicuri · Assistenza post-vendita dedicata"
-              },
-              "blocks": {}
             }
           },
           "block_order": [
@@ -228,7 +220,6 @@
             "variant_picker_R3rGDr",
             "mc_garanzia",
             "buy_buttons_eYQEYi",
-            "mc_pdp_assurance",
             "text_aEtTtq"
           ]
         }
