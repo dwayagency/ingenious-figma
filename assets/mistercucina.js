@@ -557,10 +557,6 @@ function initBestSellers(list) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Init                                                                */
-/* ------------------------------------------------------------------ */
-
-const initialisers = /* ------------------------------------------------------------------ */
 /* Pagina Marche: brand search, letter index                           */
 /* ------------------------------------------------------------------ */
 
@@ -607,7 +603,11 @@ function initBrandsPage(root) {
   });
 }
 
-/** @type {Array<[string, (el: HTMLElement) => void]>} */ ([
+/* ------------------------------------------------------------------ */
+/* Init                                                                */
+/* ------------------------------------------------------------------ */
+
+const initialisers = /** @type {Array<[string, (el: HTMLElement) => void]>} */ ([
   ['[data-mc-carousel]', initCarousel],
   ['[data-mc-tabs]', initTabs],
   ['[data-mc-curated]', initCurated],
