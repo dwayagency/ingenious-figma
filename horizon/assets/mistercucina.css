@@ -5770,8 +5770,16 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
 }
 
 #search-modal .predictive-search-results__card--product:hover,
-#search-modal .predictive-search-results__card--product[aria-selected='true'] {
+#search-modal .predictive-search-results__card--product[aria-selected='true'],
+#search-modal .predictive-search-results__card--product:focus-visible,
+#search-modal .predictive-search-results__card--product:has(.resource-card:focus-visible) {
+  /* Horizon's hover shrinks the padding and adds a negative margin: the image grew over the title. */
+  margin: 0;
+  padding: 10px 10px 14px;
   border-color: var(--mc-orange);
+  border-radius: var(--mc-radius-card);
+  outline: 0;
+  background: #fff;
   box-shadow: 0 10px 24px rgb(27 33 64 / 0.1);
   transform: translateY(-2px);
 }
