@@ -56,35 +56,35 @@
     }
   </style>
 
-  <div class="mc-container mc-brands" data-mc-brands-page>
-    <header class="mc-brands__head">
+  <div class="mc-container mc-bp" data-mc-brands-page>
+    <header class="mc-bp__head">
       <nav class="mc-breadcrumb" aria-label="Breadcrumb">
         <a href="{{ routes.root_url }}">Home</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{{ title | escape }}</span>
       </nav>
-      <h1 class="mc-brands__title">{{ title | escape }}</h1>
+      <h1 class="mc-bp__title">{{ title | escape }}</h1>
       {%- if page.content != blank -%}
-        <div class="mc-brands__intro rte">{{ page.content }}</div>
+        <div class="mc-bp__intro rte">{{ page.content }}</div>
       {%- elsif section.settings.intro != blank -%}
-        <p class="mc-brands__intro">
+        <p class="mc-bp__intro">
           {{- section.settings.intro | replace: '[count]', vendors.size | escape -}}
         </p>
       {%- endif -%}
     </header>
 
-    <div class="mc-brands__layout{% if featured == blank or section.settings.show_featured == false %} mc-brands__layout--full{% endif %}">
-      <div class="mc-brands__main">
-        <div class="mc-brands__top-head">
-          <h2 class="mc-brands__h2">{{ section.settings.top_title | escape }}</h2>
-          <label class="mc-brands__search">
+    <div class="mc-bp__layout{% if featured == blank or section.settings.show_featured == false %} mc-bp__layout--full{% endif %}">
+      <div class="mc-bp__main">
+        <div class="mc-bp__top-head">
+          <h2 class="mc-bp__h2">{{ section.settings.top_title | escape }}</h2>
+          <label class="mc-bp__search">
             {% render 'mc-icon', name: 'search', size: 18 %}
             <span class="visually-hidden">Cerca una marca</span>
             <input type="search" placeholder="Cerca una marca…" data-mc-brands-search autocomplete="off">
           </label>
         </div>
 
-        <ul class="mc-brands__tiles" role="list">
+        <ul class="mc-bp__tiles" role="list">
           {%- for brand in top_brands limit: 11 -%}
             {%- assign b = brand | strip -%}
             {%- if b != blank -%}
@@ -98,21 +98,21 @@
                 endif
               -%}
               <li>
-                <a class="mc-brands__tile" href="{{ b_url }}" aria-label="{{ b | escape }}">
+                <a class="mc-bp__tile" href="{{ b_url }}" aria-label="{{ b | escape }}">
                   {% render 'mc-brand-logo', vendor: b, size: 'l' %}
                 </a>
               </li>
             {%- endif -%}
           {%- endfor -%}
-          <li class="mc-brands__tile-all">
-            <a class="mc-brands__tile mc-brands__tile--all" href="#McBrandsAZ" data-mc-brands-jump>Tutte le marche →</a>
+          <li class="mc-bp__tile-all">
+            <a class="mc-bp__tile mc-bp__tile--all" href="#McBrandsAZ" data-mc-brands-jump>Tutte le marche →</a>
           </li>
         </ul>
 
-        <section class="mc-brands__az" id="McBrandsAZ" aria-labelledby="McBrandsAZTitle">
-          <div class="mc-brands__az-head">
-            <h2 class="mc-brands__h2 mc-brands__h2--az" id="McBrandsAZTitle">{{ section.settings.az_title | escape }}</h2>
-            <nav class="mc-brands__letters" aria-label="Indice marche">
+        <section class="mc-bp__az" id="McBrandsAZ" aria-labelledby="McBrandsAZTitle">
+          <div class="mc-bp__az-head">
+            <h2 class="mc-bp__h2 mc-bp__h2--az" id="McBrandsAZTitle">{{ section.settings.az_title | escape }}</h2>
+            <nav class="mc-bp__letters" aria-label="Indice marche">
               {%- assign last_letter = '' -%}
               {%- for vendor in vendors -%}
                 {%- assign letter = vendor | slice: 0 | upcase -%}
@@ -124,7 +124,7 @@
             </nav>
           </div>
 
-          <div class="mc-brands__list" data-mc-brands-list>
+          <div class="mc-bp__list" data-mc-brands-list>
             {%- assign last_letter = '' -%}
             {%- for vendor in vendors -%}
               {%- liquid
@@ -139,8 +139,8 @@
               -%}
               {%- if letter != last_letter -%}
                 {%- unless forloop.first -%}</ul></div>{%- endunless -%}
-                <div class="mc-brands__group" id="McBrandsLetter-{{ letter | handleize | default: 'x' }}" data-mc-brands-group="{{ letter | handleize | default: 'x' }}">
-                  <p class="mc-brands__letter">{{ letter }}</p>
+                <div class="mc-bp__group" id="McBrandsLetter-{{ letter | handleize | default: 'x' }}" data-mc-brands-group="{{ letter | handleize | default: 'x' }}">
+                  <p class="mc-bp__letter">{{ letter }}</p>
                   <ul role="list">
                 {%- assign last_letter = letter -%}
               {%- endif -%}
@@ -148,20 +148,20 @@
               {%- if forloop.last -%}</ul></div>{%- endif -%}
             {%- endfor -%}
           </div>
-          <p class="mc-brands__empty" data-mc-brands-empty hidden>Nessuna marca trovata.</p>
+          <p class="mc-bp__empty" data-mc-brands-empty hidden>Nessuna marca trovata.</p>
         </section>
       </div>
 
       {%- if featured != blank and section.settings.show_featured -%}
-        <aside class="mc-brands__aside">
-          <div class="mc-brands__featured">
-            <p class="mc-brands__eyebrow">Marca in evidenza</p>
-            {% render 'mc-brand-logo', vendor: featured, size: 'l', class: 'mc-brands__featured-logo' %}
+        <aside class="mc-bp__aside">
+          <div class="mc-bp__featured">
+            <p class="mc-bp__eyebrow">Marca in evidenza</p>
+            {% render 'mc-brand-logo', vendor: featured, size: 'l', class: 'mc-bp__featured-logo' %}
             {%- if featured_title != blank -%}
-              <p class="mc-brands__featured-title">{{ featured_title | escape }}</p>
+              <p class="mc-bp__featured-title">{{ featured_title | escape }}</p>
             {%- endif -%}
             {%- if featured_button != blank -%}
-              <a class="mc-btn mc-btn--primary mc-brands__featured-btn" href="{{ featured_link }}">
+              <a class="mc-btn mc-btn--primary mc-bp__featured-btn" href="{{ featured_link }}">
                 {{- featured_button | escape -}}
               </a>
             {%- endif -%}
