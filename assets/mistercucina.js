@@ -74,8 +74,9 @@ function initTabs(root) {
     }
   };
 
+  const initial = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
   tabs.forEach((tab, index) => {
-    tab.tabIndex = index === 0 ? 0 : -1;
+    tab.tabIndex = tab === initial ? 0 : -1;
     tab.addEventListener('click', () => select(tab));
     tab.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;

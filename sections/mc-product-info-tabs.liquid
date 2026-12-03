@@ -1,0 +1,314 @@
+{%- comment -%}
+  Product page "Schede prodotto" (Figma PDP board, node 43:1669): tabs Descrizione / Specifiche tecniche /
+  Spedizione e resi / Garanzia, below the main product section.
+
+  "Specifiche tecniche" is a striped table built from the product's metafields: a row is shown only when
+  the metafield has a value. The list is in `spec_fields` (one "namespace.key: Etichetta" per line), so
+  new metafields can be added from the theme editor. Brand, product code and category come first when
+  "Mostra marca, codice e categoria" is on.
+
+  Tabs without content are left out (e.g. a product with no description). The tab script is initTabs in
+  assets/mistercucina.js ([data-mc-tabs]).
+{%- endcomment -%}
+
+{%- liquid
+  assign p = product
+
+  capture spec_rows
+    if section.settings.show_basics
+      assign basics = 'Marca|vendor,Codice prodotto|sku,Categoria|category' | split: ','
+      for basic in basics
+        assign basic_label = basic | split: '|' | first
+        case basic
+          when 'Marca|vendor'
+            assign basic_value = p.vendor
+          when 'Codice prodotto|sku'
+            assign basic_value = p.selected_or_first_available_variant.sku
+          else
+            assign basic_value = p.metafields.catalog.sottocategoria.value | default: p.metafields.catalog.categoria.value
+        endcase
+        if basic_value != blank
+          echo '<tr><th scope="row">' | append: basic_label | append: '</th><td>'
+          echo basic_value | escape
+          echo '</td></tr>'
+        endif
+      endfor
+    endif
+
+    assign lines = section.settings.spec_fields | newline_to_br | split: '<br />'
+    for line in lines
+      assign parts = line | strip | split: ':'
+      if parts.size < 2
+        continue
+      endif
+      assign path = parts.first | strip
+      assign label = line | strip | remove_first: parts.first | remove_first: ':' | strip
+      assign path_parts = path | split: '.'
+      if path_parts.size != 2
+        continue
+      endif
+      assign mf = p.metafields[path_parts[0]][path_parts[1]]
+      if mf == blank or mf.value == blank
+        continue
+      endif
+
+      assign value = ''
+      if mf.type contains 'metaobject_reference'
+        capture value
+          for item in mf.value
+            unless forloop.first
+              echo ', '
+            endunless
+            assign item_label = item.label.value | default: item.name.value | default: item.title.value | default: item.system.handle
+            echo item_label | escape
+          endfor
+        endcapture
+      else
+        assign value = mf | metafield_text | escape
+      endif
+
+      if value != blank
+        echo '<tr><th scope="row">'
+        echo label | escape
+        echo '</th><td>' | append: value | append: '</td></tr>'
+      endif
+    endfor
+  endcapture
+  assign spec_rows = spec_rows | strip
+
+  assign has_description = false
+  if section.settings.show_description and p.description != blank
+    assign has_description = true
+  endif
+  assign has_specs = false
+  if spec_rows != blank
+    assign has_specs = true
+  endif
+  assign has_shipping = false
+  if section.settings.shipping != blank
+    assign has_shipping = true
+  endif
+  assign has_warranty = false
+  if section.settings.warranty != blank
+    assign has_warranty = true
+  endif
+
+  assign active = section.settings.default_tab
+  if active == 'specs' and has_specs == false
+    assign active = 'description'
+  endif
+  if active == 'description' and has_description == false
+    if has_specs
+      assign active = 'specs'
+    elsif has_shipping
+      assign active = 'shipping'
+    else
+      assign active = 'warranty'
+    endif
+  endif
+
+  assign tab_keys = 'description,specs,shipping,warranty' | split: ','
+  assign uid = section.id
+-%}
+
+{%- if p != blank -%}
+  {%- if has_description or has_specs or has_shipping or has_warranty -%}
+    <div class="mc-container mc-ptabs" data-mc-tabs>
+      <div class="mc-ptabs__bar" role="tablist" aria-label="Scheda prodotto">
+        {%- for key in tab_keys -%}
+          {%- liquid
+            case key
+              when 'description'
+                assign show_tab = has_description
+                assign tab_label = section.settings.label_description
+              when 'specs'
+                assign show_tab = has_specs
+                assign tab_label = section.settings.label_specs
+              when 'shipping'
+                assign show_tab = has_shipping
+                assign tab_label = section.settings.label_shipping
+              when 'warranty'
+                assign show_tab = has_warranty
+                assign tab_label = section.settings.label_warranty
+            endcase
+          -%}
+          {%- if show_tab -%}
+            <button
+              type="button"
+              class="mc-ptabs__tab"
+              role="tab"
+              id="McPTab-{{ uid }}-{{ key }}"
+              aria-controls="McPPanel-{{ uid }}-{{ key }}"
+              aria-selected="{% if key == active %}true{% else %}false{% endif %}"
+              data-mc-tab
+            >
+              {{- tab_label | escape -}}
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if has_description -%}
+        <div
+          class="mc-ptabs__panel"
+          role="tabpanel"
+          id="McPPanel-{{ uid }}-description"
+          aria-labelledby="McPTab-{{ uid }}-description"
+          {% unless active == 'description' %}
+            hidden
+          {% endunless %}
+        >
+          <div class="mc-ptabs__text rte">{{ p.description }}</div>
+        </div>
+      {%- endif -%}
+
+      {%- if has_specs -%}
+        <div
+          class="mc-ptabs__panel"
+          role="tabpanel"
+          id="McPPanel-{{ uid }}-specs"
+          aria-labelledby="McPTab-{{ uid }}-specs"
+          {% unless active == 'specs' %}
+            hidden
+          {% endunless %}
+        >
+          <table class="mc-ptabs__specs">
+            <caption class="visually-hidden">{{ section.settings.label_specs | escape }}</caption>
+            <tbody>
+              {{ spec_rows }}
+            </tbody>
+          </table>
+        </div>
+      {%- endif -%}
+
+      {%- if has_shipping -%}
+        <div
+          class="mc-ptabs__panel"
+          role="tabpanel"
+          id="McPPanel-{{ uid }}-shipping"
+          aria-labelledby="McPTab-{{ uid }}-shipping"
+          {% unless active == 'shipping' %}
+            hidden
+          {% endunless %}
+        >
+          <div class="mc-ptabs__text rte">{{ section.settings.shipping }}</div>
+        </div>
+      {%- endif -%}
+
+      {%- if has_warranty -%}
+        <div
+          class="mc-ptabs__panel"
+          role="tabpanel"
+          id="McPPanel-{{ uid }}-warranty"
+          aria-labelledby="McPTab-{{ uid }}-warranty"
+          {% unless active == 'warranty' %}
+            hidden
+          {% endunless %}
+        >
+          <div class="mc-ptabs__text rte">{{ section.settings.warranty }}</div>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Schede prodotto",
+  "tag": "section",
+  "class": "mc-section mc-section--ptabs",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "default_tab",
+      "label": "Scheda aperta",
+      "options": [
+        { "value": "description", "label": "Descrizione" },
+        { "value": "specs", "label": "Specifiche tecniche" }
+      ],
+      "default": "specs"
+    },
+    {
+      "type": "header",
+      "content": "Descrizione"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Mostra la descrizione",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "label_description",
+      "label": "Titolo scheda",
+      "default": "Descrizione"
+    },
+    {
+      "type": "header",
+      "content": "Specifiche tecniche"
+    },
+    {
+      "type": "text",
+      "id": "label_specs",
+      "label": "Titolo scheda",
+      "default": "Specifiche tecniche"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_basics",
+      "label": "Mostra marca, codice e categoria",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "spec_fields",
+      "label": "Metafield",
+      "info": "Uno per riga: namespace.chiave: Etichetta. Le righe vuote per il prodotto non compaiono.",
+      "default": "icecat.filter_width: Larghezza\nicecat.filter_depth: Profondità\nicecat.filter_placement: Installazione\nicecat.filter_energy_class: Classe di efficienza energetica\nicecat.filter_color: Colore\nicecat.filter_wifi: Wi-Fi\nicecat.filter_power: Potenza (Watt)\nicecat.filter_cooking_zones: Numero zone cottura / fuochi\nshopify.stove-top-type: Tipo di piano cottura\nicecat.filter_extraction_type: Modalità aspirazione cappa\nicecat.filter_net_capacity: Capacità totale netta\nicecat.filter_cooling_system: Sistema di raffreddamento\nicecat.filter_freezer_position: Posizione congelatore\nicecat.filter_load_capacity: Capacità di carico (kg)\nicecat.filter_spin_speed: Velocità massima centrifuga\nicecat.filter_place_settings: Numero coperti\nicecat.filter_coffee_type: Tipologia macchina da caffè\nicecat.filter_sink_bowls: Numero vasche\nicecat.filter_sink_material: Materiale\nshopify.top-surface-material: Materiale superficie\nshopify.control-type: Tipo di comandi\nshopify.mounting-type: Tipo di montaggio\nshopify.power-source: Alimentazione"
+    },
+    {
+      "type": "header",
+      "content": "Spedizione e resi"
+    },
+    {
+      "type": "text",
+      "id": "label_shipping",
+      "label": "Titolo scheda",
+      "default": "Spedizione e resi"
+    },
+    {
+      "type": "richtext",
+      "id": "shipping",
+      "label": "Testo",
+      "info": "Vuoto: la scheda non compare.",
+      "default": "<p>Consegna stimata in 3/5 giorni lavorativi per i prodotti disponibili, circa 30 giorni per quelli su ordinazione. Spedizione gratuita sopra i 99 €.</p><p>Puoi restituire il prodotto entro 14 giorni dalla consegna. Pagamenti sicuri e assistenza post-vendita dedicata.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Garanzia"
+    },
+    {
+      "type": "text",
+      "id": "label_warranty",
+      "label": "Titolo scheda",
+      "default": "Garanzia"
+    },
+    {
+      "type": "richtext",
+      "id": "warranty",
+      "label": "Testo",
+      "info": "Vuoto: la scheda non compare.",
+      "default": "<p>Tutti i prodotti hanno la garanzia legale di conformità di 2 anni. Con Garanzia+ puoi estendere la copertura di altri 3 anni: la scegli in questa pagina o nel carrello.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Schede prodotto"
+    }
+  ]
+}
+{% endschema %}
