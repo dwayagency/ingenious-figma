@@ -6486,6 +6486,15 @@ product-card:has(.mc-card--in-horizon) .product-badges {
   .product-information__grid.product-information--media-left:not(.product-information--media-none) {
     grid-template-columns: minmax(0, 890fr) minmax(0, 696fr);
   }
+
+  /* 64 px between gallery and buy box (the section's gap setting stops at 48) */
+  .product-information__grid.product-information--media-left:not(.product-information--media-none) .product-information__media {
+    padding-inline-end: 32px;
+  }
+
+  .product-information__grid.product-information--media-left:not(.product-information--media-none) .product-details {
+    padding-inline-start: 32px;
+  }
 }
 
 .product-information media-gallery.media-gallery--carousel {
