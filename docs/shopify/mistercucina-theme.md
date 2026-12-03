@@ -200,6 +200,17 @@ its template in the admin.
   the target since the last sync and `horizon/` did not change them. If both changed, `horizon/` wins and the job logs a
   warning, so copy editor changes into `horizon/` before editing the same JSON here.
 
+## Product page gallery (2026-12-03, Figma 03 · PDP)
+
+- `templates/product.json`, block `media-gallery`: carousel, thumbnails on the left (dots on mobile), square ratio,
+  `contain`, radius 12, zoom on. The section `gap` stays 48 (its maximum: a higher value makes Shopify reject the whole
+  template); the 64 px between gallery and buy box comes from CSS.
+- CSS (`mistercucina.css`, "Product page gallery"): columns 890 / 696, main photo 760 × 720 on `#f3f3f5`, thumbnails
+  110 px with a 14 px gap and a navy border on the active one, 20 px between thumbnails and photo, no arrows on desktop.
+  The slides scroll, so the grey is on `slideshow-container` and `slideshow-slides` blends with `multiply`.
+- `snippets/mc-gallery-overlay.liquid` (rendered in `product-media-gallery-content`): "-X%" badge top left when on
+  sale, "⤢ Zoom" button bottom right that opens Horizon's zoom dialog on the current photo (`initGalleryZoom`).
+
 ## Limits and open points
 
 - **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.
