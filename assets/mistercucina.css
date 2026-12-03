@@ -5785,16 +5785,26 @@ product-card:has(.mc-card--in-horizon) .card-gallery slideshow-component {
 }
 
 #search-modal .predictive-search-results__card--product .resource-card__media {
+  position: relative;
   aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 8px;
   background: var(--mc-surface);
 }
 
+/* Both photos (and the second one shown on hover) stay inside the square box, never over the title. */
 #search-modal .predictive-search-results__card--product .resource-card__image {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
   padding: 10px;
+}
+
+#search-modal .predictive-search-results__card--product .resource-card__image--secondary {
+  position: absolute;
+  inset: 0;
 }
 
 #search-modal .predictive-search-results__card--product .resource-card__content {
