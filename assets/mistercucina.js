@@ -604,6 +604,19 @@ function initBrandsPage(root) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Product page gallery: "Zoom" button opens the zoom on the current photo */
+/* ------------------------------------------------------------------ */
+
+/** @param {HTMLElement} button */
+function initGalleryZoom(button) {
+  button.addEventListener('click', () => {
+    const gallery = button.closest('media-gallery');
+    const slide = gallery?.querySelector('slideshow-slide[aria-hidden="false"]') || gallery?.querySelector('slideshow-slide');
+    if (slide instanceof HTMLElement) slide.click();
+  });
+}
+
+/* ------------------------------------------------------------------ */
 /* Init                                                                */
 /* ------------------------------------------------------------------ */
 
@@ -620,6 +633,7 @@ const initialisers = /** @type {Array<[string, (el: HTMLElement) => void]>} */ (
   ['[data-mc-mobile-menu]', initMobileMenu],
   ['[data-mc-best]', initBestSellers],
   ['[data-mc-brands-page]', initBrandsPage],
+  ['[data-mc-gallery-zoom]', initGalleryZoom],
 ]);
 
 /** @param {ParentNode} scope */

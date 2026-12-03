@@ -507,6 +507,11 @@
       controls: controls
     %}
 
+    {%- comment -%} MisterCucina (Figma 03): discount badge and "Zoom" button on the main image {%- endcomment -%}
+    {%- if media_presentation == 'carousel' -%}
+      {% render 'mc-gallery-overlay', product: closest.product, zoom: block_settings.zoom %}
+    {%- endif -%}
+
     {% if media_presentation == 'grid' %}
       <ul
         class="media-gallery__grid list-unstyled"
