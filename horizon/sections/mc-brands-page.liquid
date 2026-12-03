@@ -1,0 +1,261 @@
+{%- comment -%}
+  MisterCucina "Marche" page (all the brands). Same content and style as the Figma megamenu panel
+  06b "Menu · Marche" (desktop) and M06b (mobile): "Le marche più cercate" logo tiles, "Cerca una marca…",
+  "Tutte le marche A–Z" with the letter index, and the "Marca in evidenza" card.
+
+  The A–Z list is dynamic: it is shop.vendors (the vendors of the products). Each brand links to the
+  collection with the same handle when it exists and has products, otherwise to the vendor page
+  (/collections/vendors?q=<brand>).
+
+  Templates: page.marche.json (assign it to the page in the admin) or the default page.json, where this
+  section renders only on the pages listed in "Pagine" (handle) and hides the standard page section.
+{%- endcomment -%}
+
+{%- liquid
+  assign show = true
+  if section.settings.pages != blank and template.suffix != 'marche'
+    assign show = false
+    assign handles = section.settings.pages | split: ','
+    for h in handles
+      assign hh = h | strip
+      if hh == page.handle
+        assign show = true
+      endif
+    endfor
+  endif
+-%}
+
+{%- if show -%}
+  {%- liquid
+    assign vendors = shop.vendors | sort_natural
+    assign top_source = section.settings.top_brands | default: settings.mc_mega_top_brands
+    assign top_brands = top_source | split: ','
+    assign featured = section.settings.featured_brand | default: settings.mc_mega_featured_brand | strip
+    assign featured_title = section.settings.featured_title | default: settings.mc_mega_featured_title
+    assign featured_button = section.settings.featured_button | default: settings.mc_mega_featured_button
+    assign featured_link = section.settings.featured_link | default: settings.mc_mega_featured_link
+    if featured_link == blank and featured != blank
+      assign fh = featured | handleize
+      assign fc = collections[fh]
+      if fc != blank and fc.products_count > 0
+        assign featured_link = fc.url
+      else
+        assign featured_link = featured | url_for_vendor
+      endif
+    endif
+    assign title = page.title | default: section.settings.title
+    if section.settings.title != blank
+      assign title = section.settings.title
+    endif
+  -%}
+
+  {%- comment -%} On page.json the standard page section (title + content) is replaced by this one. {%- endcomment -%}
+  <style>
+    body:has([data-mc-brands-page]) .shopify-section[id$='__main']:not(:has([data-mc-brands-page])) {
+      display: none;
+    }
+  </style>
+
+  <div class="mc-container mc-brands" data-mc-brands-page>
+    <header class="mc-brands__head">
+      <nav class="mc-breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ title | escape }}</span>
+      </nav>
+      <h1 class="mc-brands__title">{{ title | escape }}</h1>
+      {%- if page.content != blank -%}
+        <div class="mc-brands__intro rte">{{ page.content }}</div>
+      {%- elsif section.settings.intro != blank -%}
+        <p class="mc-brands__intro">
+          {{- section.settings.intro | replace: '[count]', vendors.size | escape -}}
+        </p>
+      {%- endif -%}
+    </header>
+
+    <div class="mc-brands__layout{% if featured == blank or section.settings.show_featured == false %} mc-brands__layout--full{% endif %}">
+      <div class="mc-brands__main">
+        <div class="mc-brands__top-head">
+          <h2 class="mc-brands__h2">{{ section.settings.top_title | escape }}</h2>
+          <label class="mc-brands__search">
+            {% render 'mc-icon', name: 'search', size: 18 %}
+            <span class="visually-hidden">Cerca una marca</span>
+            <input type="search" placeholder="Cerca una marca…" data-mc-brands-search autocomplete="off">
+          </label>
+        </div>
+
+        <ul class="mc-brands__tiles" role="list">
+          {%- for brand in top_brands limit: 11 -%}
+            {%- assign b = brand | strip -%}
+            {%- if b != blank -%}
+              {%- liquid
+                assign bh = b | handleize
+                assign bc = collections[bh]
+                if bc != blank and bc.products_count > 0
+                  assign b_url = bc.url
+                else
+                  assign b_url = b | url_for_vendor
+                endif
+              -%}
+              <li>
+                <a class="mc-brands__tile" href="{{ b_url }}" aria-label="{{ b | escape }}">
+                  {% render 'mc-brand-logo', vendor: b, size: 'l' %}
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+          <li class="mc-brands__tile-all">
+            <a class="mc-brands__tile mc-brands__tile--all" href="#McBrandsAZ" data-mc-brands-jump>Tutte le marche →</a>
+          </li>
+        </ul>
+
+        <section class="mc-brands__az" id="McBrandsAZ" aria-labelledby="McBrandsAZTitle">
+          <div class="mc-brands__az-head">
+            <h2 class="mc-brands__h2 mc-brands__h2--az" id="McBrandsAZTitle">{{ section.settings.az_title | escape }}</h2>
+            <nav class="mc-brands__letters" aria-label="Indice marche">
+              {%- assign last_letter = '' -%}
+              {%- for vendor in vendors -%}
+                {%- assign letter = vendor | slice: 0 | upcase -%}
+                {%- if letter != last_letter -%}
+                  <a href="#McBrandsLetter-{{ letter | handleize | default: 'x' }}" data-mc-brands-jump data-mc-brands-letter="{{ letter | handleize | default: 'x' }}">{{ letter }}</a>
+                  {%- assign last_letter = letter -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </nav>
+          </div>
+
+          <div class="mc-brands__list" data-mc-brands-list>
+            {%- assign last_letter = '' -%}
+            {%- for vendor in vendors -%}
+              {%- liquid
+                assign letter = vendor | slice: 0 | upcase
+                assign vh = vendor | handleize
+                assign vc = collections[vh]
+                if vc != blank and vc.products_count > 0
+                  assign v_url = vc.url
+                else
+                  assign v_url = vendor | url_for_vendor
+                endif
+              -%}
+              {%- if letter != last_letter -%}
+                {%- unless forloop.first -%}</ul></div>{%- endunless -%}
+                <div class="mc-brands__group" id="McBrandsLetter-{{ letter | handleize | default: 'x' }}" data-mc-brands-group="{{ letter | handleize | default: 'x' }}">
+                  <p class="mc-brands__letter">{{ letter }}</p>
+                  <ul role="list">
+                {%- assign last_letter = letter -%}
+              {%- endif -%}
+              <li data-mc-brand="{{ vendor | downcase | escape }}"><a href="{{ v_url }}">{{ vendor | escape }}</a></li>
+              {%- if forloop.last -%}</ul></div>{%- endif -%}
+            {%- endfor -%}
+          </div>
+          <p class="mc-brands__empty" data-mc-brands-empty hidden>Nessuna marca trovata.</p>
+        </section>
+      </div>
+
+      {%- if featured != blank and section.settings.show_featured -%}
+        <aside class="mc-brands__aside">
+          <div class="mc-brands__featured">
+            <p class="mc-brands__eyebrow">Marca in evidenza</p>
+            {% render 'mc-brand-logo', vendor: featured, size: 'l', class: 'mc-brands__featured-logo' %}
+            {%- if featured_title != blank -%}
+              <p class="mc-brands__featured-title">{{ featured_title | escape }}</p>
+            {%- endif -%}
+            {%- if featured_button != blank -%}
+              <a class="mc-btn mc-btn--primary mc-brands__featured-btn" href="{{ featured_link }}">
+                {{- featured_button | escape -}}
+              </a>
+            {%- endif -%}
+          </div>
+        </aside>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Pagina marche",
+  "tag": "section",
+  "class": "mc-section mc-section--brands-page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "pages",
+      "label": "Pagine (handle)",
+      "info": "Nel template pagina standard la sezione compare solo sulle pagine con questi handle, separati da virgola. Vuoto: su tutte. Nel template page.marche compare sempre.",
+      "default": "marche"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titolo",
+      "info": "Vuoto: il titolo della pagina."
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Testo introduttivo",
+      "info": "Usato se la pagina non ha contenuto. [count] = numero di marche.",
+      "default": "Tutte le [count] marche di elettrodomestici disponibili su MisterCucina."
+    },
+    {
+      "type": "header",
+      "content": "Marche più cercate"
+    },
+    {
+      "type": "text",
+      "id": "top_title",
+      "label": "Titolo",
+      "default": "Le marche più cercate"
+    },
+    {
+      "type": "text",
+      "id": "top_brands",
+      "label": "Marche (separate da virgola)",
+      "info": "Vuoto: quelle del megamenu (Impostazioni tema)."
+    },
+    {
+      "type": "text",
+      "id": "az_title",
+      "label": "Titolo elenco A–Z",
+      "default": "Tutte le marche A–Z"
+    },
+    {
+      "type": "header",
+      "content": "Marca in evidenza"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_featured",
+      "label": "Mostra la marca in evidenza",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "featured_brand",
+      "label": "Marca",
+      "info": "Vuoto: quella del megamenu."
+    },
+    {
+      "type": "text",
+      "id": "featured_title",
+      "label": "Titolo"
+    },
+    {
+      "type": "text",
+      "id": "featured_button",
+      "label": "Pulsante"
+    },
+    {
+      "type": "url",
+      "id": "featured_link",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Pagina marche"
+    }
+  ]
+}
+{% endschema %}

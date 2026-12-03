@@ -170,6 +170,25 @@ from the hierarchy metafields (snippet `mc-collection-mode`):
 - Every value comes from the collection and its metafields; nothing is fixed in the theme. Upload collection images in
   the admin for lifestyle card photos (as in Figma): no store collection has one yet, so the cards show a product photo.
 
+## Pagina Marche (2026-12-03)
+
+`/pages/marche` (the "I nostri brand" footer link) uses section `sections/mc-brands-page.liquid` ("MC · Pagina marche"),
+styled from the Figma megamenu panel **06b · Menu · Marche** (desktop) and **M06b** (mobile), since the Figma file has no
+separate brands page:
+
+- Breadcrumb Home / Marche, h1 = page title, intro = page content (or the section's intro text, `[count]` = number of brands).
+- "Le marche più cercate": 11 logo tiles + "Tutte le marche →" (from `settings.mc_mega_top_brands`, or the section's own
+  list), and "Cerca una marca…" (filters the A–Z list live; Enter opens the first match).
+- "Tutte le marche A–Z": letter index + list in 5 columns (1 column on mobile, letters as a sticky scrollable bar).
+  The list is `shop.vendors`. Each brand links to the collection with the same handle if it exists and has products,
+  otherwise to `/collections/vendors?q=<brand>`.
+- "Marca in evidenza" card on the right (sticky), from the megamenu settings unless overridden in the section.
+
+Templates: `templates/page.marche.json` (only this section; assign it to the page in the admin for a clean set-up) and the
+default `templates/page.json`, which now starts with the same section limited to the handles in its "Pagine (handle)"
+setting (`marche`). On those pages a small CSS rule hides the standard page section, so the page works without changing
+its template in the admin.
+
 ## Limits and open points
 
 - **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.

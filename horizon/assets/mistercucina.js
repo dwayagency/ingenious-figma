@@ -560,7 +560,54 @@ function initBestSellers(list) {
 /* Init                                                                */
 /* ------------------------------------------------------------------ */
 
-const initialisers = /** @type {Array<[string, (el: HTMLElement) => void]>} */ ([
+const initialisers = /* ------------------------------------------------------------------ */
+/* Pagina Marche: brand search, letter index                           */
+/* ------------------------------------------------------------------ */
+
+/** @param {HTMLElement} root */
+function initBrandsPage(root) {
+  const search = root.querySelector('[data-mc-brands-search]');
+  const list = root.querySelector('[data-mc-brands-list]');
+  const empty = root.querySelector('[data-mc-brands-empty]');
+  search?.addEventListener('input', () => {
+    if (!(search instanceof HTMLInputElement) || !list) return;
+    const q = search.value.trim().toLowerCase();
+    let total = 0;
+    list.querySelectorAll('[data-mc-brands-group]').forEach((group) => {
+      let any = false;
+      group.querySelectorAll('li[data-mc-brand]').forEach((li) => {
+        const match = !q || (li.getAttribute('data-mc-brand') || '').includes(q);
+        if (li instanceof HTMLElement) li.hidden = !match;
+        if (match) total += 1;
+        any = any || match;
+      });
+      if (group instanceof HTMLElement) group.hidden = !any;
+      const letter = root.querySelector(`[data-mc-brands-letter="${group.getAttribute('data-mc-brands-group')}"]`);
+      letter?.classList.toggle('is-disabled', !any);
+    });
+    if (empty instanceof HTMLElement) empty.hidden = total > 0;
+  });
+  search?.addEventListener('keydown', (event) => {
+    if (!(event instanceof KeyboardEvent) || event.key !== 'Enter' || !list) return;
+    // Enter opens the first brand found.
+    const first = list.querySelector('li[data-mc-brand]:not([hidden]) a');
+    if (first instanceof HTMLAnchorElement && search instanceof HTMLInputElement && search.value.trim()) {
+      event.preventDefault();
+      window.location.href = first.href;
+    }
+  });
+  root.querySelectorAll('[data-mc-brands-jump]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const id = (link.getAttribute('href') || '').slice(1);
+      const target = id && document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+/** @type {Array<[string, (el: HTMLElement) => void]>} */ ([
   ['[data-mc-carousel]', initCarousel],
   ['[data-mc-tabs]', initTabs],
   ['[data-mc-curated]', initCurated],
@@ -572,6 +619,7 @@ const initialisers = /** @type {Array<[string, (el: HTMLElement) => void]>} */ (
   ['[data-mc-mega]', initMegamenu],
   ['[data-mc-mobile-menu]', initMobileMenu],
   ['[data-mc-best]', initBestSellers],
+  ['[data-mc-brands-page]', initBrandsPage],
 ]);
 
 /** @param {ParentNode} scope */
