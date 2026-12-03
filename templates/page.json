@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */{
   "sections": {
+    "mc_brands_page": {
+      "type": "mc-brands-page",
+      "settings": {
+        "pages": "marche"
+      }
+    },
     "main": {
       "type": "main-page",
       "blocks": {
@@ -55,6 +61,7 @@
     }
   },
   "order": [
+    "mc_brands_page",
     "main"
   ]
 }
