@@ -6483,7 +6483,7 @@ product-card:has(.mc-card--in-horizon) .product-badges {
 /* ------------------------------------------------------------------ */
 
 @media screen and (min-width: 990px) {
-  .product-information__grid.product-information--media-left:not(.product-information--media-none) {
+  .product-information .product-information__grid.product-information--media-left:not(.product-information--media-none) {
     grid-template-columns: minmax(0, 890fr) minmax(0, 696fr);
   }
 
@@ -6501,12 +6501,18 @@ product-card:has(.mc-card--in-horizon) .product-badges {
   position: relative;
 }
 
-.product-information .media-gallery--carousel slideshow-slide {
+/* The slides scroll, which isolates a blended <img>: grey on the container, blend the whole strip. */
+.product-information .media-gallery--carousel slideshow-container {
+  border-radius: 12px;
   background: var(--mc-surface);
 }
 
 .product-information .media-gallery--carousel slideshow-slides {
-  border-radius: 12px;
+  mix-blend-mode: multiply;
+}
+
+.product-information .media-gallery--carousel slideshow-slide {
+  background: transparent;
 }
 
 .product-information .media-gallery--carousel .product-media__image {
@@ -6525,6 +6531,15 @@ product-card:has(.mc-card--in-horizon) .product-badges {
 
   .product-information .media-gallery--carousel .slideshow-controls__thumbnails {
     gap: 14px;
+  }
+
+  /* 20 px between the thumbnail column and the main photo; no arrows (thumbnails do the job) */
+  .product-information .media-gallery--carousel slideshow-component:has(slideshow-controls[thumbnails]) {
+    column-gap: 20px;
+  }
+
+  .product-information .media-gallery--carousel slideshow-arrows {
+    display: none;
   }
 
   .product-information .media-gallery--carousel .slideshow-controls__thumbnail {
