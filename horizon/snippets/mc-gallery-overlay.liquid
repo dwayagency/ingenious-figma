@@ -1,0 +1,26 @@
+{%- doc -%}
+  Overlay on the product page main image (Figma 03 · PDP): "-X%" badge top left when the product is on sale,
+  "⤢ Zoom" button bottom right that opens Horizon's zoom dialog on the current photo.
+
+  @param {object} product - The product
+  @param {boolean} [zoom] - Show the Zoom button (the gallery's zoom setting)
+{%- enddoc -%}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign price = variant.price | default: 0
+  assign compare = variant.compare_at_price | default: 0
+  assign discount_pct = 0
+  if compare > price
+    assign discount_pct = compare | minus: price | times: 100.0 | divided_by: compare | round
+  endif
+-%}
+{%- if discount_pct > 0 -%}
+  <span class="mc-badge mc-badge--sale mc-gallery-badge">-{{ discount_pct }}%</span>
+{%- endif -%}
+{%- if zoom -%}
+  <button type="button" class="mc-gallery-zoom" data-mc-gallery-zoom aria-label="Ingrandisci la foto">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
+    <span>Zoom</span>
+  </button>
+{%- endif -%}

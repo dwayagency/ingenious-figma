@@ -6476,3 +6476,112 @@ product-card:has(.mc-card--in-horizon) .product-badges {
     padding-inline-start: 24px;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Product page gallery (Figma 03 · PDP): 4 thumbnails 110 px on the   */
+/* left, main photo 760 × 720 on grey, badge and Zoom button          */
+/* ------------------------------------------------------------------ */
+
+@media screen and (min-width: 990px) {
+  .product-information__grid.product-information--media-left:not(.product-information--media-none) {
+    grid-template-columns: minmax(0, 890fr) minmax(0, 696fr);
+  }
+}
+
+.product-information media-gallery.media-gallery--carousel {
+  position: relative;
+}
+
+.product-information .media-gallery--carousel slideshow-slide {
+  background: var(--mc-surface);
+}
+
+.product-information .media-gallery--carousel slideshow-slides {
+  border-radius: 12px;
+}
+
+.product-information .media-gallery--carousel .product-media__image {
+  mix-blend-mode: multiply;
+  padding: clamp(16px, 2.5vw, 48px);
+}
+
+@media screen and (min-width: 750px) {
+  .product-information .media-gallery--carousel {
+    --thumbnail-width: 110px;
+  }
+
+  .product-information .media-gallery--carousel slideshow-component {
+    --gallery-aspect-ratio: 760 / 720;
+  }
+
+  .product-information .media-gallery--carousel .slideshow-controls__thumbnails {
+    gap: 14px;
+  }
+
+  .product-information .media-gallery--carousel .slideshow-controls__thumbnail {
+    width: 110px;
+    height: 110px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: var(--mc-surface);
+    opacity: 1;
+  }
+
+  .product-information .media-gallery--carousel .slideshow-controls__thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    padding: 6px;
+  }
+
+  .product-information .media-gallery--carousel .slideshow-controls__thumbnail[aria-selected='true'] {
+    border-color: var(--mc-navy);
+  }
+}
+
+.mc-gallery-badge {
+  position: absolute;
+  z-index: 3;
+  top: 20px;
+  left: calc(var(--mc-gallery-thumbs, 0px) + 20px);
+  pointer-events: none;
+}
+
+.mc-gallery-zoom {
+  position: absolute;
+  z-index: 3;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 100px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(27 33 64 / 0.12);
+  color: var(--mc-navy);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mc-gallery-zoom:hover {
+  color: var(--mc-orange);
+}
+
+@media screen and (min-width: 750px) {
+  .product-information .media-gallery--carousel {
+    --mc-gallery-thumbs: 130px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .mc-gallery-zoom {
+    display: none;
+  }
+}
