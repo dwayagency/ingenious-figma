@@ -6674,8 +6674,11 @@ product-card:has(.mc-card--in-horizon) .product-badges {
   line-height: 1.35;
 }
 
-.mc-ptabs__specs th {
+.mc-ptabs__specs .mc-ptabs__col-label {
   width: 444px;
+}
+
+.mc-ptabs__specs th {
   padding-inline-end: 24px;
   color: var(--mc-navy);
   font-weight: 600;
@@ -6712,7 +6715,7 @@ product-card:has(.mc-card--in-horizon) .product-badges {
     padding: 14px 16px;
   }
 
-  .mc-ptabs__specs th {
+  .mc-ptabs__specs .mc-ptabs__col-label {
     width: 45%;
   }
 }

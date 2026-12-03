@@ -211,6 +211,20 @@ its template in the admin.
 - `snippets/mc-gallery-overlay.liquid` (rendered in `product-media-gallery-content`): "-X%" badge top left when on
   sale, "⤢ Zoom" button bottom right that opens Horizon's zoom dialog on the current photo (`initGalleryZoom`).
 
+## Product page tabs (2026-12-03, Figma 43:1669 "Schede prodotto")
+
+- `sections/mc-product-info-tabs.liquid` ("MC · Schede prodotto"), in `templates/product.json` right after `main`
+  (replaces the "Completa la tua cucina" idea; the delivery/returns box under the buy buttons was removed).
+- Tabs: **Descrizione** (`product.description`), **Specifiche tecniche** (open by default), **Spedizione e resi**
+  and **Garanzia** (rich-text settings). A tab with no content is not shown.
+- The specs table lists Marca, Codice prodotto (SKU), Categoria (`catalog.sottocategoria`) and then the metafields
+  in the setting "Metafield", one `namespace.chiave: Etichetta` per line (icecat `filter_*` fields and the
+  `shopify.*` taxonomy lists). A row appears only when the product has a value. `icecat.filter_pronta_consegna` is
+  left out (availability is already shown next to the price).
+- Tabs use `initTabs` in `assets/mistercucina.js` (`[data-mc-tabs]`); the tab with `aria-selected="true"` gets focus.
+- Styles: `.mc-ptabs*` at the end of `assets/mistercucina.css` (striped rows, label column 444 px; 45 % on mobile,
+  tab bar scrolls sideways).
+
 ## Limits and open points
 
 - **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.
