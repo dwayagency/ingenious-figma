@@ -216,7 +216,7 @@ its template in the admin.
 - **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.
   To use Atyp Display, upload its WOFF2 files and add `@font-face` rules for "Atyp Display" in
   `snippets/mc-brand-styles.liquid` (it is already first in the font stack).
-- Scalapay and PagoLight are text marks until the official logos are supplied.
+- Instalments on the PDP (`mc-pdp-summary`): only Klarna. Scalapay and PagoLight were removed on 2026-12-03 at the client's request (they are still drawn in Figma).
 - The megamenu, cart drawer, cart page (with the invoice request), search, account and policy pages use Horizon's
   components with the brand colours and fonts; the Figma boards 06–12 were not rebuilt one by one.
 - Not verified on a live store: the preview is a LiquidJS approximation. Run `shopify theme dev` on the store to check

@@ -339,10 +339,15 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "mc_product_info_tabs": {
+      "type": "mc-product-info-tabs",
+      "settings": {}
     }
   },
   "order": [
     "main",
+    "mc_product_info_tabs",
     "product_recommendations_qggXJq"
   ]
 }
