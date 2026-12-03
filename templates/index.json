@@ -11,50 +11,53 @@
   "sections": {
     "hero": {
       "type": "mc-hero-grid",
-      "settings": {},
       "blocks": {
         "tile_1": {
           "type": "tile",
           "settings": {
+            "demo_image": "mc-hero-cucina.jpg",
             "eyebrow": "collezione cucina 2026",
             "title": "La cucina dei tuoi sogni",
+            "subtitle": "",
             "button": "Scopri la collezione",
             "link": "/collections/all",
-            "text_position": "bottom-left",
-            "demo_image": "mc-hero-cucina.jpg"
+            "text_position": "bottom-left"
           }
         },
         "tile_2": {
           "type": "tile",
           "settings": {
+            "demo_image": "mc-hero-induzione.jpg",
             "eyebrow": "novità",
             "title": "Piani a induzione",
+            "subtitle": "",
             "button": "Acquista",
             "link": "/collections/b2c-piani-a-induzione",
-            "text_position": "top-center",
-            "demo_image": "mc-hero-induzione.jpg"
+            "text_position": "top-center"
           }
         },
         "tile_3": {
           "type": "tile",
           "settings": {
+            "demo_image": "mc-hero-forni.jpg",
+            "eyebrow": "",
             "title": "Fino al -30%|sui forni",
             "subtitle": "Da 299 €",
             "button": "Scopri",
             "link": "/collections/b2c-forni",
-            "text_position": "top-left",
-            "demo_image": "mc-hero-forni.jpg"
+            "text_position": "top-left"
           }
         },
         "tile_4": {
           "type": "tile",
           "settings": {
-            "title": "Macchine caffè|da incasso",
+            "demo_image": "mc-hero-caffe.jpg",
+            "eyebrow": "",
+            "title": "Macchine caffè",
             "subtitle": "Da 1.499 €",
             "button": "Scopri",
             "link": "/collections/b2c-macchine-da-caffe",
-            "text_position": "top-left",
-            "demo_image": "mc-hero-caffe.jpg"
+            "text_position": "top-left"
           }
         }
       },
@@ -63,13 +66,11 @@
         "tile_2",
         "tile_3",
         "tile_4"
-      ]
+      ],
+      "settings": {}
     },
     "trust": {
       "type": "mc-trust-bar",
-      "settings": {
-        "show_reviews": true
-      },
       "blocks": {
         "chip_1": {
           "type": "chip",
@@ -136,7 +137,10 @@
         "chip_5",
         "chip_6",
         "chip_7"
-      ]
+      ],
+      "settings": {
+        "show_reviews": true
+      }
     },
     "countdown": {
       "type": "mc-countdown",
@@ -152,37 +156,32 @@
     },
     "protagonisti": {
       "type": "mc-product-tabs",
-      "settings": {
-        "title": "I protagonisti della cucina",
-        "limit": 10,
-        "columns": "5"
-      },
       "blocks": {
         "tab_1": {
           "type": "tab",
           "settings": {
             "label": "Novità",
-            "demo_set": "protagonisti",
             "collection": "b2c-cottura",
-            "sort": "newest"
+            "sort": "newest",
+            "demo_set": "protagonisti"
           }
         },
         "tab_2": {
           "type": "tab",
           "settings": {
             "label": "In evidenza",
-            "demo_set": "protagonisti",
             "collection": "b2c-cottura",
-            "sort": "sale"
+            "sort": "sale",
+            "demo_set": "protagonisti"
           }
         },
         "tab_3": {
           "type": "tab",
           "settings": {
             "label": "Più venduti",
-            "demo_set": "protagonisti",
             "collection": "b2c-cottura",
-            "sort": "collection"
+            "sort": "collection",
+            "demo_set": "protagonisti"
           }
         }
       },
@@ -190,73 +189,74 @@
         "tab_1",
         "tab_2",
         "tab_3"
-      ]
+      ],
+      "settings": {
+        "title": "I protagonisti della cucina",
+        "limit": 10,
+        "columns": "5"
+      }
     },
     "cucinare_con_stile": {
       "type": "mc-category-slider",
-      "settings": {
-        "eyebrow": "Cucinare con stile",
-        "title": "Scopri la nostra selezione di <i>forni & piani</i>|dalle <i>cucine</i> alle cappe"
-      },
       "blocks": {
         "card_1": {
           "type": "card",
           "settings": {
+            "demo_image": "mc-slide-forni.jpg",
             "tag": "forni",
             "title": "Forni",
             "button": "Acquista",
-            "link": "/collections/b2c-forni",
-            "demo_image": "mc-slide-forni.jpg"
+            "link": "/collections/b2c-forni"
           }
         },
         "card_2": {
           "type": "card",
           "settings": {
+            "demo_image": "mc-slide-induzione.jpg",
             "tag": "induzione",
             "title": "Piani a induzione",
             "button": "Acquista",
-            "link": "/collections/b2c-piani-a-induzione",
-            "demo_image": "mc-slide-induzione.jpg"
+            "link": "/collections/b2c-piani-a-induzione"
           }
         },
         "card_3": {
           "type": "card",
           "settings": {
+            "demo_image": "mc-slide-cappe.jpg",
             "tag": "cappe",
             "title": "Cappe design",
             "button": "Acquista",
-            "link": "/collections/b2c-cappe",
-            "demo_image": "mc-slide-cappe.jpg"
+            "link": "/collections/b2c-cappe"
           }
         },
         "card_4": {
           "type": "card",
           "settings": {
+            "demo_image": "mc-slide-freddo.jpg",
             "tag": "freddo",
             "title": "Frigoriferi",
             "button": "Acquista",
-            "link": "/collections/b2c-frigoriferi",
-            "demo_image": "mc-slide-freddo.jpg"
+            "link": "/collections/b2c-frigoriferi"
           }
         },
         "card_5": {
           "type": "card",
           "settings": {
+            "demo_image": "mc-slide-lavastoviglie.jpg",
             "tag": "lavaggio",
             "title": "Lavastoviglie",
             "button": "Acquista",
-            "link": "/collections/b2c-lavastoviglie",
-            "demo_image": "mc-slide-lavastoviglie.jpg"
+            "link": "/collections/b2c-lavastoviglie"
           }
         },
         "card_6": {
           "type": "card",
           "settings": {
+            "demo_image": "mc-hero-caffe.jpg",
             "tag": "caffè",
             "title": "Macchine caffè",
             "button": "Acquista",
-            "link": "/collections/b2c-macchine-da-caffe",
-            "demo_image": "mc-hero-caffe.jpg"
+            "link": "/collections/b2c-macchine-da-caffe"
           }
         }
       },
@@ -267,36 +267,37 @@
         "card_4",
         "card_5",
         "card_6"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Cucinare con stile",
+        "title": "Scopri la nostra selezione di <i>forni & piani</i>|dalle <i>cucine</i> alle cappe"
+      }
     },
     "usp_band": {
       "type": "mc-usp-band",
-      "settings": {
-        "title": "Qualità, assistenza|e grandi marche"
-      },
       "blocks": {
         "item_1": {
           "type": "item",
           "settings": {
+            "demo_icon": "mc-icon-marche.png",
             "title": "Grandi marche",
-            "text": "Bosch, Electrolux, Smeg, Franke e tutti i migliori brand",
-            "demo_icon": "mc-icon-marche.png"
+            "text": "Bosch, Electrolux, Smeg, Franke e tutti i migliori brand"
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
+            "demo_icon": "mc-icon-installazione.png",
             "title": "Installazione",
-            "text": "Consegna al piano e installazione a domicilio su richiesta.",
-            "demo_icon": "mc-icon-installazione.png"
+            "text": "Consegna al piano e installazione a domicilio su richiesta."
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
+            "demo_icon": "mc-icon-ritiro.png",
             "title": "Ritiro dell'usato",
-            "text": "Gratuito: selezionalo nel carrello e ritiriamo il vecchio elettrodomestico alla consegna.",
-            "demo_icon": "mc-icon-ritiro.png"
+            "text": "Gratuito: selezionalo nel carrello e ritiriamo il vecchio elettrodomestico alla consegna."
           }
         }
       },
@@ -304,15 +305,13 @@
         "item_1",
         "item_2",
         "item_3"
-      ]
+      ],
+      "settings": {
+        "title": "Qualità, assistenza|e grandi marche"
+      }
     },
     "preferiti": {
       "type": "mc-testimonial-feature",
-      "settings": {
-        "demo_image": "mc-preferiti-clienti.jpg",
-        "product_category": "Cucine",
-        "eyebrow": "I preferiti dai clienti"
-      },
       "blocks": {
         "quote_1": {
           "type": "quote",
@@ -334,21 +333,25 @@
       "block_order": [
         "quote_1",
         "quote_2"
-      ]
+      ],
+      "settings": {
+        "demo_image": "mc-preferiti-clienti.jpg",
+        "product": "",
+        "product_category": "Cucine",
+        "eyebrow": "I preferiti dai clienti"
+      }
     },
     "reparti": {
       "type": "mc-department-cards",
-      "settings": {
-        "title": "Acquista per reparto"
-      },
       "blocks": {
         "department_1": {
           "type": "department",
           "settings": {
             "title": "Cottura",
+            "collection": "",
+            "link": "/collections/b2c-cottura",
             "meta": "24 prodotti · da 223 €",
             "button": "Scopri",
-            "link": "/collections/b2c-cottura",
             "demo_image": "mc-reparto-cottura.jpg",
             "demo_thumbs": "mc-prod-forno-electrolux-fr53x.jpg,mc-prod-forno-foster.jpg,mc-prod-forno-electrolux-fr53r.jpg"
           }
@@ -357,9 +360,10 @@
           "type": "department",
           "settings": {
             "title": "Freddo",
+            "collection": "",
+            "link": "/collections/b2c-freddo",
             "meta": "18 prodotti · da 395 €",
             "button": "Scopri",
-            "link": "/collections/b2c-freddo",
             "demo_image": "mc-reparto-freddo.jpg",
             "demo_thumbs": "mc-prod-frigo-bosch-kbn96.jpg,mc-prod-frigo-electrolux-kts5.jpg,mc-prod-frigo-haier-sbs.jpg"
           }
@@ -368,9 +372,10 @@
           "type": "department",
           "settings": {
             "title": "Aspirazione",
+            "collection": "",
+            "link": "/collections/b2c-cappe",
             "meta": "15 prodotti · da 202 €",
             "button": "Scopri",
-            "link": "/collections/b2c-cappe",
             "demo_image": "mc-reparto-aspirazione.jpg",
             "demo_thumbs": "mc-prod-cappa-elica-cruise.jpg,mc-prod-cappa-parete.jpg,mc-prod-cappa-isola.jpg"
           }
@@ -379,9 +384,10 @@
           "type": "department",
           "settings": {
             "title": "Lavaggio",
+            "collection": "",
+            "link": "/collections/b2c-lavaggio",
             "meta": "12 prodotti · da 349 €",
             "button": "Scopri",
-            "link": "/collections/b2c-lavaggio",
             "demo_image": "mc-reparto-lavaggio.jpg",
             "demo_thumbs": "mc-prod-lavastoviglie-electrolux.jpg,mc-prod-lavastoviglie-45.jpg,mc-prod-lavastoviglie-candy.jpg"
           }
@@ -392,17 +398,13 @@
         "department_2",
         "department_3",
         "department_4"
-      ]
+      ],
+      "settings": {
+        "title": "Acquista per reparto"
+      }
     },
     "su_misura": {
       "type": "mc-curated",
-      "settings": {
-        "eyebrow": "edizione speciale",
-        "title": "La cucina|su misura",
-        "text": "Elettrodomestici scelti uno a uno dai nostri esperti per una cucina bella, efficiente e fatta per durare.",
-        "button": "Vedi tutti",
-        "link": "/collections/all"
-      },
       "blocks": {
         "tab_1": {
           "type": "tab",
@@ -428,10 +430,11 @@
             "tab": 1,
             "title": "Selezione cottura",
             "demo_image": "mc-misura-cottura.jpg",
+            "product": "",
+            "link": "/collections/b2c-cottura",
             "demo_title": "Foster Veronika 76",
             "demo_price": "739,32 €",
-            "demo_thumb": "mc-prod-piano-foster-veronika.jpg",
-            "link": "/collections/b2c-cottura"
+            "demo_thumb": "mc-prod-piano-foster-veronika.jpg"
           }
         },
         "card_5": {
@@ -440,10 +443,11 @@
             "tab": 1,
             "title": "Selezione freddo",
             "demo_image": "mc-misura-freddo.jpg",
+            "product": "",
+            "link": "/collections/b2c-freddo",
             "demo_title": "Haier Side by Side",
             "demo_price": "739,32 €",
-            "demo_thumb": "mc-prod-frigo-haier-sbs.jpg",
-            "link": "/collections/b2c-freddo"
+            "demo_thumb": "mc-prod-frigo-haier-sbs.jpg"
           }
         },
         "card_6": {
@@ -452,10 +456,11 @@
             "tab": 2,
             "title": "Selezione freddo",
             "demo_image": "mc-slide-freddo.jpg",
+            "product": "",
+            "link": "/collections/b2c-freddo",
             "demo_title": "Bosch Serie 4 KBN96VFE0",
             "demo_price": "1.189,17 €",
-            "demo_thumb": "mc-prod-frigo-bosch-kbn96.jpg",
-            "link": "/collections/b2c-freddo"
+            "demo_thumb": "mc-prod-frigo-bosch-kbn96.jpg"
           }
         },
         "card_7": {
@@ -464,10 +469,11 @@
             "tab": 2,
             "title": "Frigoriferi da incasso",
             "demo_image": "mc-reparto-freddo.jpg",
+            "product": "",
+            "link": "/collections/b2c-frigoriferi",
             "demo_title": "Electrolux KTS5LE14S",
             "demo_price": "395,18 €",
-            "demo_thumb": "mc-prod-frigo-electrolux-kts5.jpg",
-            "link": "/collections/b2c-frigoriferi"
+            "demo_thumb": "mc-prod-frigo-electrolux-kts5.jpg"
           }
         },
         "card_8": {
@@ -476,10 +482,11 @@
             "tab": 3,
             "title": "Selezione lavaggio",
             "demo_image": "mc-reparto-lavaggio.jpg",
+            "product": "",
+            "link": "/collections/b2c-lavaggio",
             "demo_title": "Electrolux ESL5315LO",
             "demo_price": "370,88 €",
-            "demo_thumb": "mc-prod-lavastoviglie-electrolux.jpg",
-            "link": "/collections/b2c-lavaggio"
+            "demo_thumb": "mc-prod-lavastoviglie-electrolux.jpg"
           }
         },
         "card_9": {
@@ -488,10 +495,11 @@
             "tab": 3,
             "title": "Lavastoviglie 45 cm",
             "demo_image": "mc-slide-lavastoviglie.jpg",
+            "product": "",
+            "link": "/collections/b2c-lavastoviglie",
             "demo_title": "Lavastoviglie Candy",
             "demo_price": "349,00 €",
-            "demo_thumb": "mc-prod-lavastoviglie-candy.jpg",
-            "link": "/collections/b2c-lavastoviglie"
+            "demo_thumb": "mc-prod-lavastoviglie-candy.jpg"
           }
         }
       },
@@ -505,13 +513,17 @@
         "card_7",
         "card_8",
         "card_9"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "edizione speciale",
+        "title": "La cucina|su misura",
+        "text": "Elettrodomestici scelti uno a uno dai nostri esperti per una cucina bella, efficiente e fatta per durare.",
+        "button": "Vedi tutti",
+        "link": "/collections/all"
+      }
     },
     "dicono_di_noi": {
       "type": "mc-reviews",
-      "settings": {
-        "title": "Dicono di noi"
-      },
       "blocks": {
         "review_1": {
           "type": "review",
@@ -519,7 +531,9 @@
             "name": "Laura M.",
             "verified": true,
             "text": "Consegna veloce e prodotto perfetto. Il prezzo migliore che ho trovato online: consigliato!",
+            "product": "",
             "product_name": "Forno Electrolux FR53X",
+            "link": "",
             "demo_image": "mc-prod-forno-electrolux-fr53x.jpg"
           }
         },
@@ -529,7 +543,9 @@
             "name": "Paolo S.",
             "verified": true,
             "text": "Installazione impeccabile, tecnici precisi e gentilissimi.",
+            "product": "",
             "product_name": "Lavastoviglie Candy",
+            "link": "",
             "demo_image": "mc-prod-lavastoviglie-candy.jpg"
           }
         },
@@ -539,7 +555,9 @@
             "name": "Anna B.",
             "verified": true,
             "text": "Consegna veloce e prodotto perfetto. Il prezzo migliore che ho trovato online: consigliato!",
+            "product": "",
             "product_name": "Cappa Elica Cruise",
+            "link": "",
             "demo_image": "mc-prod-cappa-elica-cruise.jpg"
           }
         },
@@ -549,7 +567,9 @@
             "name": "Luca F.",
             "verified": true,
             "text": "Ottima assistenza post-vendita: mi hanno richiamato in giornata.",
+            "product": "",
             "product_name": "Frigo Bosch Serie 4",
+            "link": "",
             "demo_image": "mc-prod-frigo-bosch-kbn96.jpg"
           }
         }
@@ -559,47 +579,47 @@
         "review_2",
         "review_3",
         "review_4"
-      ]
+      ],
+      "settings": {
+        "title": "Dicono di noi"
+      }
     },
     "forni_multifunzione": {
       "type": "mc-promo-products",
-      "settings": {
-        "demo_image": "mc-forni-multifunzione.jpg",
-        "eyebrow": "di tendenza",
-        "title": "Forni|multifunzione",
-        "button": "Scopri la collezione",
-        "link": "/collections/b2c-forni-multifunzione"
-      },
       "blocks": {
         "row_1": {
           "type": "row",
           "settings": {
             "title": "Il meglio della cottura",
+            "collection": "b2c-cottura",
             "limit": 9,
-            "demo_set": "cottura",
-            "collection": "b2c-cottura"
+            "demo_set": "cottura"
           }
         },
         "row_2": {
           "type": "row",
           "settings": {
             "title": "Il meglio del freddo",
+            "collection": "b2c-freddo",
             "limit": 9,
-            "demo_set": "freddo",
-            "collection": "b2c-freddo"
+            "demo_set": "freddo"
           }
         }
       },
       "block_order": [
         "row_1",
         "row_2"
-      ]
+      ],
+      "settings": {
+        "demo_image": "mc-forni-multifunzione.jpg",
+        "eyebrow": "di tendenza",
+        "title": "Forni|multifunzione",
+        "button": "Scopri la collezione",
+        "link": "/collections/b2c-forni-multifunzione"
+      }
     },
     "cucina_completa": {
       "type": "mc-shop-the-look",
-      "settings": {
-        "title": "La cucina completa"
-      },
       "blocks": {
         "look_1": {
           "type": "look",
@@ -607,14 +627,17 @@
             "demo_image": "mc-look-cucina.jpg",
             "button": "Acquista il look",
             "open_hotspot": 2,
+            "product_1": "",
             "x_1": 50,
             "y_1": 25,
             "demo_name_1": "Cappa Elica Cruise IX 90",
             "demo_price_1": "288,25 €",
+            "product_2": "",
             "x_2": 51,
             "y_2": 62,
             "demo_name_2": "Smeg Concerto CX91GMBL",
             "demo_price_2": "778,36 €",
+            "product_3": "",
             "x_3": 47,
             "y_3": 83,
             "demo_name_3": "Electrolux FR53X Rustico",
@@ -638,14 +661,17 @@
             "demo_image": "mc-look-isola.jpg",
             "button": "Acquista il look",
             "open_hotspot": 2,
+            "product_1": "",
             "x_1": 56,
             "y_1": 24,
             "demo_name_1": "Franke FSM 654 Induzione",
             "demo_price_1": "442,86 €",
+            "product_2": "",
             "x_2": 53,
             "y_2": 61,
             "demo_name_2": "Franke FSM 804 induzione",
             "demo_price_2": "474,58 €",
+            "product_3": "",
             "x_3": 43,
             "y_3": 79,
             "demo_name_3": "Electrolux ESL5315LO",
@@ -657,42 +683,43 @@
         "look_1",
         "promo_2",
         "look_3"
-      ]
+      ],
+      "settings": {
+        "title": "La cucina completa"
+      }
     },
     "ricerche_popolari": {
       "type": "mc-popular-searches",
-      "settings": {
-        "title": "Ricerche popolari"
-      },
       "blocks": {
         "pill_1": {
           "type": "pill",
           "settings": {
             "label": "Forni a vapore",
-            "demo_image": "mc-prod-forno-foster.jpg",
-            "link": "/collections/b2c-forni-a-vapore"
+            "link": "/collections/b2c-forni-a-vapore",
+            "demo_image": "mc-prod-forno-foster.jpg"
           }
         },
         "pill_2": {
           "type": "pill",
           "settings": {
             "label": "Piani a induzione",
-            "demo_image": "mc-prod-induzione-franke-fsm654.jpg",
-            "link": "/collections/b2c-piani-a-induzione"
+            "link": "/collections/b2c-piani-a-induzione",
+            "demo_image": "mc-prod-induzione-franke-fsm654.jpg"
           }
         },
         "pill_3": {
           "type": "pill",
           "settings": {
             "label": "Cappe a isola",
-            "demo_image": "mc-prod-cappa-isola.jpg",
-            "link": "/collections/b2c-cappe-a-isola"
+            "link": "/collections/b2c-cappe-a-isola",
+            "demo_image": "mc-prod-cappa-isola.jpg"
           }
         },
         "pill_4": {
           "type": "pill",
           "settings": {
             "label": "Frigo da incasso",
+            "link": "",
             "demo_image": "mc-prod-frigo-electrolux-kts5.jpg"
           }
         },
@@ -700,22 +727,23 @@
           "type": "pill",
           "settings": {
             "label": "Frigo combinati",
-            "demo_image": "mc-prod-frigo-incasso.jpg",
-            "link": "/collections/b2c-frigoriferi-combinati"
+            "link": "/collections/b2c-frigoriferi-combinati",
+            "demo_image": "mc-prod-frigo-incasso.jpg"
           }
         },
         "pill_6": {
           "type": "pill",
           "settings": {
             "label": "Accessori",
-            "demo_image": "mc-prod-lavello.jpg",
-            "link": "/collections/b2c-accessori"
+            "link": "/collections/b2c-accessori",
+            "demo_image": "mc-prod-lavello.jpg"
           }
         },
         "pill_7": {
           "type": "pill",
           "settings": {
             "label": "Lavastoviglie 45 cm",
+            "link": "",
             "demo_image": "mc-prod-lavastoviglie-45.jpg"
           }
         },
@@ -723,16 +751,16 @@
           "type": "pill",
           "settings": {
             "label": "Macchine caffè",
-            "demo_image": "mc-prod-caffe-electrolux.jpg",
-            "link": "/collections/b2c-macchine-da-caffe"
+            "link": "/collections/b2c-macchine-da-caffe",
+            "demo_image": "mc-prod-caffe-electrolux.jpg"
           }
         },
         "pill_9": {
           "type": "pill",
           "settings": {
             "label": "Microonde",
-            "demo_image": "mc-prod-microonde-electrolux.jpg",
-            "link": "/collections/b2c-forni-a-microonde"
+            "link": "/collections/b2c-forni-a-microonde",
+            "demo_image": "mc-prod-microonde-electrolux.jpg"
           }
         }
       },
@@ -746,21 +774,18 @@
         "pill_7",
         "pill_8",
         "pill_9"
-      ]
+      ],
+      "settings": {
+        "title": "Ricerche popolari"
+      }
     },
     "set_incasso": {
       "type": "mc-bundle",
-      "settings": {
-        "eyebrow": "componi la tua cucina",
-        "title": "Set incasso completo",
-        "button": "Aggiungi tutto",
-        "link": "/collections/all",
-        "demo_image": "mc-set-incasso.jpg"
-      },
       "blocks": {
         "item_1": {
           "type": "item",
           "settings": {
+            "product": "",
             "category": "Forni",
             "spec": "Inox / 60 cm"
           }
@@ -768,6 +793,7 @@
         "item_2": {
           "type": "item",
           "settings": {
+            "product": "",
             "category": "Piani cottura",
             "spec": "Nero / 65 cm"
           }
@@ -775,6 +801,7 @@
         "item_3": {
           "type": "item",
           "settings": {
+            "product": "",
             "category": "Cappe",
             "spec": "Inox / 90 cm"
           }
@@ -784,48 +811,58 @@
         "item_1",
         "item_2",
         "item_3"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "componi la tua cucina",
+        "title": "Set incasso completo",
+        "button": "Aggiungi tutto",
+        "link": "/collections/all",
+        "demo_image": "mc-set-incasso.jpg"
+      }
     },
     "brand": {
       "type": "mc-brand-logos",
-      "settings": {
-        "eyebrow": "I nostri brand"
-      },
       "blocks": {
         "brand_1": {
           "type": "brand",
           "settings": {
-            "brand": "Bosch"
+            "brand": "Bosch",
+            "link": ""
           }
         },
         "brand_2": {
           "type": "brand",
           "settings": {
-            "brand": "Smeg"
+            "brand": "Smeg",
+            "link": ""
           }
         },
         "brand_3": {
           "type": "brand",
           "settings": {
-            "brand": "Electrolux"
+            "brand": "Electrolux",
+            "link": ""
           }
         },
         "brand_4": {
           "type": "brand",
           "settings": {
-            "brand": "Franke"
+            "brand": "Franke",
+            "link": ""
           }
         },
         "brand_5": {
           "type": "brand",
           "settings": {
-            "brand": "Elica"
+            "brand": "Elica",
+            "link": ""
           }
         },
         "brand_6": {
           "type": "brand",
           "settings": {
-            "brand": "Foster"
+            "brand": "Foster",
+            "link": ""
           }
         }
       },
@@ -836,40 +873,42 @@
         "brand_4",
         "brand_5",
         "brand_6"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "I nostri brand"
+      }
     },
     "servizi": {
       "type": "mc-usp-icons",
-      "settings": {},
       "blocks": {
         "usp_1": {
           "type": "usp",
           "settings": {
+            "demo_icon": "mc-icon-consegna.png",
             "title": "Consegna al piano +24 €",
             "text": "Su richiesta, in tutta Italia, nei tempi concordati.",
             "link_label": "Scopri",
-            "link": "/policies/shipping-policy",
-            "demo_icon": "mc-icon-consegna.png"
+            "link": "/policies/shipping-policy"
           }
         },
         "usp_2": {
           "type": "usp",
           "settings": {
+            "demo_icon": "mc-icon-reso.png",
             "title": "Reso entro 14 giorni",
             "text": "Hai cambiato idea? Puoi restituire il prodotto entro 14 giorni.",
             "link_label": "Diritto di recesso",
-            "link": "/policies/refund-policy",
-            "demo_icon": "mc-icon-reso.png"
+            "link": "/policies/refund-policy"
           }
         },
         "usp_3": {
           "type": "usp",
           "settings": {
+            "demo_icon": "mc-icon-pagamenti.png",
             "title": "Pagamenti sicuri",
             "text": "Paga con carta o a rate, in totale sicurezza.",
             "link_label": "Metodi di pagamento",
-            "link": "/pages/pagamenti",
-            "demo_icon": "mc-icon-pagamenti.png"
+            "link": "/pages/pagamenti"
           }
         }
       },
@@ -877,44 +916,53 @@
         "usp_1",
         "usp_2",
         "usp_3"
-      ]
+      ],
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "mc-newsletter",
+      "settings": {
+        "title": "Promo e offerte,|fino al <i>-10%</i>",
+        "button": "Iscriviti",
+        "consent": "Iscrivendoti accetti i Termini d'uso e la Privacy Policy."
+      }
     },
     "instagram": {
       "type": "mc-instagram",
-      "settings": {
-        "title": "Seguici su Instagram",
-        "handle": "@mistercucina",
-        "account": "mistercucina"
-      },
       "blocks": {
         "post_1": {
           "type": "post",
           "settings": {
-            "demo_image": "mc-instagram-1.jpg"
+            "demo_image": "mc-instagram-1.jpg",
+            "link": ""
           }
         },
         "post_2": {
           "type": "post",
           "settings": {
-            "demo_image": "mc-instagram-2.jpg"
+            "demo_image": "mc-instagram-2.jpg",
+            "link": ""
           }
         },
         "post_3": {
           "type": "post",
           "settings": {
-            "demo_image": "mc-instagram-3.jpg"
+            "demo_image": "mc-instagram-3.jpg",
+            "link": ""
           }
         },
         "post_4": {
           "type": "post",
           "settings": {
-            "demo_image": "mc-instagram-4.jpg"
+            "demo_image": "mc-instagram-4.jpg",
+            "link": ""
           }
         },
         "post_5": {
           "type": "post",
           "settings": {
-            "demo_image": "mc-instagram-5.jpg"
+            "demo_image": "mc-instagram-5.jpg",
+            "link": ""
           }
         }
       },
@@ -924,14 +972,12 @@
         "post_3",
         "post_4",
         "post_5"
-      ]
-    },
-    "newsletter": {
-      "type": "mc-newsletter",
+      ],
       "settings": {
-        "title": "Promo e offerte,|fino al <i>-10%</i>",
-        "button": "Iscriviti",
-        "consent": "Iscrivendoti accetti i Termini d'uso e la Privacy Policy."
+        "title": "Seguici su Instagram",
+        "handle": "@mistercucina",
+        "account": "mistercucina",
+        "profile_url": ""
       }
     }
   },
