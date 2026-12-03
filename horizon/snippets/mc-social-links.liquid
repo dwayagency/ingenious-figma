@@ -1,24 +1,50 @@
 {%- doc -%}
-  Social icons from Theme settings › MisterCucina. Icons without a URL are skipped; in the theme editor
-  they are shown so the row can be previewed.
+  Social icons. Each link comes from Theme settings › MisterCucina › Social; when that is empty, from the
+  store's Settings › Brand › Social links (shop.brand.metafields.social_links). Icons without a URL are
+  skipped; in the theme editor they are shown so the row can be previewed.
 
   @param {string} [class] - Extra classes
   @param {number} [size] - Icon size
 {%- enddoc -%}
 
 {%- liquid
-  assign networks = 'facebook,x,instagram,tiktok,pinterest' | split: ','
+  assign networks = 'facebook,x,instagram,tiktok,youtube,linkedin,pinterest' | split: ','
   assign icon_size = size | default: 18
+  assign brand_links = shop.brand.metafields.social_links
 -%}
 <ul class="mc-socials{% if class != blank %} {{ class }}{% endif %}" role="list">
   {%- for network in networks -%}
     {%- liquid
       assign key = 'mc_social_' | append: network
       assign link = settings[key]
+      if link == blank
+        assign brand_key = network
+        if network == 'x'
+          assign brand_key = 'twitter'
+        endif
+        assign link = brand_links[brand_key].value
+      endif
+      assign label = network | capitalize
+      case network
+        when 'x'
+          assign label = 'X'
+        when 'tiktok'
+          assign label = 'TikTok'
+        when 'youtube'
+          assign label = 'YouTube'
+        when 'linkedin'
+          assign label = 'LinkedIn'
+      endcase
     -%}
-    {%- if link != blank or request.design_mode -%}
+    {%- if link != blank -%}
       <li>
-        <a href="{{ link | default: '#' }}" target="_blank" rel="noopener" aria-label="{{ network | capitalize }}">
+        <a href="{{ link }}" target="_blank" rel="noopener" aria-label="{{ label }}">
+          {% render 'mc-icon', name: network, size: icon_size %}
+        </a>
+      </li>
+    {%- elsif request.design_mode and forloop.index <= 4 -%}
+      <li>
+        <a href="#" aria-label="{{ label }}">
           {% render 'mc-icon', name: network, size: icon_size %}
         </a>
       </li>

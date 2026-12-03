@@ -31,6 +31,30 @@ git checkout -B "$TARGET_BRANCH" "origin/${TARGET_BRANCH}"
 TREE="$(git rev-parse "${SOURCE_SHA}:horizon")"
 git read-tree --reset -u "$TREE"
 
+# Keep the changes made in the Shopify theme editor. Shopify commits them to the target branch
+# (settings_data.json, templates/*.json, section groups). Since the last sync, if such a file changed
+# on the target but not in horizon/, the target's version stays. If both changed, horizon/ wins and
+# the job prints a warning: copy the editor change into horizon/ by hand.
+BASE="$(git log -1 --format=%H --grep='^Sync the Horizon theme' "origin/${TARGET_BRANCH}" || true)"
+if [[ -n "$BASE" ]]; then
+  while IFS= read -r f; do
+    case "$f" in
+      config/settings_data.json|templates/*.json|templates/customers/*.json|sections/*.json) ;;
+      *) continue ;;
+    esac
+    target_blob="$(git rev-parse -q --verify "origin/${TARGET_BRANCH}:${f}" || true)"
+    [[ -z "$target_blob" ]] && continue
+    base_blob="$(git rev-parse -q --verify "${BASE}:${f}" || true)"
+    source_blob="$(git rev-parse -q --verify "${SOURCE_SHA}:horizon/${f}" || true)"
+    if [[ "$source_blob" == "$base_blob" ]]; then
+      echo "Keeping the theme-editor version of ${f}."
+      git checkout "origin/${TARGET_BRANCH}" -- "$f"
+    elif [[ "$source_blob" != "$target_blob" ]]; then
+      echo "::warning file=${f}::${f} changed both in the theme editor and in horizon/; horizon/ wins."
+    fi
+  done < <(git diff --name-only "$BASE" "origin/${TARGET_BRANCH}")
+fi
+
 if git diff --cached --quiet && git diff --quiet; then
   echo "tema-mc-installabile already matches horizon at ${SOURCE_SHA}."
   exit 0

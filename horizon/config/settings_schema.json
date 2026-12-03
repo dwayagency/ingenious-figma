@@ -150,8 +150,19 @@
       },
       {
         "type": "url",
+        "id": "mc_social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "mc_social_linkedin",
+        "label": "LinkedIn"
+      },
+      {
+        "type": "url",
         "id": "mc_social_pinterest",
-        "label": "Pinterest"
+        "label": "Pinterest",
+        "info": "Vuoti: si usano i link di Impostazioni › Marchio › Link ai social."
       },
       {
         "type": "header",
