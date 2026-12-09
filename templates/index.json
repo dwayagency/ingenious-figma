@@ -431,7 +431,7 @@
             "title": "Selezione cottura",
             "demo_image": "mc-misura-cottura.jpg",
             "product": "",
-            "link": "/collections/b2c-cottura",
+            "link": "shopify://collections/b2c-cottura",
             "demo_title": "Foster Veronika 76",
             "demo_price": "739,32 €",
             "demo_thumb": "mc-prod-piano-foster-veronika.jpg"
