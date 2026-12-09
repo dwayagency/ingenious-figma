@@ -45,7 +45,7 @@
           <p class="mc-bundle__cat">{{ block.settings.category | default: demo[8] | escape }}</p>
           <p class="mc-bundle__name">{{ p.title | default: demo[1] | escape }}</p>
           <p class="mc-bundle__price">
-            {%- if p -%}{{ p.price | money }}{%- else -%}{{ demo[3] | plus: 0 | money }}{%- endif -%}
+            {%- if p != blank -%}{{ p.price | money }}{%- else -%}{{ demo[3] | plus: 0 | money }}{%- endif -%}
           </p>
           {%- if spec != blank -%}
             <p class="mc-bundle__spec">{{ spec | escape }}</p>
