@@ -225,6 +225,11 @@ its template in the admin.
 - Styles: `.mc-ptabs*` at the end of `assets/mistercucina.css` (striped rows, label column 444 px; 45 % on mobile,
   tab bar scrolls sideways).
 
+## Figma audit (2026-12-09)
+
+Board-by-board comparison of the Figma page with the live store, with the admin to-dos, what Shopify does not allow
+and the theme work by priority: [mistercucina-figma-audit.md](mistercucina-figma-audit.md).
+
 ## Limits and open points
 
 - **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.
