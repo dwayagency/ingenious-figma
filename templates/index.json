@@ -349,7 +349,7 @@
           "settings": {
             "title": "Cottura",
             "collection": "",
-            "link": "/collections/b2c-cottura",
+            "link": "shopify://collections/b2c-cottura",
             "meta": "24 prodotti · da 223 €",
             "button": "Scopri",
             "demo_image": "mc-reparto-cottura.jpg",
