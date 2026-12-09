@@ -28,7 +28,7 @@
       <span class="mc-feature__product-cat">{{ section.settings.product_category | escape }}</span>
       <span class="mc-feature__product-title">{{ product.title | default: 'Smeg Concerto CX91GMBL' | escape }}</span>
       <span class="mc-feature__product-price">
-        {%- if product -%}{{ product.price | money }}{%- else -%}778,36 €{%- endif -%}
+        {%- if product != blank -%}{{ product.price | money }}{%- else -%}778,36 €{%- endif -%}
       </span>
     </a>
   </div>

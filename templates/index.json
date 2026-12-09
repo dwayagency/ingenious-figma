@@ -349,7 +349,7 @@
           "settings": {
             "title": "Cottura",
             "collection": "",
-            "link": "shopify://collections/b2c-cottura",
+            "link": "/collections/b2c-cottura",
             "meta": "24 prodotti · da 223 €",
             "button": "Scopri",
             "demo_image": "mc-reparto-cottura.jpg",
@@ -361,7 +361,7 @@
           "settings": {
             "title": "Freddo",
             "collection": "",
-            "link": "shopify://collections/b2c-freddo",
+            "link": "/collections/b2c-freddo",
             "meta": "18 prodotti · da 395 €",
             "button": "Scopri",
             "demo_image": "mc-reparto-freddo.jpg",
@@ -373,7 +373,7 @@
           "settings": {
             "title": "Aspirazione",
             "collection": "",
-            "link": "shopify://collections/b2c-cappe",
+            "link": "/collections/b2c-cappe",
             "meta": "15 prodotti · da 202 €",
             "button": "Scopri",
             "demo_image": "mc-reparto-aspirazione.jpg",
@@ -431,7 +431,7 @@
             "title": "Selezione cottura",
             "demo_image": "mc-misura-cottura.jpg",
             "product": "",
-            "link": "shopify://collections/b2c-cottura",
+            "link": "/collections/b2c-cottura",
             "demo_title": "Foster Veronika 76",
             "demo_price": "739,32 €",
             "demo_thumb": "mc-prod-piano-foster-veronika.jpg"

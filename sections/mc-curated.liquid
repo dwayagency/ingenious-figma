@@ -77,7 +77,7 @@
           <span class="mc-curated__product">
             <span class="mc-curated__product-title">{{ product.title | default: block.settings.demo_title | escape }}</span>
             <span class="mc-curated__product-price">
-              {%- if product -%}{{ product.price | money }}{%- else -%}{{ block.settings.demo_price | escape }}{%- endif -%}
+              {%- if product != blank -%}{{ product.price | money }}{%- else -%}{{ block.settings.demo_price | escape }}{%- endif -%}
             </span>
           </span>
           <a class="mc-btn mc-btn--light mc-btn--sm" href="{{ link }}">scopri</a>
