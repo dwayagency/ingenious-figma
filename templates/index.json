@@ -361,7 +361,7 @@
           "settings": {
             "title": "Freddo",
             "collection": "",
-            "link": "/collections/b2c-freddo",
+            "link": "shopify://collections/b2c-freddo",
             "meta": "18 prodotti · da 395 €",
             "button": "Scopri",
             "demo_image": "mc-reparto-freddo.jpg",
