@@ -373,7 +373,7 @@
           "settings": {
             "title": "Aspirazione",
             "collection": "",
-            "link": "/collections/b2c-cappe",
+            "link": "shopify://collections/b2c-cappe",
             "meta": "15 prodotti · da 202 €",
             "button": "Scopri",
             "demo_image": "mc-reparto-aspirazione.jpg",
