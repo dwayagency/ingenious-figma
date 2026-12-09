@@ -6702,8 +6702,6 @@ product-card:has(.mc-card--in-horizon) .product-badges {
 @media (max-width: 749px) {
   .mc-ptabs__bar {
     gap: 24px;
-    margin-inline: calc(-1 * var(--mc-gutter));
-    padding-inline: var(--mc-gutter);
   }
 
   .mc-ptabs__tab {
