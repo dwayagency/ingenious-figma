@@ -111,8 +111,15 @@
             {{- section.settings.all_title | default: 'Tutti i prodotti in' | escape }} {{ c.title | escape -}}
           </h2>
         </div>
+        {%- liquid
+          # M07: when the collection is already sorted by best sellers, skip the products shown in "I più venduti"
+          assign all_offset = 0
+          if section.settings.show_best and c.default_sort_by == 'best-selling' and c.products_count > section.settings.best_count
+            assign all_offset = section.settings.best_count
+          endif
+        -%}
         <ul class="mc-cat__products mc-cat__products--all" role="list">
-          {%- for product in c.products limit: section.settings.all_count -%}
+          {%- for product in c.products limit: section.settings.all_count offset: all_offset -%}
             <li>{% render 'mc-product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}</li>
           {%- endfor -%}
         </ul>

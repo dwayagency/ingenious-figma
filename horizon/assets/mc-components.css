@@ -1553,7 +1553,7 @@ cart-drawer-component .mc-summary__trust,
 @media screen and (max-width: 749px) {
   .facets-toggle {
     gap: 8px;
-    margin-top: 12px;
+    padding-top: 12px;
   }
 
   .facets-toggle .facets-toggle__wrapper {
@@ -1621,5 +1621,47 @@ cart-drawer-component .mc-summary__trust,
     padding: 3px;
     border: 1px solid var(--mc-border);
     border-radius: var(--mc-radius-pill);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 16. L1 category landing, mobile (board M09)                         */
+/* ------------------------------------------------------------------ */
+
+@media screen and (max-width: 749px) {
+  .mc-cat__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .mc-cat__item {
+    gap: 10px;
+  }
+
+  .mc-cat__card {
+    height: 170px;
+  }
+
+  .mc-cat__name {
+    font-size: 20px;
+  }
+
+  .mc-cat__pills {
+    flex-wrap: nowrap;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mc-cat__pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mc-cat__pill {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    font-size: 13px;
+    white-space: nowrap;
   }
 }
