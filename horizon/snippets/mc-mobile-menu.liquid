@@ -190,11 +190,39 @@
               <span class="visually-hidden">Cerca una marca</span>
               <input type="search" placeholder="Cerca una marca…" data-mc-mm-brand-search autocomplete="off">
             </label>
-            <ul class="mc-mm__brands" role="list" data-mc-mm-brand-list>
+            {%- assign top_brands = settings.mc_mega_top_brands | split: ',' -%}
+            {%- if top_brands.size > 0 -%}
+              <p class="mc-mm__eyebrow" data-mc-mm-brand-top>Le più cercate</p>
+              <ul class="mc-mm__tiles" role="list" data-mc-mm-brand-top>
+                {%- for brand in top_brands limit: 9 -%}
+                  {%- assign b = brand | strip -%}
+                  {%- if b != blank -%}
+                    <li>
+                      <a class="mc-mm__tile" href="{{ b | url_for_vendor }}" aria-label="{{ b | escape }}">
+                        {% render 'mc-brand-logo', vendor: b, size: 'm' %}
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            <p class="mc-mm__eyebrow">Tutte le marche A–Z</p>
+            <div class="mc-mm__brands" data-mc-mm-brand-list>
+              {%- assign last_letter = '' -%}
               {%- for vendor in vendors -%}
+                {%- assign letter = vendor | slice: 0 | upcase -%}
+                {%- if letter != last_letter -%}
+                  {%- unless forloop.first -%}</ul></div>{%- endunless -%}
+                  <div class="mc-mm__az-group" data-mc-mm-az-group>
+                    <p class="mc-mm__az-letter">{{ letter }}</p>
+                    <ul role="list">
+                  {%- assign last_letter = letter -%}
+                {%- endif -%}
                 <li data-mc-brand="{{ vendor | downcase | escape }}"><a href="{{ vendor | url_for_vendor }}">{{ vendor | escape }}</a></li>
+                {%- if forloop.last -%}</ul></div>{%- endif -%}
               {%- endfor -%}
-            </ul>
+            </div>
+            <p class="mc-mm__empty" data-mc-mm-brand-empty hidden>Nessuna marca trovata.</p>
           </div>
         </div>
       {%- endif -%}

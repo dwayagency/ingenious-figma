@@ -388,9 +388,20 @@ function initMobileMenu(dialog) {
   search?.addEventListener('input', () => {
     if (!(search instanceof HTMLInputElement)) return;
     const q = search.value.trim().toLowerCase();
+    let shown = 0;
     dialog.querySelectorAll('[data-mc-mm-brand-list] li').forEach((li) => {
-      if (li instanceof HTMLElement) li.hidden = !!q && !(li.dataset.mcBrand || '').includes(q);
+      if (!(li instanceof HTMLElement)) return;
+      li.hidden = !!q && !(li.dataset.mcBrand || '').includes(q);
+      if (!li.hidden) shown += 1;
     });
+    dialog.querySelectorAll('[data-mc-mm-az-group]').forEach((group) => {
+      if (group instanceof HTMLElement) group.hidden = !group.querySelector('li:not([hidden])');
+    });
+    dialog.querySelectorAll('[data-mc-mm-brand-top]').forEach((el) => {
+      if (el instanceof HTMLElement) el.hidden = !!q;
+    });
+    const empty = dialog.querySelector('[data-mc-mm-brand-empty]');
+    if (empty instanceof HTMLElement) empty.hidden = shown > 0;
   });
 }
 
