@@ -53,7 +53,7 @@
           {%- if block.settings.subtitle != blank -%}
             <p class="mc-hero__subtitle">{{ block.settings.subtitle | escape }}</p>
           {%- endif -%}
-          {%- if block.settings.button != blank -%}
+          {%- if block.settings.button != blank and tag == 'a' -%}
             <span class="mc-btn mc-btn--light mc-hero__button">{{ block.settings.button | escape }}</span>
           {%- endif -%}
         </div>

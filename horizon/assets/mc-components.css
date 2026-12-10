@@ -2775,3 +2775,33 @@ sticky-add-to-cart .sticky-add-to-cart__bar {
   min-width: 24px;
   min-height: 24px;
 }
+
+/* Home product rows on mobile (board M01): same short availability and compact button as the PLP cards */
+@media screen and (max-width: 749px) {
+  .mc-grid .mc-availability__label--long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .mc-grid .mc-availability__label--short {
+    display: inline;
+  }
+
+  .mc-grid .mc-card__title {
+    font-size: 14px;
+  }
+
+  .mc-grid .mc-card__amount {
+    font-size: 22px;
+  }
+
+  .mc-grid .mc-card__atc {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
