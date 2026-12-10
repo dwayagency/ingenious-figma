@@ -2729,3 +2729,21 @@ body:has(.menu-drawer[open], details[open] > .menu-drawer) .mc-offers-tab {
     column-gap: 24px;
   }
 }
+
+/* L06: PDP sticky add-to-cart as a full-width bar (boards 03 / M03); Klarna line in a grey box */
+sticky-add-to-cart .sticky-add-to-cart__bar {
+  bottom: 0;
+  width: 100vw;
+  max-width: none;
+  border-radius: 0;
+  border-top: 1px solid var(--mc-border);
+  box-shadow: 0 -6px 20px rgb(27 33 64 / 0.08);
+  padding-block: 12px max(12px, var(--safe-area-inset-bottom, 0px));
+  padding-inline: max(16px, calc((100vw - var(--page-width, 1650px)) / 2 + 24px));
+}
+
+.mc-pdp__instalments {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--mc-surface);
+}
