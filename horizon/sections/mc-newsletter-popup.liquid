@@ -1,0 +1,114 @@
+{%- comment -%}
+  Newsletter popup (Figma `Dialog`): photo on the left, title, text, email field, "Iscriviti ora" and the
+  social icons on the right. Subscribes customers with the tag "newsletter" (Shopify customer form).
+  It opens once after a delay; after it is closed or used it stays hidden for the chosen number of days
+  (localStorage). It never opens on the cart page, for customers who already accept marketing, or when
+  the page is inside the theme editor (there it opens when the section is selected).
+  After a submit the page reloads with #McNewsletterPopup and the popup reopens to show the message.
+{%- endcomment -%}
+
+{%- liquid
+  assign show = section.settings.enabled
+  if template.name == 'cart' or customer.accepts_marketing
+    assign show = false
+  endif
+-%}
+
+{%- if show -%}
+  <dialog
+    class="mc-nlpop"
+    aria-labelledby="McNlPopTitle"
+    data-mc-nl-popup
+    data-delay="{{ section.settings.delay }}"
+    data-days="{{ section.settings.days }}"
+  >
+    <div class="mc-nlpop__inner">
+      <div class="mc-nlpop__media">
+        {% render 'mc-image',
+          image: section.settings.image,
+          demo: section.settings.demo_image,
+          alt: '',
+          sizes: '(min-width: 750px) 420px, 100vw',
+          width: 900
+        %}
+      </div>
+      <div class="mc-nlpop__body">
+        <button type="button" class="mc-nlpop__close" data-mc-nl-close aria-label="Chiudi">
+          {% render 'mc-icon', name: 'close', size: 22 %}
+        </button>
+        <h2 id="McNlPopTitle" class="mc-nlpop__title">{{ section.settings.title | replace: '|', '<br>' }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="mc-nlpop__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        {%- form 'customer', id: 'McNewsletterPopup', class: 'mc-nlpop__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="mc-nlpop__msg" role="status">{{ section.settings.success | escape }}</p>
+          {%- else -%}
+            <label class="visually-hidden" for="McNlPopEmail">La tua email</label>
+            <input
+              id="McNlPopEmail"
+              class="mc-nlpop__input"
+              type="email"
+              name="contact[email]"
+              autocomplete="email"
+              placeholder="La tua email"
+              required
+            >
+            <button type="submit" class="mc-btn mc-btn--primary mc-btn--block mc-nlpop__submit">
+              {{- section.settings.button | escape -}}
+            </button>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <p class="mc-nlpop__msg mc-nlpop__msg--error" role="alert">
+              {{- form.errors.messages['email'] | default: 'Controlla l’indirizzo email.' -}}
+            </p>
+          {%- endif -%}
+        {%- endform -%}
+        {%- if section.settings.consent != blank -%}
+          <div class="mc-nlpop__consent">{{ section.settings.consent }}</div>
+        {%- endif -%}
+        {%- if section.settings.show_socials -%}
+          {% render 'mc-social-links', class: 'mc-nlpop__socials', size: 20 %}
+        {%- endif -%}
+      </div>
+    </div>
+  </dialog>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Popup newsletter",
+  "tag": "div",
+  "class": "mc-section--nlpop",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Mostra il popup", "default": true },
+    { "type": "range", "id": "delay", "label": "Ritardo di apertura", "min": 3, "max": 60, "step": 1, "unit": "s", "default": 12 },
+    {
+      "type": "range",
+      "id": "days",
+      "label": "Non mostrare di nuovo per",
+      "info": "Giorni dopo la chiusura o l'iscrizione.",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "gg",
+      "default": 14
+    },
+    { "type": "image_picker", "id": "image", "label": "Immagine" },
+    { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)", "default": "mc-hero-cucina.jpg" },
+    { "type": "inline_richtext", "id": "title", "label": "Titolo", "info": "Usa | per andare a capo.", "default": "Iscriviti e ricevi|le offerte riservate" },
+    { "type": "text", "id": "text", "label": "Testo", "default": "Promo, novità e consigli per la tua cucina" },
+    { "type": "text", "id": "button", "label": "Pulsante", "default": "Iscriviti ora" },
+    { "type": "text", "id": "success", "label": "Messaggio di conferma", "default": "Grazie! Sei iscritto alla newsletter." },
+    {
+      "type": "richtext",
+      "id": "consent",
+      "label": "Consenso",
+      "info": "Testo sul trattamento dei dati con il link all'informativa privacy.",
+      "default": "<p>Iscrivendoti accetti di ricevere email promozionali. Puoi annullare quando vuoi.</p>"
+    },
+    { "type": "checkbox", "id": "show_socials", "label": "Mostra i social", "info": "Solo i social con un link in Impostazioni tema › Social.", "default": true }
+  ]
+}
+{% endschema %}

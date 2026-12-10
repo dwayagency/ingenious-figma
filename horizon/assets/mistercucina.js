@@ -793,6 +793,67 @@ function initFooterAccordion(details) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Newsletter popup (M01)                                              */
+/* ------------------------------------------------------------------ */
+
+/** @param {HTMLElement} root */
+function initNewsletterPopup(root) {
+  const dialog = /** @type {HTMLDialogElement} */ (root);
+  if (typeof dialog.showModal !== 'function') return;
+  const key = 'mc-nl-popup-until';
+  const days = Number(dialog.dataset.days) || 14;
+  const delay = (Number(dialog.dataset.delay) || 12) * 1000;
+
+  const snooze = () => {
+    try {
+      localStorage.setItem(key, String(Date.now() + days * 86400000));
+    } catch (error) {
+      /* storage unavailable */
+    }
+  };
+  const snoozed = () => {
+    try {
+      return Number(localStorage.getItem(key) || 0) > Date.now();
+    } catch (error) {
+      return false;
+    }
+  };
+  const open = () => {
+    if (dialog.open) return;
+    // Never on top of another open dialog (cart drawer, search, menu).
+    if (document.querySelector('dialog[open]')) return;
+    dialog.showModal();
+  };
+  const close = () => {
+    if (dialog.open) dialog.close();
+  };
+
+  dialog.querySelector('[data-mc-nl-close]')?.addEventListener('click', close);
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) close();
+  });
+  dialog.addEventListener('close', snooze);
+  dialog.querySelector('form')?.addEventListener('submit', snooze);
+
+  if (window.Shopify?.designMode) {
+    document.addEventListener('shopify:section:select', (event) => {
+      const id = /** @type {CustomEvent} */ (event).detail?.sectionId;
+      if (id && dialog.closest(`#shopify-section-${id}`) && !dialog.open) dialog.showModal();
+    });
+    document.addEventListener('shopify:section:deselect', close);
+    return;
+  }
+
+  // After a submit the page reloads at #McNewsletterPopup: show the message or the error.
+  if (window.location.hash === '#McNewsletterPopup') {
+    dialog.showModal();
+    return;
+  }
+  if (snoozed()) return;
+  window.setTimeout(open, delay);
+}
+
+/* ------------------------------------------------------------------ */
 /* Header "Categorie" menu: close on outside click and Escape (M12)    */
 /* ------------------------------------------------------------------ */
 
@@ -830,6 +891,7 @@ const initialisers = /** @type {Array<[string, (el: HTMLElement) => void]>} */ (
   ['[data-mc-brands-page]', initBrandsPage],
   ['[data-mc-gallery-zoom]', initGalleryZoom],
   ['[data-mc-footer-acc]', initFooterAccordion],
+  ['[data-mc-nl-popup]', initNewsletterPopup],
 ]);
 
 /** @param {ParentNode} scope */
