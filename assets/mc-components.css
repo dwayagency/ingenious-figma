@@ -2763,3 +2763,15 @@ sticky-add-to-cart .sticky-add-to-cart__bar {
     column-gap: 32px;
   }
 }
+
+/* WCAG 2.2 AA fixes from the axe pass: small orange text on grey, A–Z index target size */
+.mc-bp__featured .mc-bp__eyebrow {
+  color: #a93824;
+}
+
+.mc-bp__letters a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+}

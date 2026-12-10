@@ -35,7 +35,7 @@
           assign spec = p.metafields.custom.dimensione_colore.value | default: block.settings.spec
         -%}
         <li class="mc-bundle__item" {{ block.shopify_attributes }}>
-          <a class="mc-bundle__media" href="{{ p.url | default: routes.all_products_collection_url }}">
+          <a class="mc-bundle__media" href="{{ p.url | default: routes.all_products_collection_url }}" aria-label="{{ p.title | default: demo[1] | default: block.settings.category | escape }}">
             {%- if p.featured_image -%}
               {{ p.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', sizes: '200px', alt: p.title }}
             {%- else -%}
