@@ -292,7 +292,13 @@
     content: '·';
   }
 
+  .mc-socials--text li {
+    display: flex;
+    align-items: center;
+  }
+
   .mc-socials--text a {
+    display: inline;
     color: #fff;
     text-decoration: none;
   }
@@ -311,4 +317,69 @@
     flex-wrap: wrap;
     gap: 6px 16px;
   }
+}
+
+/* 3. Mobile menu · Marche (Figma M06b): 3×3 logo tiles + A–Z list grouped by letter */
+.mc-mm__eyebrow {
+  margin: 4px 0 10px;
+  color: var(--mc-orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mc-mm__eyebrow[hidden],
+.mc-mm__tiles[hidden],
+.mc-mm__az-group[hidden] {
+  display: none;
+}
+
+.mc-mm__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-mm__tile {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--mc-surface);
+}
+
+.mc-mm__tile .mc-brand-logo {
+  max-width: 100%;
+}
+
+.mc-mm__tile svg {
+  max-width: 100%;
+  height: 20px;
+}
+
+.mc-mm__az-letter {
+  margin: 8px 0 0;
+  color: var(--mc-muted, #6b6f80);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mc-mm__brands ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-mm__brands a {
+  border-bottom: 0;
+}
+
+.mc-mm__empty {
+  color: var(--mc-muted, #6b6f80);
+  font-size: 14px;
 }
