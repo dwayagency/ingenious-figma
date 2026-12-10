@@ -131,11 +131,10 @@
   <div class="mc-card__spacer"></div>
 
   {%- comment -%} display: contents in grid cards; the price box of the list view (board 02b) {%- endcomment -%}
-  {%- if demo_public -%}
   <div class="mc-card__buy">
+  {%- if demo_public -%}
     <a class="mc-btn mc-btn--primary mc-btn--block mc-card__atc" href="{{ routes.all_products_collection_url }}">Scopri i prodotti</a>
   {%- else -%}
-  <div class="mc-card__buy">
   <div class="mc-card__price{% if on_sale %} mc-card__price--sale{% endif %}{% if compact %} mc-card__price--compact{% endif %}">
     <div class="mc-card__price-was">
       {%- if on_sale -%}
