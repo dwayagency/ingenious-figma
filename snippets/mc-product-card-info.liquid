@@ -60,9 +60,19 @@
   if show_button == nil
     assign show_button = true
   endif
+
+  # Demo data (homepage section without a collection) is complete only in the theme editor: on the
+  # storefront it never shows a price, stars or energy class that could look real.
+  assign demo_public = false
+  if is_demo and request.design_mode == false
+    assign demo_public = true
+  endif
 -%}
 
-<div class="mc-card__info">
+<div class="mc-card__info{% if is_demo %} mc-card__info--demo{% endif %}">
+  {%- if is_demo and request.design_mode -%}
+    <span class="mc-card__demo-flag">Esempio · scegli una collezione</span>
+  {%- endif -%}
   <div class="mc-card__meta">
     {%- if vendor != blank -%}
       {% render 'mc-brand-logo', vendor: vendor, size: 'm' %}
@@ -79,7 +89,7 @@
     <a href="{{ url }}" class="mc-card__title-link">{{ title | escape }}</a>
   </h3>
 
-  {%- if settings.mc_show_rating -%}
+  {%- if settings.mc_show_rating and demo_public == false -%}
     <div class="mc-card__slot mc-card__slot--rating">
       {%- if rating != blank -%}
         {% render 'mc-stars', rating: rating, scale_max: rating_max, count: rating_count, size: 's' %}
@@ -110,7 +120,9 @@
     </ul>
   {%- endif -%}
 
-  {%- if is_demo -%}
+  {%- if demo_public -%}
+    {%- comment -%} no availability for example data on the storefront {%- endcomment -%}
+  {%- elsif is_demo -%}
     {% render 'mc-availability', state: availability_state, size: 's' %}
   {%- else -%}
     {% render 'mc-availability', product: product, size: 's' %}
@@ -119,6 +131,10 @@
   <div class="mc-card__spacer"></div>
 
   {%- comment -%} display: contents in grid cards; the price box of the list view (board 02b) {%- endcomment -%}
+  {%- if demo_public -%}
+  <div class="mc-card__buy">
+    <a class="mc-btn mc-btn--primary mc-btn--block mc-card__atc" href="{{ routes.all_products_collection_url }}">Scopri i prodotti</a>
+  {%- else -%}
   <div class="mc-card__buy">
   <div class="mc-card__price{% if on_sale %} mc-card__price--sale{% endif %}{% if compact %} mc-card__price--compact{% endif %}">
     <div class="mc-card__price-was">
@@ -168,6 +184,7 @@
     {%- else -%}
       <a class="mc-btn mc-btn--accent mc-btn--block mc-card__atc" href="{{ url }}">Scegli</a>
     {%- endif -%}
+  {%- endif -%}
   {%- endif -%}
   </div>
 </div>
