@@ -2458,3 +2458,44 @@ body:has(.menu-drawer[open], details[open] > .menu-drawer) .mc-offers-tab {
   border-radius: 12px;
   background: transparent;
 }
+
+/* Shop the look hotspots (M13): the tooltip opens towards the inside of the photo */
+.mc-hotspot--end .mc-hotspot__tip {
+  right: calc(100% + 4px);
+  left: auto;
+}
+
+@media screen and (max-width: 749px) {
+  .mc-hotspot__tip {
+    top: calc(100% + 4px);
+    left: 50%;
+    max-width: min(200px, 60vw);
+    padding: 8px 10px;
+    transform: translateX(-50%);
+  }
+
+  .mc-hotspot--start .mc-hotspot__tip {
+    left: 0;
+    transform: none;
+  }
+
+  .mc-hotspot--end .mc-hotspot__tip {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
+
+  .mc-hotspot__title {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .mc-hotspot__price {
+    font-size: 12px;
+  }
+}
+
+.mc-bundle__price:empty,
+.mc-curated__product-price:empty {
+  display: none;
+}
