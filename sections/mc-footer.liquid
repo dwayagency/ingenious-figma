@@ -9,6 +9,45 @@
 
 <div class="mc-footer">
   <div class="mc-container">
+    {%- if section.settings.show_mobile_newsletter -%}
+      {%- comment -%} Mobile only (Figma M01 footer): orange newsletter card inside the navy footer. {%- endcomment -%}
+      <div class="mc-footer__news">
+        <p class="mc-footer__news-title">{{ section.settings.news_title | escape }}</p>
+        {%- if section.settings.news_text != blank -%}
+          <p class="mc-footer__news-text">{{ section.settings.news_text | escape }}</p>
+        {%- endif -%}
+        {%- form 'customer', id: 'McFooterNewsletter', class: 'mc-footer__news-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="mc-footer__news-msg" role="status">Grazie! Sei iscritto alla newsletter.</p>
+          {%- else -%}
+            <label class="visually-hidden" for="McFooterNewsletterEmail">La tua email</label>
+            <input
+              id="McFooterNewsletterEmail"
+              class="mc-footer__news-input"
+              type="email"
+              name="contact[email]"
+              autocomplete="email"
+              placeholder="La tua email"
+              required
+              {% if form.errors %}
+                aria-invalid="true" aria-describedby="McFooterNewsletterError"
+              {% endif %}
+            >
+            <button type="submit" class="mc-footer__news-button">{{ section.settings.news_button | escape }}</button>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <p id="McFooterNewsletterError" class="mc-footer__news-msg" role="alert">
+              {{- form.errors.messages['email'] | default: 'Controlla l’indirizzo email.' -}}
+            </p>
+          {%- endif -%}
+        {%- endform -%}
+        {%- if section.settings.news_consent != blank -%}
+          <div class="mc-footer__news-consent">{{ section.settings.news_consent }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
     <div class="mc-footer__top">
       <div class="mc-footer__help">
         <div class="mc-footer__help-media">
@@ -32,7 +71,11 @@
       <div class="mc-footer__columns">
         {%- for block in columns -%}
           <nav class="mc-footer__col" aria-label="{{ block.settings.title | escape }}" {{ block.shopify_attributes }}>
-            <p class="mc-footer__col-title">{{ block.settings.title | escape }}</p>
+            <details class="mc-footer__acc" open data-mc-footer-acc>
+              <summary class="mc-footer__col-title">
+                {{- block.settings.title | escape -}}
+                <span class="mc-footer__acc-icon" aria-hidden="true"></span>
+              </summary>
             <ul role="list">
               {%- assign menu = linklists[block.settings.menu] -%}
               {%- if block.settings.menu != blank and menu.links.size > 0 -%}
@@ -58,9 +101,31 @@
                 {%- endfor -%}
               {%- endif -%}
             </ul>
+            </details>
           </nav>
         {%- endfor -%}
       </div>
+    </div>
+
+    {%- comment -%} Mobile only: contacts as text rows (Figma M01). {%- endcomment -%}
+    <div class="mc-footer__mcontacts">
+      {%- if settings.mc_hours != blank -%}
+        <p>Servizio clienti · {{ settings.mc_hours | escape }}</p>
+      {%- endif -%}
+      {%- if settings.mc_phone != blank or settings.mc_email != blank -%}
+        <p>
+          {%- if settings.mc_phone != blank -%}
+            Tel. {{ settings.mc_phone | escape }}
+            {%- if settings.mc_email != blank %} · {% endif -%}
+          {%- endif -%}
+          {%- if settings.mc_email != blank -%}
+            <a href="mailto:{{ settings.mc_email }}">{{ settings.mc_email | escape }}</a>
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+      {%- if settings.mc_address != blank -%}
+        <p>Sede: {{ settings.mc_address | escape }}</p>
+      {%- endif -%}
     </div>
 
     <div class="mc-footer__middle">
@@ -96,10 +161,40 @@
               <li>{{ type | payment_type_svg_tag: class: 'mc-footer__payment' }}</li>
             {%- endfor -%}
           </ul>
+          <ul class="mc-footer__paypills" role="list" aria-label="Metodi di pagamento">
+            {%- for type in shop.enabled_payment_types -%}
+              {%- liquid
+                case type
+                  when 'visa'
+                    assign pay_label = 'VISA'
+                  when 'master'
+                    assign pay_label = 'Mastercard'
+                  when 'american_express'
+                    assign pay_label = 'Amex'
+                  when 'paypal'
+                    assign pay_label = 'PayPal'
+                  when 'apple_pay'
+                    assign pay_label = 'Apple Pay'
+                  when 'google_pay'
+                    assign pay_label = 'Google Pay'
+                  when 'shopify_pay'
+                    assign pay_label = 'Shop Pay'
+                  when 'diners_club'
+                    assign pay_label = 'Diners'
+                  when 'unionpay'
+                    assign pay_label = 'UnionPay'
+                  else
+                    assign pay_label = type | replace: '_', ' ' | capitalize
+                endcase
+              -%}
+              <li>{{ pay_label }}</li>
+            {%- endfor -%}
+          </ul>
         {%- endif -%}
       </div>
 
       {% render 'mc-social-links', class: 'mc-socials--round', size: 18 %}
+      {% render 'mc-social-links', class: 'mc-socials--text', style: 'text' %}
     </div>
 
     <div class="mc-footer__bottom">
@@ -151,6 +246,40 @@
       "type": "url",
       "id": "help_link",
       "label": "Link pulsante"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter (solo mobile)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile_newsletter",
+      "label": "Mostra la newsletter nel footer su mobile",
+      "info": "Su mobile sostituisce la sezione newsletter della home, come nel Figma.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "news_title",
+      "label": "Titolo",
+      "default": "Promo e offerte, fino al -10%"
+    },
+    {
+      "type": "text",
+      "id": "news_text",
+      "label": "Testo",
+      "default": "Iscriviti per ricevere promo, novità e consigli per la tua cucina."
+    },
+    {
+      "type": "text",
+      "id": "news_button",
+      "label": "Pulsante",
+      "default": "Iscriviti"
+    },
+    {
+      "type": "richtext",
+      "id": "news_consent",
+      "label": "Nota privacy"
     },
     {
       "type": "header",

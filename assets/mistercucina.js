@@ -618,6 +618,25 @@ function initGalleryZoom(button) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Footer: link columns are accordions on mobile, always open on desktop */
+/* ------------------------------------------------------------------ */
+
+const mcMobileQuery = window.matchMedia('(max-width: 749px)');
+
+/** @param {HTMLElement} details */
+function initFooterAccordion(details) {
+  if (!(details instanceof HTMLDetailsElement)) return;
+  const sync = () => {
+    details.open = !mcMobileQuery.matches;
+  };
+  sync();
+  mcMobileQuery.addEventListener('change', sync);
+  details.querySelector('summary')?.addEventListener('click', (event) => {
+    if (!mcMobileQuery.matches) event.preventDefault();
+  });
+}
+
+/* ------------------------------------------------------------------ */
 /* Init                                                                */
 /* ------------------------------------------------------------------ */
 
@@ -635,6 +654,7 @@ const initialisers = /** @type {Array<[string, (el: HTMLElement) => void]>} */ (
   ['[data-mc-best]', initBestSellers],
   ['[data-mc-brands-page]', initBrandsPage],
   ['[data-mc-gallery-zoom]', initGalleryZoom],
+  ['[data-mc-footer-acc]', initFooterAccordion],
 ]);
 
 /** @param {ParentNode} scope */

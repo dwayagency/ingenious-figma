@@ -496,6 +496,22 @@
       {{ navigation_bar }}
     </div>
   {% endif %}
+
+  {%- comment -%}
+    MisterCucina: mobile search pill under the logo row (Figma M01–M14). Hidden from 990 px, where the
+    header has the full search bar. It opens the same predictive search dialog.
+  {%- endcomment -%}
+  <search-button class="mc-msearch">
+    <button
+      type="button"
+      class="button-unstyled mc-msearch__field"
+      on:click="#search-modal/showDialog"
+      aria-haspopup="dialog"
+    >
+      {% render 'mc-icon', name: 'search', size: 18 %}
+      <span class="mc-msearch__placeholder">{{ settings.mc_search_placeholder | default: 'Cerca forni, frigoriferi, cappe…' | escape }}</span>
+    </button>
+  </search-button>
 </header-component>
 
 <script
