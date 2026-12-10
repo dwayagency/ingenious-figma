@@ -2499,3 +2499,7 @@ body:has(.menu-drawer[open], details[open] > .menu-drawer) .mc-offers-tab {
 .mc-curated__product-price:empty {
   display: none;
 }
+
+.mc-hotspot.is-open {
+  z-index: 3;
+}
