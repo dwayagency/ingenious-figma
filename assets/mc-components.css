@@ -2706,3 +2706,26 @@ body:has(.menu-drawer[open], details[open] > .menu-drawer) .mc-offers-tab {
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
   }
 }
+
+/* L03: pre-header links at 15 px, single spacing between marquee messages */
+@media screen and (min-width: 990px) {
+  .mc-preheader__links {
+    font-size: 15px;
+  }
+}
+
+.mc-marquee__item {
+  padding-inline: 0;
+}
+
+.mc-marquee__sep {
+  padding-inline: 28px;
+}
+
+/* L08: footer link columns wider and further left on desktop, as in board 01 */
+@media screen and (min-width: 1280px) {
+  .mc-footer__columns {
+    grid-template-columns: repeat(3, minmax(200px, 250px));
+    column-gap: 24px;
+  }
+}

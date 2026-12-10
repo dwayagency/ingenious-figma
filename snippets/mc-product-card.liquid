@@ -79,8 +79,6 @@
     {%- endif -%}
     {%- if custom_label != blank -%}
       <span class="mc-badge mc-badge--label">{{ custom_label | escape }}</span>
-    {%- elsif discount_pct > 0 -%}
-      <span class="mc-badge mc-badge--label mc-badge--offer">Offerta</span>
     {%- endif -%}
     {%- if is_new -%}
       <span class="mc-badge mc-badge--label">Novità</span>
