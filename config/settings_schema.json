@@ -197,7 +197,8 @@
         "type": "checkbox",
         "id": "mc_show_lowest_price",
         "label": "Mostra \"Prezzo più basso degli ultimi 30 giorni\"",
-        "default": true
+        "default": true,
+        "info": "Mostrato solo se il prodotto ha il metafield custom.prezzo_minimo_30_giorni (tipo prezzo): nessun valore inventato."
       },
       {
         "type": "checkbox",

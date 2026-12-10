@@ -322,12 +322,19 @@
     "mc_product_info_tabs": {
       "type": "mc-product-info-tabs",
       "settings": {}
+    },
+    "mc_product_reviews": {
+      "type": "mc-product-reviews",
+      "settings": {
+        "heading": "Recensioni dei clienti"
+      }
     }
   },
   "order": [
     "mc_product_breadcrumb",
     "main",
     "mc_product_info_tabs",
+    "mc_product_reviews",
     "product_recommendations_qggXJq"
   ]
 }

@@ -38,6 +38,7 @@
     assign sku = variant.sku
     assign price = variant.price
     assign compare = variant.compare_at_price | default: 0
+    assign lowest_30 = product.metafields.custom.prezzo_minimo_30_giorni.value
     assign url = product.url
     assign available = product.available
     assign rating_field = product.metafields.reviews.rating.value
@@ -104,8 +105,8 @@
     <div class="mc-card__price-after">
       {%- if on_sale -%}
         <span class="mc-card__saving">Risparmi {{ saving | money }}</span>
-      {%- elsif settings.mc_show_lowest_price -%}
-        <span class="mc-card__lowest">Prezzo più basso degli ultimi 30 giorni</span>
+      {%- elsif settings.mc_show_lowest_price and lowest_30 != blank -%}
+        <span class="mc-card__lowest">Prezzo più basso ultimi 30 giorni: {{ lowest_30 | money }}</span>
       {%- endif -%}
     </div>
   </div>
