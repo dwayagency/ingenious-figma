@@ -1,0 +1,36 @@
+{%- comment -%}
+  MisterCucina "Le nostre categorie" (board 05): heading, intro and one pill per top-level item of a menu.
+{%- endcomment -%}
+
+{%- assign menu = linklists[section.settings.menu] -%}
+{%- if menu.links.size > 0 -%}
+  <div class="mc-container mc-lpills">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="mc-h2">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <p class="mc-icards__intro">{{ section.settings.intro | escape }}</p>
+    {%- endif -%}
+    <ul class="mc-lpills__list" role="list">
+      {%- for link in menu.links -%}
+        <li><a class="mc-lpills__pill" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="mc-container mc-editor-note">Scegli un menu con almeno una voce.</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Pillole categorie",
+  "tag": "section",
+  "class": "mc-section mc-section--lpills",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titolo", "default": "Le nostre categorie" },
+    { "type": "text", "id": "intro", "label": "Introduzione" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ],
+  "presets": [{ "name": "MC · Pillole categorie" }]
+}
+{% endschema %}

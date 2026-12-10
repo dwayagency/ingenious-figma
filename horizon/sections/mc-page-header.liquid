@@ -1,0 +1,55 @@
+{%- comment -%}
+  MisterCucina page header (board 12): breadcrumb, H1 (page title), intro and, optionally, the page content
+  written in the admin (e.g. the full shipping policy).
+{%- endcomment -%}
+
+{%- if section.settings.content_only -%}
+  {%- if page.content != blank -%}
+    <div class="mc-container mc-phead">
+      {%- if section.settings.title != blank -%}
+        <h2 class="mc-h2">{{ section.settings.title | escape }}</h2>
+      {%- endif -%}
+      <div class="mc-phead__content rte">{{ page.content }}</div>
+    </div>
+  {%- endif -%}
+{%- else -%}
+<div class="mc-container mc-phead">
+  <nav class="mc-search-bc" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    {%- if section.settings.parent_label != blank -%}
+      <span aria-hidden="true">/</span>
+      {%- if section.settings.parent_link != blank -%}
+        <a href="{{ section.settings.parent_link }}">{{ section.settings.parent_label | escape }}</a>
+      {%- else -%}
+        <span>{{ section.settings.parent_label | escape }}</span>
+      {%- endif -%}
+    {%- endif -%}
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ page.title | default: section.settings.title | escape }}</span>
+  </nav>
+  <h1 class="mc-phead__title">{{ section.settings.title | default: page.title | escape }}</h1>
+  {%- if section.settings.intro != blank -%}
+    <p class="mc-phead__intro">{{ section.settings.intro | escape }}</p>
+  {%- endif -%}
+  {%- if section.settings.show_content and page.content != blank -%}
+    <div class="mc-phead__content rte">{{ page.content }}</div>
+  {%- endif -%}
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Intestazione pagina",
+  "tag": "section",
+  "class": "mc-section mc-section--phead",
+  "settings": [
+    { "type": "text", "id": "parent_label", "label": "Voce intermedia del breadcrumb", "default": "Assistenza" },
+    { "type": "url", "id": "parent_link", "label": "Link voce intermedia" },
+    { "type": "text", "id": "title", "label": "Titolo", "info": "Vuoto = titolo della pagina." },
+    { "type": "textarea", "id": "intro", "label": "Introduzione" },
+    { "type": "checkbox", "id": "show_content", "label": "Mostra il contenuto della pagina", "default": true },
+    { "type": "checkbox", "id": "content_only", "label": "Solo il contenuto della pagina", "info": "Senza breadcrumb e H1: il titolo diventa un H2. Nascosto se la pagina non ha contenuto.", "default": false }
+  ],
+  "presets": [{ "name": "MC · Intestazione pagina" }]
+}
+{% endschema %}

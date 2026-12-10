@@ -1,0 +1,230 @@
+{
+  "sections": {
+    "header": {
+      "type": "mc-page-header",
+      "settings": {
+        "parent_label": "Assistenza",
+        "title": "Spedizioni, disponibilità e garanzia",
+        "intro": "Tutto quello che c'è da sapere su tempi di consegna, costi di spedizione, resi e garanzia.",
+        "show_content": false
+      }
+    },
+    "disponibilita": {
+      "type": "mc-info-cards",
+      "settings": {
+        "heading": "Cosa significa la disponibilità",
+        "style": "surface",
+        "columns": 3
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "marker": "dot_green",
+            "title": "",
+            "text": "<p>Il prodotto è in magazzino: spedizione e consegna in 3/5 giorni lavorativi.</p>"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "marker": "dot_yellow",
+            "title": "",
+            "text": "<p>Puoi acquistarlo anche se è esaurito: lo ordiniamo al fornitore e la consegna avviene in circa 30 giorni. La data indicata nella pagina prodotto può cambiare.</p>"
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "marker": "dot_red",
+            "title": "",
+            "text": "<p>Non acquistabile al momento.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "costi": {
+      "type": "mc-shipping-table",
+      "settings": {
+        "heading": "Costi di spedizione",
+        "text": "<p>Il costo di spedizione dipende dalla categoria del prodotto ed è calcolato al checkout.</p>",
+        "col_category": "Categoria",
+        "col_price": "Spedizione a domicilio"
+      },
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "category": "Lavatrici, asciugatrici, lavasciuga",
+            "price": ""
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "category": "Lavastoviglie",
+            "price": ""
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "category": "Frigoriferi e congelatori",
+            "price": ""
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "category": "Forni, piani cottura, cappe",
+            "price": ""
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "category": "Cucine a libera installazione",
+            "price": ""
+          }
+        },
+        "r6": {
+          "type": "row",
+          "settings": {
+            "category": "Lavelli e miscelatori",
+            "price": ""
+          }
+        },
+        "r7": {
+          "type": "row",
+          "settings": {
+            "category": "Piccoli elettrodomestici",
+            "price": ""
+          }
+        },
+        "r8": {
+          "type": "row",
+          "settings": {
+            "category": "Accessori",
+            "price": ""
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8"
+      ]
+    },
+    "info": {
+      "type": "mc-info-cards",
+      "settings": {
+        "style": "bordered",
+        "columns": 3
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "marker": "none",
+            "title": "Estensione di garanzia 3 anni",
+            "text": "<p>Puoi aggiungere Garanzia+ dal carrello o dalla pagina prodotto.</p>"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "marker": "none",
+            "title": "Resi entro 14 giorni",
+            "text": "<p>Hai diritto di recesso entro 14 giorni dalla consegna.</p>"
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "marker": "none",
+            "title": "Fattura",
+            "text": "<p>Puoi richiederla nel carrello: privato (codice fiscale) o azienda (partita IVA e codice SDI o PEC).</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "policy": {
+      "type": "mc-page-header",
+      "settings": {
+        "title": "Condizioni di spedizione",
+        "content_only": true,
+        "show_content": true,
+        "parent_label": "",
+        "intro": ""
+      }
+    },
+    "faq": {
+      "type": "mc-faq",
+      "settings": {
+        "heading": "Domande frequenti",
+        "open_first": true
+      },
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Come richiedo la fattura?",
+            "answer": "<p>Nel carrello trovi «Ti serve la fattura?»: inserisci i dati come privato (codice fiscale) o azienda (partita IVA e codice SDI o PEC).</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Quanto tempo ho per restituire un prodotto?",
+            "answer": "<p>Hai 14 giorni dalla consegna per esercitare il diritto di recesso.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Cosa vuol dire «Su ordinazione»?",
+            "answer": "<p>Il prodotto non è in magazzino ma puoi acquistarlo: lo ordiniamo al fornitore e la consegna avviene in circa 30 giorni.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "cta": {
+      "type": "mc-cta-band",
+      "settings": {
+        "style": "soft",
+        "heading": "Hai altre domande?",
+        "text": "Il nostro servizio clienti è a tua disposizione.",
+        "button_label": "Contattaci"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "disponibilita",
+    "costi",
+    "info",
+    "faq",
+    "policy",
+    "cta"
+  ]
+}

@@ -1,0 +1,76 @@
+{%- comment -%}
+  MisterCucina page hero (board 05 "Chi siamo"): navy band with eyebrow, logo, title, text and button, up to
+  three photos on the right. The text can come from the page content written in the admin.
+{%- endcomment -%}
+
+{%- liquid
+  assign text = section.settings.text
+  if section.settings.use_page_content and page.content != blank
+    assign text = page.content
+  endif
+  assign title = section.settings.title | default: page.title
+-%}
+
+<div class="mc-phero">
+  <div class="mc-container mc-phero__inner">
+    <div class="mc-phero__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="mc-phero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.show_logo -%}
+        <img
+          class="mc-phero__logo"
+          src="{{ 'mc-logo-bianco.svg' | asset_url }}"
+          alt="{{ shop.name | escape }}"
+          width="300"
+          height="56"
+        >
+      {%- endif -%}
+      <h1 class="mc-phero__title">{{ title | escape }}</h1>
+      {%- if text != blank -%}
+        <div class="mc-phero__text">{{ text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="mc-btn mc-btn--light mc-phero__btn" href="{{ section.settings.button_link | default: settings.mc_contact_url | default: '/pages/contact' }}">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+    <div class="mc-phero__media">
+      {%- assign slots = 'image_1,image_2,image_3' | split: ',' -%}
+      {%- assign demos = 'mc-prod-cucina-smeg-concerto.jpg,mc-prod-forno-foster.jpg,mc-prod-cappa-parete.jpg' | split: ',' -%}
+      {%- for slot in slots -%}
+        {%- assign img = section.settings[slot] -%}
+        {%- assign demo = demos[forloop.index0] -%}
+        {%- if section.settings.demo_images == false -%}{%- assign demo = blank -%}{%- endif -%}
+        {%- if img != blank or demo != blank -%}
+          <div class="mc-phero__tile mc-phero__tile--{{ forloop.index }}">
+            {% render 'mc-image', image: img, demo: demo, alt: '', sizes: '(min-width: 990px) 20vw, 33vw', width: 800 %}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Hero pagina",
+  "tag": "section",
+  "class": "mc-section mc-section--phero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Occhiello", "default": "Chi siamo" },
+    { "type": "checkbox", "id": "show_logo", "label": "Mostra il logo", "default": true },
+    { "type": "text", "id": "title", "label": "Titolo", "info": "Vuoto = titolo della pagina.", "default": "Lo specialista degli elettrodomestici" },
+    { "type": "richtext", "id": "text", "label": "Testo" },
+    { "type": "checkbox", "id": "use_page_content", "label": "Usa il contenuto della pagina come testo", "default": true },
+    { "type": "text", "id": "button_label", "label": "Testo pulsante", "default": "Parla con un esperto" },
+    { "type": "url", "id": "button_link", "label": "Link pulsante", "info": "Vuoto = pagina contatti delle impostazioni MisterCucina." },
+    { "type": "image_picker", "id": "image_1", "label": "Foto 1" },
+    { "type": "image_picker", "id": "image_2", "label": "Foto 2" },
+    { "type": "image_picker", "id": "image_3", "label": "Foto 3" },
+    { "type": "checkbox", "id": "demo_images", "label": "Foto di esempio del tema se mancano le foto", "default": true }
+  ],
+  "presets": [{ "name": "MC · Hero pagina" }]
+}
+{% endschema %}

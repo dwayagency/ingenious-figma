@@ -1,0 +1,101 @@
+{%- comment -%}
+  MisterCucina card row (boards 05 and 12): heading, intro and 2–4 cards. Marker per card: number (01…),
+  step badge ("Passo 1"), availability dot (uses the theme availability labels when the title is empty)
+  or none.
+{%- endcomment -%}
+
+{%- if section.blocks.size > 0 -%}
+  <div class="mc-container mc-icards mc-icards--{{ section.settings.style }}">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="mc-h2 mc-icards__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <p class="mc-icards__intro">{{ section.settings.intro | escape }}</p>
+    {%- endif -%}
+    <ul class="mc-icards__list" role="list" style="--mc-icards-cols: {{ section.settings.columns }};">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign title = block.settings.title
+          if title == blank
+            case block.settings.marker
+              when 'dot_green'
+                assign title = settings.mc_availability_ready | split: '·' | first | strip
+              when 'dot_yellow'
+                assign title = settings.mc_availability_backorder | split: '·' | first | strip
+              when 'dot_red'
+                assign title = settings.mc_availability_unavailable | split: '·' | first | strip
+            endcase
+          endif
+        -%}
+        <li class="mc-icards__card" {{ block.shopify_attributes }}>
+          {%- case block.settings.marker -%}
+            {%- when 'number' -%}
+              <span class="mc-icards__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            {%- when 'step' -%}
+              <span class="mc-icards__step">Passo {{ forloop.index }}</span>
+          {%- endcase -%}
+          <h3 class="mc-icards__title">
+            {%- if block.settings.marker contains 'dot' -%}
+              <span class="mc-icards__dot mc-icards__dot--{{ block.settings.marker | remove: 'dot_' }}" aria-hidden="true"></span>
+            {%- endif -%}
+            {{- title | escape -}}
+          </h3>
+          {%- if block.settings.text != blank -%}
+            <div class="mc-icards__text">{{ block.settings.text }}</div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="mc-container mc-editor-note">Aggiungi almeno una card.</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Card informative",
+  "tag": "section",
+  "class": "mc-section mc-section--icards",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titolo" },
+    { "type": "text", "id": "intro", "label": "Introduzione" },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Stile",
+      "options": [
+        { "value": "surface", "label": "Card grigie" },
+        { "value": "bordered", "label": "Card con bordo" },
+        { "value": "joined", "label": "Passaggi uniti" }
+      ],
+      "default": "surface"
+    },
+    { "type": "range", "id": "columns", "label": "Colonne (desktop)", "min": 2, "max": 4, "step": 1, "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "marker",
+          "label": "Segno",
+          "options": [
+            { "value": "none", "label": "Nessuno" },
+            { "value": "number", "label": "Numero (01, 02…)" },
+            { "value": "step", "label": "Passo (Passo 1…)" },
+            { "value": "dot_green", "label": "Disponibile (verde)" },
+            { "value": "dot_yellow", "label": "Su ordinazione (giallo)" },
+            { "value": "dot_red", "label": "Non disponibile (rosso)" }
+          ],
+          "default": "none"
+        },
+        { "type": "text", "id": "title", "label": "Titolo", "info": "Con i pallini di disponibilità, vuoto = etichetta delle impostazioni del tema." },
+        { "type": "richtext", "id": "text", "label": "Testo" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "MC · Card informative" }]
+}
+{% endschema %}

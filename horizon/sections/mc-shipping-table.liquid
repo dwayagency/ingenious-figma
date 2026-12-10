@@ -1,0 +1,71 @@
+{%- comment -%}
+  MisterCucina shipping costs (board 12): text on the left, table "Categoria / Spedizione a domicilio" on the
+  right. Rows without a price are not shown; with no priced row the table is hidden and only the text stays.
+{%- endcomment -%}
+
+{%- liquid
+  assign priced = 0
+  for block in section.blocks
+    if block.settings.price != blank
+      assign priced = priced | plus: 1
+    endif
+  endfor
+-%}
+
+<div class="mc-container mc-ship{% if priced == 0 %} mc-ship--text-only{% endif %}">
+  <div class="mc-ship__copy">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="mc-h2">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="mc-ship__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+  </div>
+  {%- if priced > 0 -%}
+    <table class="mc-ship__table">
+      <thead>
+        <tr>
+          <th scope="col">{{ section.settings.col_category | escape }}</th>
+          <th scope="col">{{ section.settings.col_price | escape }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for block in section.blocks -%}
+          {%- if block.settings.price != blank -%}
+            <tr {{ block.shopify_attributes }}>
+              <td>{{ block.settings.category | escape }}</td>
+              <td>{{ block.settings.price | escape }}</td>
+            </tr>
+          {%- endif -%}
+        {%- endfor -%}
+      </tbody>
+    </table>
+  {%- elsif request.design_mode -%}
+    <p class="mc-editor-note">Inserisci il costo nelle righe per mostrare la tabella.</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "MC · Costi spedizione",
+  "tag": "section",
+  "class": "mc-section mc-section--ship",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titolo", "default": "Costi di spedizione" },
+    { "type": "richtext", "id": "text", "label": "Testo" },
+    { "type": "text", "id": "col_category", "label": "Intestazione colonna 1", "default": "Categoria" },
+    { "type": "text", "id": "col_price", "label": "Intestazione colonna 2", "default": "Spedizione a domicilio" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Riga",
+      "settings": [
+        { "type": "text", "id": "category", "label": "Categoria" },
+        { "type": "text", "id": "price", "label": "Costo", "info": "Es. 30,00 €. Vuoto = riga nascosta." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "MC · Costi spedizione" }]
+}
+{% endschema %}
