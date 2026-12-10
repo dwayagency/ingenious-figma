@@ -187,6 +187,18 @@
         "default": "Non disponibile"
       },
       {
+        "type": "text",
+        "id": "mc_availability_ready_short",
+        "label": "Disponibile · testo breve (card mobile)",
+        "default": "Disponibile · 3/5 gg"
+      },
+      {
+        "type": "text",
+        "id": "mc_availability_backorder_short",
+        "label": "Su ordinazione · testo breve (card mobile)",
+        "default": "Su ordinazione · 30 gg"
+      },
+      {
         "type": "checkbox",
         "id": "mc_show_energy_class",
         "label": "Mostra la classe energetica",

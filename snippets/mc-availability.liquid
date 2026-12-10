@@ -27,20 +27,28 @@
     endif
   endif
 
+  assign short_label = blank
   case current
     when 'ordinazione', 'su_ordinazione', 'backorder'
       assign modifier = 'backorder'
       assign label = settings.mc_availability_backorder | default: 'Su ordinazione · circa 30 giorni'
+      assign short_label = settings.mc_availability_backorder_short
     when 'non_disponibile', 'unavailable', 'esaurito'
       assign modifier = 'unavailable'
       assign label = settings.mc_availability_unavailable | default: 'Non disponibile'
     else
       assign modifier = 'available'
       assign label = settings.mc_availability_ready | default: 'Disponibile · consegna in 3/5 giorni'
+      assign short_label = settings.mc_availability_ready_short
   endcase
 
 -%}
 <span class="mc-availability mc-availability--{{ modifier }} mc-availability--{{ size | default: 'm' }}">
   <span class="mc-availability__dot" aria-hidden="true"></span>
-  <span class="mc-availability__label">{{ label }}</span>
+  {%- if short_label != blank and short_label != label -%}
+    <span class="mc-availability__label mc-availability__label--long">{{ label }}</span>
+    <span class="mc-availability__label mc-availability__label--short" aria-hidden="true">{{ short_label }}</span>
+  {%- else -%}
+    <span class="mc-availability__label">{{ label }}</span>
+  {%- endif -%}
 </span>
