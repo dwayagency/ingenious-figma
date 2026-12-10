@@ -2276,3 +2276,178 @@ li:has(> .mc-facet-count) {
 .mc-section--reviews .mc-reviews {
   display: block;
 }
+
+/* "Offerte per te" tab (M11): absent from the mobile boards, and never over an open drawer or dialog */
+body:has(dialog[open]) .mc-offers-tab,
+body:has(.menu-drawer[open], details[open] > .menu-drawer) .mc-offers-tab {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .mc-offers-tab {
+    display: none;
+  }
+}
+
+/* 19b. Mobile homepage (board M01): departments 2×2, bundle list, brands 3×2, Instagram row, hero corners */
+@media screen and (max-width: 749px) {
+  /* Hero tiles with rounded corners (M14) */
+  .mc-hero__tile {
+    border-radius: 12px;
+  }
+
+  /* "Acquista per reparto": 2×2 photo cards with the name over the photo */
+  .mc-section--departments .mc-arrows {
+    display: none;
+  }
+
+  .mc-section--departments .mc-departments {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-right: 0;
+    overflow: visible;
+  }
+
+  .mc-section--departments .mc-dept__link {
+    position: relative;
+    justify-content: flex-end;
+    aspect-ratio: 157 / 200;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--mc-navy);
+    color: #fff;
+    isolation: isolate;
+  }
+
+  .mc-section--departments .mc-dept__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    aspect-ratio: auto;
+  }
+
+  .mc-section--departments .mc-dept__main {
+    position: absolute;
+    inset: 0;
+  }
+
+  .mc-section--departments .mc-dept__main::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(16 22 54 / 0.85), transparent 55%);
+  }
+
+  .mc-section--departments .mc-dept__thumbs,
+  .mc-section--departments .mc-dept__footer > .mc-btn {
+    display: none;
+  }
+
+  .mc-section--departments .mc-dept__footer {
+    padding: 12px;
+  }
+
+  .mc-section--departments .mc-dept__title {
+    font-size: 17px;
+  }
+
+  .mc-section--departments .mc-dept__meta {
+    color: rgb(255 255 255 / 0.85);
+    font-size: 12px;
+  }
+
+  /* "Set incasso completo": products as a list of rows */
+  .mc-bundle__panel {
+    align-items: stretch;
+    padding: 28px 16px;
+  }
+
+  .mc-bundle__panel .mc-eyebrow,
+  .mc-bundle__panel .mc-h2--center {
+    text-align: start;
+  }
+
+  .mc-bundle__items {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 16px;
+  }
+
+  .mc-bundle__item {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    padding: 10px;
+  }
+
+  .mc-bundle__media {
+    grid-row: span 4;
+    aspect-ratio: 1;
+    margin: 0;
+  }
+
+  .mc-bundle__cat,
+  .mc-bundle__name,
+  .mc-bundle__price,
+  .mc-bundle__spec {
+    margin: 0;
+  }
+
+  .mc-bundle__price {
+    color: var(--mc-orange);
+    font-weight: 600;
+  }
+
+  .mc-bundle__spec {
+    justify-self: start;
+    margin-top: 4px;
+  }
+
+  .mc-bundle__panel > .mc-btn {
+    width: 100%;
+  }
+
+  /* "I nostri brand": 3×2 bordered tiles */
+  .mc-brands__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .mc-brands__item {
+    justify-content: center;
+    height: 52px;
+    padding: 0 8px;
+    border: 1px solid var(--mc-border);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .mc-brands__item img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 26px;
+  }
+
+  /* Instagram: two photos per view */
+  .mc-instagram__row {
+    gap: 8px;
+    padding-inline: 16px;
+  }
+
+  .mc-instagram__row > li {
+    flex-basis: calc((100% - 8px) / 2.1);
+  }
+
+  .mc-instagram__footer {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
