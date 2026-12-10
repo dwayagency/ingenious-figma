@@ -849,6 +849,10 @@
   font: inherit;
 }
 
+.cart-page .cart-title h1 .cart-bubble .cart-bubble__text-count {
+  display: inline-flex;
+}
+
 .cart-page .cart-title .cart-bubble__text-count::before {
   content: '(';
 }
@@ -1007,4 +1011,8 @@ cart-drawer-component .mc-summary__trust,
   #cart-drawer .cart-drawer__inner {
     --padding-lg: 16px;
   }
+}
+
+.cart__invoice--page {
+  margin-top: 24px;
 }
