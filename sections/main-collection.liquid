@@ -63,6 +63,25 @@
       {% endif %}
 
       {% paginate collection.products by products_per_page %}
+        {%- liquid
+          # MisterCucina (board 02): optional promo tile, first page only, not counted as a product
+          assign mc_promo = false
+          if section.settings.mc_promo_show and section.settings.mc_promo_title != blank and paginate.current_page == 1
+            assign mc_promo = true
+            if section.settings.mc_promo_collections.size > 0
+              assign mc_promo = false
+              for c in section.settings.mc_promo_collections
+                if c.id == collection.id
+                  assign mc_promo = true
+                endif
+              endfor
+            endif
+          endif
+          assign mc_promo_after = section.settings.mc_promo_position
+          if mc_promo_after > collection.products.size
+            assign mc_promo_after = collection.products.size
+          endif
+        -%}
         {% capture children %}
           {% for product in collection.products %}
             <li
@@ -79,6 +98,9 @@
                 product_view_context: 'collection'
               %}
             </li>
+            {%- if mc_promo and forloop.index == mc_promo_after -%}
+              {% render 'mc-plp-promo', promo: section.settings %}
+            {%- endif -%}
           {% endfor %}
         {% endcapture %}
 
@@ -271,6 +293,74 @@
       "step": 1,
       "unit": "px",
       "default": 8
+    },
+    {
+      "type": "header",
+      "content": "MisterCucina · Riquadro promo"
+    },
+    {
+      "type": "paragraph",
+      "content": "Riquadro arancione nella griglia (board 02), solo in prima pagina. Non conta come prodotto. Inserisci solo offerte reali."
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_promo_show",
+      "label": "Mostra riquadro promo",
+      "default": false
+    },
+    {
+      "type": "collection_list",
+      "id": "mc_promo_collections",
+      "label": "Solo in queste collezioni",
+      "info": "Vuoto = tutte le collezioni che usano questo modello."
+    },
+    {
+      "type": "range",
+      "id": "mc_promo_position",
+      "label": "Dopo il prodotto n.",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_promo_wide",
+      "label": "Larghezza doppia (desktop)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "mc_promo_eyebrow",
+      "label": "Occhiello",
+      "default": "Offerta del mese"
+    },
+    {
+      "type": "text",
+      "id": "mc_promo_title",
+      "label": "Titolo",
+      "info": "Vuoto = riquadro nascosto."
+    },
+    {
+      "type": "textarea",
+      "id": "mc_promo_text",
+      "label": "Testo"
+    },
+    {
+      "type": "text",
+      "id": "mc_promo_label",
+      "label": "Testo pulsante",
+      "default": "Scopri l'offerta"
+    },
+    {
+      "type": "url",
+      "id": "mc_promo_link",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "mc_promo_image",
+      "label": "Immagine di sfondo (facoltativa)"
     }
   ],
   "presets": []

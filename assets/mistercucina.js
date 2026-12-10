@@ -557,6 +557,60 @@ document.addEventListener('click', (event) => {
 });
 
 /* ------------------------------------------------------------------ */
+/* PLP "Carica altri prodotti" (snippet mc-load-more, boards 02 / M02): */
+/* fetches the next page of the section and appends its product cards. */
+/* The link still works without JavaScript (it opens the next page).   */
+/* ------------------------------------------------------------------ */
+
+document.addEventListener('click', async (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  const button = target?.closest('[data-mc-load-more]');
+  if (!(button instanceof HTMLAnchorElement) || button.classList.contains('is-loading')) return;
+  const root = button.closest('[data-mc-load-more-root]');
+  const grid = button.closest('results-list, .main-collection-grid')?.querySelector('[ref="grid"]');
+  if (!(root instanceof HTMLElement) || !grid) return;
+  event.preventDefault();
+
+  button.classList.add('is-loading');
+  button.setAttribute('aria-busy', 'true');
+  try {
+    const url = new URL(button.href, window.location.origin);
+    url.searchParams.set('section_id', root.dataset.sectionId || '');
+    const response = await fetch(url.toString(), { headers: { Accept: 'text/html' } });
+    if (!response.ok) throw new Error(String(response.status));
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const items = page.querySelectorAll('[ref="grid"] > [ref="cards[]"]');
+    if (!items.length) throw new Error('empty');
+    const firstNew = items[0];
+    grid.append(...Array.from(items, (item) => document.importNode(item, true)));
+
+    const nextRoot = page.querySelector('[data-mc-load-more-root]');
+    const shown = grid.querySelectorAll(':scope > [ref="cards[]"]').length;
+    const total = Number(button.dataset.total) || shown;
+    const counter = root.querySelector('[data-mc-load-more-shown]');
+    const fill = root.querySelector('[data-mc-load-more-fill]');
+    if (counter) counter.textContent = String(Math.min(shown, total));
+    if (fill instanceof HTMLElement) fill.style.width = `${Math.min(100, Math.round((shown / total) * 100))}%`;
+
+    const nextButton = nextRoot?.querySelector('[data-mc-load-more]');
+    if (nextButton instanceof HTMLAnchorElement) {
+      button.href = nextButton.href;
+    } else {
+      button.remove();
+    }
+    // Move focus to the first new product, so keyboard users continue from there.
+    const firstLink = grid.querySelector(`[id="${firstNew.id}"] a[href]`);
+    if (firstLink instanceof HTMLElement) firstLink.focus({ preventScroll: true });
+  } catch (error) {
+    // Fall back to the plain link (next page).
+    window.location.href = button.href;
+  } finally {
+    button.classList.remove('is-loading');
+    button.removeAttribute('aria-busy');
+  }
+});
+
+/* ------------------------------------------------------------------ */
 /* PDP add-ons: services and Garanzia+ (blocks mc-pdp-services,        */
 /* mc-garanzia). When the product form adds the product, the ticked     */
 /* add-ons (real Shopify products) are added right after it as separate */

@@ -1,0 +1,30 @@
+{%- doc -%}
+  MisterCucina promo tile inside the product grid (board 02, "Offerta del mese"). Rendered by main-collection
+  and main-search between product cards; it has no `ref="cards[]"`, so Horizon's pagination ignores it.
+
+  @param {object} promo - Section settings holding the mc_promo_* values
+{%- enddoc -%}
+
+<li class="product-grid__item mc-plp-promo{% if promo.mc_promo_wide %} mc-plp-promo--wide{% endif %}{% if promo.mc_promo_image != blank %} mc-plp-promo--image{% endif %}">
+  {%- if promo.mc_promo_image != blank -%}
+    {{
+      promo.mc_promo_image
+      | image_url: width: 1200
+      | image_tag: class: 'mc-plp-promo__img', loading: 'lazy', widths: '400, 600, 800, 1200', sizes: '(min-width: 750px) 50vw, 100vw', alt: ''
+    }}
+  {%- endif -%}
+  <div class="mc-plp-promo__body">
+    {%- if promo.mc_promo_eyebrow != blank -%}
+      <p class="mc-plp-promo__eyebrow">{{ promo.mc_promo_eyebrow | escape }}</p>
+    {%- endif -%}
+    <p class="mc-plp-promo__title">{{ promo.mc_promo_title | escape | newline_to_br }}</p>
+    {%- if promo.mc_promo_text != blank -%}
+      <p class="mc-plp-promo__text">{{ promo.mc_promo_text | escape | newline_to_br }}</p>
+    {%- endif -%}
+    {%- if promo.mc_promo_link != blank and promo.mc_promo_label != blank -%}
+      <a class="mc-btn mc-btn--light mc-plp-promo__btn" href="{{ promo.mc_promo_link }}">
+        {{- promo.mc_promo_label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+</li>

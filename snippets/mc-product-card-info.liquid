@@ -10,6 +10,7 @@
   @param {string} [demo] - Demo data string
   @param {boolean} [show_button] - Show "Aggiungi al carrello" (default true)
   @param {boolean} [compact] - Smaller price (sliders)
+  @param {boolean} [list_details] - Also output EAN and up to 4 key specs (shown only in the list view of the grid)
 {%- enddoc -%}
 
 {%- liquid
@@ -69,6 +70,9 @@
     {%- if sku != blank -%}
       <span class="mc-card__sku">Cod. {{ sku | escape }}</span>
     {%- endif -%}
+    {%- if list_details and is_demo == false and variant.barcode != blank -%}
+      <span class="mc-card__ean">EAN {{ variant.barcode | escape }}</span>
+    {%- endif -%}
   </div>
 
   <h3 class="mc-card__title">
@@ -83,6 +87,29 @@
     </div>
   {%- endif -%}
 
+  {%- if list_details and is_demo == false -%}
+    {%- liquid
+      assign spec_count = 0
+      assign icecat = product.metafields.icecat
+    -%}
+    <ul class="mc-card__specs">
+      {%- if product.type != blank -%}
+        {%- assign spec_count = spec_count | plus: 1 -%}
+        <li>Tipologia: {{ product.type | escape }}</li>
+      {%- endif -%}
+      {%- assign spec_keys = 'filter_placement:Installazione,filter_width:Larghezza,filter_load_capacity:Capacità,filter_place_settings:Coperti,filter_cooking_zones:Zone cottura,filter_net_capacity:Capacità netta,filter_spin_speed:Centrifuga' | split: ',' -%}
+      {%- for pair in spec_keys -%}
+        {%- if spec_count >= 4 -%}{%- break -%}{%- endif -%}
+        {%- assign kv = pair | split: ':' -%}
+        {%- assign spec_value = icecat[kv[0]].value -%}
+        {%- if spec_value != blank -%}
+          {%- assign spec_count = spec_count | plus: 1 -%}
+          <li>{{ kv[1] }}: {{ spec_value | escape }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
   {%- if is_demo -%}
     {% render 'mc-availability', state: availability_state, size: 's' %}
   {%- else -%}
@@ -91,6 +118,8 @@
 
   <div class="mc-card__spacer"></div>
 
+  {%- comment -%} display: contents in grid cards; the price box of the list view (board 02b) {%- endcomment -%}
+  <div class="mc-card__buy">
   <div class="mc-card__price{% if on_sale %} mc-card__price--sale{% endif %}{% if compact %} mc-card__price--compact{% endif %}">
     <div class="mc-card__price-was">
       {%- if on_sale -%}
@@ -140,4 +169,5 @@
       <a class="mc-btn mc-btn--accent mc-btn--block mc-card__atc" href="{{ url }}">Scegli</a>
     {%- endif -%}
   {%- endif -%}
+  </div>
 </div>
