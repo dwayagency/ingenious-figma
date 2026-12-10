@@ -17,10 +17,20 @@
       {% render 'spacing-style', settings: section.settings %}
     "
   >
+    {%- comment -%} MisterCucina (board 09): breadcrumb and 'Risultati per "…"' {%- endcomment -%}
+    <nav class="mc-search-bc" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Ricerca</span>
+    </nav>
+
     {% assign heading_text = 'content.search' | t %}
 
     {% if search.performed %}
       {% assign heading_text = 'content.search_results' | t %}
+      {% if search.terms != blank %}
+        {% capture heading_text %}Risultati per "{{ search.terms | escape }}"{% endcapture %}
+      {% endif %}
     {% endif %}
 
     {% capture heading_text %}
@@ -29,6 +39,40 @@
 
     {% content_for 'block', id: 'heading', type: '_heading', text: heading_text %}
     {% content_for 'block', id: 'search', type: '_search-input' %}
+
+    {%- if search.performed and search.results_count > 0 -%}
+      {%- liquid
+        assign type_filter = nil
+        for filter in search.filters
+          if filter.param_name == 'filter.p.product_type'
+            assign type_filter = filter
+          endif
+        endfor
+      -%}
+      <p class="mc-search-summary">
+        {{ search.results_count }}
+        {% if search.results_count == 1 %}risultato{% else %}risultati{% endif %}
+        {%- if type_filter and type_filter.values.size > 0 %} · {{ type_filter.values.size }} {% if type_filter.values.size == 1 %}tipologia{% else %}tipologie{% endif %}{% endif %}
+      </p>
+      {%- if section.settings.mc_show_type_chips and type_filter and type_filter.values.size > 1 -%}
+        <div class="mc-search-chips">
+          <span class="mc-search-chips__label">Cerchi una categoria?</span>
+          <ul class="mc-search-chips__list" role="list">
+            {%- for value in type_filter.values limit: 8 -%}
+              <li>
+                <a
+                  class="mc-search-chip{% if value.active %} is-active{% endif %}"
+                  href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}"
+                  {% if value.active %}aria-current="true"{% endif %}
+                >
+                  {{- value.label | escape }} ({{ value.count }})
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
   </div>
 </div>
 
@@ -36,6 +80,13 @@
 {
   "name": "t:names.search",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "mc_show_type_chips",
+      "label": "Mostra \"Cerchi una categoria?\"",
+      "info": "Tipologie dei risultati con il numero di prodotti (filtro Tipo di prodotto della app Search & Discovery).",
+      "default": true
+    },
     {
       "type": "select",
       "id": "alignment",

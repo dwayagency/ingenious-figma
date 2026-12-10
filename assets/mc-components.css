@@ -1375,3 +1375,122 @@ cart-drawer-component .mc-summary__trust,
 [product-grid-view='list'] :is(.mc-card__slot--rating, .mc-card__price-was, .mc-card__price-after):empty {
   display: none;
 }
+
+/* ------------------------------------------------------------------ */
+/* 14. Search page (board 09 / M11)                                    */
+/* ------------------------------------------------------------------ */
+
+.mc-search-bc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--mc-text-2);
+  font-size: 13px;
+}
+
+.mc-search-bc a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mc-search-bc a:hover {
+  color: var(--mc-navy);
+  text-decoration: underline;
+}
+
+.mc-search-summary {
+  margin: 4px 0 0;
+  color: var(--mc-text-2);
+  font-size: 15px;
+}
+
+.mc-search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 16px;
+}
+
+.mc-search-chips__label {
+  color: var(--mc-text-2);
+  font-size: 13px;
+}
+
+.mc-search-chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-search-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--mc-radius-pill);
+  background: var(--mc-surface);
+  color: var(--mc-text);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.mc-search-chip:hover,
+.mc-search-chip.is-active {
+  background: var(--mc-navy);
+  color: #fff;
+}
+
+.mc-search-guides {
+  width: min(100% - 2 * var(--page-margin, 16px), var(--page-width, 1650px));
+  margin: 32px auto 0;
+  padding: 20px 24px;
+  border-radius: var(--mc-radius-card);
+  background: var(--mc-surface);
+}
+
+.mc-search-guides__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.mc-search-guides ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-search-guides a {
+  color: var(--mc-text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.mc-search-guides a:hover {
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 749px) {
+  .mc-search-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mc-search-chips__list {
+    flex-wrap: nowrap;
+  }
+
+  .mc-search-chip {
+    white-space: nowrap;
+  }
+}
