@@ -1494,3 +1494,53 @@ cart-drawer-component .mc-summary__trust,
     white-space: nowrap;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* 15. Mobile product cards (board M02): short availability, compact   */
+/*     price and button (slots keep their fixed positions)            */
+/* ------------------------------------------------------------------ */
+
+.mc-availability__label--short {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .product-grid:not([product-grid-view='list']) .mc-availability__label--long,
+  .mc-card--compact .mc-availability__label--long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .product-grid:not([product-grid-view='list']) .mc-availability__label--short,
+  .mc-card--compact .mc-availability__label--short {
+    display: inline;
+  }
+
+  .product-grid:not([product-grid-view='list']) .mc-card--in-horizon .mc-card__info {
+    gap: 6px;
+  }
+
+  .product-grid:not([product-grid-view='list']) .mc-card__title {
+    font-size: 14px;
+  }
+
+  .product-grid:not([product-grid-view='list']) .mc-card__amount {
+    font-size: 22px;
+  }
+
+  .product-grid:not([product-grid-view='list']) .mc-card__price-now {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .product-grid:not([product-grid-view='list']) .mc-card__atc {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+}
