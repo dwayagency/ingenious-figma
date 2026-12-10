@@ -45,10 +45,17 @@
               assign xk = 'x_' | append: i
               assign yk = 'y_' | append: i
               assign title = p.title | default: block.settings[dname]
+              assign hx = block.settings[xk] | plus: 0
+              assign tip_side = 'mid'
+              if hx < 35
+                assign tip_side = 'start'
+              elsif hx > 60
+                assign tip_side = 'end'
+              endif
             -%}
             {%- if title != blank -%}
               <div
-                class="mc-hotspot{% if forloop.index == block.settings.open_hotspot %} is-open{% endif %}"
+                class="mc-hotspot mc-hotspot--{{ tip_side }}{% if forloop.index == block.settings.open_hotspot %} is-open{% endif %}"
                 style="--x: {{ block.settings[xk] }}%; --y: {{ block.settings[yk] }}%;"
                 data-mc-hotspot
               >
@@ -56,8 +63,13 @@
                 <a class="mc-hotspot__tip" href="{{ p.url | default: routes.all_products_collection_url }}">
                   <span class="mc-hotspot__title">{{ title | escape }}</span>
                   <span class="mc-hotspot__price">
-                    {%- if p != blank -%}{{ p.price | money }}{%- else -%}{{ block.settings[dprice] | escape }}{%- endif %}
-                    · Vedi prodotto →
+                    {%- if p != blank -%}
+                      {{ p.price | money }} · Vedi prodotto →
+                    {%- elsif request.design_mode -%}
+                      {{ block.settings[dprice] | escape }} · Vedi prodotto →
+                    {%- else -%}
+                      Scopri i prodotti →
+                    {%- endif -%}
                   </span>
                 </a>
               </div>
