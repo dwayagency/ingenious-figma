@@ -20,6 +20,10 @@
   %}
 {% endcapture %}
 
+{% capture mc_highlights %}
+  {% content_for 'block', type: 'mc-pdp-highlights', id: 'mc-pdp-highlights', closest.product: closest.product %}
+{% endcapture %}
+
 {% capture additional_blocks %}
   {% content_for 'blocks' %}
 {% endcapture %}
@@ -180,7 +184,8 @@
   settings: section.settings,
   media_gallery: media_gallery,
   product_details: product_details,
-  additional_blocks: additional_blocks
+  additional_blocks: additional_blocks,
+  mc_highlights: mc_highlights
 %}
 
 {% stylesheet %}

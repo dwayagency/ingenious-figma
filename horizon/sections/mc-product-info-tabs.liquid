@@ -1,6 +1,8 @@
 {%- comment -%}
   Product page "Schede prodotto" (Figma PDP board, node 43:1669): tabs Descrizione / Specifiche tecniche /
-  Spedizione e resi / Garanzia, below the main product section.
+  Spedizione e resi / Garanzia, below the main product section. Below 750 px (Figma M03) the same panels
+  become an accordion: each panel has its own header button (.mc-ptabs__acc), the tab bar is hidden and the
+  open tab starts expanded. Content is rendered once.
 
   "Specifiche tecniche" is a striped table built from the product's metafields: a row is shown only when
   the metafield has a value. The list is in `spec_fields` (one "namespace.key: Etichetta" per line), so
@@ -149,6 +151,17 @@
       </div>
 
       {%- if has_description -%}
+        <button
+          type="button"
+          class="mc-ptabs__acc"
+          id="McPAcc-{{ uid }}-description"
+          aria-controls="McPPanel-{{ uid }}-description"
+          aria-expanded="{% if active == 'description' %}true{% else %}false{% endif %}"
+          data-mc-acc
+        >
+          {{- section.settings.label_description | escape -}}
+          <span class="mc-ptabs__acc-icon" aria-hidden="true"></span>
+        </button>
         <div
           class="mc-ptabs__panel"
           role="tabpanel"
@@ -163,6 +176,17 @@
       {%- endif -%}
 
       {%- if has_specs -%}
+        <button
+          type="button"
+          class="mc-ptabs__acc"
+          id="McPAcc-{{ uid }}-specs"
+          aria-controls="McPPanel-{{ uid }}-specs"
+          aria-expanded="{% if active == 'specs' %}true{% else %}false{% endif %}"
+          data-mc-acc
+        >
+          {{- section.settings.label_specs | escape -}}
+          <span class="mc-ptabs__acc-icon" aria-hidden="true"></span>
+        </button>
         <div
           class="mc-ptabs__panel"
           role="tabpanel"
@@ -186,6 +210,17 @@
       {%- endif -%}
 
       {%- if has_shipping -%}
+        <button
+          type="button"
+          class="mc-ptabs__acc"
+          id="McPAcc-{{ uid }}-shipping"
+          aria-controls="McPPanel-{{ uid }}-shipping"
+          aria-expanded="{% if active == 'shipping' %}true{% else %}false{% endif %}"
+          data-mc-acc
+        >
+          {{- section.settings.label_shipping | escape -}}
+          <span class="mc-ptabs__acc-icon" aria-hidden="true"></span>
+        </button>
         <div
           class="mc-ptabs__panel"
           role="tabpanel"
@@ -200,6 +235,17 @@
       {%- endif -%}
 
       {%- if has_warranty -%}
+        <button
+          type="button"
+          class="mc-ptabs__acc"
+          id="McPAcc-{{ uid }}-warranty"
+          aria-controls="McPPanel-{{ uid }}-warranty"
+          aria-expanded="{% if active == 'warranty' %}true{% else %}false{% endif %}"
+          data-mc-acc
+        >
+          {{- section.settings.label_warranty | escape -}}
+          <span class="mc-ptabs__acc-icon" aria-hidden="true"></span>
+        </button>
         <div
           class="mc-ptabs__panel"
           role="tabpanel"

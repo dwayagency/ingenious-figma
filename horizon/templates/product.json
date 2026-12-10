@@ -9,6 +9,12 @@
  */
 {
   "sections": {
+    "mc_product_breadcrumb": {
+      "type": "mc-product-breadcrumb",
+      "settings": {
+        "show_reparto": false
+      }
+    },
     "main": {
       "type": "product-information",
       "blocks": {
@@ -87,28 +93,6 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "variant_picker_R3rGDr": {
-              "type": "variant-picker",
-              "settings": {
-                "variant_style": "buttons",
-                "show_swatches": false,
-                "option_label_text_color": "",
-                "variant_style_class": "default",
-                "custom_variant_background": "{{ settings.color_palette.background }}",
-                "custom_variant_text": "{{ settings.color_palette.foreground }}",
-                "custom_variant_border": "{{ settings.color_palette.foreground }}",
-                "selected_variant_style_class": "default",
-                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
-                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
-                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
-                "alignment": "left",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
@@ -181,17 +165,39 @@
             "mc_garanzia": {
               "type": "mc-garanzia",
               "settings": {
-                "fallback_price": "89,99 €",
                 "title": "Proteggi il tuo elettrodomestico per 3 anni in più",
                 "benefits": "Riparazione o sostituzione\nTecnico a domicilio\nZero franchigia",
-                "hide_on_tag": "no-garanzia"
+                "hide_on_tag": "no-garanzia",
+                "show_per_month": true,
+                "note": "Garanzia+ viene aggiunta al carrello insieme al prodotto."
+              },
+              "blocks": {}
+            },
+            "mc_pdp_alternatives": {
+              "type": "mc-pdp-alternatives",
+              "settings": {
+                "heading": "Altre misure e colori",
+                "text": "Ogni modello è un prodotto a sé: per un'altra misura o finitura scegli un altro modello.",
+                "metafield": "custom.altri_modelli",
+                "use_related": true,
+                "limit": 6
+              },
+              "blocks": {}
+            },
+            "mc_services": {
+              "type": "mc-pdp-services",
+              "settings": {
+                "heading": "Servizi MisterCucina",
+                "note": "",
+                "hide_on_tag": "no-servizi"
               },
               "blocks": {}
             }
           },
           "block_order": [
             "mc_pdp_summary",
-            "variant_picker_R3rGDr",
+            "mc_pdp_alternatives",
+            "mc_services",
             "mc_garanzia",
             "buy_buttons_eYQEYi"
           ]
@@ -319,6 +325,7 @@
     }
   },
   "order": [
+    "mc_product_breadcrumb",
     "main",
     "mc_product_info_tabs",
     "product_recommendations_qggXJq"

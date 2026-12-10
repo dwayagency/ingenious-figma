@@ -10,6 +10,8 @@
   @param {string} media_gallery - Captured HTML for the product media gallery block
   @param {string} product_details - Captured HTML for the product details block
   @param {string} additional_blocks - Captured HTML for additional section blocks
+  @param {string} [mc_highlights] - MisterCucina "In evidenza" block: below the gallery on desktop, after the
+    product details on mobile
 
   @example
   {% capture media_gallery %}
@@ -118,6 +120,10 @@
         {{ product_details }}
       {% endif %}
     {% endfor %}
+    {%- assign mc_highlights = mc_highlights | strip -%}
+    {%- if mc_highlights != blank -%}
+      <div class="mc-hl-slot">{{ mc_highlights }}</div>
+    {%- endif -%}
   </product-component>
 
   {{ additional_blocks }}

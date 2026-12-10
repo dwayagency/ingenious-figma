@@ -1,0 +1,120 @@
+{%- comment -%}
+  Product page breadcrumb (Figma 03 / M03: "Home / Cottura / Cucine / Smeg Concerto CX91GMBL") with
+  schema.org BreadcrumbList. It is the only BreadcrumbList on the product page.
+
+  Levels come from the product metafields catalog.reparto / famiglia / categoria / sottocategoria (text).
+  Each level links to the product's collection with the same title, or to the collection with handle
+  "b2c-<level>"; a level with no matching collection is shown as text. Without catalog metafields the
+  collection the shopper came from (or the product type) is used.
+{%- endcomment -%}
+
+{%- liquid
+  assign p = product
+  assign cat = p.metafields.catalog
+  assign level_values = ''
+  if section.settings.show_reparto
+    assign level_values = cat.reparto.value
+  endif
+  assign level_values = level_values | append: '|' | append: cat.famiglia.value | append: '|' | append: cat.categoria.value | append: '|' | append: cat.sottocategoria.value
+  assign level_values = level_values | split: '|'
+
+  assign crumb_titles = ''
+  assign crumb_urls = ''
+  assign last_title = ''
+  for value in level_values
+    assign v = value | strip
+    if v == blank or v == last_title
+      continue
+    endif
+    assign last_title = v
+    assign v_down = v | downcase
+    assign url = ''
+    for c in p.collections
+      assign c_down = c.title | downcase
+      if c_down == v_down
+        assign url = c.url
+        break
+      endif
+    endfor
+    if url == blank
+      assign handle = 'b2c-' | append: v | handleize
+      if collections[handle].id != blank
+        assign url = collections[handle].url
+      endif
+    endif
+    assign crumb_titles = crumb_titles | append: '§' | append: v
+    assign crumb_urls = crumb_urls | append: '§' | append: url
+  endfor
+
+  if crumb_titles == blank
+    if collection != blank
+      assign crumb_titles = '§' | append: collection.title
+      assign crumb_urls = '§' | append: collection.url
+    elsif p.type != blank
+      assign crumb_titles = '§' | append: p.type
+      assign crumb_urls = '§'
+    endif
+  endif
+
+  assign crumb_titles = crumb_titles | remove_first: '§' | split: '§'
+  assign crumb_urls = crumb_urls | remove_first: '§' | split: '§'
+-%}
+
+{%- if p != blank -%}
+  <div class="mc-container mc-pbc">
+    <nav class="mc-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      {%- for t in crumb_titles -%}
+        <span aria-hidden="true">/</span>
+        {%- assign u = crumb_urls[forloop.index0] -%}
+        {%- if u != blank -%}
+          <a href="{{ u }}">{{ t | escape }}</a>
+        {%- else -%}
+          <span>{{ t | escape }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ p.title | escape }}</span>
+    </nav>
+  </div>
+
+  {%- liquid
+    assign pos = 1
+    capture items
+      assign j_url = shop.url | json
+      echo '{"@type":"ListItem","position":1,"name":"Home","item":' | append: j_url | append: '}'
+      for t in crumb_titles
+        assign u = crumb_urls[forloop.index0]
+        if u == blank
+          continue
+        endif
+        assign pos = pos | plus: 1
+        assign j_name = t | json
+        assign j_url = shop.url | append: u | json
+        echo ',{"@type":"ListItem","position":' | append: pos | append: ',"name":' | append: j_name | append: ',"item":' | append: j_url | append: '}'
+      endfor
+      assign pos = pos | plus: 1
+      assign j_name = p.title | json
+      assign j_url = shop.url | append: p.url | json
+      echo ',{"@type":"ListItem","position":' | append: pos | append: ',"name":' | append: j_name | append: ',"item":' | append: j_url | append: '}'
+    endcapture
+  -%}
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{ items }}]}
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Breadcrumb prodotto",
+  "class": "mc-section--pbc",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Livelli dai metafield catalog.reparto / famiglia / categoria / sottocategoria, collegati alle collezioni con lo stesso nome. Include i dati strutturati BreadcrumbList."
+    },
+    { "type": "checkbox", "id": "show_reparto", "label": "Mostra anche il reparto (es. Grande elettrodomestico)", "default": false }
+  ],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

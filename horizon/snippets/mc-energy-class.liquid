@@ -6,6 +6,7 @@
 
   @param {object} [product] - Product
   @param {string} [energy_class] - Forced class (demo cards)
+  @param {boolean} [badge_only] - Only the coloured class badge, without the "Scheda classe energetica" text
 {%- enddoc -%}
 
 {%- liquid
@@ -57,6 +58,6 @@
     >
       {{- klass -}}
     </span>
-    <span class="mc-energy__link">Scheda classe energetica</span>
+    {%- unless badge_only -%}<span class="mc-energy__link">Scheda classe energetica</span>{%- endunless -%}
   </span>
 {%- endif -%}

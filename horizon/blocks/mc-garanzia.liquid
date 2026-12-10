@@ -1,33 +1,36 @@
 {%- doc -%}
   Garanzia+ box (Figma `Garanzia+ · box`): shield logo, "CONSIGLIATO" tag, title, three benefits and two
-  options: legal warranty (2 years, included) and Garanzia+ 3 years. Choosing Garanzia+ and pressing the
-  button adds the warranty product (a separate, non-shipping product) to the cart.
+  options: legal warranty (2 years, included) and Garanzia+ 3 years. Garanzia+ is a real Shopify product
+  (separate, not shipped) chosen in the block settings: when it is chosen and the shopper presses
+  "Aggiungi al carrello", it is added after the product with the property "Abbinato a"
+  (assets/mistercucina.js, initAddons). The legal warranty is selected by default (EU consumer law: no
+  pre-ticked paid extras). Without a Garanzia+ product the box is not shown to shoppers (no invented
+  price); in the theme editor a note explains how to set it up.
 {%- enddoc -%}
 
 {%- liquid
   assign warranty = block.settings.warranty_product
   assign warranty_variant = warranty.selected_or_first_available_variant
-  if warranty
-    assign warranty_price = warranty_variant.price | money
-    assign per_month = warranty_variant.price | divided_by: 36 | money
-  else
-    assign warranty_price = block.settings.fallback_price
-    assign per_month = ''
-  endif
   assign product = closest.product
   assign hide = false
   if product and block.settings.hide_on_tag != blank and product.tags contains block.settings.hide_on_tag
     assign hide = true
   endif
+  if warranty == blank or warranty.available == false
+    assign hide = true
+  endif
+  if product and warranty and product.id == warranty.id
+    assign hide = true
+  endif
 -%}
 
 {%- unless hide -%}
-  <div class="mc-warranty" data-mc-warranty {{ block.shopify_attributes }}>
+  <div class="mc-warranty" data-mc-warranty data-mc-addons {{ block.shopify_attributes }}>
     <div class="mc-warranty__head">
       {% render 'mc-warranty-logo' %}
       <span class="mc-warranty__tag">Consigliato</span>
     </div>
-    <p class="mc-warranty__title">{{ block.settings.title | escape }}</p>
+    <p class="mc-warranty__title" id="McWarrantyTitle-{{ block.id }}">{{ block.settings.title | escape }}</p>
     <ul class="mc-warranty__benefits" role="list">
       {%- assign benefits = block.settings.benefits | newline_to_br | split: '<br />' -%}
       {%- for benefit in benefits -%}
@@ -37,39 +40,35 @@
         {%- endif -%}
       {%- endfor -%}
     </ul>
-    <div class="mc-warranty__options" role="radiogroup" aria-label="Garanzia">
+    <div class="mc-warranty__options" role="radiogroup" aria-labelledby="McWarrantyTitle-{{ block.id }}">
       <label class="mc-warranty__option">
-        <input type="radio" name="mc-warranty-{{ block.id }}" value="legal">
+        <input type="radio" name="mc-warranty-{{ block.id }}" value="legal" checked>
         <span class="mc-warranty__radio" aria-hidden="true"></span>
         <span class="mc-warranty__option-text">Garanzia di legge · 2 anni</span>
         <span class="mc-warranty__option-price">inclusa</span>
       </label>
       <label class="mc-warranty__option">
-        <input type="radio" name="mc-warranty-{{ block.id }}" value="plus" checked>
+        <input type="radio" name="mc-warranty-{{ block.id }}" value="plus" data-mc-addon data-variant-id="{{ warranty_variant.id }}">
         <span class="mc-warranty__radio" aria-hidden="true"></span>
-        <span class="mc-warranty__option-text">Garanzia+ 3 anni</span>
+        <span class="mc-warranty__option-text">{{ warranty.title | escape }}</span>
         <span class="mc-warranty__option-price">
-          + {{ warranty_price }}
-          {%- if per_month != blank -%}
-            <small>{{ per_month }}/mese</small>
+          + {{ warranty_variant.price | money }}
+          {%- if block.settings.show_per_month -%}
+            <small>{{ warranty_variant.price | divided_by: 36 | money }}/mese</small>
           {%- endif -%}
         </span>
       </label>
     </div>
-    {%- if warranty and warranty.available -%}
-      <button
-        type="button"
-        class="mc-btn mc-btn--primary mc-btn--sm mc-warranty__add"
-        data-mc-add-to-cart
-        data-variant-id="{{ warranty_variant.id }}"
-        data-label-added="Garanzia+ aggiunta"
-      >
-        <span class="mc-btn__label">+ Aggiungi Garanzia+</span>
-      </button>
-    {%- elsif request.design_mode -%}
-      <p class="mc-warranty__note">Scegli il prodotto "Garanzia+" nelle impostazioni del blocco per attivare il pulsante.</p>
+    {%- if block.settings.note != blank -%}
+      <p class="mc-warranty__note">{{ block.settings.note | escape }}</p>
     {%- endif -%}
   </div>
+{%- else -%}
+  {%- if request.design_mode and warranty == blank -%}
+    <p class="mc-warranty__note" {{ block.shopify_attributes }}>
+      MC · Garanzia+: scegli il prodotto "Garanzia+ 3 anni" nelle impostazioni del blocco per mostrare il box.
+    </p>
+  {%- endif -%}
 {%- endunless -%}
 
 {% schema %}
@@ -83,7 +82,13 @@
       "label": "Prodotto Garanzia+",
       "info": "Crea un prodotto \"Garanzia+ 3 anni\" (senza spedizione) e selezionalo qui."
     },
-    { "type": "text", "id": "fallback_price", "label": "Prezzo mostrato senza prodotto", "default": "89,99 €" },
+    { "type": "checkbox", "id": "show_per_month", "label": "Mostra il costo al mese (prezzo / 36)", "default": true },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Nota sotto le opzioni",
+      "default": "Garanzia+ viene aggiunta al carrello insieme al prodotto."
+    },
     { "type": "text", "id": "title", "label": "Titolo", "default": "Proteggi il tuo elettrodomestico per 3 anni in più" },
     {
       "type": "textarea",
