@@ -39,6 +39,24 @@
       {% if search.results_count > 0 %}
         {% content_for 'block', type: 'filters', id: 'filters', results: search, results_size: search.results_count %}
         {% assign products = search.results | where: 'object_type', 'product' %}
+        {%- liquid
+          # MisterCucina (board 09): pages and articles found by the search ("Pagine e guide")
+          assign mc_pages = search.results | where: 'object_type', 'page'
+          assign mc_articles = search.results | where: 'object_type', 'article'
+          assign mc_guides = mc_pages | concat: mc_articles
+        -%}
+        {%- capture mc_guides_html -%}
+        {%- if mc_guides.size > 0 -%}
+          <nav class="mc-search-guides" aria-label="Pagine e guide">
+            <span class="mc-search-guides__label">Pagine e guide</span>
+            <ul role="list">
+              {%- for item in mc_guides limit: 6 -%}
+                <li><a href="{{ item.url }}">{{ item.title | escape }} <span aria-hidden="true">→</span></a></li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+        {%- endcapture -%}
       {% else %}
         {% assign collection = settings.empty_state_collection | default: collections.all %}
         {% assign default_title = 'content.search_results_resource_products' | t %}
@@ -75,6 +93,7 @@
       %}
     {% endpaginate %}
   </div>
+  {{ mc_guides_html }}
 </results-list>
 
 {% schema %}
