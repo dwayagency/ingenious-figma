@@ -768,3 +768,182 @@
   color: var(--mc-text-2);
   font-size: 13px;
 }
+
+/* 10. Cart lines (cart page and drawer): brand, code / EAN, availability, Garanzia+ (snippet mc-cart-line-meta) */
+.mc-cline__vendor {
+  margin: 0 0 2px;
+  color: var(--mc-text-2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mc-cline {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.mc-cline__codes {
+  margin: 0;
+  color: var(--mc-text-2);
+  font-size: 12px;
+}
+
+.mc-cline .mc-availability {
+  font-size: 12px;
+}
+
+.mc-cline__warranty {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--mc-orange);
+  border-radius: var(--mc-radius-pill);
+  background: var(--mc-save-bg);
+  color: var(--mc-orange-dark);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mc-cline__warranty:hover {
+  background: #fff;
+}
+
+.mc-cline__warranty.is-loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* 11. Cart page (Figma 08 / M10): title "Il tuo carrello (N)", rounded summary box */
+.cart-page .cart-title .mc-breadcrumb {
+  margin-bottom: 16px;
+}
+
+.cart-page .cart-title h1 {
+  font-weight: 700;
+}
+
+.cart-page .cart-title .cart-bubble {
+  width: auto;
+  height: auto;
+  padding: 0;
+  font: inherit;
+  aspect-ratio: auto;
+}
+
+.cart-page .cart-title .cart-bubble .cart-bubble__background {
+  display: none;
+}
+
+.cart-page .cart-title .cart-bubble__text {
+  color: inherit;
+  font: inherit;
+}
+
+.cart-page .cart-title .cart-bubble__text-count::before {
+  content: '(';
+}
+
+.cart-page .cart-title .cart-bubble__text-count::after {
+  content: ')';
+}
+
+.mc-summary__title {
+  margin: 0 0 12px;
+  color: var(--mc-text);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.mc-summary__rows {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.mc-summary__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.mc-summary__row dt,
+.mc-summary__row dd {
+  margin: 0;
+}
+
+.mc-summary__row dd {
+  color: var(--mc-text-2);
+  text-align: end;
+}
+
+.mc-summary__row:first-child dd {
+  color: var(--mc-text);
+}
+
+.mc-summary__extra {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.mc-summary__note {
+  margin: 0;
+  color: var(--mc-text-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mc-summary__pay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-summary__pay li {
+  padding: 3px 8px;
+  border: 1px solid var(--mc-border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--mc-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mc-summary__trust {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.mc-summary__trust li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mc-summary__trust .mc-icon {
+  color: var(--mc-status-available);
+}
+
+/* The drawer keeps it compact: only the delivery note */
+cart-drawer-component .mc-summary__pay,
+cart-drawer-component .mc-summary__trust,
+.cart-drawer .mc-summary__pay,
+.cart-drawer .mc-summary__trust {
+  display: none;
+}

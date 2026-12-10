@@ -1,0 +1,38 @@
+{%- doc -%}
+  Accepted payment methods as text pills (Figma M01 footer, 08 cart summary), from the methods enabled
+  in Shopify Payments / settings (shop.enabled_payment_types): nothing is hard-coded.
+
+  @param {string} class - Class of the list
+{%- enddoc -%}
+
+{%- if shop.enabled_payment_types.size > 0 -%}
+  <ul class="{{ class }}" role="list" aria-label="Metodi di pagamento">
+  {%- for type in shop.enabled_payment_types -%}
+    {%- liquid
+      case type
+        when 'visa'
+          assign pay_label = 'VISA'
+        when 'master'
+          assign pay_label = 'Mastercard'
+        when 'american_express'
+          assign pay_label = 'Amex'
+        when 'paypal'
+          assign pay_label = 'PayPal'
+        when 'apple_pay'
+          assign pay_label = 'Apple Pay'
+        when 'google_pay'
+          assign pay_label = 'Google Pay'
+        when 'shopify_pay'
+          assign pay_label = 'Shop Pay'
+        when 'diners_club'
+          assign pay_label = 'Diners'
+        when 'unionpay'
+          assign pay_label = 'UnionPay'
+        else
+          assign pay_label = type | replace: '_', ' ' | capitalize
+      endcase
+    -%}
+    <li>{{ pay_label }}</li>
+  {%- endfor -%}
+  </ul>
+{%- endif -%}

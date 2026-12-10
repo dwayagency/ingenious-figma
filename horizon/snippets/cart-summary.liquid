@@ -9,6 +9,22 @@
 {% render 'text-component-shimmer-styles' %}
 {% render 'cart-typography-styles' %}
 
+{%- comment -%} MisterCucina: "Riepilogo ordine" + subtotal (Figma 08, cart page only) {%- endcomment -%}
+{%- unless invoice_placement == 'drawer' -%}
+  {%- if settings.mc_cart_summary_title != blank -%}
+    <h2 class="mc-summary__title">{{ settings.mc_cart_summary_title | escape }}</h2>
+  {%- endif -%}
+  <dl class="mc-summary__rows">
+    <div class="mc-summary__row">
+      <dt>Subtotale ({{ cart.item_count }} {% if cart.item_count == 1 %}articolo{% else %}articoli{% endif %})</dt>
+      <dd>{{ cart.items_subtotal_price | money }}</dd>
+    </div>
+    <div class="mc-summary__row">
+      <dt>Spedizione</dt>
+      <dd>Calcolata al checkout</dd>
+    </div>
+  </dl>
+{%- endunless -%}
 <div class="cart-totals">
   {% # We need to keep this node in place to allow morphing to work properly # %}
   <div class="cart-totals__original-container cart-primary-typography">
@@ -287,6 +303,29 @@
       {{ content_for_additional_checkout_buttons }}
     </div>
   {% endif %}
+</div>
+
+{%- comment -%} MisterCucina: delivery note, payment methods and advantages (Figma 08 / 04), from theme settings {%- endcomment -%}
+{%- liquid
+  assign trust_lines = settings.mc_cart_trust | newline_to_br | split: '<br />'
+-%}
+<div class="mc-summary__extra">
+  {%- if settings.mc_cart_delivery_note != blank -%}
+    <p class="mc-summary__note">{{ settings.mc_cart_delivery_note | escape }}</p>
+  {%- endif -%}
+  {%- if settings.mc_cart_payment_pills -%}
+    {% render 'mc-payment-pills', class: 'mc-summary__pay' %}
+  {%- endif -%}
+  {%- if settings.mc_cart_trust != blank -%}
+    <ul class="mc-summary__trust" role="list">
+      {%- for line in trust_lines -%}
+        {%- assign t = line | strip -%}
+        {%- if t != blank -%}
+          <li>{% render 'mc-icon', name: 'check', size: 14 %}{{ t | escape }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
 </div>
 
 {% stylesheet %}

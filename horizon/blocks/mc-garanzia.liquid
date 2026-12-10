@@ -9,7 +9,7 @@
 {%- enddoc -%}
 
 {%- liquid
-  assign warranty = block.settings.warranty_product
+  assign warranty = block.settings.warranty_product | default: settings.mc_warranty_product
   assign warranty_variant = warranty.selected_or_first_available_variant
   assign product = closest.product
   assign hide = false
@@ -80,7 +80,7 @@
       "type": "product",
       "id": "warranty_product",
       "label": "Prodotto Garanzia+",
-      "info": "Crea un prodotto \"Garanzia+ 3 anni\" (senza spedizione) e selezionalo qui."
+      "info": "Vuoto = il prodotto di Impostazioni tema › MisterCucina › Garanzia+ e servizi."
     },
     { "type": "checkbox", "id": "show_per_month", "label": "Mostra il costo al mese (prezzo / 36)", "default": true },
     {

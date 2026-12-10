@@ -197,6 +197,10 @@
                         assign cart_disclosure_unique_id = 'drawer-' | append: item.index
                       endif
                     -%}
+                    {%- comment -%} MisterCucina: brand above the title (Figma 04 / 08) {%- endcomment -%}
+                    {%- if item.product.vendor != blank and item.properties._mc_parent == blank -%}
+                      <p class="mc-cline__vendor">{{ item.product.vendor | escape }}</p>
+                    {%- endif -%}
                     <div class="cart-items__title-row">
                       <a
                         href="{{ item.url }}"
@@ -213,6 +217,7 @@
                         mode: 'trigger'
                       -%}
                     </div>
+                    {%- render 'mc-cart-line-meta', item: item -%}
                     {% if item.product.vendor and block_settings.vendor %}
                       <p>
                         <bdi>{{ item.product.vendor }}</bdi>
