@@ -79,6 +79,13 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
 - **MisterCucina Horizon theme (2026-12-02, this branch):** `horizon/` is the Horizon 4.5 theme restyled from the
   MisterCucina Figma page (header, footer, homepage `mc-*` sections, product cards, PDP blocks). Files, data sources and
   set-up: [docs/shopify/mistercucina-theme.md](docs/shopify/mistercucina-theme.md).
+- **MisterCucina theme completion (2026-12-10):**
+  - status: CODE COMPLETE, not production ready;
+  - report: `THEME_COMPLETION_REPORT.md`; the docs it links are in `docs/` (admin checklist A1–A16, platform limits,
+    metafield map, visual audit with screenshots in `docs/audit/screenshots/`, tests, performance, open decisions
+    D1–D16, go-live checklist);
+  - services and Garanzia+ are real products linked by the `_mc_parent` line property; orphan lines are removed by
+    `horizon/assets/mistercucina.js`.
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is
