@@ -378,6 +378,10 @@
                       inputRef: 'facetInputs[]',
                       events: 'on:pointerenter="/prefetchPage" on:pointerleave="/cancelPrefetchPage" on:pointerdown="/prefetchPageImmediate"'
                     %}
+                    {%- comment -%} MisterCucina (board 02): number of products per value {%- endcomment -%}
+                    {%- if value.count != blank -%}
+                      <span class="mc-facet-count" aria-hidden="true">({{ value.count }})</span>
+                    {%- endif -%}
                   {% endif %}
                 {% endif %}
               </li>
