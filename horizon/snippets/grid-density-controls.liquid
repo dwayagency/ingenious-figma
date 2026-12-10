@@ -13,21 +13,8 @@
       {{ 'content.grid_view.grid_fieldset' | t }}
     </legend>
 
+    {%- comment -%} MisterCucina (boards 02b / M02b): grid or list, the list replaces Horizon's single column {%- endcomment -%}
     {% if viewport == 'mobile' %}
-      <label class="column-options__option">
-        <input
-          type="radio"
-          name="grid-mobile"
-          value="mobile-single"
-          class="column-options__option-input"
-          aria-label="{{ 'content.grid_view.single_item' | t }}"
-          on:change="results-list/updateLayout"
-        >
-        <span class="column-picker column-picker-mobile--single">
-          {{- 'icon-one-col-mobile.svg' | inline_asset_content -}}
-        </span>
-      </label>
-
       <label class="column-options__option">
         <input
           type="radio"
@@ -41,6 +28,20 @@
         >
         <span class="column-picker column-picker-mobile--double">
           {{- 'icon-grid-default.svg' | inline_asset_content -}}
+        </span>
+      </label>
+
+      <label class="column-options__option">
+        <input
+          type="radio"
+          name="grid-mobile"
+          value="list"
+          class="column-options__option-input"
+          aria-label="Vista elenco"
+          on:change="results-list/updateLayout"
+        >
+        <span class="column-picker column-picker--list">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="1.5" y="10" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M8 3.5h6.5M8 5.5h4M8 11.5h6.5M8 13.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
         </span>
       </label>
 
@@ -66,14 +67,14 @@
         <input
           type="radio"
           name="grid"
-          value="zoom-out"
+          value="list"
           class="column-options__option-input"
-          aria-label="{{ 'content.grid_view.zoom_out' | t }}"
+          aria-label="Vista elenco"
           on:change="results-list/updateLayout"
           data-skip-node-update
         >
-        <span class="column-picker column-picker--zoom-out">
-          {{- 'icon-grid-dense.svg' | inline_asset_content -}}
+        <span class="column-picker column-picker--list">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><rect x="1.5" y="2" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="1.5" y="10" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M8 3.5h6.5M8 5.5h4M8 11.5h6.5M8 13.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
         </span>
       </label>
     {% endif %}

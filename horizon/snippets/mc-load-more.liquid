@@ -1,0 +1,43 @@
+{%- doc -%}
+  MisterCucina (boards 02 / M02): "Stai visualizzando X di N prodotti", progress bar and "Carica altri prodotti".
+  The button is a real link to the next page (works without JavaScript and for crawlers); mistercucina.js
+  loads the next page of the section and appends its cards to the grid instead.
+
+  @param {object} paginate - The paginate object
+  @param {string} section_id - The section id (used to fetch the next page of the section)
+{%- enddoc -%}
+
+{%- liquid
+  assign shown = paginate.current_offset | plus: paginate.page_size
+  if shown > paginate.items
+    assign shown = paginate.items
+  endif
+  assign pct = 100
+  if paginate.items > 0
+    assign pct = shown | times: 100.0 | divided_by: paginate.items | round
+  endif
+-%}
+
+{%- if paginate.items > 0 -%}
+  <div class="mc-loadmore" data-mc-load-more-root data-section-id="{{ section_id }}">
+    <p class="mc-loadmore__count" role="status">
+      Stai visualizzando <span data-mc-load-more-shown>{{ shown }}</span> di {{ paginate.items }} prodotti
+    </p>
+    <div class="mc-loadmore__bar" aria-hidden="true">
+      <span class="mc-loadmore__fill" style="width: {{ pct }}%;" data-mc-load-more-fill></span>
+    </div>
+    {%- if paginate.next.is_link -%}
+      <a
+        class="mc-btn mc-btn--outline mc-loadmore__btn"
+        href="{{ paginate.next.url }}"
+        data-mc-load-more
+        data-total="{{ paginate.items }}"
+      >
+        Carica altri prodotti
+      </a>
+    {%- endif -%}
+    {%- if paginate.previous.is_link -%}
+      <a class="mc-loadmore__prev" href="{{ paginate.previous.url }}">Pagina precedente</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

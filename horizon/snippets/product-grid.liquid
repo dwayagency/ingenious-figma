@@ -149,7 +149,8 @@
               if (storedLayoutMobile === 'default' && storedLayoutDesktop === 'default') return;
 
               const storedLayout = window.innerWidth >= 750 ? storedLayoutDesktop : storedLayoutMobile;
-              if (storedLayout === 'default') return;
+              // MisterCucina: only grid and list exist (older sessions may hold zoom-out / mobile-single)
+              if (storedLayout !== 'list') return;
 
               grid.setAttribute('product-grid-view', storedLayout);
 
@@ -168,7 +169,8 @@
       {% if enable_infinite_scroll != false %}
         <span ref="viewMoreNext"></span>
       {% else %}
-        {% render 'pagination-controls', paginate: paginate %}
+        {%- comment -%} MisterCucina: counter + "Carica altri prodotti" instead of numbered pages {%- endcomment -%}
+        {% render 'mc-load-more', paginate: paginate, section_id: section.id %}
       {% endif %}
     {% endif %}
   </div>
