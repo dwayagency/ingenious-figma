@@ -43,11 +43,19 @@
     {%- if search.performed and search.results_count > 0 -%}
       {%- liquid
         assign type_filter = nil
+        assign type_param = section.settings.mc_type_filter_param | default: 'filter.p.m.catalog.sottocategoria'
         for filter in search.filters
-          if filter.param_name == 'filter.p.product_type'
+          if filter.param_name == type_param
             assign type_filter = filter
           endif
         endfor
+        if type_filter == nil
+          for filter in search.filters
+            if filter.param_name == 'filter.p.product_type'
+              assign type_filter = filter
+            endif
+          endfor
+        endif
       -%}
       <p class="mc-search-summary">
         {{ search.results_count }}
@@ -84,8 +92,15 @@
       "type": "checkbox",
       "id": "mc_show_type_chips",
       "label": "Mostra \"Cerchi una categoria?\"",
-      "info": "Tipologie dei risultati con il numero di prodotti (filtro Tipo di prodotto della app Search & Discovery).",
+      "info": "Tipologie dei risultati con il numero di prodotti, prese da un filtro della app Search & Discovery.",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "mc_type_filter_param",
+      "label": "Filtro per le categorie",
+      "info": "Nome del parametro del filtro, es. filter.p.m.catalog.sottocategoria o filter.p.product_type.",
+      "default": "filter.p.m.catalog.sottocategoria"
     },
     {
       "type": "select",
