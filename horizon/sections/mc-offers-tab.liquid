@@ -1,9 +1,10 @@
 {%- comment -%}
   "Offerte per te" side tab (Figma `Button dialog`): fixed vertical orange tab on the right edge, with a
   counter and a close button. Links to the offers collection. Closing hides it for the session.
+  Not shown on the cart page, on mobile (not in the M01–M14 boards) or while a drawer or dialog is open.
 {%- endcomment -%}
 
-{%- if section.settings.enabled -%}
+{%- if section.settings.enabled and template.name != 'cart' -%}
   <div class="mc-offers-tab" data-mc-offers-tab hidden>
     <a class="mc-offers-tab__link" href="{{ section.settings.link | default: routes.all_products_collection_url }}">
       {%- if section.settings.count > 0 -%}
