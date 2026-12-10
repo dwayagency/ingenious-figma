@@ -1,0 +1,60 @@
+{%- comment -%}
+  MisterCucina FAQ (board 12): heading and questions as native <details> (keyboard and screen-reader
+  friendly). Adds FAQPage structured data.
+{%- endcomment -%}
+
+{%- if section.blocks.size > 0 -%}
+  <div class="mc-container mc-faq">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="mc-h2">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <div class="mc-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="mc-faq__item" {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first %} open{% endif %}>
+          <summary class="mc-faq__q">{{ block.settings.question | escape }}</summary>
+          <div class="mc-faq__a">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- elsif request.design_mode -%}
+  <p class="mc-container mc-editor-note">Aggiungi almeno una domanda.</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Domande frequenti",
+  "tag": "section",
+  "class": "mc-section mc-section--faq",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titolo", "default": "Domande frequenti" },
+    { "type": "checkbox", "id": "open_first", "label": "Prima domanda aperta", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Domanda",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Domanda" },
+        { "type": "richtext", "id": "answer", "label": "Risposta" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "MC · Domande frequenti" }]
+}
+{% endschema %}

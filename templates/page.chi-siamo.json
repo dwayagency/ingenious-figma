@@ -1,0 +1,138 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mc-page-hero",
+      "settings": {
+        "eyebrow": "Chi siamo",
+        "show_logo": true,
+        "title": "Lo specialista degli elettrodomestici",
+        "text": "<p>Selezioniamo i migliori elettrodomestici per la cucina e per la casa e ti aiutiamo a scegliere quello giusto per i tuoi spazi e il tuo budget.</p>",
+        "use_page_content": true,
+        "button_label": "Parla con un esperto",
+        "demo_images": true
+      }
+    },
+    "perche": {
+      "type": "mc-info-cards",
+      "settings": {
+        "heading": "Perché scegliere MisterCucina",
+        "intro": "Non vendiamo solo elettrodomestici: ti aiutiamo a scegliere quello giusto per la tua cucina.",
+        "style": "surface",
+        "columns": 4
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "marker": "number",
+            "title": "Grandi marche",
+            "text": "<p>AEG, Bosch, Electrolux, Haier, Samsung, Smeg e tanti altri marchi, sempre originali.</p>"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "marker": "number",
+            "title": "Consulenza",
+            "text": "<p>Ti aiutiamo a scegliere in base alle misure, all'installazione e alle tue abitudini.</p>"
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "marker": "number",
+            "title": "Tempi chiari",
+            "text": "<p>Su ogni prodotto vedi quando arriva: 3/5 giorni se disponibile, circa 30 giorni su ordinazione.</p>"
+          }
+        },
+        "b4": {
+          "type": "card",
+          "settings": {
+            "marker": "number",
+            "title": "Garanzia+",
+            "text": "<p>Garanzia di legge su tutti i prodotti ed estensione Garanzia+ a 3 anni.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "come": {
+      "type": "mc-info-cards",
+      "settings": {
+        "heading": "Come lavoriamo",
+        "intro": "Dall'idea alla cucina pronta, in quattro passaggi.",
+        "style": "joined",
+        "columns": 4
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "marker": "step",
+            "title": "Scegli",
+            "text": "<p>Online o con un nostro esperto, confrontando modelli e prezzi.</p>"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "marker": "step",
+            "title": "Ordina",
+            "text": "<p>Paga con i metodi disponibili al checkout, anche a rate con Klarna. Fattura su richiesta.</p>"
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "marker": "step",
+            "title": "Ricevi",
+            "text": "<p>Consegna a domicilio nei tempi indicati sulla scheda prodotto.</p>"
+          }
+        },
+        "b4": {
+          "type": "card",
+          "settings": {
+            "marker": "step",
+            "title": "Goditi la cucina",
+            "text": "<p>Assistenza e garanzia anche dopo l'acquisto.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "categorie": {
+      "type": "mc-link-pills",
+      "settings": {
+        "heading": "Le nostre categorie",
+        "intro": "Tutto per la cucina, dal grande elettrodomestico alla macchina del caffè.",
+        "menu": "main-menu"
+      }
+    },
+    "cta": {
+      "type": "mc-cta-band",
+      "settings": {
+        "style": "orange",
+        "heading": "Hai bisogno di un consiglio?",
+        "text": "Scrivici: un esperto MisterCucina ti aiuta a scegliere l'elettrodomestico giusto.",
+        "button_label": "Contattaci"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "perche",
+    "come",
+    "categorie",
+    "cta"
+  ]
+}

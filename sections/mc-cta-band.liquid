@@ -1,0 +1,50 @@
+{%- comment -%}
+  MisterCucina call-to-action band (boards 05 and 12): orange full-width band or soft pink box with heading,
+  text and a button (default: contact page from the MisterCucina settings).
+{%- endcomment -%}
+
+<div class="mc-cta mc-cta--{{ section.settings.style }}">
+  <div class="mc-container mc-cta__inner">
+    <div class="mc-cta__copy">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="mc-cta__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="mc-cta__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.button_label != blank -%}
+      <a
+        class="mc-btn {% if section.settings.style == 'orange' %}mc-btn--light{% else %}mc-btn--accent{% endif %} mc-cta__btn"
+        href="{{ section.settings.button_link | default: settings.mc_contact_url | default: '/pages/contact' }}"
+      >
+        {{- section.settings.button_label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MC · Invito all'azione",
+  "tag": "section",
+  "class": "mc-section mc-section--cta",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Stile",
+      "options": [
+        { "value": "orange", "label": "Fascia arancione" },
+        { "value": "soft", "label": "Box rosa chiaro" }
+      ],
+      "default": "orange"
+    },
+    { "type": "text", "id": "heading", "label": "Titolo", "default": "Hai bisogno di un consiglio?" },
+    { "type": "text", "id": "text", "label": "Testo" },
+    { "type": "text", "id": "button_label", "label": "Testo pulsante", "default": "Contattaci" },
+    { "type": "url", "id": "button_link", "label": "Link pulsante", "info": "Vuoto = pagina contatti delle impostazioni MisterCucina." }
+  ],
+  "presets": [{ "name": "MC · Invito all'azione" }]
+}
+{% endschema %}
