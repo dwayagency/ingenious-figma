@@ -4,7 +4,9 @@
   Order of precedence:
   1. `state` passed in (demo cards)
   2. product metafield custom.disponibilita: disponibile | ordinazione | non_disponibile
-  3. inventory: not available → red, available with stock ≤ 0 (continue selling) → yellow, otherwise green
+  3. product not available for sale → red
+  4. catalogue sync metafield icecat.filter_pronta_consegna: "Pronta consegna" → green, "Su ordinazione" → yellow
+  5. inventory: available with stock ≤ 0 (continue selling) → yellow, otherwise green
 
   @param {object} [product] - Product
   @param {string} [state] - Forced state
@@ -17,8 +19,13 @@
     assign current = product.metafields.custom.disponibilita.value | downcase | strip
     if current == blank
       assign variant = product.selected_or_first_available_variant
+      assign sync_state = product.metafields.icecat.filter_pronta_consegna.value | downcase | strip
       if product.available == false
         assign current = 'non_disponibile'
+      elsif sync_state == 'pronta consegna'
+        assign current = 'disponibile'
+      elsif sync_state == 'su ordinazione'
+        assign current = 'ordinazione'
       elsif variant.inventory_management != blank and variant.inventory_quantity <= 0
         assign current = 'ordinazione'
       else
