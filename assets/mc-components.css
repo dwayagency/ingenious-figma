@@ -1366,3 +1366,12 @@ cart-drawer-component .mc-summary__trust,
   color: var(--mc-text-2);
   font-size: 13px;
 }
+
+/* List view: no equal-height slots (they only align cards in the grid) */
+[product-grid-view='list'] :is(.mc-card__title, .mc-card__slot--rating, .mc-card__price-was, .mc-card__price-after, .mc-card__slot--energy) {
+  min-height: 0;
+}
+
+[product-grid-view='list'] :is(.mc-card__slot--rating, .mc-card__price-was, .mc-card__price-after):empty {
+  display: none;
+}
