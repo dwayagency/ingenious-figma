@@ -60,7 +60,7 @@ Situazione all'audit del 2026-12-09 ([docs/shopify/mistercucina-figma-audit.md](
 
 ## 3. Interventi effettuati
 
-38 commit dal 2026-12-09 al 2026-12-10, in fasi:
+Circa 45 commit dal 2026-12-09 al 2026-12-10, in fasi:
 
 | Fase | Contenuto | Commit principali |
 |---|---|---|
@@ -71,7 +71,7 @@ Situazione all'audit del 2026-12-09 ([docs/shopify/mistercucina-figma-audit.md](
 | 5. PLP e ricerca | 3–4 colonne, toolbar, tile promo, vista lista, "Carica altri", filtri con conteggi e bottom sheet, ricerca con tab, pill e sidebar, L1 senza duplicati | `920be6d` … `ed018c0` |
 | 6. Pagine | Chi siamo, Spedizioni, 404 e contatti in italiano, card d'esempio senza prezzi | `8bd86da`, `9b993dc`, `d9a7b0a` |
 | 7. Home mobile e rifiniture | Home mobile con file a scorrimento, reparti 2×2, marche, Instagram. Recensioni d'esempio nascoste, conteggi reali, popup newsletter, tooltip Shop the look, badge unico, pre-header, marquee, footer, cestino, sticky PDP, megamenu, contatore galleria | `4c92db0` … `d967404` |
-| 8. Qualità e architettura | SEO e accessibilità; rimozione dei servizi orfani; disponibilità dalla sync catalogo; card compatte nelle file home; pulsanti hero solo con link; documentazione | `a2f0aa3`, `174d42d` e successivi |
+| 8. Qualità e architettura | SEO e accessibilità; rimozione dei servizi orfani; disponibilità dalla sync catalogo; card compatte nelle file home; pulsanti hero solo con link; messaggio di errore di rete; documentazione | `a2f0aa3`, `174d42d` e successivi |
 
 ## 4. File creati
 
@@ -190,6 +190,7 @@ Dettaglio per attività: [docs/THEME_COMPLETION_CHECKLIST.md](docs/THEME_COMPLET
 - Testi in inglese: "Cart", "Check-out", "You may also like", "Submit", "Page not found".
 - Card L1 "I più venduti" uguali a "Tutti i prodotti".
 - Tile hero con un pulsante senza link (preventivo).
+- Nessun messaggio quando l'aggiunta al carrello falla per un errore di rete: Horizon lo registrava solo in console.
 
 ## 8. Risultati dei test
 
@@ -205,6 +206,8 @@ Dettaglio: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
   - nessuna stringa inglese;
   - axe: solo 3 regole, su componenti core di Horizon.
 - **Test funzionali:** carrello, drawer, servizi orfani, ricerca, filtri, mobile.
+- **Test non ripetuti:** alcune ripetizioni finali (totali drawer = pagina, refresh, nessun risultato, indietro) sono
+  state bloccate dal challenge Cloudflare dello store di sviluppo. Restano IMPLEMENTATO, da ripetere.
 - **Test bloccati:** quelli che richiedono prodotti servizio, Garanzia+, app recensioni, codici sconto o un ordine
   reale. Restano BLOCCATO, non superati.
 - **Browser:** solo Chromium ed emulazione iPhone 13. Safari, Firefox, Edge e i dispositivi reali non sono stati

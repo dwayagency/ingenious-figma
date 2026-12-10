@@ -93,3 +93,5 @@ La colonna «File principali» è il piano iniziale dell'audit. I file effettiva
 | X4 | Recensioni d'esempio della home nascoste nel sito pubblico finché non confermate | TEST SUPERATO (`c2fd123`) |
 | X5 | Reparti con conteggi reali dei prodotti | TEST SUPERATO (`aa3ff3b`) |
 | X6 | Tile hero: pulsante solo con link | IMPLEMENTATO |
+| X7 | Messaggio in italiano se l'aggiunta al carrello fallisce per la rete | IMPLEMENTATO |
+| X8 | File della home mobile: etichette brevi e pulsante compatto come nella PLP | IMPLEMENTATO |

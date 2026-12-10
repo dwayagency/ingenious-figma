@@ -93,7 +93,8 @@ Differenze presenti in quasi tutte le board, che non si ripetono sotto:
   - scelta griglia / lista ricordata;
   - filtri, ordinamento e paginazione invariati.
 - **Stato finale:** come Figma.
-- **Screenshot:** `comparison/d02b-plp-lista.jpg`.
+- **Screenshot:** `comparison/d02b-plp-lista.jpg`. Cattura della sola finestra (1920×1080): nella cattura a pagina
+  intera il ridimensionamento faceva tornare la vista griglia.
 - **Differenze residue:** "Confronta" e "Preferiti" assenti (decisione aperta D3); chip servizi assenti (A16).
 - **Dipendenze admin:** A16.
 
