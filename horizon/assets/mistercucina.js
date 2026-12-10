@@ -714,6 +714,27 @@ if (document.querySelector('cart-items-component')) {
   window.setTimeout(removeOrphanAddons, 800);
 }
 
+/* Network error while adding from the product page: Horizon only logs it, so tell the shopper in the
+   form's error slot (blocks/buy-buttons.liquid, ref addToCartTextError). The cart is unchanged. */
+document.addEventListener('shopify:cart:error', (event) => {
+  const anyEvent = /** @type {any} */ (event);
+  if ((anyEvent.code || anyEvent.detail?.code) !== 'SERVICE_UNAVAILABLE') return;
+  const form = event.target instanceof Element ? event.target.closest('product-form-component') : null;
+  const box = form?.querySelector('[ref="addToCartTextError"]');
+  if (!(box instanceof HTMLElement)) return;
+  box.querySelector(':scope > .mc-net-error')?.remove();
+  const message = document.createElement('span');
+  message.className = 'mc-net-error';
+  message.setAttribute('role', 'alert');
+  message.textContent = 'Connessione non disponibile: il prodotto non è stato aggiunto. Riprova.';
+  box.append(message);
+  box.classList.remove('hidden');
+  window.setTimeout(() => {
+    message.remove();
+    box.classList.add('hidden');
+  }, 6000);
+});
+
 /* ------------------------------------------------------------------ */
 /* Search: open the results panel right on top of the header bar       */
 /* ------------------------------------------------------------------ */
