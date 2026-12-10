@@ -359,6 +359,21 @@
       </div>
     {% endif %}
 
+    {%- comment -%} MisterCucina (board M02): sort pill next to "Filtri" on mobile {%- endcomment -%}
+    {%- if block_settings.enable_filtering and block_settings.enable_sorting and results.sort_options.size > 0 -%}
+      <label class="mc-msort">
+        <span class="visually-hidden">{{ 'actions.sort' | t }}</span>
+        <select class="mc-msort__select" data-mc-sort>
+          {%- for option in results.sort_options -%}
+            <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>
+              {{- option.name | escape -}}
+            </option>
+          {%- endfor -%}
+        </select>
+        <span class="svg-wrapper mc-msort__icon" aria-hidden="true">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+      </label>
+    {%- endif -%}
+
     {% liquid
       assign child_count = 0
       if block_settings.enable_filtering == false and block_settings.enable_sorting

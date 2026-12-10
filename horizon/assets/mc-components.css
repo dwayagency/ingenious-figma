@@ -1544,3 +1544,73 @@ cart-drawer-component .mc-summary__trust,
   }
 
 }
+
+/* Mobile PLP toolbar (board M02): "Filtri (n)" and sort pills, grid / list toggle in one pill */
+.mc-msort {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .facets-toggle {
+    gap: 8px;
+  }
+
+  .facets-toggle .facets-toggle__button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--mc-navy);
+    border-radius: var(--mc-radius-pill);
+    color: var(--mc-navy);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .mc-msort {
+    position: relative;
+    display: inline-flex;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .mc-msort__select {
+    min-width: 0;
+    max-width: 44vw;
+    height: 44px;
+    padding: 0 36px 0 16px;
+    overflow: hidden;
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius-pill);
+    background: #fff;
+    color: var(--mc-text);
+    font: inherit;
+    font-size: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    appearance: none;
+  }
+
+  .mc-msort__select:focus-visible {
+    outline: 2px solid var(--mc-orange);
+    outline-offset: 2px;
+  }
+
+  .mc-msort__icon {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    width: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .facets-toggle .facets-mobile-wrapper {
+    margin-inline-start: auto;
+  }
+
+  .facets-toggle .column-options {
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius-pill);
+  }
+}

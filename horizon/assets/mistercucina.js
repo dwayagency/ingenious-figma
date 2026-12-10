@@ -556,6 +556,16 @@ document.addEventListener('click', (event) => {
   }
 });
 
+/* Mobile sort pill (blocks/filters.liquid): reload with the new sort_by, keeping filters and query */
+document.addEventListener('change', (event) => {
+  const select = event.target;
+  if (!(select instanceof HTMLSelectElement) || !select.matches('[data-mc-sort]')) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set('sort_by', select.value);
+  url.searchParams.delete('page');
+  window.location.assign(url.toString());
+});
+
 /* ------------------------------------------------------------------ */
 /* PLP "Carica altri prodotti" (snippet mc-load-more, boards 02 / M02): */
 /* fetches the next page of the section and appends its product cards. */
