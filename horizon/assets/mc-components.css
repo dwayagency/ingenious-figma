@@ -2149,3 +2149,14 @@ li:has(> .mc-facet-count) {
   font-size: 15px;
   opacity: 0.9;
 }
+
+/* Example card flag (theme editor only) */
+.mc-card__demo-flag {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--mc-radius-pill);
+  background: #fff4d6;
+  color: #7a5a00;
+  font-size: 11px;
+  font-weight: 600;
+}

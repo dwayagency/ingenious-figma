@@ -36,6 +36,12 @@
       assign is_new = true
       assign custom_label = ''
     endif
+    # On the storefront example data shows no discount or label badges (see mc-product-card-info)
+    if request.design_mode == false
+      assign compare = 0
+      assign custom_label = ''
+      assign is_new = false
+    endif
   endif
 
   assign sizes_attr = sizes | default: '(min-width: 990px) 20vw, 50vw'
