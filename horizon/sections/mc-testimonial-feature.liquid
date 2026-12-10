@@ -8,6 +8,10 @@
   assign product = section.settings.product
 -%}
 
+{%- if request.design_mode and section.settings.reviews_confirmed == false -%}
+  <p class="mc-container mc-editor-note">Recensioni di esempio: visibili solo nell'editor. Inserisci recensioni reali e attiva «Recensioni reali e verificate» per pubblicarle.</p>
+{%- endif -%}
+{%- if section.settings.reviews_confirmed or request.design_mode -%}
 <div class="mc-feature" data-mc-quotes>
   <div class="mc-feature__media">
     {% render 'mc-image',
@@ -61,6 +65,7 @@
     {%- endif -%}
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -68,6 +73,7 @@
   "tag": "section",
   "class": "mc-section mc-section--feature",
   "settings": [
+    { "type": "checkbox", "id": "reviews_confirmed", "label": "Recensioni reali e verificate", "info": "Lascia disattivato finché i testi sono di esempio: la sezione resta nascosta nel negozio.", "default": false },
     { "type": "image_picker", "id": "image", "label": "Immagine" },
     { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)", "default": "mc-preferiti-clienti.jpg" },
     { "type": "product", "id": "product", "label": "Prodotto in evidenza" },

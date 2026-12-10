@@ -4,6 +4,10 @@
   Placeholder names: replace them with real reviews (see docs/figma/ai-photos.md).
 {%- endcomment -%}
 
+{%- if request.design_mode and section.settings.reviews_confirmed == false -%}
+  <p class="mc-container mc-editor-note">Recensioni di esempio: visibili solo nell'editor. Inserisci recensioni reali e attiva «Recensioni reali e verificate» per pubblicarle.</p>
+{%- endif -%}
+{%- if section.settings.reviews_confirmed or request.design_mode -%}
 <div class="mc-reviews">
   <div class="mc-container mc-carousel" data-mc-carousel>
     <div class="mc-heading-row">
@@ -47,6 +51,7 @@
     </ul>
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -54,6 +59,7 @@
   "tag": "section",
   "class": "mc-section mc-section--reviews",
   "settings": [
+    { "type": "checkbox", "id": "reviews_confirmed", "label": "Recensioni reali e verificate", "info": "Lascia disattivato finché i testi sono di esempio: la sezione resta nascosta nel negozio.", "default": false },
     { "type": "text", "id": "title", "label": "Titolo", "default": "Dicono di noi" }
   ],
   "blocks": [

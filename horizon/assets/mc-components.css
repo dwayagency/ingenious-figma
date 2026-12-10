@@ -2266,3 +2266,13 @@ li:has(> .mc-facet-count) {
     font-size: 14px;
   }
 }
+
+/* Sections that render nothing in the storefront (e.g. example reviews) take no space */
+.shopify-section.mc-section:not(:has(*)) {
+  display: none;
+}
+
+/* Home "Dicono di noi" shares the .mc-reviews class with the PDP reviews grid: keep its row inside the viewport */
+.mc-section--reviews .mc-reviews {
+  display: block;
+}
