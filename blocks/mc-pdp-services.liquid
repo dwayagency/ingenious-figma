@@ -1,0 +1,93 @@
+{%- doc -%}
+  "Servizi MisterCucina" on the product page (Figma 03 / M03): delivery to the floor, installation, removal
+  of the old appliance... Each service is a real Shopify product chosen in the block settings (e.g. a
+  "Consegna al piano" product, not shipped). The shopper ticks the services and presses "Aggiungi al
+  carrello": the product is added first, then the ticked services as separate cart lines with the
+  property "Abbinato a" (assets/mistercucina.js, initAddons). Prices come from the service products.
+
+  Nothing is ticked by default (EU consumer law: no pre-ticked paid extras). Services without a product,
+  unavailable or with a tag listed in "Nascondi sui prodotti con il tag" are not shown; the block is
+  hidden when no service is available.
+{%- enddoc -%}
+
+{%- liquid
+  assign product = closest.product
+  assign hide = false
+  if product and block.settings.hide_on_tag != blank and product.tags contains block.settings.hide_on_tag
+    assign hide = true
+  endif
+  assign service_keys = 'service_1,service_2,service_3,service_4' | split: ','
+  assign has_service = false
+  for key in service_keys
+    assign s = block.settings[key]
+    if s != blank and s.available
+      assign has_service = true
+    endif
+  endfor
+-%}
+
+{%- if hide == false and has_service -%}
+  <fieldset class="mc-services" data-mc-addons {{ block.shopify_attributes }}>
+    <legend class="mc-services__title">{{ block.settings.heading | escape }}</legend>
+    <ul class="mc-services__list" role="list">
+      {%- for key in service_keys -%}
+        {%- assign s = block.settings[key] -%}
+        {%- if s == blank or s.available == false -%}{%- continue -%}{%- endif -%}
+        {%- assign sv = s.selected_or_first_available_variant -%}
+        <li>
+          <label class="mc-services__item">
+            <input
+              type="checkbox"
+              class="mc-services__check"
+              data-mc-addon
+              data-variant-id="{{ sv.id }}"
+            >
+            <span class="mc-services__box" aria-hidden="true">{% render 'mc-icon', name: 'check', size: 14 %}</span>
+            <span class="mc-services__name">{{ s.title | escape }}</span>
+            <span class="mc-services__price">
+              {%- if sv.price == 0 -%}
+                Gratuito
+              {%- else -%}
+                + {{ sv.price | money }}
+              {%- endif -%}
+            </span>
+          </label>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if block.settings.note != blank -%}
+      <p class="mc-services__note">{{ block.settings.note | escape }}</p>
+    {%- endif -%}
+  </fieldset>
+{%- elsif request.design_mode and hide == false -%}
+  <p class="mc-services__editor-note" {{ block.shopify_attributes }}>
+    MC · Servizi: scegli nelle impostazioni del blocco i prodotti servizio (es. "Consegna al piano") per mostrarli.
+  </p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Servizi",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titolo", "default": "Servizi MisterCucina" },
+    {
+      "type": "paragraph",
+      "content": "Ogni servizio è un prodotto Shopify (senza spedizione, es. \"Consegna al piano\"). Il prezzo mostrato è quello del prodotto; a 0 € compare \"Gratuito\"."
+    },
+    { "type": "product", "id": "service_1", "label": "Servizio 1" },
+    { "type": "product", "id": "service_2", "label": "Servizio 2" },
+    { "type": "product", "id": "service_3", "label": "Servizio 3" },
+    { "type": "product", "id": "service_4", "label": "Servizio 4" },
+    { "type": "text", "id": "note", "label": "Nota sotto i servizi" },
+    {
+      "type": "text",
+      "id": "hide_on_tag",
+      "label": "Nascondi sui prodotti con il tag",
+      "default": "no-servizi",
+      "info": "Es. accessori e piccoli elettrodomestici."
+    }
+  ],
+  "presets": [{ "name": "MC · Servizi" }]
+}
+{% endschema %}

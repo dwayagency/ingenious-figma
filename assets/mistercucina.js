@@ -75,6 +75,44 @@ function initTabs(root) {
   };
 
   const initial = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+
+  // Mobile accordion (mc-product-info-tabs): one header button per panel, several panels can be open.
+  const accs = /** @type {HTMLElement[]} */ (Array.from(root.querySelectorAll('[data-mc-acc]')));
+  const panelOf = (/** @type {HTMLElement} */ el) => document.getElementById(el.getAttribute('aria-controls') || '');
+  if (accs.length) {
+    const apply = () => {
+      const mobile = mcMobileQuery.matches;
+      root.classList.toggle('is-accordion', mobile);
+      if (mobile) {
+        for (const acc of accs) {
+          const panel = panelOf(acc);
+          if (!panel) continue;
+          panel.setAttribute('role', 'region');
+          panel.setAttribute('aria-labelledby', acc.id);
+          panel.hidden = acc.getAttribute('aria-expanded') !== 'true';
+        }
+      } else {
+        for (const tab of tabs) {
+          const panel = panelOf(tab);
+          if (!panel) continue;
+          panel.setAttribute('role', 'tabpanel');
+          panel.setAttribute('aria-labelledby', tab.id);
+        }
+        select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || initial);
+      }
+    };
+    for (const acc of accs) {
+      acc.addEventListener('click', () => {
+        const open = acc.getAttribute('aria-expanded') !== 'true';
+        acc.setAttribute('aria-expanded', String(open));
+        const panel = panelOf(acc);
+        if (panel) panel.hidden = !open;
+      });
+    }
+    mcMobileQuery.addEventListener('change', apply);
+    apply();
+  }
+
   tabs.forEach((tab, index) => {
     tab.tabIndex = tab === initial ? 0 : -1;
     tab.addEventListener('click', () => select(tab));
@@ -510,6 +548,43 @@ document.addEventListener('click', (event) => {
     const ids = (many.dataset.mcAddMany || '').split(',').map(Number).filter(Boolean);
     if (ids.length) handleAdd(many, ids.map((id) => ({ id, quantity: 1 })));
   }
+});
+
+/* ------------------------------------------------------------------ */
+/* PDP add-ons: services and Garanzia+ (blocks mc-pdp-services,        */
+/* mc-garanzia). When the product form adds the product, the ticked     */
+/* add-ons (real Shopify products) are added right after it as separate */
+/* lines with the property "Abbinato a" (product title) and the hidden  */
+/* "_mc_parent" (variant id), so cart and order show the link.          */
+/* ------------------------------------------------------------------ */
+
+document.addEventListener('shopify:cart:lines-update', (event) => {
+  const form = event.target instanceof Element ? event.target.closest('product-form-component') : null;
+  if (!form) return;
+  const section = form.closest('.shopify-section');
+  if (!section) return;
+  const ticked = Array.from(section.querySelectorAll('[data-mc-addons] input[data-mc-addon]:checked'));
+  if (!ticked.length) return;
+
+  const anyEvent = /** @type {any} */ (event);
+  const promise = anyEvent.promise || anyEvent.detail?.promise;
+  const line = anyEvent.lines?.[0] || anyEvent.detail?.lines?.[0];
+  const parentId = String(line?.merchandiseId || '').split('/').pop();
+  const title = section.querySelector('.mc-pdp__title')?.textContent?.trim() || document.title;
+
+  const items = ticked
+    .map((input) => Number(input instanceof HTMLElement ? input.dataset.variantId : 0))
+    .filter(Boolean)
+    .map((id) => ({ id, quantity: 1, properties: { 'Abbinato a': title, _mc_parent: parentId } }));
+  if (!items.length || !promise?.then) return;
+
+  promise
+    .then((/** @type {any} */ result) => {
+      if (result?.detail?.didError) return;
+      const host = ticked[0].closest('[data-mc-addons]');
+      if (host instanceof HTMLElement) addToCart(host, items);
+    })
+    .catch(() => {});
 });
 
 /* ------------------------------------------------------------------ */

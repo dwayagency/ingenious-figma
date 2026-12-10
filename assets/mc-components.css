@@ -364,7 +364,7 @@
 
 .mc-mm__az-letter {
   margin: 8px 0 0;
-  color: var(--mc-muted, #6b6f80);
+  color: var(--mc-text-2);
   font-size: 13px;
   font-weight: 600;
 }
@@ -380,6 +380,341 @@
 }
 
 .mc-mm__empty {
-  color: var(--mc-muted, #6b6f80);
+  color: var(--mc-text-2);
   font-size: 14px;
+}
+
+/* 4. PDP · breadcrumb (Figma 03: above the gallery) */
+.mc-section--pbc .mc-pbc {
+  padding-top: 20px;
+}
+
+.mc-section--pbc .mc-breadcrumb {
+  margin-bottom: 0;
+}
+
+/* 5. PDP · "In evidenza" (block mc-pdp-highlights). Desktop: below the gallery, in the media column, while
+      the buy box spans both rows. Mobile: after the buy box (Figma M03). */
+.mc-hl-slot {
+  order: 2;
+  min-width: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .mc-hl-slot {
+    grid-column: 2 / 3;
+    padding-top: 24px;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .product-information__grid.product-information--media-left:has(> .mc-hl-slot) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .product-information__grid.product-information--media-left:has(> .mc-hl-slot) > .product-information__media {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .product-information__grid.product-information--media-left:has(> .mc-hl-slot) > .product-details {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .product-information__grid.product-information--media-left > .mc-hl-slot {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    padding-top: 40px;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .product-information__grid.product-information--media-left > .mc-hl-slot {
+    padding-inline-end: 32px;
+  }
+}
+
+.mc-hl__title {
+  margin: 0 0 16px;
+  color: var(--mc-text);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.mc-hl__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-hl__tile {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px;
+  border-radius: var(--mc-radius-card);
+  background: var(--mc-surface);
+}
+
+.mc-hl__value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mc-text);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.mc-hl__value .mc-icon {
+  flex: none;
+  color: var(--mc-orange);
+}
+
+.mc-hl__value .mc-energy__badge {
+  font-size: 14px;
+}
+
+.mc-hl__label {
+  color: var(--mc-text-2);
+  font-size: 12px;
+}
+
+.mc-hl__docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-hl__docs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mc-text);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media screen and (max-width: 749px) {
+  .mc-hl__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mc-hl__tile {
+    padding: 12px;
+  }
+
+  .mc-hl__value {
+    font-size: 16px;
+  }
+}
+
+/* 6. PDP · "Altre misure e colori" (block mc-pdp-alternatives) */
+.mc-alt {
+  display: grid;
+  gap: 6px;
+}
+
+.mc-alt__title,
+.mc-services__title {
+  margin: 0;
+  padding: 0;
+  color: var(--mc-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mc-alt__text {
+  margin: 0;
+  color: var(--mc-text-2);
+  font-size: 12px;
+}
+
+.mc-alt__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-alt__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--mc-border);
+  border-radius: var(--mc-radius-pill);
+  color: var(--mc-text);
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.mc-alt__chip:hover,
+.mc-alt__chip:focus-visible {
+  border-color: var(--mc-navy);
+}
+
+/* 7. PDP · "Servizi MisterCucina" (block mc-pdp-services) */
+.mc-services {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mc-services__title {
+  margin-bottom: 4px;
+}
+
+.mc-services__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-services__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--mc-border);
+  border-radius: 8px;
+  color: var(--mc-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mc-services__item:has(input:checked) {
+  border-color: var(--mc-navy);
+}
+
+.mc-services__check {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mc-services__box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--mc-text-2);
+  border-radius: 4px;
+  color: #fff;
+}
+
+.mc-services__box .mc-icon {
+  visibility: hidden;
+}
+
+.mc-services__check:checked + .mc-services__box {
+  border-color: var(--mc-navy);
+  background: var(--mc-navy);
+}
+
+.mc-services__check:checked + .mc-services__box .mc-icon {
+  visibility: visible;
+}
+
+.mc-services__check:focus-visible + .mc-services__box {
+  outline: 2px solid var(--mc-orange);
+  outline-offset: 2px;
+}
+
+.mc-services__name {
+  flex: 1;
+}
+
+.mc-services__price {
+  color: var(--mc-text-2);
+  white-space: nowrap;
+}
+
+.mc-services__note,
+.mc-services__editor-note {
+  margin: 0;
+  color: var(--mc-text-2);
+  font-size: 12px;
+}
+
+/* 8. PDP · tabs become an accordion below 750 px (Figma M03) */
+.mc-ptabs__acc {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .mc-ptabs.is-accordion .mc-ptabs__bar {
+    display: none;
+  }
+
+  .mc-ptabs.is-accordion .mc-ptabs__acc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid var(--mc-border);
+    background: none;
+    color: var(--mc-text);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .mc-ptabs.is-accordion .mc-ptabs__acc-icon {
+    position: relative;
+    width: 16px;
+    height: 16px;
+  }
+
+  .mc-ptabs.is-accordion .mc-ptabs__acc-icon::before,
+  .mc-ptabs.is-accordion .mc-ptabs__acc-icon::after {
+    position: absolute;
+    inset: 7px 0 auto;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    content: '';
+  }
+
+  .mc-ptabs.is-accordion .mc-ptabs__acc-icon::after {
+    transform: rotate(90deg);
+    transition: transform 0.2s;
+  }
+
+  .mc-ptabs.is-accordion .mc-ptabs__acc[aria-expanded='true'] .mc-ptabs__acc-icon::after {
+    transform: rotate(0deg);
+  }
+
+  .mc-ptabs.is-accordion .mc-ptabs__panel:not([hidden]) {
+    padding: 12px 0 20px;
+    border-bottom: 1px solid var(--mc-border);
+  }
 }

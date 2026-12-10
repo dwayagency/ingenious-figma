@@ -1,0 +1,27 @@
+{%- doc -%}
+  Prints a product metafield as plain escaped text: lists are joined with ", ", metaobject references
+  show their label / name / title. Prints nothing when the metafield is missing or empty.
+
+  @param {object} product - Product
+  @param {string} path - "namespace.key", e.g. "icecat.filter_width"
+{%- enddoc -%}
+
+{%- liquid
+  assign path_parts = path | strip | split: '.'
+  if path_parts.size == 2
+    assign mf = product.metafields[path_parts[0]][path_parts[1]]
+    if mf != blank and mf.value != blank
+      if mf.type contains 'metaobject_reference'
+        for item in mf.value
+          unless forloop.first
+            echo ', '
+          endunless
+          assign item_label = item.label.value | default: item.name.value | default: item.title.value | default: item.system.handle
+          echo item_label | escape
+        endfor
+      else
+        echo mf | metafield_text | escape
+      endif
+    endif
+  endif
+-%}

@@ -1,0 +1,136 @@
+{%- doc -%}
+  "In evidenza" on the product page (Figma 03 / M03): up to 4 tiles with the product's key specs
+  (value + label) and the energy class, then the product documents.
+
+  Tiles come from the metafields listed in "Specifiche in evidenza" (one "namespace.key: Etichetta | icona"
+  per line, in priority order): the first ones with a value are shown, so each category shows its own
+  specs (e.g. coperti for dishwashers, carico for washing machines). Nothing is invented: a metafield
+  without a value is skipped and the block is hidden when no tile has a value.
+
+  Documents (energy label, EPREL sheet, manual) come from the metafields in "Documenti": a file reference
+  or a URL. A document without a value is not shown.
+
+  Rendered as a static block of the product-information section, below the gallery on desktop and below
+  the buy box on mobile (CSS in assets/mc-components.css).
+{%- enddoc -%}
+
+{%- liquid
+  assign product = closest.product
+  assign max_tiles = block.settings.max_tiles
+
+  capture tiles
+    assign shown = 0
+    assign lines = block.settings.fields | newline_to_br | split: '<br />'
+    for line in lines
+      if shown >= max_tiles
+        break
+      endif
+      assign parts = line | strip | split: ':'
+      if parts.size < 2
+        continue
+      endif
+      assign path = parts.first | strip
+      assign rest = line | strip | remove_first: parts.first | remove_first: ':' | split: '|'
+      assign label = rest[0] | strip
+      assign icon = rest[1] | strip | default: 'check'
+      capture value
+        render 'mc-metafield-text', product: product, path: path
+      endcapture
+      assign value = value | strip
+      if value == blank
+        continue
+      endif
+      assign shown = shown | plus: 1
+      echo '<li class="mc-hl__tile"><span class="mc-hl__value">'
+      render 'mc-icon', name: icon, size: 18
+      echo value
+      echo '</span><span class="mc-hl__label">' | append: label | append: '</span></li>'
+    endfor
+
+    if block.settings.show_energy
+      capture energy
+        render 'mc-energy-class', product: product, badge_only: true
+      endcapture
+      if energy != blank
+        echo '<li class="mc-hl__tile"><span class="mc-hl__value">'
+        render 'mc-icon', name: 'leaf', size: 18
+        echo energy
+        echo '</span><span class="mc-hl__label">Classe energetica</span></li>'
+      endif
+    endif
+  endcapture
+
+  capture docs
+    assign doc_lines = block.settings.documents | newline_to_br | split: '<br />'
+    for line in doc_lines
+      assign parts = line | strip | split: ':'
+      if parts.size < 2
+        continue
+      endif
+      assign path_parts = parts.first | strip | split: '.'
+      if path_parts.size != 2
+        continue
+      endif
+      assign doc_label = line | strip | remove_first: parts.first | remove_first: ':' | strip
+      assign mf = product.metafields[path_parts[0]][path_parts[1]]
+      if mf == blank or mf.value == blank
+        continue
+      endif
+      assign doc_url = ''
+      if mf.type == 'file_reference'
+        assign doc_url = mf.value.url
+      elsif mf.type == 'url' or mf.type == 'single_line_text_field'
+        assign doc_url = mf.value
+      endif
+      if doc_url != blank
+        echo '<li><a href="' | append: doc_url | append: '" target="_blank" rel="noopener">'
+        render 'mc-icon', name: 'file', size: 14
+        echo doc_label | escape
+        echo '<span class="visually-hidden"> (si apre in una nuova scheda)</span></a></li>'
+      endif
+    endfor
+  endcapture
+  assign tiles = tiles | strip
+  assign docs = docs | strip
+-%}
+
+{%- if tiles != blank or docs != blank -%}
+  <div class="mc-hl" {{ block.shopify_attributes }}>
+    {%- if block.settings.heading != blank -%}
+      <h2 class="mc-hl__title">{{ block.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if tiles != blank -%}
+      <ul class="mc-hl__tiles" role="list">{{ tiles }}</ul>
+    {%- endif -%}
+    {%- if docs != blank -%}
+      <ul class="mc-hl__docs" role="list">{{ docs }}</ul>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · In evidenza",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titolo", "default": "In evidenza" },
+    {
+      "type": "textarea",
+      "id": "fields",
+      "label": "Specifiche in evidenza",
+      "info": "Una riga per metafield: namespace.chiave: Etichetta | icona (ruler, flame, box, leaf, check). Vengono mostrate le prime righe con un valore.",
+      "default": "icecat.filter_place_settings: Numero coperti | box\nicecat.filter_load_capacity: Capacità di carico | box\nicecat.filter_cooking_zones: Zone cottura / fuochi | flame\nicecat.filter_net_capacity: Capacità netta | box\nicecat.filter_extraction_type: Aspirazione | check\nicecat.filter_coffee_type: Tipologia | check\nicecat.filter_sink_bowls: Vasche | check\nicecat.filter_spin_speed: Centrifuga | check\nicecat.filter_width: Larghezza | ruler\nicecat.filter_placement: Installazione | check\nicecat.filter_color: Colore | check"
+    },
+    { "type": "range", "id": "max_tiles", "label": "Specifiche mostrate (oltre alla classe energetica)", "min": 1, "max": 4, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "show_energy", "label": "Mostra la classe energetica", "default": true },
+    {
+      "type": "textarea",
+      "id": "documents",
+      "label": "Documenti",
+      "info": "Una riga per metafield (file o URL): namespace.chiave: Etichetta. Un documento senza valore non viene mostrato.",
+      "default": "custom.etichetta_energetica: Etichetta energetica\ncustom.scheda_eprel: Scheda informativa EPREL\ncustom.manuale: Manuale d'uso (PDF)"
+    }
+  ],
+  "presets": [{ "name": "MC · In evidenza" }]
+}
+{% endschema %}

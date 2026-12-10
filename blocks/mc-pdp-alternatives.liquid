@@ -1,0 +1,73 @@
+{%- doc -%}
+  "Altre misure e colori" on the product page (Figma 03 / M03). Products have no variants: every size or
+  colour is a separate product, so this block shows links to those products as chips.
+
+  The list comes from the product metafield set in "Metafield dei modelli alternativi" (a list of products,
+  default custom.altri_modelli). When it is empty and "Usa i prodotti correlati di Search & Discovery" is
+  on, the related products of the Search & Discovery app are used
+  (shopify--discovery--product_recommendation.related_products). Chip text: the alternative's
+  custom.dimensione_colore, else its title. Unpublished or missing products are skipped; with no
+  alternative the block is hidden.
+{%- enddoc -%}
+
+{%- liquid
+  assign product = closest.product
+  assign path_parts = block.settings.metafield | strip | split: '.'
+  assign alternatives = nil
+  if path_parts.size == 2
+    assign alternatives = product.metafields[path_parts[0]][path_parts[1]].value
+  endif
+  if alternatives == blank and block.settings.use_related
+    assign alternatives = product.metafields['shopify--discovery--product_recommendation'].related_products.value
+  endif
+
+  capture chips
+    for alt in alternatives limit: block.settings.limit
+      if alt == blank or alt.id == product.id or alt.url == blank
+        continue
+      endif
+      assign chip_label = alt.metafields.custom.dimensione_colore.value | default: alt.title
+      echo '<li><a class="mc-alt__chip" href="' | append: alt.url | append: '">'
+      echo chip_label | escape
+      render 'mc-icon', name: 'arrow-right', size: 14
+      echo '</a></li>'
+    endfor
+  endcapture
+  assign chips = chips | strip
+-%}
+
+{%- if chips != blank -%}
+  <div class="mc-alt" {{ block.shopify_attributes }}>
+    <p class="mc-alt__title">{{ block.settings.heading | escape }}</p>
+    {%- if block.settings.text != blank -%}
+      <p class="mc-alt__text">{{ block.settings.text | escape }}</p>
+    {%- endif -%}
+    <ul class="mc-alt__list" role="list">{{ chips }}</ul>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Altre misure",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titolo", "default": "Altre misure e colori" },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Testo",
+      "default": "Ogni modello è un prodotto a sé: per un'altra misura o finitura scegli un altro modello."
+    },
+    {
+      "type": "text",
+      "id": "metafield",
+      "label": "Metafield dei modelli alternativi",
+      "default": "custom.altri_modelli",
+      "info": "Metafield prodotto di tipo \"lista di prodotti\" (namespace.chiave)."
+    },
+    { "type": "checkbox", "id": "use_related", "label": "Usa i prodotti correlati di Search & Discovery se il metafield è vuoto", "default": true },
+    { "type": "range", "id": "limit", "label": "Numero massimo di modelli", "min": 2, "max": 12, "step": 1, "default": 6 }
+  ],
+  "presets": [{ "name": "MC · Altre misure" }]
+}
+{% endschema %}
