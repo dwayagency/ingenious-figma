@@ -2160,3 +2160,109 @@ li:has(> .mc-facet-count) {
   font-size: 11px;
   font-weight: 600;
 }
+
+/* ------------------------------------------------------------------ */
+/* 19. Mobile homepage (board M01): horizontal rows, compact USPs      */
+/* ------------------------------------------------------------------ */
+@media screen and (max-width: 749px) {
+  /* "I protagonisti della cucina": one swipeable row of cards, as in M01 */
+  .mc-tabs__panel > .mc-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 10px) / 2.15);
+    margin-inline: -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+
+  .mc-tabs__panel > .mc-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mc-tabs__panel > .mc-grid > li {
+    scroll-snap-align: start;
+  }
+
+  /* "La cucina su misura": selections side by side with a peek */
+  .mc-curated__cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+
+  .mc-curated__cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mc-curated__card {
+    scroll-snap-align: start;
+  }
+
+  /* Navy USP band and service USPs: icon on the left, left-aligned text */
+  .mc-usp-band__title {
+    text-align: start;
+  }
+
+  .mc-usp-band__items,
+  .mc-usps {
+    gap: 12px;
+    text-align: start;
+  }
+
+  .mc-usp-band__item,
+  .mc-usps__item {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+  }
+
+  .mc-usp-band__icon,
+  .mc-usps__icon {
+    grid-row: span 3;
+    justify-content: flex-start;
+  }
+
+  .mc-usp-band__icon img,
+  .mc-usps__icon img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .mc-usp-band__item-title,
+  .mc-usps__title {
+    margin: 2px 0 4px;
+    font-size: 16px;
+  }
+
+  .mc-usp-band__item-text,
+  .mc-usps__text {
+    max-width: none;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .mc-usps__item {
+    padding: 16px;
+    border: 1px solid var(--mc-border, #e3e5ea);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .mc-usps__link {
+    margin-top: 6px;
+    gap: 6px;
+    font-size: 14px;
+  }
+}
