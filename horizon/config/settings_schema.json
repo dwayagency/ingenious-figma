@@ -326,6 +326,16 @@
         "id": "mc_mobile_secondary_menu",
         "label": "Menu mobile · link secondari",
         "info": "Link grigi sotto le categorie (es. Chi siamo, Spedizioni, Contatti, Assistenza)."
+      },
+      {
+        "type": "header",
+        "content": "Ricerca"
+      },
+      {
+        "type": "text",
+        "id": "mc_search_placeholder",
+        "label": "Testo della barra di ricerca",
+        "default": "Cerca forni, frigoriferi, cappe…"
       }
     ]
   },

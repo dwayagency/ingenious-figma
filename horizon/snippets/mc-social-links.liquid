@@ -5,6 +5,7 @@
 
   @param {string} [class] - Extra classes
   @param {number} [size] - Icon size
+  @param {string} [style] - 'text' shows the network names instead of icons
 {%- enddoc -%}
 
 {%- liquid
@@ -38,9 +39,13 @@
     -%}
     {%- if link != blank -%}
       <li>
-        <a href="{{ link }}" target="_blank" rel="noopener" aria-label="{{ label }}">
-          {% render 'mc-icon', name: network, size: icon_size %}
-        </a>
+        {%- if style == 'text' -%}
+          <a href="{{ link }}" target="_blank" rel="noopener">{{ label }}</a>
+        {%- else -%}
+          <a href="{{ link }}" target="_blank" rel="noopener" aria-label="{{ label }}">
+            {% render 'mc-icon', name: network, size: icon_size %}
+          </a>
+        {%- endif -%}
       </li>
     {%- elsif request.design_mode and forloop.index <= 4 -%}
       <li>

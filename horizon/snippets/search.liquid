@@ -35,7 +35,7 @@
           aria-label="{{ 'content.search_input_label' | t }}"
           aria-haspopup="dialog"
         >
-          <span class="mc-searchbar__placeholder">Cerca forni, frigoriferi, cappe…</span>
+          <span class="mc-searchbar__placeholder">{{ settings.mc_search_placeholder | default: 'Cerca forni, frigoriferi, cappe…' | escape }}</span>
           {% render 'mc-icon', name: 'search', size: 22 %}
         </button>
       </div>
