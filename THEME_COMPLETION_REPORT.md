@@ -190,7 +190,7 @@ Dettaglio per attività: [docs/THEME_COMPLETION_CHECKLIST.md](docs/THEME_COMPLET
 - Testi in inglese: "Cart", "Check-out", "You may also like", "Submit", "Page not found".
 - Card L1 "I più venduti" uguali a "Tutti i prodotti".
 - Tile hero con un pulsante senza link (preventivo).
-- Nessun messaggio quando l'aggiunta al carrello falla per un errore di rete: Horizon lo registrava solo in console.
+- Nessun messaggio quando l'aggiunta al carrello fallisce per un errore di rete: Horizon lo registrava solo in console.
 
 ## 8. Risultati dei test
 
