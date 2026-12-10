@@ -830,7 +830,8 @@
   font-weight: 700;
 }
 
-.cart-page .cart-title .cart-bubble {
+.cart-page .cart-title h1 .cart-bubble,
+.cart-page .cart-title h1 .cart-bubble[data-maintain-ratio] {
   width: auto;
   height: auto;
   padding: 0;
@@ -838,12 +839,13 @@
   aspect-ratio: auto;
 }
 
-.cart-page .cart-title .cart-bubble .cart-bubble__background {
+.cart-page .cart-title h1 .cart-bubble .cart-bubble__background {
   display: none;
 }
 
-.cart-page .cart-title .cart-bubble__text {
-  color: inherit;
+.cart-page .cart-title h1 .cart-bubble .cart-bubble__text,
+.cart-page .cart-title h1 .cart-bubble .cart-bubble__text-count {
+  color: var(--mc-text);
   font: inherit;
 }
 
@@ -853,6 +855,12 @@
 
 .cart-page .cart-title .cart-bubble__text-count::after {
   content: ')';
+}
+
+.mc-summary__title,
+.mc-summary__rows {
+  align-self: stretch;
+  text-align: start;
 }
 
 .mc-summary__title {
@@ -946,4 +954,57 @@ cart-drawer-component .mc-summary__trust,
 .cart-drawer .mc-summary__pay,
 .cart-drawer .mc-summary__trust {
   display: none;
+}
+
+/* 12. Cart drawer (Figma 04 / M04): dark veil, "Carrello (N)", compact lines, invoice box in brand colours */
+#cart-drawer .theme-drawer__dialog::backdrop {
+  background: rgb(17 17 17 / 0.72);
+}
+
+#cart-drawer .theme-drawer__badge,
+#cart-drawer .theme-drawer__badge[data-maintain-ratio] {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  aspect-ratio: auto;
+}
+
+#cart-drawer .theme-drawer__badge::before {
+  content: '(';
+}
+
+#cart-drawer .theme-drawer__badge::after {
+  content: ')';
+}
+
+#cart-drawer .mc-cline__vendor,
+#cart-drawer .mc-cline__codes,
+#cart-drawer .mc-cline .mc-availability {
+  display: none;
+}
+
+#cart-drawer .mc-cline {
+  margin-top: 0;
+}
+
+#cart-drawer .invoice-request--prompt {
+  padding: 12px 14px;
+  border: 1px solid var(--mc-orange);
+  border-radius: var(--mc-radius-card);
+  background: var(--mc-save-bg);
+}
+
+#cart-drawer .invoice-request--prompt .invoice-request__action {
+  color: var(--mc-orange-dark);
+}
+
+/* M10: 16 px side margins on phones */
+@media screen and (max-width: 749px) {
+  #cart-drawer .cart-drawer__inner {
+    --padding-lg: 16px;
+  }
 }

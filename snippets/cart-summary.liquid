@@ -3,14 +3,15 @@
 
   @param {string} [accelerated_checkout_buttons_layout] - { 'vertical' } Forced layout of the additional checkout buttons, instead of relying on platform's layout.
   @param {string} [section_id] - The section ID for cart discount component.
-  @param {string} [invoice_placement] - `drawer` shows the link to the cart-page form. Omit it on the cart page.
+  @param {string} [invoice_placement] - `drawer` shows the link to the cart-page form; `page` leaves it out (the
+    cart page renders the form under the products, sections/main-cart.liquid); omitted = the form here.
 {%- enddoc -%}
 
 {% render 'text-component-shimmer-styles' %}
 {% render 'cart-typography-styles' %}
 
 {%- comment -%} MisterCucina: "Riepilogo ordine" + subtotal (Figma 08, cart page only) {%- endcomment -%}
-{%- unless invoice_placement == 'drawer' -%}
+{%- if invoice_placement == 'page' -%}
   {%- if settings.mc_cart_summary_title != blank -%}
     <h2 class="mc-summary__title">{{ settings.mc_cart_summary_title | escape }}</h2>
   {%- endif -%}
@@ -24,7 +25,7 @@
       <dd>Calcolata al checkout</dd>
     </div>
   </dl>
-{%- endunless -%}
+{%- endif -%}
 <div class="cart-totals">
   {% # We need to keep this node in place to allow morphing to work properly # %}
   <div class="cart-totals__original-container cart-primary-typography">
@@ -269,13 +270,15 @@
   </div>
 </div>
 
-<div class="cart__invoice">
-  {% render 'invoice-request',
-    form_id: 'cart-form',
-    id_prefix: section_id,
-    placement: invoice_placement
-  %}
-</div>
+{%- unless invoice_placement == 'page' -%}
+  <div class="cart__invoice">
+    {% render 'invoice-request',
+      form_id: 'cart-form',
+      id_prefix: section_id,
+      placement: invoice_placement
+    %}
+  </div>
+{%- endunless -%}
 
 <div class="cart__ctas">
   <button
