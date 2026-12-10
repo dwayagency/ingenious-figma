@@ -47,11 +47,8 @@
             <p class="mc-hero__eyebrow">{{ block.settings.eyebrow | escape }}</p>
           {%- endif -%}
           {%- if block.settings.title != blank -%}
-            {%- if forloop.first -%}
-              <h1 class="mc-hero__title">{{ block.settings.title | replace: '|', '<br>' }}</h1>
-            {%- else -%}
-              <h2 class="mc-hero__title">{{ block.settings.title | replace: '|', '<br>' }}</h2>
-            {%- endif -%}
+            {%- comment -%} The header already prints the page H1 on the homepage {%- endcomment -%}
+            <h2 class="mc-hero__title">{{ block.settings.title | replace: '|', '<br>' }}</h2>
           {%- endif -%}
           {%- if block.settings.subtitle != blank -%}
             <p class="mc-hero__subtitle">{{ block.settings.subtitle | escape }}</p>
