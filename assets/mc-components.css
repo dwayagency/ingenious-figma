@@ -1732,11 +1732,7 @@ li:has(> .mc-facet-count) {
 .mc-section--ship,
 .mc-section--faq,
 .mc-section--lpills {
-  margin-block: clamp(32px, 4vw, 64px);
-}
-
-.mc-section--phero {
-  margin-top: 0;
+  margin-block: 0 clamp(40px, 4vw, 64px);
 }
 
 .mc-section--phead {
@@ -2134,7 +2130,7 @@ li:has(> .mc-facet-count) {
 }
 
 .mc-section--cta:has(.mc-cta--soft) {
-  margin-block: clamp(32px, 4vw, 64px);
+  margin-block: 0 clamp(40px, 4vw, 64px);
 }
 
 .mc-cta__title {

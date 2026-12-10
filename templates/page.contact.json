@@ -70,7 +70,8 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 40,
         "padding-block-end": 0
-      }
+      },
+      "disabled": true
     },
     "form": {
       "type": "section",
@@ -93,7 +94,7 @@
               "type": "contact-form-submit-button",
               "static": true,
               "settings": {
-                "label": "Submit",
+                "label": "Invia messaggio",
                 "style_class": "button",
                 "width": "fit-content",
                 "custom_width": 100,
@@ -136,9 +137,20 @@
         "padding-block-start": 32,
         "padding-block-end": 84
       }
+    },
+    "header": {
+      "type": "mc-page-header",
+      "settings": {
+        "parent_label": "Assistenza",
+        "title": "Contattaci",
+        "intro": "Scrivici per un consiglio sulla scelta, per un ordine o per l'assistenza: ti rispondiamo negli orari del servizio clienti. Telefono, email e sede sono qui sotto.",
+        "show_content": true,
+        "content_only": false
+      }
     }
   },
   "order": [
+    "header",
     "main",
     "form"
   ]
