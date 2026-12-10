@@ -2747,3 +2747,19 @@ sticky-add-to-cart .sticky-add-to-cart__bar {
   border-radius: 8px;
   background: var(--mc-surface);
 }
+
+/* L01 / L02: megamenu with a lighter overlay and wider type columns */
+.mc-mega__backdrop {
+  background: rgb(27 33 64 / 0.35);
+}
+
+@media screen and (min-width: 1280px) {
+  .mc-mega__cats {
+    grid-template-columns: 280px minmax(0, 1fr) 300px;
+    gap: 40px;
+  }
+
+  .mc-mega__cols {
+    column-gap: 32px;
+  }
+}
