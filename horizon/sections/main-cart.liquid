@@ -49,6 +49,15 @@
 
       <div class="cart-page__items">
         {%- content_for 'block', id: 'cart-page-items', type: '_cart-products' %}
+        {%- comment -%}
+          MisterCucina (Figma 08 / M10): the invoice request sits under the products, in the wide column.
+          Its fields post with the cart form (form="cart-form") and are saved as cart attributes.
+        {%- endcomment -%}
+        {%- unless cart.empty? -%}
+          <div class="cart__invoice cart__invoice--page">
+            {% render 'invoice-request', form_id: 'cart-form', id_prefix: section.id %}
+          </div>
+        {%- endunless -%}
       </div>
 
       {%- unless cart.empty? -%}
