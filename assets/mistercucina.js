@@ -539,7 +539,13 @@ document.addEventListener('click', (event) => {
   if (single instanceof HTMLButtonElement) {
     event.preventDefault();
     event.stopPropagation();
-    handleAdd(single, [{ id: Number(single.dataset.variantId), quantity: 1 }]);
+    /** @type {{id: number, quantity: number, properties?: Record<string, string>}} */
+    const item = { id: Number(single.dataset.variantId), quantity: 1 };
+    // Garanzia+ from a cart line (snippet mc-cart-line-meta): link it to the appliance.
+    if (single.dataset.mcParent) {
+      item.properties = { 'Abbinato a': single.dataset.mcParentTitle || '', _mc_parent: single.dataset.mcParent };
+    }
+    handleAdd(single, [item]);
     return;
   }
   const many = target?.closest('[data-mc-add-many]');

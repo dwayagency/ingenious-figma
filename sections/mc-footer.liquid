@@ -161,35 +161,7 @@
               <li>{{ type | payment_type_svg_tag: class: 'mc-footer__payment' }}</li>
             {%- endfor -%}
           </ul>
-          <ul class="mc-footer__paypills" role="list" aria-label="Metodi di pagamento">
-            {%- for type in shop.enabled_payment_types -%}
-              {%- liquid
-                case type
-                  when 'visa'
-                    assign pay_label = 'VISA'
-                  when 'master'
-                    assign pay_label = 'Mastercard'
-                  when 'american_express'
-                    assign pay_label = 'Amex'
-                  when 'paypal'
-                    assign pay_label = 'PayPal'
-                  when 'apple_pay'
-                    assign pay_label = 'Apple Pay'
-                  when 'google_pay'
-                    assign pay_label = 'Google Pay'
-                  when 'shopify_pay'
-                    assign pay_label = 'Shop Pay'
-                  when 'diners_club'
-                    assign pay_label = 'Diners'
-                  when 'unionpay'
-                    assign pay_label = 'UnionPay'
-                  else
-                    assign pay_label = type | replace: '_', ' ' | capitalize
-                endcase
-              -%}
-              <li>{{ pay_label }}</li>
-            {%- endfor -%}
-          </ul>
+          {% render 'mc-payment-pills', class: 'mc-footer__paypills' %}
         {%- endif -%}
       </div>
 

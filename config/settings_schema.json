@@ -337,6 +337,51 @@
         "id": "mc_search_placeholder",
         "label": "Testo della barra di ricerca",
         "default": "Cerca forni, frigoriferi, cappe…"
+      },
+      {
+        "type": "header",
+        "content": "Garanzia+ e servizi"
+      },
+      {
+        "type": "product",
+        "id": "mc_warranty_product",
+        "label": "Prodotto Garanzia+",
+        "info": "Prodotto Shopify \"Garanzia+ 3 anni\" (senza spedizione). Usato nella scheda prodotto (se il blocco non ne indica un altro), nel carrello e nel carrello laterale. Senza prodotto Garanzia+ non viene proposta."
+      },
+      {
+        "type": "text",
+        "id": "mc_warranty_hide_tag",
+        "label": "Non proporre Garanzia+ per i prodotti con il tag",
+        "default": "no-garanzia"
+      },
+      {
+        "type": "header",
+        "content": "Carrello"
+      },
+      {
+        "type": "text",
+        "id": "mc_cart_summary_title",
+        "label": "Titolo del riepilogo (pagina carrello)",
+        "default": "Riepilogo ordine"
+      },
+      {
+        "type": "textarea",
+        "id": "mc_cart_delivery_note",
+        "label": "Nota sulla consegna sotto il pulsante",
+        "default": "Consegna stimata: 3/5 giorni lavorativi per i prodotti disponibili; circa 30 giorni per i prodotti su ordinazione."
+      },
+      {
+        "type": "textarea",
+        "id": "mc_cart_trust",
+        "label": "Vantaggi sotto il riepilogo (uno per riga)",
+        "default": "Reso entro 14 giorni\nAssistenza dedicata",
+        "info": "Scrivi solo condizioni reali e già attive (es. reso, assistenza, consegna al piano con il suo prezzo)."
+      },
+      {
+        "type": "checkbox",
+        "id": "mc_cart_payment_pills",
+        "label": "Mostra i metodi di pagamento",
+        "default": true
       }
     ]
   },

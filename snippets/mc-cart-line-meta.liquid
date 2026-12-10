@@ -1,0 +1,73 @@
+{%- doc -%}
+  MisterCucina details under a cart line title (Figma 04 / 08 / M04 / M10): product code and EAN,
+  availability light and, for appliances, "+ Aggiungi Garanzia+" (the Garanzia+ product of Theme
+  settings › MisterCucina › Garanzia+ e servizi, added with the properties "Abbinato a" and "_mc_parent").
+
+  Lines of services / Garanzia+ (property _mc_parent) and lines of the Garanzia+ product itself only show
+  their properties. The Garanzia+ button is hidden when the line already has a linked Garanzia+, when the
+  product has the tag set in the theme settings, or when no Garanzia+ product is configured.
+
+  @param {object} item - Cart line item
+{%- enddoc -%}
+
+{%- liquid
+  assign warranty = settings.mc_warranty_product
+  assign is_addon = false
+  if item.properties._mc_parent != blank
+    assign is_addon = true
+  endif
+  if warranty != blank and item.product.id == warranty.id
+    assign is_addon = true
+  endif
+-%}
+
+{%- unless is_addon -%}
+  {%- liquid
+    assign codes = ''
+    if item.sku != blank
+      assign codes = 'Cod. ' | append: item.sku
+    endif
+    if item.variant.barcode != blank
+      if codes != blank
+        assign codes = codes | append: ' · '
+      endif
+      assign codes = codes | append: 'EAN ' | append: item.variant.barcode
+    endif
+
+    assign offer_warranty = false
+    if warranty != blank and warranty.available and item.requires_shipping
+      assign offer_warranty = true
+      if settings.mc_warranty_hide_tag != blank and item.product.tags contains settings.mc_warranty_hide_tag
+        assign offer_warranty = false
+      endif
+      assign parent_id = item.variant_id | append: ''
+      for other in cart.items
+        if other.product.id == warranty.id and other.properties._mc_parent == parent_id
+          assign offer_warranty = false
+          break
+        endif
+      endfor
+    endif
+  -%}
+  <div class="mc-cline">
+    {%- if codes != blank -%}
+      <p class="mc-cline__codes">{{ codes | escape }}</p>
+    {%- endif -%}
+    {% render 'mc-availability', product: item.product, size: 's' %}
+    {%- if offer_warranty -%}
+      {%- assign wv = warranty.selected_or_first_available_variant -%}
+      <button
+        type="button"
+        class="mc-cline__warranty"
+        data-mc-add-to-cart
+        data-variant-id="{{ wv.id }}"
+        data-mc-parent="{{ item.variant_id }}"
+        data-mc-parent-title="{{ item.product.title | escape }}"
+        data-label-added="Garanzia+ aggiunta"
+      >
+        {% render 'mc-icon', name: 'shield', size: 16 %}
+        <span class="mc-btn__label">Aggiungi {{ warranty.title | escape }} · {{ wv.price | money }}</span>
+      </button>
+    {%- endif -%}
+  </div>
+{%- endunless -%}
