@@ -658,6 +658,63 @@ document.addEventListener('shopify:cart:lines-update', (event) => {
 });
 
 /* ------------------------------------------------------------------ */
+/* Orphan add-ons: when a product leaves the cart, its services and     */
+/* Garanzia+ lines (property _mc_parent = its variant id) go too.       */
+/* Theme-level only: a shopper editing the cart through the Ajax API    */
+/* can bypass it (see docs/SHOPIFY_PLATFORM_LIMITATIONS.md).            */
+/* ------------------------------------------------------------------ */
+
+let mcOrphanCheck = false;
+
+async function removeOrphanAddons() {
+  if (mcOrphanCheck) return;
+  mcOrphanCheck = true;
+  try {
+    const cart = await (await fetch('/cart.js', { headers: { Accept: 'application/json' } })).json();
+    /** @type {Array<{key: string, variant_id: number, properties?: Record<string, string>}>} */
+    const items = cart.items || [];
+    const parents = new Set(items.filter((i) => !i.properties?._mc_parent).map((i) => String(i.variant_id)));
+    const index = items.findIndex((i) => i.properties?._mc_parent && !parents.has(String(i.properties._mc_parent)));
+    if (index < 0) return;
+    const component = document.querySelector('cart-items-component');
+    const anyComponent = /** @type {any} */ (component);
+    if (anyComponent && typeof anyComponent.updateQuantity === 'function') {
+      // Same path as the remove button: re-renders drawer and cart page, then fires lines-update again
+      // so the next orphan (if any) is removed too.
+      mcOrphanCheck = false;
+      await anyComponent.updateQuantity({ line: index + 1, quantity: 0, action: 'remove' });
+      return;
+    }
+    const updates = Object.fromEntries(
+      items.filter((i) => i.properties?._mc_parent && !parents.has(String(i.properties._mc_parent))).map((i) => [i.key, 0])
+    );
+    await fetch('/cart/update.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ updates }),
+    });
+  } catch (error) {
+    /* network error: the next cart change tries again */
+  } finally {
+    mcOrphanCheck = false;
+  }
+}
+
+document.addEventListener('shopify:cart:lines-update', (event) => {
+  const anyEvent = /** @type {any} */ (event);
+  const promise = anyEvent.promise || anyEvent.detail?.promise;
+  if (promise?.then) {
+    promise.then(() => window.setTimeout(removeOrphanAddons, 50)).catch(() => {});
+  } else {
+    window.setTimeout(removeOrphanAddons, 400);
+  }
+});
+
+if (document.querySelector('cart-items-component')) {
+  window.setTimeout(removeOrphanAddons, 800);
+}
+
+/* ------------------------------------------------------------------ */
 /* Search: open the results panel right on top of the header bar       */
 /* ------------------------------------------------------------------ */
 
