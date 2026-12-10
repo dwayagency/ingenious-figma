@@ -793,6 +793,25 @@ function initFooterAccordion(details) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Header "Categorie" menu: close on outside click and Escape (M12)    */
+/* ------------------------------------------------------------------ */
+
+document.addEventListener('click', (event) => {
+  const target = /** @type {Element | null} */ (event.target instanceof Element ? event.target : null);
+  document.querySelectorAll('details.mc-searchbar__cats[open]').forEach((details) => {
+    if (!target || !details.contains(target)) details.removeAttribute('open');
+  });
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  document.querySelectorAll('details.mc-searchbar__cats[open]').forEach((details) => {
+    details.removeAttribute('open');
+    details.querySelector('summary')?.focus();
+  });
+});
+
+/* ------------------------------------------------------------------ */
 /* Init                                                                */
 /* ------------------------------------------------------------------ */
 

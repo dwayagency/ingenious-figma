@@ -2451,3 +2451,10 @@ body:has(.menu-drawer[open], details[open] > .menu-drawer) .mc-offers-tab {
     font-size: 12px;
   }
 }
+
+/* Predictive search (M12): collection / page cards keep one rectangular outline, no inner pill */
+#search-modal .predictive-search-results__card:not(.predictive-search-results__card--product) .resource-card {
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+}
