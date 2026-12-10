@@ -348,9 +348,9 @@
           "type": "department",
           "settings": {
             "title": "Cottura",
-            "collection": "",
+            "collection": "b2c-cottura",
             "link": "/collections/b2c-cottura",
-            "meta": "24 prodotti · da 223 €",
+            "meta": "",
             "button": "Scopri",
             "demo_image": "mc-reparto-cottura.jpg",
             "demo_thumbs": "mc-prod-forno-electrolux-fr53x.jpg,mc-prod-forno-foster.jpg,mc-prod-forno-electrolux-fr53r.jpg"
@@ -360,9 +360,9 @@
           "type": "department",
           "settings": {
             "title": "Freddo",
-            "collection": "",
+            "collection": "b2c-freddo",
             "link": "/collections/b2c-freddo",
-            "meta": "18 prodotti · da 395 €",
+            "meta": "",
             "button": "Scopri",
             "demo_image": "mc-reparto-freddo.jpg",
             "demo_thumbs": "mc-prod-frigo-bosch-kbn96.jpg,mc-prod-frigo-electrolux-kts5.jpg,mc-prod-frigo-haier-sbs.jpg"
@@ -372,9 +372,9 @@
           "type": "department",
           "settings": {
             "title": "Aspirazione",
-            "collection": "",
+            "collection": "b2c-cappe",
             "link": "/collections/b2c-cappe",
-            "meta": "15 prodotti · da 202 €",
+            "meta": "",
             "button": "Scopri",
             "demo_image": "mc-reparto-aspirazione.jpg",
             "demo_thumbs": "mc-prod-cappa-elica-cruise.jpg,mc-prod-cappa-parete.jpg,mc-prod-cappa-isola.jpg"
@@ -384,9 +384,9 @@
           "type": "department",
           "settings": {
             "title": "Lavaggio",
-            "collection": "",
+            "collection": "b2c-lavaggio",
             "link": "/collections/b2c-lavaggio",
-            "meta": "12 prodotti · da 349 €",
+            "meta": "",
             "button": "Scopri",
             "demo_image": "mc-reparto-lavaggio.jpg",
             "demo_thumbs": "mc-prod-lavastoviglie-electrolux.jpg,mc-prod-lavastoviglie-45.jpg,mc-prod-lavastoviglie-candy.jpg"

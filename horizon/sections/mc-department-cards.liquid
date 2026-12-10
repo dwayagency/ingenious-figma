@@ -17,7 +17,14 @@
         assign link = block.settings.link | default: collection.url | default: routes.all_products_collection_url
         assign meta = block.settings.meta
         if meta == blank and collection != blank
-          assign meta = collection.products_count | append: ' prodotti'
+          assign n = collection.products_count
+          assign n_label = n | append: ''
+          if n > 999
+            assign n_thousands = n | divided_by: 1000
+            assign n_rest = n | modulo: 1000 | prepend: '00' | slice: -3, 3
+            assign n_label = n_thousands | append: '.' | append: n_rest
+          endif
+          assign meta = n_label | append: ' prodotti'
         endif
         assign thumbs = block.settings.demo_thumbs | split: ','
       -%}
@@ -78,7 +85,7 @@
         { "type": "text", "id": "title", "label": "Nome", "default": "Cottura" },
         { "type": "collection", "id": "collection", "label": "Collezione" },
         { "type": "url", "id": "link", "label": "Link (se diverso dalla collezione)" },
-        { "type": "text", "id": "meta", "label": "Dettaglio", "info": "Es. \"24 prodotti · da 223 €\". Vuoto = numero di prodotti della collezione." },
+        { "type": "text", "id": "meta", "label": "Dettaglio", "info": "Vuoto = numero di prodotti della collezione scelta. Non inserire numeri o prezzi non verificati." },
         { "type": "text", "id": "button", "label": "Pulsante", "default": "Scopri" },
         { "type": "image_picker", "id": "image", "label": "Immagine" },
         { "type": "text", "id": "demo_image", "label": "Immagine di esempio (file del tema)" },
@@ -90,8 +97,8 @@
     {
       "name": "MC · Acquista per reparto",
       "blocks": [
-        { "type": "department", "settings": { "title": "Cottura", "meta": "24 prodotti · da 223 €", "demo_image": "mc-reparto-cottura.jpg" } },
-        { "type": "department", "settings": { "title": "Freddo", "meta": "18 prodotti · da 395 €", "demo_image": "mc-reparto-freddo.jpg" } }
+        { "type": "department", "settings": { "title": "Cottura", "demo_image": "mc-reparto-cottura.jpg" } },
+        { "type": "department", "settings": { "title": "Freddo", "demo_image": "mc-reparto-freddo.jpg" } }
       ]
     }
   ]
