@@ -70,8 +70,8 @@
         <span class="mc-pdp__lowest">Prezzo più basso degli ultimi 30 giorni: {{ lowest | money }}</span>
       {%- endif -%}
     </div>
-  {%- elsif settings.mc_show_lowest_price -%}
-    <p class="mc-pdp__lowest">Prezzo più basso degli ultimi 30 giorni</p>
+  {%- elsif settings.mc_show_lowest_price and lowest != blank -%}
+    <p class="mc-pdp__lowest">Prezzo più basso degli ultimi 30 giorni: {{ lowest | money }}</p>
   {%- endif -%}
 
   <p class="mc-pdp__vat">IVA inclusa</p>
