@@ -1553,11 +1553,16 @@ cart-drawer-component .mc-summary__trust,
 @media screen and (max-width: 749px) {
   .facets-toggle {
     gap: 8px;
+    margin-top: 12px;
+  }
+
+  .facets-toggle .facets-toggle__wrapper {
+    flex: 0 0 auto;
   }
 
   .facets-toggle .facets-toggle__button {
     min-height: 44px;
-    padding: 0 16px;
+    padding: 0 14px;
     border: 1px solid var(--mc-navy);
     border-radius: var(--mc-radius-pill);
     color: var(--mc-navy);
@@ -1574,7 +1579,7 @@ cart-drawer-component .mc-summary__trust,
 
   .mc-msort__select {
     min-width: 0;
-    max-width: 44vw;
+    max-width: 40vw;
     height: 44px;
     padding: 0 36px 0 16px;
     overflow: hidden;
@@ -1604,10 +1609,14 @@ cart-drawer-component .mc-summary__trust,
   }
 
   .facets-toggle .facets-mobile-wrapper {
+    flex: 0 0 auto;
+    width: auto;
     margin-inline-start: auto;
   }
 
   .facets-toggle .column-options {
+    display: flex;
+    flex-flow: row nowrap;
     gap: 2px;
     padding: 3px;
     border: 1px solid var(--mc-border);
