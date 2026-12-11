@@ -1171,8 +1171,13 @@ async function renderCompare() {
   }
   const items = results.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []));
   if (items.length < 2) {
+    const retry = el('button', { type: 'button', class: 'mc-btn mc-btn--primary mc-btn--sm' }, ['Riprova']);
+    retry.addEventListener('click', () => renderCompare());
     body.replaceChildren(
-      el('p', { class: 'mc-compare__status', role: 'alert' }, ['Non è stato possibile caricare il confronto. Riprova.'])
+      el('div', { class: 'mc-compare__status', role: 'alert' }, [
+        el('p', {}, ['Non è stato possibile caricare il confronto.']),
+        retry,
+      ])
     );
     return;
   }
