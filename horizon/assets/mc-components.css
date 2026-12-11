@@ -2908,7 +2908,8 @@ body:has(sticky-add-to-cart[data-variant-available='true']) .mc-footer {
   color: var(--mc-white);
 }
 
-.mc-compare-pill[hidden] {
+.mc-compare-pill[hidden],
+html.mc-compare-open .mc-compare-pill {
   display: none;
 }
 
