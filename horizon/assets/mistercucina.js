@@ -1259,7 +1259,47 @@ async function renderCompare() {
     el('tbody', {}, rows),
   ]);
   table.style.setProperty('--mc-compare-cols', String(items.length));
-  body.replaceChildren(el('div', { class: 'mc-compare__scroll' }, [table]));
+  // More than 3 products: 3 columns at a time, the others in a slider (arrows, swipe, snap per product)
+  table.classList.toggle('is-slider', items.length > 3);
+  const scroller = el('div', { class: 'mc-compare__scroll' }, [table]);
+  const arrow = (dir) =>
+    el(
+      'button',
+      {
+        type: 'button',
+        class: `mc-compare__arrow mc-compare__arrow--${dir}`,
+        'aria-label': dir === 'prev' ? 'Prodotti precedenti' : 'Prodotti successivi',
+        hidden: '',
+      },
+      [dir === 'prev' ? '‹' : '›']
+    );
+  const prev = arrow('prev');
+  const next = arrow('next');
+  const counter = el('p', { class: 'mc-compare__counter', 'aria-live': 'polite', hidden: '' });
+  const intro = table.querySelector('.mc-compare__intro');
+  intro?.append(counter);
+
+  const columns = () => Array.from(table.querySelectorAll('thead th.mc-compare__product'));
+  const step = () => columns()[0]?.getBoundingClientRect().width || scroller.clientWidth / 2;
+  const updateNav = () => {
+    const overflow = scroller.scrollWidth - scroller.clientWidth > 2;
+    prev.hidden = next.hidden = counter.hidden = !overflow;
+    if (!overflow) return;
+    prev.disabled = scroller.scrollLeft <= 2;
+    next.disabled = scroller.scrollLeft >= scroller.scrollWidth - scroller.clientWidth - 2;
+    const first = Math.round(scroller.scrollLeft / step());
+    const visible = Math.max(1, Math.floor((scroller.clientWidth - (intro?.getBoundingClientRect().width || 0)) / step() + 0.05));
+    const last = Math.min(items.length, first + visible);
+    counter.textContent =
+      visible > 1 ? `Prodotti ${first + 1}–${last} di ${items.length}` : `Prodotto ${first + 1} di ${items.length}`;
+  };
+  prev.addEventListener('click', () => scroller.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => scroller.scrollBy({ left: step(), behavior: 'smooth' }));
+  scroller.addEventListener('scroll', () => window.requestAnimationFrame(updateNav), { passive: true });
+  new ResizeObserver(updateNav).observe(scroller);
+
+  body.replaceChildren(el('div', { class: 'mc-compare__slider' }, [scroller, prev, next]));
+  updateNav();
 }
 
 function openCompare() {
