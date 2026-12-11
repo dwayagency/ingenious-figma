@@ -3605,7 +3605,12 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
   margin-top: 24px;
 }
 
-/* Figma 02: 32 px between the banner, the sub-category chips and the filters + sort row */
+/* Figma 02: 32 px between the banner, the sub-category chips and the filters + sort row
+   (M02: the Filtri / Ordina row sits just below the chips, with its own small gap) */
+.mc-plp-head {
+  padding-bottom: 16px;
+}
+
 @media screen and (min-width: 750px) {
   .mc-plp-head {
     padding-bottom: 32px;
