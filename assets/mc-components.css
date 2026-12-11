@@ -2964,6 +2964,10 @@ html.mc-compare-open body {
   padding: 28px 32px 32px;
 }
 
+.mc-compare__panel > * {
+  min-width: 0;
+}
+
 .mc-compare__head {
   display: flex;
   flex-wrap: wrap;
@@ -3197,6 +3201,7 @@ html.mc-compare-open body {
 
   .mc-compare__diff {
     order: 3;
+    flex-basis: 100%;
     font-size: 14px;
   }
 
