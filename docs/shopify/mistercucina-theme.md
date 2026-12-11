@@ -230,6 +230,31 @@ its template in the admin.
 Board-by-board comparison of the Figma page with the live store, with the admin to-dos, what Shopify does not allow
 and the theme work by priority: [mistercucina-figma-audit.md](mistercucina-figma-audit.md).
 
+## Product page fixes and comparison (2026-12-11)
+
+- **Sticky add-to-cart bar** (`assets/sticky-add-to-cart.js`, Horizon core, edited): the bar is shown whenever the
+  buy buttons are above the viewport, also over the footer. Horizon hid it as soon as the footer was within 200 px,
+  so on short PDPs it flashed or never appeared. The footer gets extra bottom space on product pages
+  (`mc-components.css`) so the bar never covers the legal links.
+- **Gallery and "In evidenza"**: `media-gallery--carousel` is `position: relative` with `top: auto` (`mistercucina.css`).
+  It kept `top: var(--sticky-header-offset)`, so it moved down by the header height and covered the tiles.
+- **"In evidenza" tiles** (`blocks/mc-pdp-highlights.liquid`): Icecat filter buckets ("251-350 L", "< 800 W", "6+",
+  "Multicolore") are skipped. The default order is width, the category's specs, then the energy class, without colour.
+- **Collection page spacing**: 32 px banner → chips → filters / sort row on desktop (Figma 02), 16 px on mobile.
+- **Confronta** (compare):
+  - What: snippet `mc-compare-toggle` (the checkbox of the Figma list card). It is in the PDP as block
+    `mc-compare-toggle` after the buy buttons (`templates/product.json`, block `mc_compare`) and in the list view of the
+    product cards (board 02b).
+  - Behaviour: up to 4 products, kept in `localStorage` (`mc-compare`). From the 2nd product the comparison popup opens.
+    A "Confronta prodotti (n)" pill reopens it; "×" empties the list.
+  - Popup layout: the table of the "Confronta prodotti" board (TamTam page, `39:687`; the MisterCucina page has no
+    compare board), restyled with the MisterCucina tokens. It shows the products with price, "Aggiungi al carrello" and
+    "Rimuovi dal confronto", then the spec rows, availability and price, with the "Evidenzia le differenze" toggle.
+  - Data: alternate template `templates/product.mc-compare.liquid`, fetched as `/products/<handle>?view=mc-compare`.
+    It reads the same metafields and labels as the "Specifiche tecniche" tab, so if you change that list in the tab
+    settings, update the template too.
+  - Code: `assets/mistercucina.js` (end of file), CSS at the end of `assets/mc-components.css`.
+
 ## Limits and open points
 
 - **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.
