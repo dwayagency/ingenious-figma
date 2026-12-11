@@ -1227,7 +1227,9 @@ async function renderCompare() {
 
   /** @param {string} label @param {Array<Node | string>} cells @param {string[]} texts */
   const row = (label, cells, texts) => {
-    const differs = new Set(texts.map((t) => t.replace(/\s+/g, ' ').trim().toLowerCase())).size > 1;
+    // The product code is always different: not a difference worth highlighting
+    const differs =
+      label !== 'Codice prodotto' && new Set(texts.map((t) => t.replace(/\s+/g, ' ').trim().toLowerCase())).size > 1;
     return el('tr', differs ? { class: 'is-diff' } : {}, [
       el('th', { scope: 'row' }, [label]),
       ...cells.map((cell) => el('td', {}, [cell])),
