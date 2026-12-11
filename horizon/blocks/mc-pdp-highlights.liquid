@@ -5,7 +5,9 @@
   Tiles come from the metafields listed in "Specifiche in evidenza" (one "namespace.key: Etichetta | icona"
   per line, in priority order): the first ones with a value are shown, so each category shows its own
   specs (e.g. coperti for dishwashers, carico for washing machines). Nothing is invented: a metafield
-  without a value is skipped and the block is hidden when no tile has a value.
+  without a value is skipped and the block is hidden when no tile has a value. Values that are filter
+  ranges rather than the product's own value ("251-350 L", "< 800 W", "6+", "Multicolore") are skipped
+  too. Default order as in Figma 03: width, the category's specs, then the energy class.
 
   Documents (energy label, EPREL sheet, manual) come from the metafields in "Documenti": a file reference
   or a URL. A document without a value is not shown.
@@ -38,6 +40,15 @@
       endcapture
       assign value = value | strip
       if value == blank
+        continue
+      endif
+      # Icecat filter buckets ("251-350 L", "< 800 W", "6+", "12+ kg", "Multicolore") are ranges for
+      # the collection filters, not the product's own value: skip them
+      assign first_char = value | slice: 0
+      if value contains '&lt;' or value contains '&gt;' or value contains '+' or value == 'Multicolore'
+        continue
+      endif
+      if value contains '-' and '0123456789' contains first_char
         continue
       endif
       assign shown = shown | plus: 1
@@ -119,7 +130,7 @@
       "id": "fields",
       "label": "Specifiche in evidenza",
       "info": "Una riga per metafield: namespace.chiave: Etichetta | icona (ruler, flame, box, leaf, check). Vengono mostrate le prime righe con un valore.",
-      "default": "icecat.filter_place_settings: Numero coperti | box\nicecat.filter_load_capacity: Capacità di carico | box\nicecat.filter_cooking_zones: Zone cottura / fuochi | flame\nicecat.filter_net_capacity: Capacità netta | box\nicecat.filter_extraction_type: Aspirazione | check\nicecat.filter_coffee_type: Tipologia | check\nicecat.filter_sink_bowls: Vasche | check\nicecat.filter_spin_speed: Centrifuga | check\nicecat.filter_width: Larghezza | ruler\nicecat.filter_placement: Installazione | check\nicecat.filter_color: Colore | check"
+      "default": "icecat.filter_width: Larghezza | ruler\nicecat.filter_place_settings: Numero coperti | box\nicecat.filter_load_capacity: Capacità di carico | box\nicecat.filter_spin_speed: Centrifuga | check\nicecat.filter_cooking_zones: Zone cottura / fuochi | flame\nicecat.filter_net_capacity: Capacità netta | box\nicecat.filter_cooling_system: Raffreddamento | check\nicecat.filter_extraction_type: Aspirazione | check\nicecat.filter_coffee_type: Tipologia | check\nicecat.filter_sink_bowls: Vasche | check\nicecat.filter_sink_material: Materiale | check\nicecat.filter_placement: Installazione | check"
     },
     { "type": "range", "id": "max_tiles", "label": "Specifiche mostrate (oltre alla classe energetica)", "min": 1, "max": 4, "step": 1, "default": 3 },
     { "type": "checkbox", "id": "show_energy", "label": "Mostra la classe energetica", "default": true },
