@@ -3041,8 +3041,14 @@ html.mc-compare-open body {
   cursor: pointer;
 }
 
+.mc-compare__slider {
+  position: relative;
+}
+
 .mc-compare__scroll {
   overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: 220px;
   border: 1px solid var(--mc-border);
   border-radius: 14px;
 }
@@ -3053,6 +3059,61 @@ html.mc-compare-open body {
   border-collapse: collapse;
   table-layout: fixed;
   font-size: 15px;
+}
+
+/* More than 3 products: the product columns are a third of the space next to the labels, the rest scrolls */
+.mc-compare__table.is-slider {
+  width: calc(220px + (100% - 220px) / 3 * var(--mc-compare-cols, 4));
+}
+
+.mc-compare__table thead th.mc-compare__product {
+  scroll-snap-align: start;
+}
+
+.mc-compare__arrow {
+  position: absolute;
+  top: 120px;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 3px;
+  border: 1px solid var(--mc-border);
+  border-radius: 50%;
+  background: var(--mc-white);
+  box-shadow: 0 6px 18px rgb(var(--mc-navy-rgb) / 0.15);
+  color: var(--mc-navy);
+  font: 400 28px/1 var(--mc-font);
+  cursor: pointer;
+}
+
+.mc-compare__arrow--prev {
+  left: 232px;
+}
+
+.mc-compare__arrow--next {
+  right: 12px;
+}
+
+.mc-compare__arrow[hidden] {
+  display: none;
+}
+
+.mc-compare__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.mc-compare__counter {
+  margin: 14px 0 0;
+  color: var(--mc-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mc-compare__counter[hidden] {
+  display: none;
 }
 
 .mc-compare__table th,
@@ -3217,6 +3278,29 @@ html.mc-compare-open body {
 
   .mc-compare__table tr > :first-child {
     width: 130px;
+  }
+
+  .mc-compare__scroll {
+    scroll-padding-inline-start: 130px;
+  }
+
+  .mc-compare__table.is-slider {
+    width: auto;
+  }
+
+  .mc-compare__arrow {
+    top: 70px;
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+  }
+
+  .mc-compare__arrow--prev {
+    left: 138px;
+  }
+
+  .mc-compare__arrow--next {
+    right: 8px;
   }
 
   .mc-compare__intro strong {
