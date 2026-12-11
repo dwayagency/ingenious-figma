@@ -118,6 +118,7 @@
         {%- endif -%}
       {%- endfor -%}
     </ul>
+    {% render 'mc-compare-toggle', product: product, class: 'mc-card__compare' %}
   {%- endif -%}
 
   {%- if demo_public -%}

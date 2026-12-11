@@ -1,0 +1,36 @@
+{%- layout none -%}
+{%- comment -%}
+  Product data for the comparison popup (assets/mistercucina.js), fetched as /products/<handle>?view=mc-compare.
+  Specs: the same metafields and labels as the "Specifiche tecniche" tab (sections/mc-product-info-tabs.liquid);
+  a metafield without a value is left out. Nothing is invented.
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign fields = 'icecat.filter_width: Larghezza|icecat.filter_depth: Profondità|icecat.filter_placement: Installazione|icecat.filter_energy_class: Classe di efficienza energetica|icecat.filter_color: Colore|icecat.filter_wifi: Wi-Fi|icecat.filter_power: Potenza (Watt)|icecat.filter_cooking_zones: Numero zone cottura / fuochi|shopify.stove-top-type: Tipo di piano cottura|icecat.filter_extraction_type: Modalità aspirazione cappa|icecat.filter_net_capacity: Capacità totale netta|icecat.filter_cooling_system: Sistema di raffreddamento|icecat.filter_freezer_position: Posizione congelatore|icecat.filter_load_capacity: Capacità di carico (kg)|icecat.filter_spin_speed: Velocità massima centrifuga|icecat.filter_place_settings: Numero coperti|icecat.filter_coffee_type: Tipologia macchina da caffè|icecat.filter_sink_bowls: Numero vasche|icecat.filter_sink_material: Materiale|shopify.top-surface-material: Materiale superficie|shopify.control-type: Tipo di comandi|shopify.mounting-type: Tipo di montaggio|shopify.power-source: Alimentazione' | split: '|'
+  capture availability
+    render 'mc-availability', product: product, size: 's'
+  endcapture
+  assign compare_at = v.compare_at_price | default: 0
+-%}
+{
+  "handle": {{ product.handle | json }},
+  "title": {{ product.title | json }},
+  "url": {{ product.url | json }},
+  "image": {% if product.featured_image %}{{ product.featured_image | image_url: width: 400 | json }}{% else %}null{% endif %},
+  "variant_id": {{ v.id | json }},
+  "available": {{ v.available | json }},
+  "price": {{ v.price | money | json }},
+  "compare_at": {% if compare_at > v.price %}{{ compare_at | money | json }}{% else %}null{% endif %},
+  "availability_html": {{ availability | strip | json }},
+  "specs": [
+    ["Marca", {{ product.vendor | json }}]
+    {%- if v.sku != blank -%},["Codice prodotto", {{ v.sku | json }}]{%- endif -%}
+    {%- for line in fields -%}
+      {%- assign path = line | split: ':' | first | strip -%}
+      {%- assign label = line | remove_first: path | remove_first: ':' | strip -%}
+      {%- capture value -%}{% render 'mc-metafield-text', product: product, path: path %}{%- endcapture -%}
+      {%- assign value = value | strip -%}
+      {%- if value != blank -%},[{{ label | json }}, {{ value | json }}]{%- endif -%}
+    {%- endfor %}
+  ]
+}

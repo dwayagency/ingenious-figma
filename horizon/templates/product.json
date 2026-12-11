@@ -153,6 +153,10 @@
               },
               "block_order": []
             },
+            "mc_compare": {
+              "type": "mc-compare-toggle",
+              "settings": {}
+            },
             "mc_pdp_summary": {
               "type": "mc-pdp-summary",
               "settings": {
@@ -199,7 +203,8 @@
             "mc_pdp_alternatives",
             "mc_services",
             "mc_garanzia",
-            "buy_buttons_eYQEYi"
+            "buy_buttons_eYQEYi",
+            "mc_compare"
           ]
         }
       },

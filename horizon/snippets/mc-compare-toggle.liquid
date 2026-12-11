@@ -1,0 +1,18 @@
+{%- doc -%}
+  "Confronta" checkbox (Figma `Card prodotto · lista`, row "Confronta"): adds the product to the comparison
+  (assets/mistercucina.js, up to 4 products, kept in the browser). From the second product on, the
+  comparison popup opens. Product data for the popup comes from templates/product.mc-compare.liquid.
+
+  @param {object} product - Product
+  @param {string} [class] - Extra classes
+{%- enddoc -%}
+
+<label class="mc-compare-toggle {{ class }}">
+  <input
+    type="checkbox"
+    class="mc-compare-toggle__input"
+    data-mc-compare="{{ product.handle | escape }}"
+  >
+  <span class="mc-compare-toggle__box" aria-hidden="true">{% render 'mc-icon', name: 'check', size: 12 %}</span>
+  <span class="mc-compare-toggle__label" data-mc-compare-label>Confronta</span>
+</label>
