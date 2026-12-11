@@ -2742,6 +2742,18 @@ sticky-add-to-cart .sticky-add-to-cart__bar {
   padding-inline: max(16px, calc((100vw - var(--page-width, 1650px)) / 2 + 24px));
 }
 
+/* The bar now stays visible over the footer (sticky-add-to-cart.js): extra space at the end of the
+   footer so it never covers the copyright and legal links */
+body:has(sticky-add-to-cart[data-variant-available='true']) .mc-footer {
+  padding-bottom: calc(32px + 96px + var(--safe-area-inset-bottom, 0px));
+}
+
+@media screen and (max-width: 749px) {
+  body:has(sticky-add-to-cart[data-variant-available='true']) .mc-footer {
+    padding-bottom: calc(28px + 96px + var(--safe-area-inset-bottom, 0px));
+  }
+}
+
 .mc-pdp__instalments {
   padding: 10px 14px;
   border-radius: 8px;
