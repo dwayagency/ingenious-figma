@@ -249,7 +249,9 @@ and the theme work by priority: [mistercucina-figma-audit.md](mistercucina-figma
     A "Confronta prodotti (n)" pill reopens it; "×" empties the list.
   - Popup layout: the table of the "Confronta prodotti" board (TamTam page, `39:687`; the MisterCucina page has no
     compare board), restyled with the MisterCucina tokens. It shows the products with price, "Aggiungi al carrello" and
-    "Rimuovi dal confronto", then the spec rows, availability and price, with the "Evidenzia le differenze" toggle.
+    "Rimuovi dal confronto", then the spec rows, availability and price, with the "Evidenzia le differenze" toggle. With more than 3 products, 3 columns are shown at a time and the others
+    scroll in a slider (arrows, swipe, snap per product, "Prodotti 1–3 di 4" counter). On mobile the arrows appear
+    whenever the table is wider than the screen.
   - Data: alternate template `templates/product.mc-compare.liquid`, fetched as `/products/<handle>?view=mc-compare`.
     It reads the same metafields and labels as the "Specifiche tecniche" tab, so if you change that list in the tab
     settings, update the template too.
