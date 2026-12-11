@@ -1,0 +1,19 @@
+{%- doc -%}
+  Product page "Confronta" (snippet mc-compare-toggle): adds the product to the comparison; from the
+  second product on, the comparison popup opens (assets/mistercucina.js).
+{%- enddoc -%}
+
+{%- if closest.product != blank -%}
+  <div class="mc-pdp-compare" {{ block.shopify_attributes }}>
+    {% render 'mc-compare-toggle', product: closest.product %}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Confronta",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "MC · Confronta" }]
+}
+{% endschema %}

@@ -992,3 +992,317 @@ if (document.readyState === 'loading') {
 document.addEventListener('shopify:section:load', (event) => {
   if (event.target instanceof HTMLElement) init(event.target);
 });
+
+/* ------------------------------------------------------------------ */
+/* Product comparison: "Confronta" (snippet mc-compare-toggle, Figma   */
+/* `Card prodotto · lista`) and the comparison popup (table as in the  */
+/* "Confronta prodotti" board). Up to 4 products, kept in the browser; */
+/* the popup opens from the second product on. Data: product template  */
+/* product.mc-compare (?view=mc-compare).                              */
+/* ------------------------------------------------------------------ */
+
+const COMPARE_KEY = 'mc-compare';
+const COMPARE_MAX = 4;
+
+/** @returns {string[]} */
+function compareList() {
+  try {
+    const value = JSON.parse(localStorage.getItem(COMPARE_KEY) || '[]');
+    return Array.isArray(value) ? value.filter((h) => typeof h === 'string' && h).slice(0, COMPARE_MAX) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** @param {string[]} list */
+function saveCompareList(list) {
+  try {
+    localStorage.setItem(COMPARE_KEY, JSON.stringify(list.slice(0, COMPARE_MAX)));
+  } catch {
+    /* storage unavailable: the comparison lasts for this page only */
+  }
+  syncCompareUi();
+}
+
+/** @param {string} text */
+function decodeEntities(text) {
+  return new DOMParser().parseFromString(text, 'text/html').documentElement.textContent || '';
+}
+
+/** @type {Map<string, Promise<any>>} */
+const compareCache = new Map();
+
+/** @param {string} handle */
+function compareData(handle) {
+  let request = compareCache.get(handle);
+  if (!request) {
+    request = fetch(`${root()}products/${encodeURIComponent(handle)}?view=mc-compare`)
+      .then((response) => {
+        if (!response.ok) throw Object.assign(new Error(String(response.status)), { status: response.status });
+        return response.json();
+      })
+      .catch((error) => {
+        compareCache.delete(handle);
+        throw error;
+      });
+    compareCache.set(handle, request);
+  }
+  return request;
+}
+
+/**
+ * @param {string} tag
+ * @param {Record<string, string>} [attrs]
+ * @param {Array<Node | string | null | undefined>} [children]
+ */
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+  for (const child of children) if (child != null) node.append(child);
+  return node;
+}
+
+/** @type {HTMLDialogElement | null} */
+let compareDialog = null;
+/** @type {HTMLElement | null} */
+let comparePill = null;
+
+function syncCompareUi() {
+  const list = compareList();
+  document.querySelectorAll('input[data-mc-compare]').forEach((input) => {
+    if (!(input instanceof HTMLInputElement)) return;
+    const checked = list.includes(input.dataset.mcCompare || '');
+    input.checked = checked;
+    const label = input.closest('.mc-compare-toggle')?.querySelector('[data-mc-compare-label]');
+    if (label) {
+      label.textContent = !checked
+        ? 'Confronta'
+        : list.length < 2
+          ? 'Nel confronto · scegli un altro prodotto'
+          : `Nel confronto (${list.length})`;
+    }
+  });
+
+  if (list.length >= 2 && !comparePill) {
+    comparePill = el('div', { class: 'mc-compare-pill', role: 'region', 'aria-label': 'Confronto prodotti' }, [
+      el('button', { type: 'button', class: 'mc-compare-pill__open', 'data-mc-compare-open': '' }, [
+        el('span', { 'data-mc-compare-pill-text': '' }),
+      ]),
+      el('button', { type: 'button', class: 'mc-compare-pill__clear', 'data-mc-compare-clear': '', 'aria-label': 'Svuota il confronto' }, ['×']),
+    ]);
+    document.body.append(comparePill);
+  }
+  if (comparePill) {
+    comparePill.hidden = list.length < 2;
+    const text = comparePill.querySelector('[data-mc-compare-pill-text]');
+    if (text) text.textContent = `Confronta prodotti (${list.length})`;
+  }
+  if (compareDialog?.open) {
+    if (list.length < 2) compareDialog.close();
+    else renderCompare();
+  }
+}
+
+function ensureCompareDialog() {
+  if (compareDialog) return compareDialog;
+  const dialog = /** @type {HTMLDialogElement} */ (
+    el('dialog', { class: 'mc-compare is-diff-on', 'aria-labelledby': 'McCompareTitle' })
+  );
+  dialog.innerHTML = `
+    <div class="mc-compare__panel">
+      <div class="mc-compare__head">
+        <h2 class="mc-compare__title" id="McCompareTitle">Confronta prodotti</h2>
+        <label class="mc-compare__diff">
+          <input type="checkbox" data-mc-compare-diff checked>
+          <span class="mc-compare__switch" aria-hidden="true"></span>
+          Evidenzia le differenze
+        </label>
+        <button type="button" class="mc-compare__close" data-mc-compare-close aria-label="Chiudi il confronto">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="mc-compare__body" data-mc-compare-body></div>
+      <p class="mc-compare__note">Le righe evidenziate mostrano le differenze tra i modelli.</p>
+    </div>`;
+  dialog.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target === dialog || target?.closest('[data-mc-compare-close]')) {
+      dialog.close();
+      return;
+    }
+    const remove = target?.closest('[data-mc-compare-remove]');
+    if (remove instanceof HTMLElement) {
+      saveCompareList(compareList().filter((h) => h !== remove.dataset.mcCompareRemove));
+    }
+  });
+  dialog.addEventListener('change', (event) => {
+    const input = event.target;
+    if (input instanceof HTMLInputElement && input.matches('[data-mc-compare-diff]')) {
+      dialog.classList.toggle('is-diff-on', input.checked);
+    }
+  });
+  dialog.addEventListener('close', () => document.documentElement.classList.remove('mc-compare-open'));
+  document.body.append(dialog);
+  compareDialog = dialog;
+  return dialog;
+}
+
+let compareRenderId = 0;
+
+async function renderCompare() {
+  const dialog = ensureCompareDialog();
+  const body = dialog.querySelector('[data-mc-compare-body]');
+  if (!body) return;
+  const renderId = ++compareRenderId;
+  const list = compareList();
+  if (!body.firstElementChild) body.replaceChildren(el('p', { class: 'mc-compare__status' }, ['Caricamento del confronto…']));
+
+  const results = await Promise.allSettled(list.map(compareData));
+  if (renderId !== compareRenderId) return;
+
+  // Products that no longer exist (404) leave the comparison
+  const missing = list.filter((_, i) => {
+    const result = results[i];
+    return result?.status === 'rejected' && result.reason?.status === 404;
+  });
+  if (missing.length) {
+    saveCompareList(list.filter((h) => !missing.includes(h)));
+    return;
+  }
+  const items = results.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []));
+  if (items.length < 2) {
+    body.replaceChildren(
+      el('p', { class: 'mc-compare__status', role: 'alert' }, ['Non è stato possibile caricare il confronto. Riprova.'])
+    );
+    return;
+  }
+
+  /** @type {string[]} */
+  const labels = [];
+  /** @type {Array<Map<string, string>>} */
+  const specs = items.map((item) => {
+    const map = new Map();
+    for (const [label, value] of item.specs || []) {
+      if (!labels.includes(label)) labels.push(label);
+      map.set(label, decodeEntities(String(value)));
+    }
+    return map;
+  });
+
+  const headRow = el('tr', {}, [
+    el('th', { scope: 'col', class: 'mc-compare__intro' }, [
+      el('strong', {}, [`${items.length} prodotti selezionati`]),
+      el('span', {}, [`Puoi confrontare fino a ${COMPARE_MAX} prodotti.`]),
+    ]),
+    ...items.map((item) => {
+      const media = el('a', { class: 'mc-compare__media', href: item.url, tabindex: '-1', 'aria-hidden': 'true' });
+      if (item.image) media.append(el('img', { src: item.image, alt: '', loading: 'lazy', width: '400', height: '400' }));
+      const price = el('p', { class: 'mc-compare__price' }, [el('span', {}, [item.price])]);
+      if (item.compare_at) price.append(' ', el('s', {}, [item.compare_at]));
+      const button = item.available
+        ? el(
+            'button',
+            {
+              type: 'button',
+              class: 'mc-btn mc-btn--accent mc-btn--sm mc-compare__atc',
+              'data-mc-add-to-cart': '',
+              'data-variant-id': String(item.variant_id),
+            },
+            [el('span', { class: 'mc-btn__label' }, ['Aggiungi al carrello'])]
+          )
+        : el('button', { type: 'button', class: 'mc-btn mc-btn--muted mc-btn--sm mc-compare__atc', disabled: '' }, [
+            'Non disponibile',
+          ]);
+      return el('th', { scope: 'col', class: 'mc-compare__product' }, [
+        media,
+        el('a', { class: 'mc-compare__name', href: item.url }, [item.title]),
+        price,
+        button,
+        el('button', { type: 'button', class: 'mc-compare__remove', 'data-mc-compare-remove': item.handle }, [
+          'Rimuovi dal confronto',
+        ]),
+      ]);
+    }),
+  ]);
+
+  /** @param {string} label @param {Array<Node | string>} cells @param {string[]} texts */
+  const row = (label, cells, texts) => {
+    const differs = new Set(texts.map((t) => t.replace(/\s+/g, ' ').trim().toLowerCase())).size > 1;
+    return el('tr', differs ? { class: 'is-diff' } : {}, [
+      el('th', { scope: 'row' }, [label]),
+      ...cells.map((cell) => el('td', {}, [cell])),
+    ]);
+  };
+
+  const rows = labels.map((label) => {
+    const texts = specs.map((map) => map.get(label) || '—');
+    return row(label, texts, texts);
+  });
+  const availability = items.map((item) => {
+    const cell = el('div', { class: 'mc-compare__availability' });
+    cell.innerHTML = item.availability_html || '—';
+    return cell;
+  });
+  rows.push(row('Disponibilità', availability, availability.map((cell) => cell.textContent || '')));
+  rows.push(row('Prezzo', items.map((item) => item.price), items.map((item) => item.price)));
+
+  const table = el('table', { class: 'mc-compare__table' }, [
+    el('caption', { class: 'visually-hidden' }, ['Confronto delle caratteristiche dei prodotti selezionati']),
+    el('thead', {}, [headRow]),
+    el('tbody', {}, rows),
+  ]);
+  table.style.setProperty('--mc-compare-cols', String(items.length));
+  body.replaceChildren(el('div', { class: 'mc-compare__scroll' }, [table]));
+}
+
+function openCompare() {
+  if (compareList().length < 2) return;
+  const dialog = ensureCompareDialog();
+  if (!dialog.open) {
+    dialog.showModal();
+    document.documentElement.classList.add('mc-compare-open');
+  }
+  renderCompare();
+}
+
+document.addEventListener('change', (event) => {
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement) || !input.matches('input[data-mc-compare]')) return;
+  const handle = input.dataset.mcCompare || '';
+  const list = compareList().filter((h) => h !== handle);
+  if (input.checked) {
+    if (list.length >= COMPARE_MAX) {
+      input.checked = false;
+      const toggle = input.closest('.mc-compare-toggle');
+      toggle?.parentElement?.querySelector(':scope > .mc-compare-notice')?.remove();
+      const notice = el('p', { class: 'mc-compare-notice', role: 'status' }, [
+        `Puoi confrontare fino a ${COMPARE_MAX} prodotti: rimuovine uno dal confronto.`,
+      ]);
+      toggle?.after(notice);
+      window.setTimeout(() => notice.remove(), 5000);
+      openCompare();
+      return;
+    }
+    list.push(handle);
+  }
+  saveCompareList(list);
+  if (input.checked && list.length >= 2) openCompare();
+});
+
+document.addEventListener('click', (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (target?.closest('[data-mc-compare-open]')) openCompare();
+  else if (target?.closest('[data-mc-compare-clear]')) saveCompareList([]);
+});
+
+// Other tabs, product cards loaded later (filters, "Carica altri") and back/forward cache
+window.addEventListener('storage', (event) => {
+  if (event.key === COMPARE_KEY) syncCompareUi();
+});
+window.addEventListener('pageshow', syncCompareUi);
+new MutationObserver((records) => {
+  if (records.some((r) => Array.from(r.addedNodes).some((n) => n instanceof Element && (n.matches('input[data-mc-compare]') || n.querySelector('input[data-mc-compare]'))))) {
+    syncCompareUi();
+  }
+}).observe(document.body, { childList: true, subtree: true });
+syncCompareUi();
