@@ -3605,6 +3605,17 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
   margin-top: 24px;
 }
 
+/* Figma 02: 32 px between the banner, the sub-category chips and the filters + sort row */
+@media screen and (min-width: 750px) {
+  .mc-plp-head {
+    padding-bottom: 32px;
+  }
+
+  .mc-plp-pills {
+    margin-top: 32px;
+  }
+}
+
 .mc-plp-pill {
   display: inline-flex;
   align-items: center;
@@ -6487,8 +6498,12 @@ product-card:has(.mc-card--in-horizon) .product-badges {
   }
 }
 
+/* Not sticky: the gallery stays in its column. "top: auto" because .sticky-content sets
+   top: var(--sticky-header-offset), which with position: relative moved the gallery down by the
+   header height when the header became sticky, over the "In evidenza" block below it. */
 .product-information media-gallery.media-gallery--carousel {
   position: relative;
+  top: auto;
 }
 
 /* The slides scroll, which isolates a blended <img>: grey on the container, blend the whole strip. */
