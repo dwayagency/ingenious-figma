@@ -76,6 +76,12 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
 - **Warranty, payments, energy class (2026-11-24, all sites):** `Garanzia+` logo and boxes in PDP / minicart / cart
   page, instalments (Klarna, Scalapay, PagoLight) and Apple Pay / Amazon Pay on the PDP, EU energy-class badge on every
   product card. See [docs/figma/garanzia-pagamenti-energia.md](docs/figma/garanzia-pagamenti-energia.md).
+- **Archive pages, one format per site (2026-12-14):** the client found the category banner and the in-grid promo tile too
+  similar across the three sites, so each site now has its own format:
+  - TamTam: flyer-style banner with price chips and discounted products; "Offerta lampo" tile with a countdown.
+  - MisterCucina: photo with an overlapping magazine card; lifestyle photo tile.
+  - Trovaincasso: green banner with "Scegli per" shortcuts (width / fuel type); Forno + Piano + Cappa bundle tile.
+  The old frames are hidden and renamed "BACKUP 14/12 · …". Ids and details: [docs/figma/archive-differentiation.md](docs/figma/archive-differentiation.md).
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is

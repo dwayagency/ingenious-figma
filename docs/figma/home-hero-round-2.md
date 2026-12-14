@@ -137,3 +137,7 @@ yellow eyebrow "CATEGORIA · 431 PRODOTTI"). Not applied to the TamTam brand pag
 logo header.
 
 Renders: `docs/screenshots/after/<brand>-02-plp.png`, `docs/screenshots/mobile/<brand>-m02-plp.png`.
+
+> **Replaced on 2026-12-14.** The client found the shared photo-gradient banner too similar across the three sites.
+> Each site now has its own banner format. The banners described above are hidden and renamed `BACKUP 14/12 · …`.
+> See [archive-differentiation.md](archive-differentiation.md).
