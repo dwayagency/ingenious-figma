@@ -81,6 +81,10 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
   - TamTam: flyer-style banner with price chips and discounted products; "Offerta lampo" tile with a countdown.
   - MisterCucina: photo with an overlapping magazine card; lifestyle photo tile.
   - Trovaincasso: green banner with "Scegli per" shortcuts (width / fuel type); Forno + Piano + Cappa bundle tile.
+  The homepage "Promo lampo" section was changed the same way, desktop and mobile M01:
+  - TamTam: "Offerta lampo" with products and "venduti" bars;
+  - MisterCucina: "Ultima occasione" coupon ticket CUCINA30;
+  - Trovaincasso: "Promo della settimana" by department, with an end-date bar.
   The old frames are hidden and renamed "BACKUP 14/12 · …". Ids and details: [docs/figma/archive-differentiation.md](docs/figma/archive-differentiation.md).
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.

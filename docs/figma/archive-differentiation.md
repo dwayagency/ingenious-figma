@@ -66,3 +66,26 @@ and delete the new frame.
   - desktop `docs/screenshots/after/<brand>-02-plp.png`, `-02b-plp-lista.png`, `tamtam-price-02c-plp-marca.png`;
   - mobile `docs/screenshots/mobile/<brand>-m02-plp.png`, `-m02b-plp-lista.png`, `tamtam-price-m02c-plp-marca.png`;
   - mobile side-by-side comparison `docs/screenshots/mobile/confronto-banner-archivio-m02b.png`.
+
+## Homepage: flash promo section (2026-12-14)
+
+The "Promo lampo in corso!" strip (desktop 1650×149) and its mobile M01 version were also identical on all three
+sites. Each site now has its own format:
+
+- **Desktop:** split countdown + "SCOPRI LE OFFERTE".
+- **Mobile:** white digit boxes + coupon code.
+
+| | TamTam Price | MisterCucina | Trovaincasso |
+|---|---|---|---|
+| Format | **Offerta lampo with products.** Black strip: "OFFERTA LAMPO" pill, "Fino al -30% oggi", countdown boxes, then 3 discounted products from the home cards, each with a sticker, price, strikethrough price and a "Venduti NN%" bar. No coupon. | **Coupon ticket.** Navy band holding a white ticket with notches and a dashed perforation. Left: "ULTIMA OCCASIONE", "Fino al -30% sui più venduti per la tua cucina", expiry written as text (no digit boxes). Right: dashed code box **CUCINA30** + "Copia codice" button. | **Promo della settimana, by department.** Light green band: Forni da incasso (fino al -30%), Piani cottura (-25%), Lavastoviglie da incasso (-20%) as cards with photo and yellow tag. On the right, an end-date bar ("Termina domenica 20/12, ore 23:59", "mancano 6 giorni") and the code **INCASSO30** with "Copia". |
+| Desktop | `748:14301` in `Main` `1:4349` (same x/y as the old strip) | `748:27025` in `Main` `1:1445` | `748:37734` in `Main` `1:2869` |
+| Mobile M01 | `748:14359` (replaces "Offerte lampo") | `748:27047` (replaces "Ultima occasione") | `748:37773` (replaces "Promo lampo") |
+| Backup (hidden) | `281:34490`, `110:1241` | `268:31237`, `115:2972` | `1:3098`, `118:2753` |
+
+The desktop strips keep the old 1650×149 size, so the absolutely positioned homepage sections did not have to move. The
+mobile sections are auto-layout and the M01 screens grew to fit. Backups are renamed `BACKUP 14/12 · …`.
+
+Renders:
+- `docs/screenshots/after/<brand>-01-home.png`;
+- `docs/screenshots/mobile/<brand>-m01-home.png`;
+- mobile comparison `docs/screenshots/mobile/confronto-promo-lampo-m01.png`.
