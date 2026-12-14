@@ -81,6 +81,10 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
   - TamTam: flyer-style banner with price chips and discounted products; "Offerta lampo" tile with a countdown.
   - MisterCucina: photo with an overlapping magazine card; lifestyle photo tile.
   - Trovaincasso: green banner with "Scegli per" shortcuts (width / fuel type); Forno + Piano + Cappa bundle tile.
+  The promo also changes size and position:
+  - TamTam: 2 columns, right side of row 2;
+  - MisterCucina: 1 column, 2nd slot;
+  - Trovaincasso: outside the grid, in the filter sidebar (on mobile, below the products).
   The homepage "Promo lampo" section was changed the same way, desktop and mobile M01:
   - TamTam: "Offerta lampo" with products and "venduti" bars;
   - MisterCucina: "Ultima occasione" coupon ticket CUCINA30;

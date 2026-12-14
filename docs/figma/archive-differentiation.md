@@ -45,7 +45,7 @@ and delete the new frame.
 
 | Board | New banner | New promo tile |
 |---|---|---|
-| 02 PLP · Piani cottura `42:989` | `744:37648` | `744:37786` |
+| 02 PLP · Piani cottura `42:989` | `744:37648` | sidebar box `751:37579` (the grid tile `744:37786` was removed) |
 | 02b `223:13580` | `744:37687` | none |
 | M02 `119:2729` | `744:37726` | `744:37807` |
 | M02b `223:15023` | `744:37756` | none |
@@ -66,6 +66,24 @@ and delete the new frame.
   - desktop `docs/screenshots/after/<brand>-02-plp.png`, `-02b-plp-lista.png`, `tamtam-price-02c-plp-marca.png`;
   - mobile `docs/screenshots/mobile/<brand>-m02-plp.png`, `-m02b-plp-lista.png`, `tamtam-price-m02c-plp-marca.png`;
   - mobile side-by-side comparison `docs/screenshots/mobile/confronto-banner-archivio-m02b.png`.
+
+## Promo position and size in the grid (2026-12-14, second pass)
+
+Even after the restyle, the client felt the archive promo was still too similar, because on all three sites it was
+**2 columns wide at the start of row 2**. The format now changes from site to site:
+
+| | Desktop 02 | Mobile M02 |
+|---|---|---|
+| **TamTam** | Stays **2 columns wide**, moved to the **right end of row 2**, after 2 cards. Same on 02c (Samsung). | Full width, **right after the first row** (2nd position), on M02 and M02c. |
+| **MisterCucina** | **1 column only**, same size as a card (300×572), in the **2nd slot of row 1**: a vertical photo card "Idee in cucina". The grid is 11 cards + promo = 3 full rows. | One **2-column grid cell** (171×383), in the 2nd slot; the button becomes a "Scopri i forni →" link. To keep rows even, the Smeg Concerto card is hidden ("NASCOSTA 14/12 …"). |
+| **Trovaincasso** | **Out of the grid.** The bundle is now a **box in the filter sidebar** (`Box laterale · Pacchetto incasso` `751:37579`, under "Prezzo"). The grid shows products only; the Samsung NZ84 card is hidden so the 8 cards fill 2 rows. | Out of the grid: a full-width block **below the products**, before "Carica altri" (`Pacchetto incasso (fuori griglia)` `751:37607`, containing `744:37807`). |
+
+The 2-column Trovaincasso grid tile of the first pass (`744:37786`) was deleted. The original yellow tile remains as a
+backup `42:1285`.
+
+Renders:
+- `docs/screenshots/after/confronto-griglia-promo-archivio.png` (desktop, side by side);
+- `docs/screenshots/mobile/confronto-griglia-promo-m02.png` (mobile).
 
 ## Homepage: flash promo section (2026-12-14)
 
