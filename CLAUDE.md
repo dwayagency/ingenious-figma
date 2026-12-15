@@ -90,6 +90,13 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
   - MisterCucina: "Ultima occasione" coupon ticket CUCINA30;
   - Trovaincasso: "Promo della settimana" by department, with an end-date bar.
   The old frames are hidden and renamed "BACKUP 14/12 · …". Ids and details: [docs/figma/archive-differentiation.md](docs/figma/archive-differentiation.md).
+- **Homepages, hero / shop the look / compare swapped (2026-12-15, desktop + M01):**
+  - MisterCucina: single slider hero (topic bar with 4 subjects) instead of the block grid; "Confronta forni" in place of
+    the lookbook; the "Set incasso completo" section was removed and the page shifted up by 859 px.
+  - Trovaincasso: block-grid (bento) hero in place of the slider.
+  - TamTam: "Shop the look" with a new AI photo and numbered hotspots, in place of "Confronta" (the 05 board is unchanged).
+  - Backups "BACKUP 15/12 · …"; Trovaincasso's "Lasciati ispirare" with hotspots is still to be decided. Ids and details:
+    [docs/figma/home-hero-shop-confronta.md](docs/figma/home-hero-shop-confronta.md).
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is

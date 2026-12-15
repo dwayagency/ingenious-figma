@@ -38,6 +38,7 @@ product cut-outs on flat brand colours. The boards (PLP, PDP, cart, …) still u
 | TamTam | `1:5023` | Bundle "Sconto 30% Kit cucina" | g18 | Hood above the oven |
 | TamTam | `1:5318` `1:5334` `1:5350` `1:5366` | "Dicono di noi" | g19–g22 | Washer, fridge, oven install, dishwasher |
 | TamTam | `1:5738` | Newsletter popup | g23 | Counter with oven, red accent |
+| TamTam | `760:14300` / `760:14374` (2026-12-15) | "Shop the look" desktop + M01 | hash `dc6cc104…` | Dark kitchen: Smeg Concerto, Elica Cruise hood, inox combi fridge |
 | MisterCucina | `1:1451` | Hero | p1 | Smeg cooker in a navy kitchen |
 | MisterCucina | `1:1462` `1:1472` `1:1481` | Hero tiles | g30–g32 | Induction, oven, coffee machine |
 | MisterCucina | `1:1765` `1:1778` `1:1791` `1:1804` `1:1817` | Card slider | g33–g37 | Oven, induction, hood, fridge, dishwasher |
