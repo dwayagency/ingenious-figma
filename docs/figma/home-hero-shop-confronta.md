@@ -39,6 +39,14 @@ The table has these rows: tipo, capacità, funzioni, pulizia, classe energetica 
 **The technical values are indicative.** Check them against the real product sheets before going live. On mobile, the
 3 products sit side by side and each spec has its label row above the values.
 
+**Implementation (decided 2026-12-15): custom theme section.** The client keeps this design. The native Hyper
+"Comparison table" section has a single table, rows typed by hand (max 10), and no live prices or add-to-cart. So the
+section will be built in code, starting from the theme's section:
+- one block group per category (Forni / Piani cottura / Cappe / Lavastoviglie), with tabs that switch the table (JS);
+- `product` settings per column: price, compare-at price, badge and "Aggiungi al carrello" come live from the product;
+- spec rows read from product metafields, including the energy class badge;
+- "Confronta altri forni" links to the collection page, where the native Hyper "Product compare" is switched on.
+
 **Page shift (desktop).** Hiding `1:2422` moved the sections below it up by 859 px: `1:2478`, `1:2486`, `1:2514`,
 `1:2530`, the footers `41:1024` / `41:1025`. `Main` (`1:1445`), `Container` (`1:1444`) and `MIstercucina HOME`
 (`1:1443`) are 859 px shorter (frame now 10794 px tall). To revert:
