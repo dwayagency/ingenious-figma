@@ -50,3 +50,13 @@ Trovaincasso's sample archive page (02 / 02b / M02) is "Piani cottura": hobs hav
 Samsung NZ84 (induction hob with integrated hood) shows a class there.
 Note: when the property is off, the badge disappears from the instance's layer list too, so turn it on before
 changing the class.
+
+## Fix 2026-12-17: energy badge width (A+, A++, A+++)
+
+The A+ / A++ / A+++ badges were 52 px wide, but inside the cards they kept the 38 px width of the "A" variant.
+On narrow cards, mostly the MisterCucina list view (02b / M02b), the arrow then overlapped "Scheda energetica".
+The fix is in each site's `Classe energetica` component set (TamTam `487:14032`, MisterCucina `491:26057`, Trovaincasso
+`491:36840`):
+- every variant is now a horizontal auto-layout that hugs its label, with the `Freccia` vector absolute and stretched;
+- the badge instances in the card components are set to HUG.
+Each badge now takes the width of its own class, and the "Scheda energetica" link moves along.

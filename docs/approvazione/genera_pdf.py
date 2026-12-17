@@ -205,6 +205,32 @@ def jpeg(img, max_w=None, q=80):
     return ImageReader(buf), img.size
 
 
+def smart_cuts(path, max_px):
+    """Split a tall render into parts of at most max_px rows, cutting on blank rows (gaps between
+    cards and sections) so no card or section is cut in half. Falls back to a plain cut."""
+    import numpy as np
+    img = Image.open(path)
+    if img.height <= max_px:
+        return [(0, img.height)]
+    a = np.asarray(img.convert('L'), dtype=np.int16)
+    a = a[:, 8:-8] if a.shape[1] > 32 else a           # ignore the outer edge (scrollbars, borders)
+    blank = (a.max(axis=1) - a.min(axis=1)) <= 6        # rows with a single flat colour
+    cuts, y0, h = [], 0, img.height
+    while h - y0 > max_px:
+        best = None
+        lo = y0 + int(max_px * 0.55)
+        for y in range(y0 + max_px, lo, -1):
+            if blank[y - 1] and blank[min(y, h - 1)]:
+                best = y
+                break
+        if best is None:
+            best = y0 + max_px
+        cuts.append((y0, best))
+        y0 = best
+    cuts.append((y0, h))
+    return cuts
+
+
 class Doc:
     """Two passes: the first counts pages and records the index, the second draws."""
 
@@ -388,11 +414,8 @@ class Doc:
         top = H - TOP - 12 * mm
         avail_h = top - BOTTOM - 2 * mm
         scale = avail_w / img.width
-        slice_px = int(avail_h / scale)
-        parts = max(1, -(-img.height // slice_px))
-        if parts > 1:
-            # even slices, so the last part is not a thin strip
-            slice_px = -(-img.height // parts)
+        cuts = smart_cuts(path, int(avail_h / scale))
+        parts = len(cuts)
         kind = 'Brand kit' if code == 'kit' else f'Desktop · {img.width}×{img.height} px'
         for i in range(parts):
             self.new_page()
@@ -402,7 +425,7 @@ class Doc:
                 continue
             sub = kind + (f' · parte {i + 1} di {parts}' if parts > 1 else '')
             self.title_bar(site, title, sub, top + 3 * mm)
-            part = img.crop((0, i * slice_px, img.width, min(img.height, (i + 1) * slice_px)))
+            part = img.crop((0, cuts[i][0], img.width, cuts[i][1]))
             reader, (pw, ph) = jpeg(part, max_w=1600)
             dw = min(avail_w, img.width * scale if code != 'kit' else avail_w)
             dh = dw * ph / pw
@@ -424,14 +447,12 @@ class Doc:
         for code, title, path in items:
             img = Image.open(path)
             scale = colw / img.width
-            slice_px = int(avail_h / scale)
-            parts = max(1, -(-img.height // slice_px))
-            if parts > 1:
-                slice_px = -(-img.height // parts)
+            cuts = smart_cuts(path, int(avail_h / scale))
+            parts = len(cuts)
             for i in range(parts):
-                units.append((code, title, path, i, parts, slice_px))
+                units.append((code, title, path, i, parts, cuts[i]))
         col = cols
-        for code, title, path, i, parts, slice_px in units:
+        for code, title, path, i, parts, cut in units:
             if col >= cols:
                 self.new_page()
                 col = 0
@@ -448,7 +469,7 @@ class Doc:
                     label = label[:-2]
                 self.c.drawString(x, top - 1 * mm, label)
                 img = Image.open(path)
-                part = img.crop((0, i * slice_px, img.width, min(img.height, (i + 1) * slice_px)))
+                part = img.crop((0, cut[0], img.width, cut[1]))
                 reader, (pw, ph) = jpeg(part, q=85)
                 dh = colw * ph / pw
                 self.c.drawImage(reader, x, top - 4 * mm - dh, colw, dh)
