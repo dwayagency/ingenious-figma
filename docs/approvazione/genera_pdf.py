@@ -48,7 +48,7 @@ INK = (0.10, 0.11, 0.13)
 GREY = (0.42, 0.44, 0.48)
 LINE = (0.82, 0.83, 0.86)
 DATE = '17/12/2026'
-VERSION = 'v1.1'
+VERSION = 'v1.2'
 
 SITES = [
     ('t', 'TamTam Price', 'www.tamtamprice.com', (0.80, 0.10, 0.13)),
@@ -74,8 +74,6 @@ BOARDS = {
         ('d07', '07 · Categoria di primo livello · Lavaggio'),
         ('d08', '08 · Carrello · pagina completa'),
         ('d09', '09 · Ricerca · risultati "forno"'),
-        ('d10', '10 · Account · accedi o registrati'),
-        ('d11', '11 · Account · i miei ordini'),
         ('d12', '12 · Spedizioni, disponibilità e garanzia'),
         ('m01', 'M01 · Homepage'), ('m02', 'M02 · Categoria · Lavatrici'),
         ('m02b', 'M02b · Categoria · vista lista'), ('m02c', 'M02c · Pagina marca · Samsung'),
@@ -83,7 +81,6 @@ BOARDS = {
         ('m05', 'M05 · Confronta prodotti'), ('m06', 'M06 · Menu'), ('m06b', 'M06b · Menu · Marche'),
         ('m07', 'M07 · Filtri'), ('m08', 'M08 · Menu · Lavaggio'), ('m09', 'M09 · Categoria · Lavaggio'),
         ('m10', 'M10 · Carrello · pagina completa'), ('m11', 'M11 · Ricerca "forno"'),
-        ('m12', 'M12 · Accedi o registrati'), ('m13', 'M13 · I miei ordini'),
         ('m14', 'M14 · Spedizioni e garanzia'),
     ],
     'm': [('kit', 'Brand kit')] + COMMON_D + [
@@ -95,16 +92,14 @@ BOARDS = {
         ('d07', '07 · Categoria di primo livello · Cottura'),
         ('d08', '08 · Carrello · pagina completa'),
         ('d09', '09 · Ricerca · risultati "induzione"'),
-        ('d10', '10 · Account · accedi o registrati'),
-        ('d11', '11 · Account · i miei ordini'),
         ('d12', '12 · Spedizioni, disponibilità e garanzia'),
         ('m01', 'M01 · Homepage'), ('m02', 'M02 · Categoria · Cottura'),
         ('m02b', 'M02b · Categoria · vista lista'), ('m03', 'M03 · Scheda prodotto'),
         ('m04', 'M04 · Carrello · tendina'), ('m05', 'M05 · Chi siamo'), ('m06', 'M06 · Menu'),
         ('m06b', 'M06b · Menu · Marche'), ('m07', 'M07 · Filtri'), ('m08', 'M08 · Menu · Cottura'),
         ('m09', 'M09 · Categoria · Cottura'), ('m10', 'M10 · Carrello · pagina completa'),
-        ('m11', 'M11 · Ricerca "induzione"'), ('m12', 'M12 · Accedi o registrati'),
-        ('m13', 'M13 · I miei ordini'), ('m14', 'M14 · Spedizioni e garanzia'),
+        ('m11', 'M11 · Ricerca "induzione"'),
+        ('m14', 'M14 · Spedizioni e garanzia'),
     ],
     'v': [('kit', 'Brand kit')] + COMMON_D + [
         ('d03', '03 · Scheda prodotto · Samsung NZ84T9747UK'),
@@ -114,15 +109,12 @@ BOARDS = {
         ('d07', '07 · Categoria di primo livello · Cappe'),
         ('d08', '08 · Carrello · pagina completa'),
         ('d09', '09 · Ricerca · risultati "cappa"'),
-        ('d10', '10 · Account · accedi o registrati'),
-        ('d11', '11 · Account · i miei ordini'),
         ('d12', '12 · Spedizioni, disponibilità e garanzia'),
         ('m01', 'M01 · Homepage'), ('m02', 'M02 · Categoria · Piani cottura'),
         ('m02b', 'M02b · Categoria · vista lista'), ('m03', 'M03 · Scheda prodotto'),
         ('m04', 'M04 · Carrello · tendina'), ('m06', 'M06 · Menu'), ('m06b', 'M06b · Menu · Marche'),
         ('m07', 'M07 · Filtri'), ('m08', 'M08 · Menu · Cappe'), ('m09', 'M09 · Categoria · Cappe'),
         ('m10', 'M10 · Carrello · pagina completa'), ('m11', 'M11 · Ricerca "cappa"'),
-        ('m12', 'M12 · Accedi o registrati'), ('m13', 'M13 · I miei ordini'),
         ('m14', 'M14 · Spedizioni e garanzia'),
     ],
 }
@@ -142,8 +134,6 @@ NOTES = [
      'Alcuni elementi richiedono sviluppo personalizzato sul tema Shopify "Hyper", ad esempio la sezione '
      '"Confronta" di MisterCucina con schede per categoria, prezzi e carrello collegati ai prodotti, e il blocco '
      '"Richiedi fattura" nel carrello.'),
-    ('Fuori perimetro',
-     'Area professionisti / B2B (tavole 05 e M05 di Trovaincasso): esclusa dall’MVP e quindi da questo documento.'),
     ('Modifiche successive',
      'Le richieste di modifica successive alla firma verranno valutate e pianificate come nuove attività.'),
 ]
