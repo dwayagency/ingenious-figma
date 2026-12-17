@@ -2,14 +2,18 @@
 """Build the board approval PDF for Ingenious Holding.
 
 Usage:
-  python3 genera_pdf.py build <images_dir> <out.pdf>
-      Lays out the board renders (PNG files named <site>-<code>.png, see BOARDS) on A4 pages
-      with DWAY header and footer, cover, scope notes, index and signature page.
+  python3 genera_pdf.py build <images_dir> <out.pdf> --letterhead <carta-intestata.pdf>
+      Final version: lays out the board renders (PNG files named <site>-<code>.png, see BOARDS)
+      on A4 pages (cover, scope notes, index, boards, signature page) with margins that fit the
+      official DWAY letterhead (docs/approvazione/carta-intestata-dway.pdf), which is then put
+      under every page.
+  python3 genera_pdf.py build <images_dir> <out.pdf> [--no-header]
+      Same layout with a placeholder "D W A Y" header (or none), without the letterhead.
   python3 genera_pdf.py letterhead <in.pdf> <letterhead.pdf> <out.pdf> [--no-header]
       Puts page 1 of the official DWAY letterhead PDF under every page of <in.pdf>.
       Use a PDF built with --no-header so the placeholder header/footer are not drawn twice.
 
-The top 34 mm and bottom 24 mm of each page are kept free for the letterhead.
+With --letterhead the top 38 mm and bottom 48 mm of each page are kept free for the letterhead.
 """
 import io
 import os
@@ -32,6 +36,14 @@ W, H = A4
 M = 15 * mm
 TOP = 34 * mm          # reserved for the letterhead
 BOTTOM = 24 * mm       # reserved for the letterhead / footer
+FOOT_Y = 11 * mm       # baseline of page number / sigla line
+
+
+def use_letterhead_layout():
+    """Margins for the official DWAY letterhead (logo top left, contacts + QR + colour bar at the bottom)."""
+    global M, TOP, BOTTOM, FOOT_Y
+    M, TOP, BOTTOM, FOOT_Y = 20 * mm, 38 * mm, 48 * mm, 40 * mm
+
 INK = (0.10, 0.11, 0.13)
 GREY = (0.42, 0.44, 0.48)
 LINE = (0.82, 0.83, 0.86)
@@ -138,37 +150,36 @@ NOTES = [
 
 
 def letterhead(c, page_no, total, draw=True):
-    if not draw:
-        return
-    # Header: placeholder for the official DWAY letterhead.
-    c.setFillColorRGB(*INK)
-    c.setFont('Sans-Bold', 22)
-    c.drawString(M, H - 20 * mm, 'D W A Y')
+    if draw:
+        # Placeholder header, used only when the official letterhead is not overlaid.
+        c.setFillColorRGB(*INK)
+        c.setFont('Sans-Bold', 22)
+        c.drawString(M, H - 20 * mm, 'D W A Y')
+        c.setStrokeColorRGB(*INK)
+        c.setLineWidth(0.8)
+        c.line(M, H - 25 * mm, W - M, H - 25 * mm)
     c.setFont('Sans', 8)
     c.setFillColorRGB(*GREY)
-    c.drawRightString(W - M, H - 16 * mm, 'Progetto e-commerce B2C · Ingenious Holding')
-    c.drawRightString(W - M, H - 20.5 * mm, f'Approvazione tavole grafiche · {VERSION} · {DATE}')
-    c.setStrokeColorRGB(*INK)
-    c.setLineWidth(0.8)
-    c.line(M, H - 25 * mm, W - M, H - 25 * mm)
-    # Footer
+    c.drawRightString(W - M, H - 18 * mm, 'Progetto e-commerce B2C · Ingenious Holding')
+    c.drawRightString(W - M, H - 22.5 * mm, f'Approvazione tavole grafiche · {VERSION} · {DATE}')
+    # Footer line with the confidentiality note
     c.setStrokeColorRGB(*LINE)
     c.setLineWidth(0.5)
-    c.line(M, 16 * mm, W - M, 16 * mm)
+    c.line(M, FOOT_Y + 5 * mm, W - M, FOOT_Y + 5 * mm)
     c.setFont('Sans', 7.5)
     c.setFillColorRGB(*GREY)
-    c.drawString(M, 11 * mm, 'DWAY · Documento riservato per Ingenious Holding')
+    c.drawString(M, FOOT_Y, 'Documento riservato per Ingenious Holding')
 
 
 def footer_fields(c, page_no, total, sigla=True):
     c.setFont('Sans', 7.5)
     c.setFillColorRGB(*GREY)
-    c.drawCentredString(W / 2, 11 * mm, f'Pag. {page_no} di {total}')
+    c.drawCentredString(W / 2, FOOT_Y, f'Pag. {page_no} di {total}')
     if sigla:
-        c.drawRightString(W - M - 32 * mm, 11 * mm, 'Sigla per approvazione')
+        c.drawRightString(W - M - 32 * mm, FOOT_Y, 'Sigla per approvazione')
         c.setStrokeColorRGB(*GREY)
         c.setLineWidth(0.5)
-        c.rect(W - M - 30 * mm, 8.5 * mm, 30 * mm, 6 * mm)
+        c.rect(W - M - 30 * mm, FOOT_Y - 2.5 * mm, 30 * mm, 6 * mm)
 
 
 def wrap(text, font, size, width):
@@ -277,15 +288,16 @@ class Doc:
             c.drawString(M + 40 * mm, yy, v)
             yy -= 11 * mm
         x = M
+        bw = (W - 2 * M - 10 * mm) / 3
         for key, name, url, col in SITES:
             c.setFillColorRGB(*col)
-            c.roundRect(x, BOTTOM + 14 * mm, 56 * mm, 22 * mm, 3 * mm, fill=1, stroke=0)
+            c.roundRect(x, BOTTOM + 14 * mm, bw, 22 * mm, 3 * mm, fill=1, stroke=0)
             c.setFillColorRGB(1, 1, 1)
             c.setFont('Sans-Bold', 13)
             c.drawString(x + 5 * mm, BOTTOM + 27 * mm, name)
             c.setFont('Sans', 8.5)
             c.drawString(x + 5 * mm, BOTTOM + 20 * mm, url)
-            x += 61 * mm
+            x += bw + 5 * mm
 
     def notes_page(self):
         self.new_page()
@@ -522,19 +534,24 @@ class Doc:
 
 def apply_letterhead(src, head, out):
     from pypdf import PdfReader, PdfWriter
-    import copy
-    base = PdfReader(head).pages[0]
-    w = PdfWriter()
-    for p in PdfReader(src).pages:
-        bg = copy.deepcopy(base)
-        bg.merge_page(p)
-        w.add_page(bg)
+    lh = PdfReader(head).pages[0]
+    w = PdfWriter(clone_from=src)
+    for p in w.pages:
+        p.merge_page(lh, over=False)  # letterhead under the page content
+    w.compress_identical_objects()
     with open(out, 'wb') as f:
         w.write(f)
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == 'build':
+    if sys.argv[1] == 'build' and '--letterhead' in sys.argv:
+        head = sys.argv[sys.argv.index('--letterhead') + 1]
+        use_letterhead_layout()
+        tmp = sys.argv[3] + '.tmp.pdf'
+        Doc(sys.argv[2], tmp, draw_head=False).run()
+        apply_letterhead(tmp, head, sys.argv[3])
+        os.remove(tmp)
+    elif sys.argv[1] == 'build':
         Doc(sys.argv[2], sys.argv[3], draw_head='--no-header' not in sys.argv).run()
     elif sys.argv[1] == 'letterhead':
         apply_letterhead(sys.argv[2], sys.argv[3], sys.argv[4])
