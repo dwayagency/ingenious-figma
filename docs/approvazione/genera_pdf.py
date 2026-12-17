@@ -36,7 +36,7 @@ INK = (0.10, 0.11, 0.13)
 GREY = (0.42, 0.44, 0.48)
 LINE = (0.82, 0.83, 0.86)
 DATE = '17/12/2026'
-VERSION = 'v1.0'
+VERSION = 'v1.1'
 
 SITES = [
     ('t', 'TamTam Price', 'www.tamtamprice.com', (0.80, 0.10, 0.13)),

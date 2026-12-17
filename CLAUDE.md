@@ -95,6 +95,8 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
     the lookbook; the "Set incasso completo" section was removed and the page shifted up by 859 px.
   - Trovaincasso: block-grid (bento) hero in place of the slider.
   - TamTam: "Shop the look" with a new AI photo and numbered hotspots, in place of "Confronta" (the 05 board is unchanged).
+  - MisterCucina "Di tendenza" (2026-12-17): only "Il meglio della cottura" (6 cooking products, 2 rows); the freddo row is
+    hidden ("BACKUP 17/12 · …") and the page moved up 91 px.
   - Backups "BACKUP 15/12 · …"; Trovaincasso's "Lasciati ispirare" with hotspots is still to be decided. Ids and details:
     [docs/figma/home-hero-shop-confronta.md](docs/figma/home-hero-shop-confronta.md).
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +

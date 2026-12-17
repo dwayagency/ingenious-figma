@@ -49,10 +49,24 @@ section will be built in code, starting from the theme's section:
 
 **Page shift (desktop).** Hiding `1:2422` moved the sections below it up by 859 px: `1:2478`, `1:2486`, `1:2514`,
 `1:2530`, the footers `41:1024` / `41:1025`. `Main` (`1:1445`), `Container` (`1:1444`) and `MIstercucina HOME`
-(`1:1443`) are 859 px shorter (frame now 10794 px tall). To revert:
+(`1:1443`) are 859 px shorter (frame then 10794 px tall). To revert:
 1. show `1:2422`;
 2. move those nodes down by 859;
 3. make the three frames 859 px taller.
+
+**"Di tendenza" section, cooking only (2026-12-17, desktop).** The client found it confusing that the left banner stays
+on "Forni multifunzione" while the right column switched to "Il meglio del freddo". The section (`1:2126`) now shows
+only "Il meglio della cottura", with 6 cooking products in 2 rows:
+- row 1, unchanged: Electrolux FR53R, Bosch CEG732XB1, Bosch CTL7181B0;
+- row 2, new grid `771:26841` inside slider `1:2140`, with copies of the "I protagonisti della cucina" cards:
+  Franke FSM 654 (`771:27002`), Elica Cruise IX 90 (`771:27048`), Neff T27CIQ8S0 (`771:27096`). Their availability
+  text was shortened to "Disponibile · 3/5 gg" to fit the 247 px card.
+
+The freddo slider `1:2193` is hidden and renamed "BACKUP 17/12 · Il meglio del freddo". The section is 91 px shorter
+(1414 px), so everything below it moved up 91 px (`1:2252`, `1:2253`, `762:26842`, `1:2374`, `1:2422`, `1:2478`,
+`1:2486`, `1:2514`, `1:2530`, footers `41:1024` / `41:1025`). `Main` is now 9898 px tall and the home frame 10703 px.
+The "Scopri la collezione" button in the banner (`1:2136`) was widened, because its label was cut off.
+Mobile M01 was not changed: it already showed only "Il meglio della cottura" (`115:3179`).
 
 ## Trovaincasso (`1:3`)
 
