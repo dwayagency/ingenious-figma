@@ -308,7 +308,7 @@
         <button type="button" class="mc-hero__arrow" data-mc-hero-prev aria-label="{{ 'general.slider.previous_slide' | t }}">←</button>
         <button type="button" class="mc-hero__arrow mc-hero__arrow--next" data-mc-hero-next aria-label="{{ 'general.slider.next_slide' | t }}">→</button>
       </div>
-      <div class="mc-hero__topics page-width" role="tablist" aria-label="{{ section.settings.accessibility_info | escape }}">
+      <div class="mc-hero__topics" role="tablist" aria-label="{{ section.settings.accessibility_info | escape }}">
         {%- for block in section.blocks -%}
           <button type="button" class="mc-hero__topic{% if forloop.first %} is-active{% endif %}" role="tab" data-mc-hero-topic="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
             <span class="mc-hero__progress" aria-hidden="true"><span></span></span>

@@ -202,7 +202,7 @@
   justify-content: flex-start;
   align-items: flex-start;
   max-width: none;
-  padding: 70px 72px 0 !important;
+  padding: 30px 72px 0 !important;
 }
 
 .mc-hero .slideshow__text {
@@ -325,7 +325,7 @@
   align-content: start;
   width: 100%;
   min-width: 0;
-  gap: 8px;
+  gap: 6px;
   padding: 0;
   border: 0;
   background: none;
