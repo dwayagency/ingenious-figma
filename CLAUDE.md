@@ -92,6 +92,13 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
   theme "MC · Anteprima sviluppo (Claude)" (`201294348670`) before pushing; the store theme changes only through Git.
 - **Completion phase (2026-12-21):** branch `mc-completamento-tema`, not yet merged; only the preview theme was changed.
   Read `docs/01-ARCHITECTURE.md` first (deploy flow, MC layers, mega menu generator), then `docs/02`–`06`.
+- **Release candidate (2026-12-21):** branch `mc-release-candidate`, pushed but not merged. It is isolated: only the
+  read-only Theme CI runs on it, no deploy to MAIN.
+  - Start from `MISTERCUCINA-MASTER-DOCUMENTATION.md`. Docs 07–30 are in `docs/`; the client manual is
+    `MISTERCUCINA-MANUALE-CLIENTE.md`.
+  - The sync to `tema-mc-installabile` is a 3-way merge that keeps Theme Editor changes (`scripts/sync-hyper-installable.sh`).
+  - E2E: `tests/e2e/`. The dev store rate-limits bursts (HTTP 429), so use `MC_MIN_GAP_MS=20000`.
+  - Verdicts (doc 30): theme development CONDITIONAL GO; commercial publication NO GO (client data and legal blockers).
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is

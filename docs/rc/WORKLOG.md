@@ -16,12 +16,15 @@ Ambiente di prova: tema di anteprima 201294348670. Lo store di sviluppo è condi
 - [x] W10 Requisiti cliente → 16; test funzionali → 17
 - [x] W11 Audit indipendente, bug register, code review → 18–20
 - [x] W12 Performance, SEO, accessibilità → 21–23
-- [ ] W13 Suite E2E Playwright → 24; regressione visiva → 25
+- [x] W13 Suite E2E Playwright → 24; regressione visiva → 25
 - [x] W14 Deploy / sync simulato, rollback, go-live → 26–28
-- [ ] W15 Release candidate ZIP → 29; stato finale → 30; master + manuale cliente
+- [x] W15 Release candidate ZIP → 29; stato finale → 30; master + manuale cliente
 
 ## Note di esecuzione (2026-12-21)
 - 17:15–17:43 e di nuovo dalle ~17:50: lo store risponde HTTP 429 + challenge Cloudflare. La causa è il traffico di audit (Lighthouse e crawl dei link in parallelo).
   La suite E2E ora distanzia le richieste e fa backoff anche al login. Le esecuzioni interrotte dal 429 non contano come fallimenti del tema.
 - Correzioni dall'audit caricate sul tema di anteprima: commit `15bc353`.
 - ZIP riproducibile: `scripts/build-release-zip.sh` (due build, stesso sha256).
+- 21:35: E2E storefront 18/18 e servizi 13/13 (più esecuzioni, separate dai blocchi 429). Checkout F1 bloccato dal rate limit in 6 tentativi (24 §3).
+- 21:50: regressione visiva ridotta (home, /collections × 1440/390): header identico, differenze attese (25).
+- Tema RC finale: `5abdc85`. ZIP `dist/mistercucina-hyper-1.5.0-rc-5abdc85.zip`, sha256 `141c784e…8d06`.
