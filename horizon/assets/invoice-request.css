@@ -1,27 +1,27 @@
-/* Cart block "Richiedi la fattura", fitted to Horizon tokens. */
+/* Cart block "Richiedi la fattura", fitted to Hyper and MisterCucina tokens. */
 .invoice-request {
-  --ir-primary: var(--color-primary-button-background);
-  --ir-on-primary: var(--color-primary-button-text);
-  --ir-border: rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
-  --ir-muted: var(--color-foreground-subdued);
+  --ir-primary: var(--mc-orange, #ca442e);
+  --ir-on-primary: #fff;
+  --ir-border: var(--mc-border, #e4e4e8);
+  --ir-muted: var(--mc-text-2, #5f6275);
   --ir-error: #c0392b;
   --ir-ok: #1f8a4c;
-  --ir-radius: var(--style-border-radius-inputs);
+  --ir-radius: 8px;
   box-sizing: border-box;
   width: 100%;
-  border: var(--style-border-width) solid var(--ir-border);
-  border-radius: var(--style-border-radius-popover, 12px);
-  padding: var(--padding-lg);
+  border: 1px solid var(--ir-border);
+  border-radius: 12px;
+  padding: 16px;
   display: grid;
-  gap: var(--gap-md);
+  gap: 12px;
   margin: 0;
-  background: var(--color-background);
-  color: var(--color-foreground);
+  background: #fff;
+  color: var(--mc-navy, #1b2140);
   font: inherit;
 }
 
 #invoice-request {
-  scroll-margin-top: calc(var(--header-height, 80px) + var(--padding-lg));
+  scroll-margin-top: calc(var(--header-height, 80px) + 16px);
 }
 
 .cart__invoice {
@@ -65,7 +65,7 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--color-background);
+  background: #fff;
   transition: transform 0.2s;
 }
 
@@ -84,18 +84,18 @@
 
 .invoice-request__body {
   display: grid;
-  gap: var(--gap-md);
+  gap: 12px;
 }
 
 .invoice-request__body > div[data-ir-section] {
   display: grid;
-  gap: var(--gap-md);
+  gap: 12px;
 }
 
 .invoice-request__segmented {
   display: flex;
-  border: var(--style-border-width) solid var(--ir-border);
-  border-radius: var(--style-border-radius-pills, 100px);
+  border: 1px solid var(--ir-border);
+  border-radius: 100px;
   padding: 4px;
   margin: 0;
 }
@@ -113,7 +113,7 @@
   display: block;
   text-align: center;
   padding: 9px 16px;
-  border-radius: var(--style-border-radius-pills, 100px);
+  border-radius: 100px;
   cursor: pointer;
 }
 
@@ -139,12 +139,12 @@
 .invoice-request__field input {
   width: 100%;
   box-sizing: border-box;
-  padding: var(--padding-sm) var(--padding-md);
-  border: var(--style-border-width-inputs) solid var(--color-input-border);
+  padding: 10px 12px;
+  border: 1px solid var(--ir-border);
   border-radius: var(--ir-radius);
   font: inherit;
-  background: var(--color-input-background);
-  color: var(--color-input-text);
+  background: #fff;
+  color: inherit;
 }
 
 .invoice-request__field input[aria-invalid="true"] {
@@ -212,7 +212,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--gap-md);
+  gap: 12px;
   text-decoration: none;
   color: inherit;
 }

@@ -1,809 +1,655 @@
-import { Component } from '@theme/component';
-import { QuantitySelectorUpdateEvent, ThemeEvents } from '@theme/events';
-import { debounce, fetchConfig, resetShimmer } from '@theme/utilities';
-import { morphSection, sectionRenderer } from '@theme/section-renderer';
-import { CartErrorEvent, CartLinesUpdateEvent, StandardEvents } from '@shopify/events';
-import { getScrollTop, scrollTo } from '@theme/scroll-container';
+if (!customElements.get('quick-order-list')) {
+  customElements.define(
+    'quick-order-list',
+    class QuickOrderList extends HTMLFormElement {
+      static DEBOUNCE_TIME = 300;
+      static LOADING_CLASS = 'btn--loading';
 
-/**
- * A custom element that manages the quick order list section.
- *
- * @typedef {object} QuickOrderListComponentRefs
- * @property {HTMLTableRowElement[]} variantRows - The variant row elements
- * @property {HTMLElement} confirmationPanel - The remove all confirmation dialog
- * @property {HTMLElement} totalInfo - The total info section element
- * @property {HTMLElement} errorContainer - The error message container
- * @property {HTMLElement} errorText - The error message text element
- * @property {HTMLElement} successContainer - The success message container
- * @property {HTMLElement} successText - The success message text element
- * @property {HTMLElement} [paginationNav] - The pagination navigation element
- *
- * @extends Component<QuickOrderListComponentRefs>
- */
-class QuickOrderListComponent extends Component {
-  requiredRefs = [
-    'variantRows',
-    'confirmationPanel',
-    'totalInfo',
-    'errorContainer',
-    'errorText',
-    'successContainer',
-    'successText',
-  ];
-
-  /** @type {AbortController|null} */
-  #abortController = null;
-
-  /** @type {Promise<unknown> | null} */
-  #pendingQuantityUpdate = null;
-
-  /** @type {(event: Event) => void} */
-  #debouncedHandleQuantityUpdate;
-
-  /** @type {(event: CartLinesUpdateEvent) => void} */
-  #boundHandleCartUpdate;
-
-  /** @type {HTMLElement|null} */
-  #confirmationTrigger = null;
-
-  /**
-   * Gets the current page number from pagination controls
-   * @returns {number}
-   */
-  get currentPage() {
-    if (this.refs.paginationNav && this.refs.paginationNav.dataset.current_page) {
-      const pageNum = parseInt(this.refs.paginationNav.dataset.current_page, 10);
-      if (!isNaN(pageNum)) {
-        return pageNum;
+      constructor() {
+        super();
+        this.cartUpdateUnsubscriber = undefined;
+        this.initializeComponent();
       }
-    }
-    return 1;
-  }
 
-  /**
-   * Gets all cart variant IDs for the product from the data attribute
-   * @returns {number[]}
-   */
-  get cartVariantIds() {
-    const data = this.dataset.cartVariantIds;
-    if (!data) return [];
-
-    return JSON.parse(data);
-  }
-
-  /**
-   * Gets the AJAX cart line keys (`<variant_id>:<hash>`) for items currently
-   * in the cart for this product, parallel to `cartVariantIds`.
-   * @returns {string[]}
-   */
-  get cartLineKeys() {
-    const data = this.dataset.cartLineKeys;
-    if (!data) return [];
-
-    return JSON.parse(data);
-  }
-
-  connectedCallback() {
-    super.connectedCallback();
-
-    this.#debouncedHandleQuantityUpdate = debounce(this.#handleQuantityUpdate.bind(this), 300);
-    this.#boundHandleCartUpdate = this.#handleCartUpdate.bind(this);
-
-    this.addEventListener(ThemeEvents.quantitySelectorUpdate, this.#debouncedHandleQuantityUpdate);
-    document.addEventListener(StandardEvents.cartLinesUpdate, this.#boundHandleCartUpdate);
-    document.addEventListener(StandardEvents.cartDiscountUpdate, this.#handleDiscountUpdate);
-    this.addEventListener('keydown', this.#handleKeyDown, true);
-    this.addEventListener('keyup', this.#handleKeyup, true);
-  }
-
-  disconnectedCallback() {
-    super.disconnectedCallback();
-
-    this.removeEventListener(ThemeEvents.quantitySelectorUpdate, this.#debouncedHandleQuantityUpdate);
-    document.removeEventListener(StandardEvents.cartLinesUpdate, this.#boundHandleCartUpdate);
-    document.removeEventListener(StandardEvents.cartDiscountUpdate, this.#handleDiscountUpdate);
-    this.removeEventListener('keydown', this.#handleKeyDown, true);
-    this.removeEventListener('keyup', this.#handleKeyup, true);
-
-    this.#abortController?.abort();
-    this.#confirmationTrigger = null;
-  }
-
-  /**
-   * @param {EventTarget | null} target
-   * @returns {target is HTMLInputElement}
-   */
-  #isQuantityInput(target) {
-    return target instanceof HTMLInputElement && target.matches('input[type="number"][data-cart-quantity]');
-  }
-
-  /**
-   * Keyboard navigation:
-   * Enter key selects next quantity input
-   * Shift+Enter selects previous quantity input
-   * @param {KeyboardEvent} event
-   */
-  #handleKeyDown = (event) => {
-    if (event.key !== 'Enter' || !this.#isQuantityInput(event.target)) {
-      return;
-    }
-    event.preventDefault();
-
-    // Get all VISIBLE quantity inputs (exclude hidden mobile/desktop variants)
-    const allQuantityInputs = Array.from(this.querySelectorAll('input[type="number"][data-cart-quantity]')).filter(
-      (input) => {
-        return input instanceof HTMLElement && input.offsetParent !== null;
-      }
-    );
-
-    if (allQuantityInputs.length <= 1) {
-      return;
-    }
-
-    const currentIndex = allQuantityInputs.indexOf(event.target);
-    if (currentIndex === -1) {
-      return;
-    }
-
-    const offset = event.shiftKey ? -1 : 1;
-    const nextIndex = (currentIndex + offset + allQuantityInputs.length) % allQuantityInputs.length;
-    const nextInput = allQuantityInputs[nextIndex];
-
-    event.target.blur();
-    if (nextInput instanceof HTMLInputElement) {
-      nextInput.select();
-    }
-  };
-
-  /**
-   * @param {KeyboardEvent} event
-   */
-  #handleKeyup = (event) => {
-    if ((event.key === 'Tab' || event.key === 'Enter') && this.#isQuantityInput(event.target)) {
-      this.#scrollToCenter(event.target);
-    }
-  };
-
-  /**
-   * @param {HTMLElement} element
-   */
-  #scrollToCenter(element) {
-    element.scrollIntoView({
-      block: 'center',
-      behavior: 'smooth',
-    });
-  }
-
-  /**
-   * Handles pagination events
-   * @param {Object<string, string>} data - URL search params
-   * @param {Event} event - The click event
-   */
-  async onPaginationControlClick(data, event) {
-    event.preventDefault();
-    const sectionId = this.dataset.sectionId;
-
-    if (!this.dataset.url || !sectionId) return;
-
-    this.#abortController?.abort();
-    this.#abortController = new AbortController();
-
-    const newURL = new URL(this.dataset.url, window.location.origin);
-    for (const [key, value] of Object.entries(data)) {
-      newURL.searchParams.set(key, value);
-    }
-
-    await sectionRenderer.renderSection(sectionId, {
-      // Rows carry cart line keys and quantities, which a cached page may no longer match.
-      cache: false,
-      url: newURL,
-    });
-    this.#scrollToTopOfSection();
-    // Morph preserves focus on the pagination button — defer focus to override it
-    // after the morph and any MutationObserver callbacks have settled.
-    requestAnimationFrame(() => this.#focusFirstQuantityInput());
-  }
-
-  /**
-   * Handles removing a single variant item (sets quantity to 0)
-   * @param {string} variantId - The variant ID to remove
-   * @param {Event} event - The click event
-   */
-  async onLineItemRemove(variantId, event) {
-    event.preventDefault();
-
-    const targetRow = this.refs.variantRows.find((row) => row.dataset.variantId === String(variantId));
-    if (!(targetRow instanceof HTMLElement)) return;
-
-    const quantityInput = targetRow.querySelector('input[type="number"]');
-    if (quantityInput instanceof HTMLInputElement) {
-      quantityInput.value = '0';
-      quantityInput.dispatchEvent(new QuantitySelectorUpdateEvent(0, Number(quantityInput.dataset.cartLine)));
-    }
-  }
-
-  /**
-   * Handles removing all items from the cart
-   * @param {Event} event - The click event
-   */
-  async onRemoveAll(event) {
-    event.preventDefault();
-    const idsToRemove = this.cartVariantIds;
-
-    this.#clearSuccessMessage();
-    this.#clearErrorMessage();
-    this.#applyShimmerEffects(idsToRemove);
-
-    this.#abortController?.abort();
-    this.#abortController = new AbortController();
-
-    /**
-     * Keyed by cart line key rather than variant ID: a variant ID only targets the
-     * first of a variant's lines, leaving any lines split off by discounts behind.
-     * @type {Record<string, number>}
-     */
-    const updates = {};
-
-    for (const lineKey of this.cartLineKeys) {
-      updates[lineKey] = 0;
-    }
-
-    if (Object.keys(updates).length === 0) {
-      resetShimmer(this);
-      return;
-    }
-
-    const deferredPromise = CartLinesUpdateEvent.createPromise();
-    this.dispatchEvent(
-      new CartLinesUpdateEvent({
-        action: 'remove',
-        context: 'cart',
-        lines: this.cartLineKeys.map((key) => ({ id: key, quantity: 0 })),
-        promise: deferredPromise.promise,
-      })
-    );
-
-    try {
-      const sectionIds = this.#getSectionIds();
-      const sectionsUrl = new URL(window.location.pathname, window.location.origin);
-      sectionsUrl.searchParams.set('page', this.currentPage.toString());
-
-      const body = JSON.stringify({
-        updates: updates,
-        sections: sectionIds.join(','),
-        sections_url: sectionsUrl.pathname + sectionsUrl.search,
-      });
-
-      const response = await fetch(Theme.routes.cart_update_url, {
-        ...fetchConfig('json', { body }),
-        signal: this.#abortController.signal,
-      });
-
-      const responseText = await response.text();
-      const data = JSON.parse(responseText);
-
-      resetShimmer(this);
-
-      if (data.errors) {
-        this.#showErrorMessage(data.errors);
-
-        const errorMessage = typeof data.errors === 'string' ? data.errors : JSON.stringify(data.errors);
-        deferredPromise.reject(new Error(errorMessage));
-        this.dispatchEvent(
-          new CartErrorEvent({
-            error: errorMessage,
-            code: 'INVALID',
-          })
+      /**
+       * Initialize the component with necessary event listeners and data
+       */
+      initializeComponent() {
+        this.addEventListener(
+          'change',
+          FoxTheme.utils.debounce(this.handleQuantityChange.bind(this), QuickOrderList.DEBOUNCE_TIME)
         );
-      } else {
-        deferredPromise.resolve(
-          /** @type {any} */ ({
-            cart: CartLinesUpdateEvent.createCartFromAjaxResponse(data),
-            detail: {
-              source: 'quick-order-remove-all',
-              sections: data.sections,
-              didError: false,
-            },
-          })
+
+        this.cartUpdateUnsubscriber = FoxTheme.pubsub.subscribe(
+          FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate,
+          this.handleCartUpdate.bind(this)
         );
-        this.#updateSectionHTML(data);
-        this.#toggleConfirmationPanel(false);
-        this.#confirmationTrigger = null;
+
+        this.sectionId = this.getAttribute('data-section-id');
+        this.variantIds = this.querySelectorAll('[data-quantity-variant-id]');
       }
-    } catch (error) {
-      deferredPromise.reject(error);
 
-      if (error.name !== 'AbortError') {
-        resetShimmer(this);
+      /**
+       * Clean up event listeners when component is removed
+       */
+      disconnectedCallback() {
+        if (this.cartUpdateUnsubscriber) {
+          this.cartUpdateUnsubscriber();
+          this.cartUpdateUnsubscriber = null;
+        }
+      }
 
-        this.dispatchEvent(
-          new CartErrorEvent({
-            error: error?.message || 'Failed to update cart',
-            code: 'SERVICE_UNAVAILABLE',
+      /**
+       * Handle quantity change events
+       * @param {Event} event - Change event
+       */
+      handleQuantityChange(event) {
+        const { target } = event;
+        const inputValue = parseInt(target.value);
+        const index = target.getAttribute('data-index');
+
+        if (inputValue === 0) {
+          this.updateItemQuantity(index, inputValue, document.activeElement.getAttribute('name'), target);
+        } else {
+          this.validateQuantityInput(event);
+        }
+      }
+
+      /**
+       * Validate quantity input against min, max, and step constraints
+       * @param {Event} event - Change event
+       */
+      validateQuantityInput(event) {
+        const { target } = event;
+        const inputValue = parseInt(target.value);
+        const index = target.getAttribute('data-index');
+        const minValue = parseInt(target.getAttribute('data-min'));
+        const maxValue = parseInt(target.max);
+        const stepValue = parseInt(target.step);
+
+        const validationRules = [
+          {
+            isInvalid: inputValue < minValue,
+            message: FoxTheme.quickOrderListStrings.minError.replace('[min]', minValue),
+          },
+          {
+            isInvalid: inputValue > maxValue,
+            message: FoxTheme.quickOrderListStrings.maxError.replace('[max]', maxValue),
+          },
+          {
+            isInvalid: inputValue % stepValue !== 0,
+            message: FoxTheme.quickOrderListStrings.stepError.replace('[step]', stepValue),
+          },
+        ];
+
+        const failedValidation = validationRules.find((rule) => rule.isInvalid);
+
+        if (failedValidation) {
+          this.setInputValidity(target, failedValidation.message);
+          return;
+        }
+
+        target.setCustomValidity('');
+        target.reportValidity();
+        this.updateItemQuantity(index, inputValue, document.activeElement.getAttribute('name'), target);
+      }
+
+      /**
+       * Set input validity and show error message
+       * @param {HTMLElement} input - Input element
+       * @param {string} message - Error message
+       */
+      setInputValidity(input, message) {
+        input.setCustomValidity(message);
+        input.reportValidity();
+        input.value = input.defaultValue;
+        input.select();
+      }
+
+      /**
+       * Update single item quantity
+       * @param {string} line - Line item index
+       * @param {number} quantity - New quantity
+       * @param {string} name - Input name
+       * @param {HTMLElement} target - Target element
+       */
+      updateItemQuantity(line, quantity, name, target) {
+        const items = {};
+        items[line] = quantity;
+        this.updateCartItems(items, line, name, target);
+      }
+
+      /**
+       * Update multiple cart items
+       * @param {Object} items - Items to update
+       * @param {string} line - Line item index
+       * @param {string} name - Input name
+       * @param {HTMLElement} target - Target element
+       */
+      updateCartItems(items, line, name, target) {
+        this.toggleLoadingState(line, true);
+        this.showErrorMessage();
+
+        const sectionsToUpdate = [];
+        document.documentElement.dispatchEvent(
+          new CustomEvent('cart:grouped-sections', {
+            bubbles: true,
+            detail: { sections: sectionsToUpdate },
           })
         );
 
-        throw error;
-      }
-    }
-  }
+        const requestBody = JSON.stringify({
+          updates: items,
+          sections: sectionsToUpdate,
+          sections_url: this.getAttribute('data-product-url'),
+        });
 
-  /**
-   * Reads the cart lines rendered for a variant row. Discounts such as Buy X Get Y
-   * can split a single variant across several cart lines.
-   * @param {HTMLElement} variantRow - The variant row element
-   * @returns {{ key: string, quantity: number }[]}
-   */
-  #getVariantCartLines(variantRow) {
-    try {
-      const keys = JSON.parse(variantRow.dataset.cartLineKeys || '[]');
-      const quantities = JSON.parse(variantRow.dataset.cartLineQuantities || '[]');
-      if (!Array.isArray(keys) || !Array.isArray(quantities)) return [];
+        const linesUpdates = this.startCartLinesUpdates(items);
 
-      return keys.map((key, index) => ({ key: String(key), quantity: Number(quantities[index]) || 0 }));
-    } catch {
-      return [];
-    }
-  }
-
-  /**
-   * Builds an AJAX `updates` payload, keyed by cart line key, that moves a variant's
-   * total cart quantity to `targetQuantity`.
-   *
-   * The cart applies a line update as the difference between the requested quantity
-   * and that line's current quantity. Sending the variant total to one line of a
-   * split variant therefore over-counts by the quantity held in the other lines.
-   * Increases are added to the first line; decreases are taken from the lines in order.
-   * @param {{ key: string, quantity: number }[]} lines - The variant's cart lines
-   * @param {number} currentQuantity - The variant's current total cart quantity
-   * @param {number} targetQuantity - The requested total cart quantity
-   * @returns {Record<string, number>}
-   */
-  #buildLineUpdates(lines, currentQuantity, targetQuantity) {
-    /** @type {Record<string, number>} */
-    const updates = {};
-    const [firstLine] = lines;
-    if (!firstLine) return updates;
-
-    const delta = targetQuantity - currentQuantity;
-    if (delta > 0) {
-      updates[firstLine.key] = firstLine.quantity + delta;
-      return updates;
-    }
-
-    let remaining = -delta;
-    for (const line of lines) {
-      if (remaining <= 0) break;
-
-      const removed = Math.min(line.quantity, remaining);
-      updates[line.key] = line.quantity - removed;
-      remaining -= removed;
-    }
-
-    return updates;
-  }
-
-  /**
-   * Handles quantity selector updates
-   * @param {CustomEvent} event - The quantity update event
-   */
-  async #handleQuantityUpdate(event) {
-    if (!(event instanceof QuantitySelectorUpdateEvent)) return;
-
-    // Only handle events from our own quantity selectors
-    if (!(event.target instanceof Node) || !this.contains(event.target)) return;
-
-    const { quantity } = event.detail;
-    const target = event.target;
-    if (!(target instanceof HTMLElement)) return;
-
-    const variantRow = this.refs.variantRows.find((row) => {
-      return row.contains(target);
-    });
-
-    if (!variantRow) return;
-
-    const variantId = variantRow.dataset.variantId;
-    if (!variantId) return;
-
-    const cartLines = this.#getVariantCartLines(variantRow);
-    let currentCartQuantity = 0;
-    if (cartLines.length > 0) {
-      for (const line of cartLines) currentCartQuantity += line.quantity;
-    } else {
-      const quantityInput = /** @type {HTMLInputElement|null} */ (
-        variantRow.querySelector('input[data-cart-quantity]')
-      );
-      currentCartQuantity = quantityInput ? parseInt(quantityInput.dataset.cartQuantity || '0') || 0 : 0;
-    }
-
-    this.#clearSuccessMessage();
-    this.#clearErrorMessage();
-
-    if (currentCartQuantity === quantity) {
-      return;
-    }
-
-    this.#applyShimmerEffects([variantId]);
-
-    this.#disableQuickOrderListItems();
-    this.#abortController?.abort();
-    this.#abortController = new AbortController();
-
-    /** @type {'add' | 'remove' | 'update'} */
-    let action;
-    if (currentCartQuantity === 0) {
-      action = 'add';
-    } else if (quantity === 0) {
-      action = 'remove';
-    } else {
-      action = 'update';
-    }
-
-    /** @type {Record<string, number>} */
-    const updates =
-      cartLines.length > 0
-        ? this.#buildLineUpdates(cartLines, currentCartQuantity, quantity)
-        : { [variantId]: quantity };
-
-    const deferredPromise = CartLinesUpdateEvent.createPromise();
-    if (action === 'add') {
-      this.dispatchEvent(
-        new CartLinesUpdateEvent({
-          action,
-          context: 'cart',
-          lines: [{ merchandiseId: variantId, quantity }],
-          promise: deferredPromise.promise,
+        fetch(`${FoxTheme.routes.cart_update_url}`, {
+          ...FoxTheme.utils.fetchConfig(),
+          body: requestBody,
         })
-      );
-    } else {
-      // A decrease can empty one split line while another remains, so lines set to zero
-      // are reported as a removal rather than as an update.
-      const lineChanges = Object.entries(updates).map(([id, lineQuantity]) => ({ id, quantity: lineQuantity }));
-      const updatedLines = lineChanges.filter((line) => line.quantity > 0);
-      const removedLines = lineChanges.filter((line) => line.quantity === 0);
-
-      if (updatedLines.length > 0) {
-        this.dispatchEvent(
-          new CartLinesUpdateEvent({
-            action: 'update',
-            context: 'cart',
-            lines: updatedLines,
-            promise: deferredPromise.promise,
+          .then((response) => response.json())
+          .then((data) => {
+            const errorMessage = FoxTheme.storefrontEvents?.getAjaxError(data);
+            linesUpdates.forEach((linesUpdate) =>
+              FoxTheme.storefrontEvents.resolveCart(
+                linesUpdate,
+                errorMessage ? null : data,
+                errorMessage,
+                // Over the stock available, the quantity is capped rather than left alone.
+                (ajaxCart) => this.hasQuantityChanged(ajaxCart, linesUpdate.previousQuantities)
+              )
+            );
+            this.handleCartUpdateSuccess(data, target, line, name);
           })
-        );
+          .catch((error) => {
+            FoxTheme.storefrontEvents?.failCart(this, linesUpdates, error);
+            this.handleCartUpdateError(error);
+          })
+          .finally(() => this.toggleLoadingState(line, false));
       }
 
-      if (removedLines.length > 0) {
-        this.dispatchEvent(
-          new CartLinesUpdateEvent({
-            action: 'remove',
-            context: 'cart',
-            lines: removedLines,
-            promise: deferredPromise.promise,
+      /**
+       * Dispatch shopify:cart:lines-update for a quantity change keyed by variant id. One request can
+       * add some variants and change or remove others, so it opens one event per action.
+       * @param {Object} items - Variant id → new quantity
+       * @returns {Array} The deferreds to settle once the request finishes
+       */
+      startCartLinesUpdates(items) {
+        if (!FoxTheme.storefrontEvents?.library) return [];
+
+        const linesByAction = {};
+        const previousByAction = {};
+        Object.entries(items).forEach(([variantId, quantity]) => {
+          const input = this.querySelector(`[data-quantity-variant-id="${variantId}"]`);
+          const nextQuantity = parseInt(quantity, 10);
+          const currentQuantity = parseInt(input?.dataset.cartQuantity, 10) || 0;
+          if (Number.isNaN(nextQuantity) || nextQuantity === currentQuantity) return;
+
+          const action = currentQuantity === 0 ? 'add' : nextQuantity === 0 ? 'remove' : 'update';
+          const lineKey = input?.dataset.lineKey;
+          // Rows rendered before `data-line-key` existed (cached HTML) have no key to report.
+          if (action !== 'add' && !lineKey) return;
+
+          const line =
+            action === 'add' ? { merchandiseId: variantId, quantity: nextQuantity } : { id: lineKey, quantity: nextQuantity };
+          (linesByAction[action] = linesByAction[action] || []).push(line);
+          (previousByAction[action] = previousByAction[action] || {})[variantId] = currentQuantity;
+        });
+
+        return Object.entries(linesByAction)
+          .map(([action, lines]) => {
+            const deferred = FoxTheme.storefrontEvents.start(this, 'CartLinesUpdateEvent', { action, context: 'product', lines });
+            if (deferred) deferred.previousQuantities = previousByAction[action];
+            return deferred;
           })
-        );
+          .filter(Boolean);
       }
-    }
 
-    try {
-      // Include page parameter in sections URL to maintain pagination state
-      const sectionsUrl = new URL(window.location.pathname, window.location.origin);
-      sectionsUrl.searchParams.set('page', this.currentPage.toString());
+      /**
+       * Whether any of the variants now has a different quantity in the cart than before the request.
+       * @param {Object} ajaxCart - The cart after the request
+       * @param {Object} previousQuantities - Variant id → quantity before the request
+       * @returns {boolean}
+       */
+      hasQuantityChanged(ajaxCart, previousQuantities = {}) {
+        return Object.entries(previousQuantities).some(([variantId, previousQuantity]) => {
+          const quantity = ajaxCart.items
+            .filter((item) => String(item.variant_id) === variantId)
+            .reduce((total, item) => total + item.quantity, 0);
+          return quantity !== previousQuantity;
+        });
+      }
 
-      const body = JSON.stringify({
-        updates: updates,
-        sections: this.#getSectionIds().join(','),
-        sections_url: sectionsUrl.pathname + sectionsUrl.search,
-      });
+      /**
+       * Handle successful cart update
+       * @param {Object} data - Cart data
+       * @param {HTMLElement} target - Target element
+       * @param {string} line - Line item index
+       * @param {string} name - Input name
+       */
+      handleCartUpdateSuccess(data, target, line, name) {
+        FoxTheme.pubsub.publish(FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, {
+          source: 'quick-order-list',
+          cart: data,
+          target,
+          line,
+          name,
+        });
+      }
 
-      const response = await fetch(Theme.routes.cart_update_url, {
-        ...fetchConfig('json', { body }),
-        signal: this.#abortController.signal,
-      });
-
-      const responseText = await response.text();
-      const data = JSON.parse(responseText);
-
-      resetShimmer(this);
-
-      if (data.errors) {
-        this.#showErrorMessage(data.errors);
-        if (this.dataset.sectionId) {
-          const url = new URL(window.location.href);
-          url.searchParams.set('page', this.currentPage.toString());
-          await sectionRenderer.renderSection(this.dataset.sectionId, { cache: false, url });
+      /**
+       * Handle cart update errors
+       * @param {Error} error - Error object
+       */
+      handleCartUpdateError(error) {
+        if (error.name === 'AbortError') {
+          console.log('Request cancelled');
+        } else {
+          console.error('Cart update error:', error);
+          this.showErrorMessage(FoxTheme.cartStrings.error);
         }
-
-        const errorMessage = typeof data.errors === 'string' ? data.errors : JSON.stringify(data.errors);
-        deferredPromise.reject(new Error(errorMessage));
-        this.dispatchEvent(
-          new CartErrorEvent({
-            error: errorMessage,
-            code: 'INVALID',
-          })
-        );
-      } else {
-        deferredPromise.resolve(
-          /** @type {any} */
-          ({
-            cart: CartLinesUpdateEvent.createCartFromAjaxResponse(data),
-            detail: {
-              sections: data.sections,
-              items: data.items,
-              source: 'quick-order-quantity',
-              variantId: variantId,
-              didError: false,
-            },
-          })
-        );
-        this.#updateSectionHTML(data);
-        // Bundled section rendering can fail independently of the cart update.
-        this.#enableQuickOrderListItems();
-
-        const quantityAdded = quantity - currentCartQuantity;
-        if (quantityAdded > 0) {
-          this.#showSuccessMessage(quantityAdded);
-        }
-      }
-    } catch (error) {
-      deferredPromise.reject(error);
-
-      if (error.name !== 'AbortError') {
-        this.#enableQuickOrderListItems();
-        resetShimmer(this);
-
-        this.dispatchEvent(
-          new CartErrorEvent({
-            error: error?.message || 'Failed to update cart',
-            code: 'SERVICE_UNAVAILABLE',
-          })
-        );
-
-        throw error;
-      }
-    }
-  }
-
-  /**
-   * Re-renders the section after a discount change. Applying or removing a discount can
-   * merge or re-split cart lines, which changes the line keys and quantities on each row.
-   * Wait for quantity responses before refreshing so their morphs cannot cancel the discount refresh.
-   * @param {Event} event - The cart discount update event
-   */
-  #handleDiscountUpdate = async (event) => {
-    const { promise } = /** @type {{ promise?: Promise<unknown> }} */ (event);
-    if (!promise || !this.dataset.sectionId) return;
-
-    // Rows describe the pre-discount cart until the re-render lands, so block edits until then.
-    this.#disableQuickOrderListItems();
-
-    try {
-      const promises = [promise];
-
-      if (this.#pendingQuantityUpdate) {
-        promises.push(this.#pendingQuantityUpdate);
       }
 
-      await Promise.allSettled(promises);
-
-      if (!this.dataset.sectionId) return;
-
-      const url = new URL(window.location.href);
-      url.searchParams.set('page', this.currentPage.toString());
-
-      await sectionRenderer.renderSection(this.dataset.sectionId, {
-        cache: false,
-        url,
-      });
-    } catch (error) {
-      if (error?.name !== 'AbortError') {
-        console.warn('[quick-order-list] Discount render failed:', error);
-      }
-    } finally {
-      this.#enableQuickOrderListItems();
-    }
-  };
-
-  /**
-   * Handles cart update events from other components. Records this component's own update
-   * promise as a settlement-only value so discount refreshes can wait without double-reporting.
-   * @param {CartLinesUpdateEvent} event - The cart update event
-   */
-  async #handleCartUpdate(event) {
-    if (event.target === this && event.promise) {
-      this.#pendingQuantityUpdate = event.promise.catch(() => undefined);
-      return;
-    }
-
-    // Abort any in-flight fetch immediately (before waiting for the promise),
-    // so rapid updates cancel stale renders without delay.
-    this.#enableQuickOrderListItems();
-    this.#abortController?.abort();
-    this.#abortController = new AbortController();
-
-    const { promise } = event;
-    if (!promise) return;
-
-    promise
-      .then(async ({ detail }) => {
-        // Don't process our own events to avoid double updates
-        if (detail?.source === 'quick-order-quantity' || detail?.source === 'quick-order-remove-all') {
+      /**
+       * Handle cart update event
+       * @param {CustomEvent} event - Cart update event
+       */
+      handleCartUpdate(event) {
+        if (event.cart.errors) {
+          this.handleCartError(event.cart.errors, event.target);
           return;
         }
 
-        const sections = detail?.sections;
-        if (sections && this.dataset.sectionId && sections[this.dataset.sectionId]) {
-          this.#updateSectionHTML({ sections });
+        const sectionContent = new DOMParser().parseFromString(event.cart?.sections?.[this.sectionId], 'text/html');
+
+        this.updateCartSections(sectionContent, event);
+        // An app changed the cart in the background: leave focus where the buyer has it.
+        const isActionRefresh = event.source && event.source === FoxTheme.storefrontActions?.ACTION_SOURCE;
+        if (!isActionRefresh) this.updateFocus(event);
+        this.dispatchCartUpdateEvent(event.cart);
+      }
+
+      /**
+       * Update cart sections in DOM
+       * @param {Document} sectionContent - Parsed section content
+       * @param {CustomEvent} event - Cart update event
+       */
+      updateCartSections(sectionContent, event) {
+        const cartDrawer = document.querySelector(`#CartDrawer-${this.sectionId}`);
+        const mainQuickOrderList = document.querySelector(`#MainQuickOrderList-${this.sectionId}`);
+
+        if (cartDrawer) {
+          const newDrawerContent = sectionContent.querySelector(`#CartDrawer-${this.sectionId}`);
+          if (newDrawerContent) {
+            cartDrawer.innerHTML = newDrawerContent.innerHTML;
+          }
+        }
+
+        if (mainQuickOrderList) {
+          const newListContent = sectionContent.querySelector(`#MainQuickOrderList-${this.sectionId}`);
+          if (newListContent) {
+            mainQuickOrderList.innerHTML = newListContent.innerHTML;
+          }
+        }
+      }
+
+      /**
+       * Update focus after cart update
+       * @param {CustomEvent} event - Cart update event
+       */
+      updateFocus(event) {
+        const mainQuickOrderList = document.querySelector(`#MainQuickOrderList-${this.sectionId}`);
+        const lineItem = document.getElementById(`VariantItem-${this.sectionId}-${event.line}`);
+
+        if (lineItem && lineItem.querySelector(`[name="${event.name}"]`)) {
+          FoxTheme.a11y.trapFocus(mainQuickOrderList, lineItem.querySelector(`[name="${event.name}"]`));
+        } else {
+          FoxTheme.a11y.trapFocus(mainQuickOrderList, mainQuickOrderList.querySelector('.variant-item__title'));
+        }
+      }
+
+      /**
+       * Dispatch cart updated event
+       * @param {Object} cart - Cart data
+       */
+      dispatchCartUpdateEvent(cart) {
+        document.dispatchEvent(
+          new CustomEvent('cart:updated', {
+            detail: { cart },
+          })
+        );
+      }
+
+      /**
+       * Handle cart errors
+       * @param {string} errors - Error message
+       * @param {HTMLElement} target - Target element
+       */
+      handleCartError(errors, target) {
+        if (!target) {
+          window.location.href = FoxTheme.routes.cart_url;
           return;
         }
 
-        if (this.dataset.sectionId) {
-          const url = new URL(window.location.href);
-          url.searchParams.set('page', this.currentPage.toString());
+        this.toggleLoadingState(target.getAttribute('data-index'), false);
+        this.setInputValidity(target, errors);
+      }
 
-          await sectionRenderer.renderSection(this.dataset.sectionId, {
-            cache: false,
-            url,
-          });
+      /**
+       * Toggle loading state for elements
+       * @param {string} line - Line item index
+       * @param {boolean} isLoading - Loading state
+       */
+      toggleLoadingState(line, isLoading) {
+        const loaders = document.querySelectorAll(`#Loader-${this.sectionId}-${line}`);
+        const allLoader = document.getElementById(`Loader-${this.sectionId}-all`);
+
+        const updateLoader = (element) => {
+          if (!element) return;
+          element.classList[isLoading ? 'add' : 'remove'](QuickOrderList.LOADING_CLASS);
+          element.hidden = !isLoading;
+        };
+
+        if (loaders) {
+          loaders.forEach(updateLoader);
         }
-      })
-      .catch((error) => {
-        if (error?.name !== 'AbortError') console.warn('[quick-order-list] Event promise rejected:', error);
-      });
-  }
 
-  #disableQuickOrderListItems() {
-    this.classList.add('quick-order-list-disabled');
-  }
-
-  #enableQuickOrderListItems() {
-    this.classList.remove('quick-order-list-disabled');
-  }
-
-  /**
-   * Shows the remove all confirmation dialog
-   * @param {Event} event - The click event
-   */
-  showRemoveAllConfirmation(event) {
-    event.preventDefault();
-    this.#confirmationTrigger = /** @type {HTMLElement} */ (event.target);
-    this.#toggleConfirmationPanel(true);
-  }
-
-  /**
-   * Hides the remove all confirmation
-   * @param {Event} event - The click event
-   */
-  hideRemoveAllConfirmation(event) {
-    event.preventDefault();
-    this.#toggleConfirmationPanel(false);
-    this.#confirmationTrigger?.focus();
-    this.#confirmationTrigger = null;
-  }
-
-  /**
-   * Toggles the confirmation panel visibility
-   * @param {boolean} show
-   */
-  #toggleConfirmationPanel(show) {
-    this.refs.confirmationPanel.classList.toggle('hidden', !show);
-    this.refs.totalInfo.classList.toggle('confirmation-visible', show);
-  }
-
-  /**
-   * Shows an error message in the error container
-   * @param {string} message - The error message to display
-   */
-  #showErrorMessage(message) {
-    this.refs.errorText.textContent = message;
-    this.refs.errorContainer.classList.remove('hidden');
-  }
-
-  /**
-   * Hides the error messages
-   */
-  #clearErrorMessage() {
-    this.refs.errorContainer.classList.add('hidden');
-  }
-
-  /**
-   * Shows success message in the success container
-   * @param {number} quantityAdded - The number of items added
-   */
-  #showSuccessMessage(quantityAdded) {
-    this.#clearErrorMessage();
-
-    const oneItemText = Theme?.translations?.items_added_to_cart_one || '1 item added to cart';
-    const itemsText = Theme?.translations?.items_added_to_cart_other || '{{ count }} items added to cart';
-
-    const message = quantityAdded === 1 ? oneItemText : itemsText.replace('{{ count }}', quantityAdded.toString());
-
-    this.refs.successText.textContent = message;
-    this.refs.successContainer.classList.remove('hidden');
-  }
-
-  #clearSuccessMessage() {
-    this.refs.successContainer.classList.add('hidden');
-  }
-
-  /**
-   * Applies shimmer effects to price elements
-   * @param {Array<string|number>} variantIds - Array of variant IDs to apply shimmer to
-   */
-  #applyShimmerEffects(variantIds) {
-    for (const variantId of variantIds) {
-      const variantRow = this.refs.variantRows.find((row) => row.dataset.variantId === String(variantId));
-      if (variantRow) {
-        const variantTotal = /** @type {import('./utilities').TextComponent|null} */ (
-          variantRow.querySelector('.variant-item__total-price')
-        );
-        variantTotal?.shimmer();
+        if (allLoader) {
+          updateLoader(allLoader);
+        }
       }
-    }
 
-    const totalPrice = /** @type {import('./utilities').TextComponent|null} */ (
-      this.querySelector('text-component[ref="totalPrice"]')
-    );
-    totalPrice?.shimmer();
-  }
+      /**
+       * Show/hide error message
+       * @param {string|null} message - Error message
+       */
+      showErrorMessage(message = null) {
+        const errorElement = this.querySelector('.quick-order-list__error');
+        if (!errorElement) return;
 
-  #scrollToTopOfSection() {
-    // Defer layout read until scroll action to batch with other layout work
-    requestAnimationFrame(() => {
-      const top = this.getBoundingClientRect().top;
-      scrollTo({ top: top + getScrollTop(), behavior: 'smooth' });
-    });
-  }
-
-  #focusFirstQuantityInput() {
-    for (const input of this.querySelectorAll('input[type="number"][data-cart-quantity]')) {
-      if (input instanceof HTMLElement && input.offsetParent !== null) {
-        input.focus({ preventScroll: true });
-        return;
+        if (message) {
+          const messageElement = errorElement.querySelector('.quick-order-list-error__message');
+          if (messageElement) {
+            messageElement.textContent = message;
+          }
+          errorElement.removeAttribute('hidden');
+        } else {
+          errorElement.setAttribute('hidden', '');
+        }
       }
-    }
-  }
-
-  /**
-   * Updates section HTML using morphSection
-   * @param {{ sections?: Record<string, string> }} data - Response data containing sections
-   */
-  #updateSectionHTML(data) {
-    if (data.sections && this.dataset.sectionId) {
-      const sectionHtml = data.sections[this.dataset.sectionId];
-      if (sectionHtml) {
-        // A pending section render would otherwise morph older cart markup over this response.
-        sectionRenderer.abortRender(this.dataset.sectionId);
-        morphSection(this.dataset.sectionId, sectionHtml);
-      }
-    }
-  }
-
-  /**
-   * Gets the section IDs for updating
-   * @returns {string[]} Array of section IDs
-   */
-  #getSectionIds() {
-    const sectionIds = [];
-
-    if (this.dataset.sectionId) {
-      sectionIds.push(this.dataset.sectionId);
-    }
-
-    // Also include all cart-items-component sections (like cart drawer) for smooth updates
-    const cartItemsComponents = document.querySelectorAll('cart-items-component');
-    for (const component of cartItemsComponents) {
-      if (!(component instanceof HTMLElement)) continue;
-      if (component.dataset.sectionId && !sectionIds.includes(component.dataset.sectionId)) {
-        sectionIds.push(component.dataset.sectionId);
-      }
-    }
-
-    return sectionIds;
-  }
+    },
+    { extends: 'form' }
+  );
 }
 
-if (!customElements.get('quick-order-list-component')) {
-  customElements.define('quick-order-list-component', QuickOrderListComponent);
+if (!customElements.get('quick-order-list-wrapper')) {
+  customElements.define(
+    'quick-order-list-wrapper',
+    class QuickOrderList extends HTMLElement {
+      constructor() {
+        super();
+        this._sectionId = this.getAttribute('data-section-id');
+        this.bindEvents();
+      }
+
+      bindEvents() {
+        this._handleGroupedSections = (event) => this.getSectionToBundle(event);
+        document.addEventListener('cart:grouped-sections', this._handleGroupedSections);
+      }
+
+      getSectionToBundle(event) {
+        if (event.detail && Array.isArray(event.detail.sections)) {
+          event.detail.sections.push(this._sectionId);
+        }
+      }
+
+      disconnectedCallback() {
+        if (this._handleGroupedSections) {
+          document.removeEventListener('cart:grouped-sections', this._handleGroupedSections);
+          this._handleGroupedSections = null;
+        }
+      }
+    }
+  );
+}
+
+if (!customElements.get('quick-order-list-remove')) {
+  customElements.define(
+    'quick-order-list-remove',
+    class QuickOrderListRemove extends HTMLAnchorElement {
+      constructor() {
+        super();
+        this.initializeComponent();
+      }
+
+      /**
+       * Initialize the remove button component
+       */
+      initializeComponent() {
+        try {
+          this.bindEvents();
+          this.findParentForm();
+        } catch (error) {
+          console.error('Error initializing QuickOrderListRemove:', error);
+        }
+      }
+
+      /**
+       * Bind necessary event listeners
+       */
+      bindEvents() {
+        this.handleClick = this.handleClick.bind(this);
+        this.addEventListener('click', this.handleClick);
+      }
+
+      /**
+       * Find and store reference to parent quick order list form
+       */
+      findParentForm() {
+        this.quickOrderList = this.closest('form[is="quick-order-list"]');
+
+        if (!this.quickOrderList) {
+          throw new Error('QuickOrderListRemove must be inside a quick-order-list form');
+        }
+      }
+
+      /**
+       * Handle remove button click
+       * @param {Event} event - Click event
+       */
+      handleClick(event) {
+        try {
+          event.preventDefault();
+
+          const itemIndex = this.getAttribute('data-index');
+          if (!itemIndex) {
+            throw new Error('Missing data-index attribute');
+          }
+
+          this.removeItem(itemIndex);
+        } catch (error) {
+          console.error('Error handling remove click:', error);
+        }
+      }
+
+      /**
+       * Remove item from cart
+       * @param {string} itemIndex - Index of item to remove
+       */
+      removeItem(itemIndex) {
+        const REMOVE_QUANTITY = 0;
+        this.quickOrderList.updateItemQuantity(itemIndex, REMOVE_QUANTITY);
+      }
+
+      /**
+       * Clean up when element is removed
+       */
+      disconnectedCallback() {
+        this.removeEventListener('click', this.handleClick);
+        this.quickOrderList = null;
+      }
+    },
+    { extends: 'a' }
+  );
+}
+
+if (!customElements.get('quick-order-list-remove-all')) {
+  customElements.define(
+    'quick-order-list-remove-all',
+    class QuickOrderListRemoveAll extends HTMLElement {
+      static ACTIONS = {
+        CONFIRM: 'confirm',
+        REMOVE: 'remove',
+        CANCEL: 'cancel',
+      };
+
+      static SELECTORS = {
+        CONFIRMATION: '.quick-order-list-total__confirmation',
+        INFO: '.quick-order-list-total__info',
+        VARIANT_QTY: '[data-quantity-variant-id]',
+      };
+
+      constructor() {
+        super();
+        this.handleClick = this.handleClick.bind(this);
+        this.initializeComponent();
+      }
+
+      /**
+       * Initialize the component
+       */
+      initializeComponent() {
+        try {
+          this.bindEvents();
+          this.findParentForm();
+          this.initializeCartItems();
+        } catch (error) {
+          console.error('Error initializing QuickOrderListRemoveAll:', error);
+        }
+      }
+
+      /**
+       * Bind event listeners
+       */
+      bindEvents() {
+        this.addEventListener('click', this.handleClick);
+      }
+
+      /**
+       * Find and store parent quick order list form
+       */
+      findParentForm() {
+        this.quickOrderList = this.closest('form[is="quick-order-list"]');
+
+        if (!this.quickOrderList) {
+          throw new Error('QuickOrderListRemoveAll must be inside a quick-order-list form');
+        }
+      }
+
+      /**
+       * Initialize cart items data
+       */
+      initializeCartItems() {
+        this.items = {};
+        this.hasVariantsInCart = false;
+
+        const variants = this.quickOrderList.querySelectorAll(QuickOrderListRemoveAll.SELECTORS.VARIANT_QTY);
+
+        variants.forEach(this.processVariant.bind(this));
+      }
+
+      /**
+       * Process each variant element
+       * @param {HTMLElement} variant - Variant element
+       */
+      processVariant(variant) {
+        const cartQuantity = parseInt(variant.getAttribute('data-cart-quantity'));
+        const variantId = parseInt(variant.getAttribute('data-quantity-variant-id'));
+
+        if (cartQuantity > 0 && !isNaN(variantId)) {
+          this.hasVariantsInCart = true;
+          this.items[variantId] = 0;
+        }
+      }
+
+      /**
+       * Handle button click events
+       * @param {Event} event - Click event
+       */
+      handleClick(event) {
+        try {
+          event.preventDefault();
+          const action = this.getAttribute('data-action');
+
+          if (!action) {
+            throw new Error('Missing data-action attribute');
+          }
+
+          this.handleAction(action);
+        } catch (error) {
+          console.error('Error handling click:', error);
+        }
+      }
+
+      /**
+       * Handle different button actions
+       * @param {string} action - Action to perform
+       */
+      handleAction(action) {
+        const actionHandlers = {
+          [QuickOrderListRemoveAll.ACTIONS.CONFIRM]: () => {
+            this.updateVisibility(false, true);
+          },
+          [QuickOrderListRemoveAll.ACTIONS.REMOVE]: () => {
+            this.removeAllItems();
+            this.updateVisibility(true, false);
+          },
+          [QuickOrderListRemoveAll.ACTIONS.CANCEL]: () => {
+            this.updateVisibility(true, false);
+          },
+        };
+
+        const handler = actionHandlers[action];
+        if (handler) {
+          handler();
+        }
+      }
+
+      /**
+       * Remove all items from cart
+       */
+      removeAllItems() {
+        if (Object.keys(this.items).length > 0) {
+          this.quickOrderList.updateCartItems(this.items);
+        }
+      }
+
+      /**
+       * Update visibility of confirmation and info sections
+       * @param {boolean} showConfirmation - Show confirmation section
+       * @param {boolean} showInfo - Show info section
+       */
+      updateVisibility(showConfirmation, showInfo) {
+        const confirmation = this.quickOrderList.querySelector(QuickOrderListRemoveAll.SELECTORS.CONFIRMATION);
+        const info = this.quickOrderList.querySelector(QuickOrderListRemoveAll.SELECTORS.INFO);
+
+        if (confirmation && info) {
+          confirmation.toggleAttribute('hidden', showConfirmation);
+          info.toggleAttribute('hidden', showInfo);
+        }
+      }
+
+      /**
+       * Clean up when element is removed
+       */
+      disconnectedCallback() {
+        this.removeEventListener('click', this.handleClick);
+        this.quickOrderList = null;
+        this.items = null;
+      }
+    }
+  );
 }

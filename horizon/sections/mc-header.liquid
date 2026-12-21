@@ -1,0 +1,81 @@
+{%- comment -%}
+  MisterCucina header for the Hyper theme (Figma header rows: logo, search, account, cart, category menu).
+  The promo marquee and pre-header sit above this section in the header group.
+{%- endcomment -%}
+
+<header class="mc-site-header" id="header-component">
+  <div class="mc-container mc-site-header__bar">
+    <button
+      type="button"
+      class="mc-site-header__menu header__icon--menu"
+      data-mc-mm-open="root"
+      aria-label="Apri il menu"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <a class="mc-site-header__logo" href="{{ routes.root_url }}">
+      <img
+        class="mc-header-logo"
+        src="{{ 'mc-logo-bianco.svg' | asset_url }}"
+        alt="{{ shop.name | escape }}"
+        width="180"
+        height="42"
+      >
+    </a>
+
+    <form class="mc-site-header__search" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="McHeaderSearch">Cerca</label>
+      <input
+        id="McHeaderSearch"
+        type="search"
+        name="q"
+        placeholder="Cerca forni, frigoriferi, cappe…"
+        value="{{ search.terms | escape }}"
+      >
+      <button type="submit" aria-label="Cerca">
+        {% render 'mc-icon', name: 'search', size: 18 %}
+      </button>
+    </form>
+
+    <div class="mc-site-header__actions">
+      <a class="mc-site-header__contact" href="{{ settings.mc_contact_url | default: '/pages/contact' }}">
+        {% render 'mc-icon', name: 'chat', size: 18 %}
+        <span>Contattaci</span>
+      </a>
+      <a class="mc-site-header__account" href="{{ routes.account_url }}">
+        {% render 'mc-icon', name: 'user', size: 20 %}
+        <span>Accedi / Registrati</span>
+      </a>
+      <a class="mc-site-header__cart" href="{{ routes.cart_url }}" aria-label="Carrello">
+        {% render 'mc-icon', name: 'bag', size: 20 %}
+        <cart-count class="mc-site-header__count cart-count">{{ cart.item_count }}</cart-count>
+      </a>
+    </div>
+  </div>
+
+  <div class="mc-site-header__nav">
+    <div class="mc-container">
+      {% render 'mc-megamenu', linklist: section.settings.menu %}
+    </div>
+  </div>
+</header>
+
+{% render 'mc-mobile-menu', linklist: section.settings.menu %}
+
+{% schema %}
+{
+  "name": "MC · Header",
+  "tag": "div",
+  "class": "mc-header-section",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

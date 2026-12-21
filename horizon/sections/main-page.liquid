@@ -1,103 +1,168 @@
-
-
-{% liquid
-  if section.settings.background_color != blank
-    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
-  endif
-%}
-
-<div
-  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
-></div>
-<div class="section page-width-content{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
-  <div
-    class="
-      spacing-style
-      layout-panel-flex
-      layout-panel-flex--column
-      section-content-wrapper
-      mobile-column
-    "
-    style="
-      {% render 'layout-panel-style', settings: section.settings %}
-      {% render 'spacing-style', settings: section.settings %}
-    "
-  >
-    {% content_for 'blocks' %}
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #shopify-section-{{ section.id }} .page__title {
+    margin-block-end: 1.2rem;
+  }
+</style>
+<div class="page-width page-width--{{ section.settings.container }} section--padding">
+  <div class="page__inner">
+    <{{ section.settings.heading_tag }} class="page__title {{ section.settings.heading_size }} text-{{ section.settings.text_alignment }}">
+      <motion-element class="inline-flex" data-motion="fade-up">
+        {{ page.title | escape }}
+      </motion-element>
+    </{{ section.settings.heading_tag }}>
+    {%- unless page.content == blank -%}
+      <div class="page__content rte text-subtext">
+        {{ page.content }}
+      </div>
+    {%- endunless -%}
   </div>
 </div>
-
 {% schema %}
 {
-  "name": "t:names.page",
-  "class": "section-wrapper",
-  "blocks": [
-    {
-      "type": "@theme"
-    },
-    {
-      "type": "@app"
-    },
-    {
-      "type": "_divider"
-    }
-  ],
-  "disabled_on": {
-    "groups": ["header"]
-  },
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "class": "section",
   "settings": [
     {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
       "type": "select",
-      "id": "content_direction",
-      "label": "t:settings.direction",
+      "id": "container",
+      "label": "t:general.container.label",
       "options": [
         {
-          "value": "column",
-          "label": "t:options.vertical"
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "narrow",
+          "label": "t:general.container.options__narrow.label"
         }
       ],
-      "default": "column",
-      "visible_if": "{{ section.settings.gap < 0 }}"
-    },
-    {
-      "type": "range",
-      "id": "gap",
-      "label": "t:settings.gap",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 12
-    },
-    {
-      "type": "color",
-      "id": "background_color",
-      "label": "t:settings.background_color",
-      "placeholder": "t:settings.default"
+      "default": "fixed"
     },
     {
       "type": "header",
-      "content": "t:content.padding"
+      "content": "t:sections.main-page.header__page_title.content"
+    },
+    {
+      "id": "text_alignment",
+      "type": "select",
+      "label": "t:general.text_alignment.label",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:general.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:general.text_alignment.options__3.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h5",
+          "label": "t:general.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:general.text_size.options__h1.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:general.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:general.text_size.options__hd1.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:general.heading_tag.label",
+      "info": "t:general.heading_tag.info",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:general.heading_tag.options__h1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.heading_tag.options__h2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.heading_tag.options__h3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.heading_tag.options__h4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:general.heading_tag.options__h5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:general.heading_tag.options__h6.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
     },
     {
       "type": "range",
-      "id": "padding-block-start",
-      "label": "t:settings.top",
+      "id": "padding_top",
       "min": 0,
       "max": 100,
-      "step": 1,
+      "step": 2,
       "unit": "px",
-      "default": 0
+      "label": "t:general.padding.top.label",
+      "default": 50
     },
     {
       "type": "range",
-      "id": "padding-block-end",
-      "label": "t:settings.bottom",
+      "id": "padding_bottom",
       "min": 0,
       "max": 100,
-      "step": 1,
+      "step": 2,
       "unit": "px",
-      "default": 0
+      "label": "t:general.padding.bottom.label",
+      "default": 50
     }
   ]
 }

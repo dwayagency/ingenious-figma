@@ -1,136 +1,142 @@
 {%- doc -%}
-  This snippet is used to render a product card.
-  It is used in the product block,featured product block, and the product card block.
+  Renders a list of product's price (regular, sale)
 
-  @param {product} product_resource - The product to render
-  @param {boolean} [show_unit_price] - Whether to show the unit price
-  @param {boolean} [show_sale_price_first] - Whether to show the sale price first
+  @param {object} [product] - Product Liquid object
+  @param {boolean} [use_variant] - Renders selected or first variant price instead of overall product pricing
+  @param {boolean} [use_price_at_quantity_break_min] - Show variant price instead of quantity break price
+  @param {string} [price_class] - CSS class added to the price element
+  @param {string} [price_regular_class] - CSS class added to the price regular element
+  @param {string} [price_sale_class] - CSS class added to the price sale element
+  @param {string} [alignment] - Alignment content for price element
+
+  @example
+  {% render 'price', product: product %}
 {%- enddoc -%}
-
-{% render 'price-styles' %}
-
 {%- liquid
-  assign show_unit_price = show_unit_price | default: false
-  assign show_sale_price_first = show_sale_price_first | default: false
-  assign selected_variant = product_resource.selected_or_first_available_variant
-  assign price = selected_variant.price
-  assign compare_at_price = selected_variant.compare_at_price
-
-  assign show_compare_price = false
-  if compare_at_price > price
-    assign show_compare_price = true
+  assign selected_variant = product.selected_or_first_available_variant
+  if use_variant
+    assign target = selected_variant
+  else
+    assign target = product
   endif
 
-  if product_resource == blank
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price
+  assign price_min = product.price_min
+  assign price_max = product.price_max
+
+  if product == blank
     assign price = 1999
   endif
 
-  # Check if variant has volume pricing
-  assign has_volume_pricing = null
-  assign price_min = null
-  assign price_max = null
+  if product.quantity_price_breaks_configured? and use_variant and selected_variant.quantity_price_breaks.size > 0
+    assign price_min = selected_variant.price
+    assign price_max = selected_variant.price
 
-  # For product cards (collection/search pages), calculate min/max across all variants
-  # For product pages, only use the selected variant's pricing
-  assign is_product_card = false
-  if template.name != 'product'
-    assign is_product_card = true
+    unless use_price_at_quantity_break_min
+      for price_break in selected_variant.quantity_price_breaks
+        assign price_min = price_min | at_most: price_break.price
+      endfor
+    endunless
   endif
 
-  if is_product_card
-    assign price_min = product_resource.price_min
-    assign price_max = product_resource.price_max
-    assign has_volume_pricing = product_resource.quantity_price_breaks_configured? | default: false
-  else
-    # Product page: only use selected variant's pricing
-    if selected_variant.quantity_price_breaks.size > 0
-      assign has_volume_pricing = true
-      assign price_min = selected_variant.quantity_price_breaks.last.price
-      assign price_max = selected_variant.price
-    endif
+  assign available = target.available | default: false
+  assign money_price = price | money
+  assign money_price_min = price_min | money
+  assign money_price_max = price_max | money
+  if settings.currency_code_enabled
+    assign money_price = price | money_with_currency
+    assign money_price_min = price_min | money_with_currency
+    assign money_price_max = price_max | money_with_currency
+  endif
+  if target == product and product.price_varies
+    assign money_price = 'products.product.price.from_price_html' | t: price: money_price
   endif
 
-  # Determine if currency code should be shown
-  assign use_currency = false
-  if product.handle == product_resource.handle
-    if settings.currency_code_enabled_product_pages
-      assign use_currency = true
-    endif
-  elsif settings.currency_code_enabled_product_cards
-    assign use_currency = true
-  endif
-
-  # Format all prices
-  if use_currency
-    assign price = price | money_with_currency
-    assign compare_at_price = compare_at_price | money_with_currency
-    assign price_min = price_min | money_with_currency
-    assign price_max = price_max | money_with_currency
-  else
-    assign price = price | money
-    assign compare_at_price = compare_at_price | money
-    assign price_min = price_min | money
-    assign price_max = price_max | money
+  assign on_sale = false
+  if compare_at_price > price
+    assign on_sale = true
   endif
 -%}
-
-<div ref="priceContainer">
-  {% if has_volume_pricing %}
-    {% comment %} Volume pricing display {% endcomment %}
-    {% if show_compare_price %}
-      <span class="price-item__group compare-at-price">
-        <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
-        <bdi>{{- compare_at_price -}}</bdi>
+<div
+  class="
+    f-price
+    {%- if alignment %} f-price--{{ alignment }}{% endif -%}
+    {%- if price_class %} {{ price_class }}{% endif -%}
+    {%- if available == false %} f-price--sold-out {% endif -%}
+    {%- if on_sale %} f-price--on-sale {% endif -%}
+    {%- if target.price_varies == false and target.compare_at_price_varies %} f-price--no-compare{% endif -%}
+  "
+>
+  {%- comment -%}
+    Explanation of description list:
+      - div.price__regular: Displayed when there are no variants on sale
+      - div.price__sale: Displayed when a variant is a sale
+  {%- endcomment -%}
+  <div class="f-price__regular{% if price_regular_class %} {{ price_regular_class }}{% endif %}">
+    {%- if product.quantity_price_breaks_configured? and price_min != price_max -%}
+      <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+      <span class="f-price-item f-price-item--regular">
+        {{- 'products.product.volume_pricing.price_range' | t: minimum: money_price_min, maximum: money_price_max -}}
       </span>
-    {% endif %}
-    <span class="price-item__group price">
-      <span class="visually-hidden">{{ 'content.price_range' | t }}&nbsp;</span>
-      <bdi>{{ price_min }} - {{ price_max }}</bdi>
+    {%- else -%}
+      <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+      <span class="f-price-item f-price-item--regular">
+        {%- unless on_sale -%}
+          {{- money_price -}}
+        {%- endunless -%}
+      </span>
+    {%- endif -%}
+  </div>
+  <div class="f-price__sale{% if price_sale_class %} {{ price_sale_class }}{% endif %}">
+    <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.sale_price' | t }}</span>
+    <span class="f-price-item f-price-item--sale">
+      {%- if on_sale -%}
+        {{- money_price -}}
+      {%- endif -%}
     </span>
-  {% else %}
-    {% comment %} Standard pricing display: render only the active branch (regular or sale) {% endcomment %}
-    {% if show_compare_price %}
-      {% if show_sale_price_first %}
-        <span class="price-item__group price">
-          <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
-          <bdi>{{ price | default: '&nbsp;' }}</bdi>
-        </span>
-        <span class="price-item__group price-item--regular compare-at-price">
-          <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
-          <bdi>{{- compare_at_price -}}</bdi>
-        </span>
-      {% else %}
-        <span class="price-item__group price-item--regular compare-at-price">
-          <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
-          <bdi>{{- compare_at_price -}}</bdi>
-        </span>
-        <span class="price-item__group price">
-          <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
-          <bdi>{{ price | default: '&nbsp;' }}</bdi>
-        </span>
-      {% endif %}
-    {% else %}
-      <span class="price"
-        ><bdi>{{ price | default: '&nbsp;' }}</bdi></span
-      >
-    {% endif %}
-  {% endif %}
-  {%- if selected_variant.unit_price and show_unit_price %}
-    {%- liquid
-      if use_currency
-        assign unit_price = selected_variant.unit_price | money_with_currency
-      else
-        assign unit_price = selected_variant.unit_price | money
-      endif
-    -%}
-    {% render 'unit-price', price: unit_price, measurement: selected_variant.unit_price_measurement %}
-  {%- endif -%}
+    {%- unless target.price_varies == false and target.compare_at_price_varies %}
+      <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+      <span class="f-price-item f-price-item--regular">
+        <s>
+          {% if settings.currency_code_enabled %}
+            {{ compare_at_price | money_with_currency }}
+          {% else %}
+            {{ compare_at_price | money }}
+          {% endif %}
+        </s>
+      </span>
+    {%- endunless -%}
+  </div>
+  <div class="f-price__unit-wrapper{% if selected_variant.unit_price_measurement == nil %} hidden{% endif %}">
+    <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+    <div class="f-price__unit">
+      {%- capture unit_price_separator -%}
+        <span aria-hidden="true">/</span><span class="visually-hidden">{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
+      {%- endcapture -%}
+      {%- capture unit_price_base_unit -%}
+        <span data-unit-price-base-unit>
+            {%- if selected_variant.unit_price_measurement -%}
+              {%- if selected_variant.unit_price_measurement.reference_value != 1 -%}
+                {{- selected_variant.unit_price_measurement.reference_value -}}
+              {%- endif -%}
+              {{ selected_variant.unit_price_measurement.reference_unit }}
+            {%- endif -%}
+          </span>
+      {%- endcapture -%}
+      {%- comment -%}
+        Same format as the prices above: the scripts that rewrite this span on a variant change use the
+        theme's money format, which carries the currency code when currency_code_enabled is on.
+      {%- endcomment -%}
+      <span data-unit-price>
+        {%- if settings.currency_code_enabled -%}
+          {{- selected_variant.unit_price | money_with_currency -}}
+        {%- else -%}
+          {{- selected_variant.unit_price | money -}}
+        {%- endif -%}
+      </span>
+      {{- unit_price_separator -}}
+      {{- unit_price_base_unit -}}
+    </div>
+  </div>
 </div>
-{%- if has_volume_pricing -%}
-  <small
-    ref="volumePricingNote"
-    class="volume-pricing-note"
-  >
-    {{- 'content.volume_pricing_available' | t -}}
-  </small>
-{%- endif -%}

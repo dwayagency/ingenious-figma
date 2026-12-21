@@ -197,7 +197,14 @@
     if (e.type === 'submit' && !(trigger && trigger.matches && trigger.matches(CHECKOUT_SELECTOR))) return;
     if (!trigger) return;
     var active = instances.filter(function (i) { return document.contains(i.el) && i.state().requested; });
-    if (!active.length) return;
+    if (!active.length) {
+      var flagged = document.querySelector('[data-invoice-requested="si"]');
+      if (flagged) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        window.location.href = ROOT + 'cart#invoice-request';
+      }
+      return;
+    }
     e.preventDefault(); e.stopImmediatePropagation();
     var bad = active.filter(function (i) { return !i.render(true).valid; });
     if (bad.length) {

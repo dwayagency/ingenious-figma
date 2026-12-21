@@ -5,13 +5,11 @@
  * - Tabs ([data-mc-tabs]) and "La cucina su misura" tabs ([data-mc-curated])
  * - Quote slider ([data-mc-quotes]), countdown ([data-mc-countdown]), hotspots ([data-mc-hotspot])
  * - "Offerte per te" side tab ([data-mc-offers-tab])
- * - Add to cart from MC cards ([data-mc-add-to-cart]) and bundles ([data-mc-add-many]); it fires the
- *   standard CartLinesUpdateEvent so Horizon's cart icon and cart drawer update and open as usual.
+ * - Add to cart from MC cards ([data-mc-add-to-cart]) and bundles ([data-mc-add-many]); it uses
+ *   Hyper's cart refresh so the cart count and cart drawer update and open as usual.
  *
  * Everything is delegated or initialised per root, and re-initialised on theme editor section loads.
  */
-
-import { CartLinesUpdateEvent, CartErrorEvent } from '@shopify/events';
 
 const initialised = new WeakSet();
 
@@ -401,7 +399,7 @@ function initMobileMenu(dialog) {
     'click',
     (event) => {
       const target = event.target instanceof Element ? event.target : null;
-      const burger = target?.closest('#header-component .header__icon--menu');
+      const burger = target?.closest('#header-component .header__icon--menu, [data-mc-mm-open]');
       if (!burger || !window.matchMedia('(max-width: 989px)').matches || !dialog.isConnected) return;
       event.preventDefault();
       event.stopPropagation();
@@ -449,63 +447,46 @@ function initMobileMenu(dialog) {
 
 const root = () => window.Shopify?.routes?.root || '/';
 
-function cartSectionIds() {
-  const ids = new Set();
-  document.querySelectorAll('cart-items-component[data-section-id]').forEach((el) => {
-    if (el instanceof HTMLElement && el.dataset.sectionId) ids.add(el.dataset.sectionId);
-  });
-  return Array.from(ids);
+/** @param {{ item_count?: number } | null | undefined} cart */
+function syncHeaderCount(cart) {
+  const count = document.querySelector('.mc-site-header__count');
+  if (count && cart && cart.item_count != null) count.textContent = String(cart.item_count);
 }
 
 /**
- * Adds variants to the cart and notifies Horizon (cart icon, drawer, cart page).
+ * Adds variants to the cart and asks Hyper to refresh the drawer, cart page and count.
  * @param {HTMLElement} source - Element the event is dispatched from
- * @param {Array<{id: number, quantity: number}>} items
+ * @param {Array<{id: number, quantity: number, properties?: Record<string, string>}>} items
  */
 async function addToCart(source, items) {
-  const sections = cartSectionIds();
-  const deferred = CartLinesUpdateEvent.createPromise();
-
-  source.dispatchEvent(
-    new CartLinesUpdateEvent({
-      action: 'add',
-      context: 'product',
-      lines: items.map((item) => ({ merchandiseId: String(item.id), quantity: item.quantity })),
-      promise: deferred.promise,
-    })
-  );
-
   try {
-    const response = await fetch(window.Theme?.routes?.cart_add_url || `${root()}cart/add.js`, {
+    const addUrl = window.FoxTheme?.routes?.cart_add_url || `${root()}cart/add.js`;
+    const response = await fetch(addUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ items, sections: sections.join(',') }),
+      body: JSON.stringify({ items }),
     });
     const data = await response.json();
-    const cart = await fetch(`${root()}cart.js`, { headers: { Accept: 'application/json' } }).then((r) => r.json());
-
-    deferred.resolve({
-      cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart),
-      detail: {
-        items: cart.items,
-        source: 'mc-add-to-cart',
-        itemCount: items.reduce((sum, item) => sum + item.quantity, 0),
-        sections: data.sections,
-        didError: Boolean(data.status),
-      },
-    });
-
-    if (data.status) {
-      source.dispatchEvent(
-        new CartErrorEvent({ error: data.message || 'Add to cart failed', code: 'INVALID', detail: data })
-      );
+    if (!response.ok || data.status) {
+      source.dispatchEvent(new CustomEvent('mc:cart-error', { bubbles: true, detail: data }));
       return false;
+    }
+
+    const cart = window.FoxTheme?.storefrontActions?.refreshCart
+      ? await window.FoxTheme.storefrontActions.refreshCart()
+      : await fetch(`${root()}cart.js`, { headers: { Accept: 'application/json' } }).then((r) => r.json());
+
+    syncHeaderCount(cart);
+
+    if (window.FoxTheme?.storefrontActions?.openCart) {
+      await window.FoxTheme.storefrontActions.openCart();
+    } else {
+      document.querySelector('cart-drawer')?.show?.();
     }
     return true;
   } catch (error) {
-    deferred.reject(error);
     source.dispatchEvent(
-      new CartErrorEvent({ error: String(error?.message || error), code: 'SERVICE_UNAVAILABLE' })
+      new CustomEvent('mc:cart-error', { bubbles: true, detail: { message: String(error?.message || error) } })
     );
     return false;
   }
@@ -988,6 +969,10 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+
+window.FoxTheme?.pubsub?.subscribe?.(window.FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, (event) => {
+  syncHeaderCount(event.cart);
+});
 
 document.addEventListener('shopify:section:load', (event) => {
   if (event.target instanceof HTMLElement) init(event.target);
