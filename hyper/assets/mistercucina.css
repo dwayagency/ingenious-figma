@@ -1,8 +1,8 @@
 /*
- * MisterCucina · brand layer for Horizon
+ * MisterCucina · brand layer (written for Horizon, kept on Hyper 1.5.0: only the rules still used remain)
  * Source: Figma "Ingenious Holding Shopify", page MISTERCUCINA (desktop 1920 px + mobile 390 px).
  * Tokens: snippets/mc-brand-styles.liquid (docs/brand/brand-tokens.md).
- * Every class here is prefixed `mc-`, except the scoped Horizon overrides at the top.
+ * Every class here is prefixed `mc-`. Hyper-specific overrides live in mc-hyper.css.
  */
 
 /* ------------------------------------------------------------------ */
