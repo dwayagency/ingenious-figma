@@ -951,3 +951,96 @@
   align-items: center !important;
   text-align: center !important;
 }
+
+/* ================================================================== */
+/* Collection page as in the Figma (board 02)                         */
+/* ================================================================== */
+.collection-hero--image-as-bg {
+  position: relative;
+  margin-bottom: 72px;
+  overflow: visible !important;
+}
+
+.collection-hero--image-as-bg .hero__media,
+.collection-hero--image-as-bg .hero__media img {
+  min-height: 320px;
+}
+
+.collection-hero--image-as-bg .collection-hero__text {
+  justify-content: center !important;
+  align-items: flex-start !important;
+  padding: 24px 56px;
+}
+
+.collection-hero--image-as-bg .collection-hero__info {
+  max-width: 540px;
+  padding: 24px 36px 28px !important;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--mc-navy);
+  box-shadow: 0 12px 32px rgb(27 33 64 / 0.12);
+}
+
+.collection-hero--image-as-bg .collection-hero__title {
+  color: var(--mc-navy);
+  font-size: 48px;
+}
+
+.collection-hero--image-as-bg .collection-hero__description {
+  color: var(--mc-text-2);
+  font-size: 15px;
+}
+
+.collection-hero--image-as-bg .mc-collection-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.collection-hero--image-as-bg .mc-collection-eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--mc-orange);
+}
+
+/* Sub-category pills below the banner (Figma: light pills, active navy) */
+.collection-hero--image-as-bg .mc-collection-pills {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  right: 0;
+  padding: 0;
+}
+
+.collection-hero--image-as-bg .mc-collection-pills .mc-plp-pill {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--mc-border);
+  background: #fff;
+  color: var(--mc-navy);
+  font-size: 13px;
+}
+
+.collection-hero--image-as-bg .mc-collection-pills .mc-plp-pill.is-active,
+.collection-hero--image-as-bg .mc-collection-pills .mc-plp-pill:hover {
+  border-color: var(--mc-navy);
+  background: var(--mc-navy);
+  color: #fff;
+}
+
+@media screen and (max-width: 749px) {
+  .collection-hero--image-as-bg .collection-hero__text {
+    padding: 16px;
+  }
+
+  .collection-hero--image-as-bg .collection-hero__title {
+    font-size: 32px;
+  }
+
+  .collection-hero--image-as-bg .mc-collection-pills .mc-plp-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+}
