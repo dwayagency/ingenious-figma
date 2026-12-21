@@ -166,6 +166,8 @@
   --mc-hero-delay: var(--swiper-autoplay-delay, 6000ms);
 }
 
+.mc-hero slideshow-component,
+.mc-hero .swiper-wrapper,
 .mc-hero .swiper-slide,
 .mc-hero .slideshow__item-wrap {
   height: 554px;
@@ -386,6 +388,8 @@
     padding-top: 16px;
   }
 
+  .mc-hero slideshow-component,
+  .mc-hero .swiper-wrapper,
   .mc-hero .swiper-slide,
   .mc-hero .slideshow__item-wrap {
     height: 520px;
