@@ -1720,12 +1720,60 @@
   font-weight: 600;
 }
 
-/* Footer column titles: Figma 16 / SemiBold; links 15 / Medium */
-.footer-block__heading:not(.h3, .h2) {
+/* Footer: menu column titles 16 / SemiBold, "Hai bisogno di aiuto" 22 / Bold, links 15 / Medium */
+.footer .footer-block__heading {
   font-weight: 600;
+}
+
+.footer .footer-block--image_text .footer-block__heading,
+.footer [class*='image-text'] .footer-block__heading {
+  font-weight: 700;
 }
 
 .footer .linklist a,
 .topbar__menu a {
   font-weight: 500;
+}
+
+/* Vantaggi: card titles 22 / Bold */
+[id$='__vantaggi'] .multicolumn-card__title {
+  font-size: 22px !important;
+  font-weight: 700;
+}
+
+/* Contatti strip above the footer: titles 15 / SemiBold */
+[id*='footer-group'] .multicolumn-card__title,
+[id$='__contatti'] .multicolumn-card__title {
+  font-size: 15px !important;
+  font-weight: 600;
+}
+
+/* Promo banner: title 28 / Bold, "ULTIMA OCCASIONE" 12 / SemiBold */
+[id$='__promo'] .promotion-banner__inner .rich-text__heading {
+  font-size: 28px !important;
+}
+
+[id$='__promo'] .promotion-banner__inner .rich-text__subheading .text-subheading {
+  font-weight: 600 !important;
+}
+
+/* La cucina su misura: tab names 18 / SemiBold */
+[id$='__su_misura'] .tabs__tab-name {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+/* Testimonials: "Acquisto verificato" 13.5 / Medium */
+.testimonial__bio {
+  font-weight: 500;
+}
+
+/* Energy class: link 12 / Regular, class letter 13 / Bold */
+.mc-energy__link {
+  font-weight: 400 !important;
+}
+
+.mc-energy__badge {
+  font-size: 13px !important;
+  font-weight: 700;
 }
