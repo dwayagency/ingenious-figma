@@ -1848,11 +1848,11 @@
 /* Mega menu fits the viewport height (no inner scroll on laptops): every vertical size follows
    --mc-tm-row, the height of one sidebar row, derived from the window height. */
 .mc-tm {
-  --mc-tm-row: clamp(30px, calc((100vh - 300px) / 14.6), 43px);
+  --mc-tm-row: clamp(26px, calc((100vh - 330px) / 14.6), 43px);
 }
 
 .mega-menu:has(.mc-tm) {
-  max-height: calc(100vh - 150px);
+  max-height: calc(100vh - 168px);
 }
 
 .mc-tm-wrapper {
