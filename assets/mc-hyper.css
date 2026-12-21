@@ -1353,7 +1353,7 @@
 /* "Tutte le categorie": sidebar grouped by Reparto, Hyper's menu-sidebar does the hover switch */
 .mc-tm__sidebar {
   --toggle-width: 30rem;
-  min-height: max(var(--sidebar-height, 0px), 620px);
+  min-height: var(--sidebar-height, 0px);
 }
 
 .mc-tm__group {
@@ -1843,4 +1843,78 @@
 
 .mc-pdp__instalments strong {
   font-weight: 600;
+}
+
+/* Mega menu fits the viewport height (no inner scroll on laptops): every vertical size follows
+   --mc-tm-row, the height of one sidebar row, derived from the window height. */
+.mc-tm {
+  --mc-tm-row: clamp(30px, calc((100vh - 300px) / 14.6), 43px);
+}
+
+.mega-menu:has(.mc-tm) {
+  max-height: calc(100vh - 150px);
+}
+
+.mc-tm-wrapper {
+  padding-block: clamp(14px, 3vh, 36px) clamp(18px, 4vh, 44px);
+}
+
+.mc-tm__toggle {
+  min-height: var(--mc-tm-row);
+  margin-bottom: calc(var(--mc-tm-row) * 0.09);
+  font-size: clamp(14px, 1.7vh, 15px);
+}
+
+.mc-tm__group {
+  margin: calc(var(--mc-tm-row) * 0.45) 0 calc(var(--mc-tm-row) * 0.15);
+  line-height: 16px;
+}
+
+.mc-tm__group:first-child {
+  margin-top: 0;
+}
+
+.mc-tm__head {
+  margin-bottom: clamp(10px, 2.2vh, 24px);
+}
+
+.mc-tm__title {
+  font-size: clamp(24px, 3.4vh, 32px);
+}
+
+.mc-tm__cols {
+  row-gap: clamp(18px, 4vh, 44px);
+}
+
+.mc-tm__col-title {
+  margin-bottom: clamp(4px, 1vh, 10px);
+  font-size: clamp(15px, 1.9vh, 17px);
+}
+
+.mc-tm__list a {
+  padding-block: clamp(2px, 0.5vh, 5px);
+}
+
+.mc-tm__more {
+  margin-top: clamp(2px, 0.6vh, 6px);
+}
+
+.mc-tm__promo {
+  flex-basis: clamp(240px, 22vw, 340px);
+  height: min(440px, calc(100vh - 310px));
+  min-height: 260px;
+}
+
+@media (max-width: 1279px) {
+  .mc-tm__panel {
+    gap: 32px;
+  }
+
+  .mc-tm__sidebar {
+    --toggle-width: 26rem;
+  }
+
+  .mc-tm__sidebar .mc-tm__content {
+    margin-inline-start: 32px;
+  }
 }
