@@ -702,7 +702,7 @@
         "card_heading_size": "h6",
         "card_text_size": "text-base",
         "author_info_layout": "horizontal",
-        "show_image": false,
+        "show_image": true,
         "show_author_image": false,
         "columns_desktop": 4,
         "column_gap": "small",

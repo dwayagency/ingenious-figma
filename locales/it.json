@@ -190,7 +190,7 @@
       "choose_options_short": "Visualizza",
       "quick_view": "Visualizzazione rapida",
       "quick_view_title": "Scegli la tua opzione",
-      "shop": "Acquista",
+      "shop": "Scopri",
       "view_product_list": "Visualizza elenco prodotti",
       "description": "Descrizione",
       "inventory_in_stock": "Disponibile",
@@ -314,7 +314,7 @@
       "continue_shopping": "Continua gli acquisti",
       "no_results": "Nessun prodotto corrisponde a questi filtri.",
       "use_fewer_filters": "Usa meno filtri oppure",
-      "items": "Articoli"
+      "items": "prodotti"
     }
   },
   "templates": {

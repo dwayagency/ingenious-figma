@@ -834,3 +834,78 @@
 [id$='__newsletter'] h2 {
   max-width: 340px;
 }
+
+/* --- La cucina su misura: vertical tab list with a left rule, no product thumbnails --- */
+[id$='__su_misura'] .tabs__nav-js {
+  gap: 0;
+  border-left: 1px solid var(--mc-border);
+}
+
+[id$='__su_misura'] .tabs__tab {
+  padding: 8px 16px;
+  font-size: 16px !important;
+  font-weight: 500;
+}
+
+[id$='__su_misura'] .tabs__tab[aria-selected='true'],
+[id$='__su_misura'] .tabs__tab.active {
+  margin-left: -1px;
+  border-left: 2px solid var(--mc-navy);
+  color: var(--mc-navy);
+}
+
+[id$='__su_misura'] .tabs__tab::after {
+  display: none !important;
+}
+
+[id$='__su_misura'] .collection-tab__products {
+  display: none !important;
+}
+
+[id$='__su_misura'] .section__heading {
+  font-size: 40px;
+}
+
+/* --- Quale forno fa per te?: orange bullets, products left-aligned, full-width button --- */
+[id$='__confronto'] .td-label {
+  color: var(--mc-navy);
+  font-weight: 600;
+}
+
+[id$='__confronto'] .td-label img,
+[id$='__confronto'] .td-label svg,
+[id$='__confronto'] .td-label .comparison-table__icon {
+  display: none !important;
+}
+
+[id$='__confronto'] .td-label::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--mc-orange);
+  vertical-align: middle;
+}
+
+[id$='__confronto'] .quick-comparison-table td {
+  border-color: transparent;
+}
+
+[id$='__confronto'] .quick-comparison-table tr:nth-child(even) td {
+  background: var(--mc-surface);
+}
+
+[id$='__confronto'] .comparison-table__product {
+  text-align: left;
+  vertical-align: bottom;
+}
+
+[id$='__confronto'] .comparison-table__product .btn {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 999px;
+  background: var(--mc-navy);
+  color: #fff;
+}
