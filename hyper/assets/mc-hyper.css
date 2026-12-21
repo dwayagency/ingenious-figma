@@ -1085,14 +1085,14 @@
 
 .product__block--title .product__title,
 .product__block--title h1 {
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .product__block--price .f-price-item {
   color: var(--mc-navy);
-  font-size: 40px;
+  font-size: 44px;
   font-weight: 700;
 }
 
@@ -1691,4 +1691,156 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   -webkit-line-clamp: unset;
+}
+
+/* --- Type scale = Figma text styles "MisterCucina/*" (Albert Sans 400/500/600/700) ---
+   Body / Small / energy link are Regular in Figma: the Hyper body font picker is a weight-500 library font,
+   so the weights are set here. */
+:root {
+  --font-body-weight: 400;
+  --font-body-weight-bold: 700;
+}
+
+.mc-brand-logo__text {
+  font-weight: 700 !important;
+}
+
+.mc-hero__topic-text {
+  font-weight: 400;
+}
+
+.mc-hero__topic-head {
+  font-weight: 700;
+}
+
+/* Scrolling promo bar: Figma 14 / SemiBold */
+.scrolling-promotion .promotion__text,
+[id$='__promo'] .promotion__text {
+  font-size: 14px !important;
+  font-weight: 600;
+}
+
+/* Footer: menu column titles 16 / SemiBold, "Hai bisogno di aiuto" 22 / Bold, links 15 / Medium */
+.footer .footer-block__heading {
+  font-weight: 600;
+}
+
+.footer .footer-block--image_text .footer-block__heading,
+.footer [class*='image-text'] .footer-block__heading {
+  font-weight: 700;
+}
+
+.footer .linklist a,
+.topbar__menu a {
+  font-weight: 500;
+}
+
+/* Vantaggi: card titles 22 / Bold */
+[id$='__vantaggi'] .multicolumn-card__title {
+  font-size: 22px !important;
+  font-weight: 700;
+}
+
+/* Contatti strip above the footer: titles 15 / SemiBold */
+[id*='footer-group'] .multicolumn-card__title,
+[id$='__contatti'] .multicolumn-card__title {
+  font-size: 15px !important;
+  font-weight: 600;
+}
+
+/* Promo banner: title 28 / Bold, "ULTIMA OCCASIONE" 12 / SemiBold */
+[id$='__promo'] .promotion-banner__inner .rich-text__heading {
+  font-size: 28px !important;
+}
+
+[id$='__promo'] .promotion-banner__inner .rich-text__subheading .text-subheading {
+  font-weight: 600 !important;
+}
+
+/* La cucina su misura: tab names 18 / SemiBold */
+[id$='__su_misura'] .tabs__tab-name {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+/* Testimonials: "Acquisto verificato" 13.5 / Medium */
+.testimonial__bio {
+  font-weight: 500;
+}
+
+/* Energy class: link 12 / Regular, class letter 13 / Bold */
+.mc-energy__link {
+  font-weight: 400 !important;
+}
+
+.mc-energy__badge {
+  font-size: 13px !important;
+  font-weight: 700;
+}
+
+[id$='__contatti'] .multicolumn-card__title,
+[id*='footer-group'] .multicolumn-card__title {
+  font-weight: 600 !important;
+}
+
+/* Reparti cards: titles 24 / Bold */
+[id$='__reparti'] .collection-cards h3,
+[id$='__reparti'] h3.font-semibold {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* PLP: hero title 52 / Bold, eyebrow 12 / SemiBold, filter group titles 18 / SemiBold */
+.collection-hero__title,
+.main-collection-banner h1 {
+  font-size: 52px !important;
+}
+
+.mc-collection-eyebrow {
+  font-weight: 600 !important;
+}
+
+.facets .h6,
+.facets__summary .h6,
+.facet-filters .h6 {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+@media (max-width: 767px) {
+  .collection-hero__title,
+  .main-collection-banner h1 {
+    font-size: 34px !important;
+  }
+}
+
+/* Cucinare con stile: tag pills on the cards 12 / SemiBold uppercase */
+[id$='__cucinare_con_stile'] .card-media__content .text-subheading {
+  font-weight: 600 !important;
+}
+
+/* PDP: "In evidenza" title and values 24 / Bold, Garanzia+ title 20 / SemiBold, "Consigliato" 11 / SemiBold */
+.mc-hl__title,
+.mc-hl__value {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+}
+
+.mc-warranty__title {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+}
+
+.mc-warranty__tag {
+  font-weight: 600 !important;
+}
+
+/* PDP instalments line: 15 / Regular as in the Figma */
+.mc-pdp__instalments {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.mc-pdp__instalments strong {
+  font-weight: 600;
 }
