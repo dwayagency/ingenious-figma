@@ -52,6 +52,13 @@
             {%- render 'icon-caret-down', size: '2xs' -%}
           </div>
         {%- endif -%}
+        {%- liquid
+          # MisterCucina: placeholder from Theme settings > MisterCucina > Ricerca
+          assign mc_search_placeholder = settings.mc_search_placeholder
+          if mc_search_placeholder == blank
+            assign mc_search_placeholder = 'general.search.placeholder' | t
+          endif
+        -%}
         <input
           id="SearchInput-{{ section.id }}"
           class="search__input form-control"
@@ -60,7 +67,7 @@
           {% if search.performed %}
             value="{{ current_search_value | escape }}"
           {% endif %}
-          placeholder="{{ 'general.search.placeholder' | t }}"
+          placeholder="{{ mc_search_placeholder | escape }}"
           {% if settings.predictive_search_enabled %}
             role="combobox"
             aria-expanded="false"

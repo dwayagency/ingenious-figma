@@ -87,6 +87,9 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
     D1–D16, go-live checklist);
   - services and Garanzia+ are real products linked by the `_mc_parent` line property; orphan lines are removed by
     `hyper/assets/mistercucina.js`.
+- **Header, footer and global components (2026-12-21):** audit and status in [docs/THEME_AUDIT.md](docs/THEME_AUDIT.md)
+  and [docs/THEME_IMPLEMENTATION_STATUS.md](docs/THEME_IMPLEMENTATION_STATUS.md). Test changes on the unpublished preview
+  theme "MC · Anteprima sviluppo (Claude)" (`201294348670`) before pushing; the store theme changes only through Git.
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is

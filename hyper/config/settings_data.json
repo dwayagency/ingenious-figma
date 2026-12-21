@@ -371,7 +371,14 @@
       "pcard_button_style": "btn--primary",
       "logo": "shopify://shop_images/mc-logo-bianco.svg",
       "social_facebook_link": "https://www.facebook.com/Mistercucina/",
-      "social_instagram_link": "https://www.instagram.com/mistercucina/"
+      "social_instagram_link": "https://www.instagram.com/mistercucina/",
+      "cart_style": "solid",
+      "cart_icon_color": "#1b2140",
+      "cart_icon_background": "#ffffff",
+      "mc_search_placeholder": "Cerca forni, frigoriferi, cappe…",
+      "mc_copyright_text": "MisterCucina · Lo specialista degli elettrodomestici",
+      "mc_hours": "Lun–Ven 9:00–18:00",
+      "mc_address": "Mosciano Sant'Angelo (TE)"
     },
     "Ceramide": {
       "logo_width": 125,

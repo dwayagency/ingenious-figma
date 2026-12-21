@@ -81,6 +81,35 @@
     >
       <div class="multicolumn__items f-grid{% if enable_swipe_mobile %} swipe-mobile__inner{% endif %}">
         {%- for block in section.blocks -%}
+          {%- liquid
+            # MisterCucina: column text from Theme settings > MisterCucina > Contatti ("MC · Contenuto dinamico").
+            # An empty phone/email/hours/address hides the column instead of showing a placeholder.
+            assign mc_text = block.settings.text
+            case block.settings.mc_contact
+              when 'phone'
+                assign mc_value = settings.mc_phone | strip
+                assign mc_tel = mc_value | remove: ' ' | remove: '.' | remove: '-' | remove: '/'
+                capture mc_text
+                  echo '<p><a href="tel:' | append: mc_tel | append: '">' | append: mc_value | append: '</a></p>'
+                endcapture
+              when 'email'
+                assign mc_value = settings.mc_email | strip | default: shop.email
+                capture mc_text
+                  echo '<p><a href="mailto:' | append: mc_value | append: '">' | append: mc_value | append: '</a></p>'
+                endcapture
+              when 'hours'
+                assign mc_value = settings.mc_hours | strip
+                assign mc_text = '<p>' | append: mc_value | append: '</p>'
+              when 'address'
+                assign mc_value = settings.mc_address | strip
+                assign mc_text = '<p>' | append: mc_value | append: '</p>'
+              else
+                assign mc_value = 'static'
+            endcase
+          -%}
+          {%- if mc_value == blank -%}
+            {%- continue -%}
+          {%- endif -%}
           <div
             class="f-column relative multicolumn-card-wrapper{% if color_scheme_inherit %} color-scheme-inherit{% endif %}"
             {{ block.shopify_attributes }}
@@ -133,9 +162,9 @@
                     %}
                   </h3>
                 {%- endif -%}
-                {%- if block.settings.text != blank -%}
+                {%- if mc_text != blank -%}
                   <div class="multicolumn-card__text rich-text__text rte {{ block.settings.text_size }} text-subtext">
-                    {{ block.settings.text }}
+                    {{ mc_text }}
                   </div>
                 {%- endif -%}
                 {%- if block.settings.button_label != blank -%}
@@ -1103,6 +1132,20 @@
           "id": "text",
           "default": "<p>Use this section to explain a set of product features, to link to a series of pages, or to answer common questions about your products.</p>",
           "label": "t:general.text.label"
+        },
+        {
+          "type": "select",
+          "id": "mc_contact",
+          "label": "MC · Contenuto dinamico",
+          "info": "Sostituisce il testo con il dato di Impostazioni tema > MisterCucina > Contatti. Se il dato è vuoto la colonna non compare.",
+          "options": [
+            { "value": "none", "label": "Nessuno (usa il testo)" },
+            { "value": "hours", "label": "Orari servizio clienti" },
+            { "value": "phone", "label": "Telefono (link tel:)" },
+            { "value": "email", "label": "Email (link mailto:)" },
+            { "value": "address", "label": "Sede" }
+          ],
+          "default": "none"
         },
         {
           "type": "select",

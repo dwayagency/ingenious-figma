@@ -1,0 +1,85 @@
+# MisterCucina theme — implementation status (header, footer, global components)
+
+Date: 2026-12-21. Companion of [THEME_AUDIT.md](THEME_AUDIT.md).
+
+## Files changed
+
+| File | Change |
+|---|---|
+| `hyper/config/settings_schema.json` | Group MisterCucina cleaned: removed 38 unused Horizon settings (fake review score, duplicate social URLs, old mega menu). Added Contatti (phone, email, hours, address), Ricerca (search text), Footer (copyright text) |
+| `hyper/config/settings_data.json` | Cart style "solid" white/navy; search text; copyright; hours; address |
+| `hyper/sections/header.liquid` | Settings "MC · Barra di ricerca" (estesa / compatta come il Figma), "MC · Larghezza barra estesa", "MC · Icona cerca su mobile"; mobile search icon |
+| `hyper/snippets/predictive-search.liquid` | Placeholder from Theme settings > MisterCucina > Ricerca |
+| `hyper/sections/topbar.liquid` | `@app` blocks (for an official Feedaty app block); "MC · Widget HTML" with "Mostra anche su mobile"; blocks without position go left |
+| `hyper/sections/header-group.json` | Topbar: X/TikTok enabled (shown only with a URL), widget on mobile; header search settings |
+| `hyper/sections/spotlight-picks.liquid` | Settings "MC · Posizione verticale della linguetta", "MC · Mostra la linguetta su mobile" |
+| `hyper/sections/overlay-group.json` | Section "Offerte per te" (spotlight-picks) with 3 real offers |
+| `hyper/sections/multicolumn-icon.liquid` | Column setting "MC · Contenuto dinamico" (orari, telefono `tel:`, email `mailto:`, sede); empty value hides the column |
+| `hyper/sections/footer-group.json` | Contacts: Servizio clienti, Chiamaci, Scrivici, Sede (dynamic). Footer: newsletter block (mobile) |
+| `hyper/sections/footer.liquid` | Copyright from settings, no "Powered by Shopify"; single-market label "Italia (EUR €)" |
+| `hyper/templates/index.json` | Newsletter consent: removed the link to the missing terms page |
+| `hyper/assets/mc-hyper.css` | Header (carets, cart, mobile header, tablet header), footer (brand link, market label, socials, mobile navy footer, newsletter box), slider topics on tablet |
+| `hyper/assets/mistercucina.js` | Mobile search icon focuses the search bar |
+
+Store data changed (navigation only, backups in the session scratchpad): menus `mc-footer-azienda`
+(Contattaci, Blog, I nostri brand), `mc-footer-categorie` (+ Novità, Più venduti), `mc-footer-assistenza` (+ Garanzia+ 3 anni).
+No prices, products, discounts, payments or policies were changed.
+
+## Theme Editor — where to configure
+
+| What | Where |
+|---|---|
+| Feedaty | Header group > Topbar > block "MC · Widget HTML" (paste the official code) or "Aggiungi blocco > App" |
+| Topbar links | Navigation > menu `mc-topbar` (add "Spedizioni" once the page exists) |
+| Social URLs (topbar + footer) | Theme settings > Social media (Facebook, X/Twitter, Instagram, TikTok, Pinterest) |
+| Search text | Theme settings > MisterCucina > Ricerca |
+| Search width / Figma variant | Header > "MC · Barra di ricerca", "MC · Larghezza barra estesa" |
+| Cart button | Theme settings > Cart > icon style / colours |
+| "Offerte per te" | Overlay group > Offerte per te (on/off, label, colours, close button, position, mobile, offers as blocks) |
+| Phone, email, hours, address | Theme settings > MisterCucina > Contatti |
+| Footer menus | Navigation > `mc-footer-azienda`, `mc-footer-categorie`, `mc-footer-assistenza`, `mc-footer-legal` |
+| Copyright | Theme settings > MisterCucina > Footer |
+| Mobile newsletter box | Footer > block "Promo e novità per la tua cucina" |
+
+## External dependencies
+
+- Feedaty: official widget code or app (not installed / not provided).
+- Reviews on cards and PDP: a reviews app writing `reviews.rating` / `reviews.rating_count`.
+- Shopify Markets: one market today; the native selector appears automatically with more than one.
+
+## Data still missing (merchant)
+
+| Missing | Effect |
+|---|---|
+| Phone number | "Chiamaci" hidden |
+| Pages Spedizioni, Chi siamo, FAQ | Topbar "Spedizioni" and footer links not added |
+| Policies: terms, refund/withdrawal, shipping; accessibility page | "Termini", "Diritto di recesso", "Accessibilità" not added |
+| X, TikTok, Pinterest URLs | Icons hidden |
+| Blog articles | `/blogs/news` is empty |
+
+## Business choices preserved
+
+Extended search bar (700 px, configurable); "I nostri brand" in the topbar; Klarna only; no delivery/returns box;
+no "Completa la cucina"; no variants; B2B out of scope.
+
+## Tests (preview theme `201294348670`, 2026-12-21)
+
+| Test | Result |
+|---|---|
+| Home, collection, product, cart, search, Marche, Contact, login at 1440 / 1024 / 390 px | 200, no JS errors, no Liquid errors, no horizontal scroll |
+| Topbar/footer/offer links (16) | All 200 (`/account` redirects to Shopify customer login) |
+| Search: placeholder, predictive results, mobile icon focus | OK |
+| Cart count: add → 1, drawer opens, remove → hidden | OK |
+| Mega menu fits 1920×1080, 1440×900, 1280×720 | OK |
+| Side tab: opens drawer, Esc closes, cart drawer above it (z 32 > 29), hidden on mobile | OK |
+| Footer accordions on mobile | OK |
+| theme-check | No new offences in the changed files |
+| Console | Only platform requests (ShopifySans font 404, shop.app 403), also on the published theme |
+
+## Open points
+
+1. Promo marquee and newsletter "-10%" texts to confirm (see audit §5).
+2. Hyper's first-level menu opens on hover/focus; pressing Enter follows the link and `aria-expanded` is not set.
+   Same behaviour as before this phase (native Hyper), to review in an accessibility pass.
+3. Mobile footer: the contacts strip sits above the newsletter box (separate section), Figma shows it below the accordions.
+4. Mobile footer payment marks use the native icons instead of the Figma text pills.

@@ -33,6 +33,17 @@
     .toggle-spotlight-drawer .btn__text {
       transform: rotate(180deg);
     }
+    /* MisterCucina: vertical position and mobile visibility (settings "MC · …") */
+    .toggle-spotlight-drawer {
+      top: {{ section.settings.mc_top_position | default: 50 }}%;
+    }
+    {%- unless section.settings.mc_show_on_mobile -%}
+      @media (max-width: 767px) {
+        .toggle-spotlight-drawer {
+          display: none !important;
+        }
+      }
+    {%- endunless -%}
   {%- endstyle -%}
   <link rel="stylesheet" href="{{ 'section-spotlight-picks.css' | asset_url }}" media="print" onload="this.media='all'">
   <noscript>{{ 'section-spotlight-picks.css' | asset_url | stylesheet_tag }}</noscript>
@@ -385,6 +396,22 @@
       "id": "teaser_button_text_color",
       "label": "t:sections.spotlight-picks.settings.open_button.button_text.label",
       "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "mc_top_position",
+      "label": "MC · Posizione verticale della linguetta",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_show_on_mobile",
+      "label": "MC · Mostra la linguetta su mobile",
+      "default": true
     },
     {
       "type": "checkbox",

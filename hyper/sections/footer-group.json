@@ -24,7 +24,8 @@
             "heading_size": "text-base",
             "heading_font": "heading",
             "text": "<p>Lun–Ven 9:00–18:00</p>",
-            "text_size": "text-base"
+            "text_size": "text-base",
+            "mc_contact": "hours"
           }
         },
         "c1": {
@@ -36,8 +37,9 @@
             "title": "Scrivici",
             "heading_size": "text-base",
             "heading_font": "heading",
-            "text": "<p><a href=\"mailto:info@mistercucina.com\">info@mistercucina.com</a></p>",
-            "text_size": "text-base"
+            "text": "<p></p>",
+            "text_size": "text-base",
+            "mc_contact": "email"
           }
         },
         "c2": {
@@ -50,12 +52,28 @@
             "heading_size": "text-base",
             "heading_font": "heading",
             "text": "<p>Mosciano Sant'Angelo (TE)</p>",
-            "text_size": "text-base"
+            "text_size": "text-base",
+            "mc_contact": "address"
+          }
+        },
+        "c_tel": {
+          "type": "column",
+          "settings": {
+            "icon": "phone",
+            "max_width": 28,
+            "max_width_mb": 28,
+            "title": "Chiamaci",
+            "heading_size": "text-base",
+            "heading_font": "heading",
+            "text": "<p></p>",
+            "text_size": "text-base",
+            "mc_contact": "phone"
           }
         }
       },
       "block_order": [
         "c0",
+        "c_tel",
         "c1",
         "c2"
       ],
@@ -66,7 +84,7 @@
         "content_alignment": "left",
         "image_position": "left",
         "icon_color": "#1b2140",
-        "columns_desktop": 3,
+        "columns_desktop": 4,
         "column_gap": "large",
         "show_divider_col": true,
         "columns_mobile": "1",
@@ -132,9 +150,26 @@
             "open_default": false,
             "show_divider": false
           }
+        },
+        "newsletter_mobile": {
+          "type": "newsletter",
+          "settings": {
+            "block_width": 30,
+            "heading": "Promo e novità per la tua cucina",
+            "heading_size": "h4",
+            "heading_tag": "h3",
+            "newsletter_description": "<p>Iscriviti per ricevere promo, novità e consigli per la tua cucina.</p>",
+            "newsletter_term": "<p>Iscrivendoti accetti la <a href=\"/policies/privacy-policy\">Privacy Policy</a>.</p>",
+            "newsletter_text_alignment": "left",
+            "form_width": 450,
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "order_first": true
+          }
         }
       },
       "block_order": [
+        "newsletter_mobile",
         "about",
         "azienda",
         "categorie",

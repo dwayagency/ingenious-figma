@@ -213,12 +213,81 @@
         "teaser_popup_bg": "#ca442e",
         "teaser_popup_text": "#ffffff"
       }
+    },
+    "offerte": {
+      "type": "spotlight-picks",
+      "blocks": {
+        "codice": {
+          "type": "discount",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "icon": "tag",
+            "icon_size": "large",
+            "heading": "30% su tutti i prodotti",
+            "heading_size": "h5",
+            "description": "<p>Codice valido fino al 14 gennaio 2027, un utilizzo per cliente.</p>",
+            "discount_code": "CUCINA30",
+            "button_label": "Copia codice",
+            "button_style": "btn--primary",
+            "button_icon": "none"
+          }
+        },
+        "garanzia": {
+          "type": "item",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "icon": "check",
+            "icon_size": "large",
+            "heading": "Garanzia+ 3 anni a 25 €",
+            "heading_size": "h5",
+            "description": "<p>Estendi la protezione del tuo elettrodomestico: la aggiungi dalla scheda prodotto.</p>",
+            "button_label": "Scopri",
+            "button_link": "shopify://products/garanzia-plus-3-anni",
+            "button_style": "btn--secondary",
+            "button_icon": "none"
+          }
+        },
+        "servizi": {
+          "type": "item",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "icon": "truck",
+            "icon_size": "large",
+            "heading": "Consegna al piano, installazione e ritiro dell'usato",
+            "heading_size": "h5",
+            "description": "<p>Servizi da 10 €, da aggiungere dalla scheda del prodotto.</p>",
+            "button_label": "",
+            "button_style": "btn--secondary",
+            "button_icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "codice",
+        "garanzia",
+        "servizi"
+      ],
+      "settings": {
+        "header_color_scheme": "scheme-inverse",
+        "header_message": "",
+        "header_message_alignment": "center",
+        "heading": "Offerte per te",
+        "heading_size": "h4",
+        "heading_tag": "h2",
+        "teaser_button_label": "Offerte per te",
+        "teaser_button_background": "#ca442e",
+        "teaser_button_text_color": "#ffffff",
+        "show_close_teaser_button": true,
+        "mc_top_position": 50,
+        "mc_show_on_mobile": false
+      }
     }
   },
   "order": [
     "cart-drawer",
     "product-compare",
     "quick-view",
-    "popup"
+    "popup",
+    "offerte"
   ]
 }
