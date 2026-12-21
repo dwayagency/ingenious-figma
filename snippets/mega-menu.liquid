@@ -99,7 +99,7 @@
   </summary>
   <div class="mega-menu v-scrollable">
     <div class="mega-menu__container color-{{ settings.overlay_color_scheme }}">
-      <div class="page-width mega-menu__wrapper{{ mega_menu_wrapper_class }}{% if block.settings.mc_tree %} mc-mega-wrapper{% endif %}">
+      <div class="page-width mega-menu__wrapper{{ mega_menu_wrapper_class }}{% if block.settings.mc_tree %} mc-tm-wrapper{% endif %}">
         {%- if block.settings.mc_tree -%}
           {%- assign mc_handle = link.url | split: '?' | first | split: '/' | last -%}
           {%- render 'mc-mega-menu', handle: mc_handle -%}
