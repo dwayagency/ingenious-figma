@@ -9,14 +9,159 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "mc-brands-page",
+    "breadcrumbs": {
+      "type": "breadcrumbs",
       "settings": {
-        "pages": ""
+        "container": "fixed",
+        "text_alignment": "start",
+        "padding_top": 16,
+        "padding_bottom": 8
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "container": "fixed",
+        "text_alignment": "left",
+        "heading_size": "h1",
+        "heading_tag": "h1",
+        "padding_top": 8,
+        "padding_bottom": 24
+      }
+    },
+    "top": {
+      "type": "brand-logos",
+      "blocks": {
+        "l0": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/mc-logo-smeg.svg",
+            "image_link": "/collections/vendors?q=Smeg"
+          }
+        },
+        "l1": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/mc-logo-bosch.svg",
+            "image_link": "/collections/vendors?q=Bosch"
+          }
+        },
+        "l2": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/mc-logo-electrolux.svg",
+            "image_link": "/collections/vendors?q=Electrolux"
+          }
+        },
+        "l3": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/mc-logo-franke.svg",
+            "image_link": "/collections/vendors?q=Franke"
+          }
+        },
+        "l4": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/mc-logo-elica.svg",
+            "image_link": "/collections/vendors?q=Elica"
+          }
+        },
+        "l5": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/mc-logo-neff.svg",
+            "image_link": "/collections/vendors?q=Neff"
+          }
+        },
+        "l6": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/mc-logo-samsung.svg",
+            "image_link": "/collections/vendors?q=Samsung"
+          }
+        },
+        "l7": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/mc-logo-whirlpool.svg",
+            "image_link": "/collections/vendors?q=Whirlpool"
+          }
+        },
+        "l8": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/mc-logo-candy.svg",
+            "image_link": "/collections/vendors?q=Candy"
+          }
+        },
+        "l9": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/mc-logo-beko.svg",
+            "image_link": "/collections/vendors?q=Beko"
+          }
+        },
+        "l10": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/mc-logo-haier.svg",
+            "image_link": "/collections/vendors?q=Haier"
+          }
+        },
+        "l11": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/mc-logo-foster.svg",
+            "image_link": "/collections/vendors?q=Foster"
+          }
+        }
+      },
+      "block_order": [
+        "l0",
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6",
+        "l7",
+        "l8",
+        "l9",
+        "l10",
+        "l11"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "section_header_alignment": "left",
+        "heading": "Le marche più cercate",
+        "heading_size": "h3",
+        "image_padding": "medium",
+        "image_width": "medium",
+        "columns_desktop": 6,
+        "column_gap": "small",
+        "grid_bordered": true,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 8,
+        "padding_bottom": 24
+      }
+    },
+    "az": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"page-width\">{% render 'mc-brands-az', title: 'Tutte le marche A–Z' %}</div>",
+        "color_scheme": "scheme-1",
+        "padding_top": 8,
+        "padding_bottom": 48
       }
     }
   },
   "order": [
-    "main"
+    "breadcrumbs",
+    "main",
+    "top",
+    "az"
   ]
 }

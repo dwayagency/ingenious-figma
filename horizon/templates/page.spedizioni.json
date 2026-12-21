@@ -1,230 +1,237 @@
 {
   "sections": {
-    "header": {
-      "type": "mc-page-header",
+    "breadcrumbs": {
+      "type": "breadcrumbs",
       "settings": {
-        "parent_label": "Assistenza",
-        "title": "Spedizioni, disponibilità e garanzia",
-        "intro": "Tutto quello che c'è da sapere su tempi di consegna, costi di spedizione, resi e garanzia.",
-        "show_content": false
+        "container": "fixed",
+        "text_alignment": "start",
+        "padding_top": 16,
+        "padding_bottom": 8
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "container": "fixed",
+        "text_alignment": "left",
+        "heading_size": "h1",
+        "heading_tag": "h1",
+        "padding_top": 8,
+        "padding_bottom": 24
       }
     },
     "disponibilita": {
-      "type": "mc-info-cards",
-      "settings": {
-        "heading": "Cosa significa la disponibilità",
-        "style": "surface",
-        "columns": 3
-      },
+      "type": "multicolumn",
       "blocks": {
-        "b1": {
-          "type": "card",
+        "d0": {
+          "type": "column",
           "settings": {
-            "marker": "dot_green",
-            "title": "",
+            "title": "🟢 Disponibile",
+            "heading_size": "h5",
             "text": "<p>Il prodotto è in magazzino: spedizione e consegna in 3/5 giorni lavorativi.</p>"
           }
         },
-        "b2": {
-          "type": "card",
+        "d1": {
+          "type": "column",
           "settings": {
-            "marker": "dot_yellow",
-            "title": "",
+            "title": "🟡 Su ordinazione",
+            "heading_size": "h5",
             "text": "<p>Puoi acquistarlo anche se è esaurito: lo ordiniamo al fornitore e la consegna avviene in circa 30 giorni. La data indicata nella pagina prodotto può cambiare.</p>"
           }
         },
-        "b3": {
-          "type": "card",
+        "d2": {
+          "type": "column",
           "settings": {
-            "marker": "dot_red",
-            "title": "",
+            "title": "🔴 Non disponibile",
+            "heading_size": "h5",
             "text": "<p>Non acquistabile al momento.</p>"
           }
         }
       },
       "block_order": [
-        "b1",
-        "b2",
-        "b3"
-      ]
+        "d0",
+        "d1",
+        "d2"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-info",
+        "section_header_alignment": "left",
+        "heading": "Cosa significa la disponibilità",
+        "heading_size": "h3",
+        "columns_desktop": 3,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
     },
     "costi": {
-      "type": "mc-shipping-table",
-      "settings": {
-        "heading": "Costi di spedizione",
-        "text": "<p>Il costo di spedizione dipende dalla categoria del prodotto ed è calcolato al checkout.</p>",
-        "col_category": "Categoria",
-        "col_price": "Spedizione a domicilio"
-      },
+      "type": "rich-text",
       "blocks": {
-        "r1": {
-          "type": "row",
+        "h": {
+          "type": "heading",
           "settings": {
-            "category": "Lavatrici, asciugatrici, lavasciuga",
-            "price": ""
+            "heading": "Costi di spedizione",
+            "heading_size": "h3",
+            "heading_tag": "h2"
           }
         },
-        "r2": {
-          "type": "row",
+        "t": {
+          "type": "text",
           "settings": {
-            "category": "Lavastoviglie",
-            "price": ""
-          }
-        },
-        "r3": {
-          "type": "row",
-          "settings": {
-            "category": "Frigoriferi e congelatori",
-            "price": ""
-          }
-        },
-        "r4": {
-          "type": "row",
-          "settings": {
-            "category": "Forni, piani cottura, cappe",
-            "price": ""
-          }
-        },
-        "r5": {
-          "type": "row",
-          "settings": {
-            "category": "Cucine a libera installazione",
-            "price": ""
-          }
-        },
-        "r6": {
-          "type": "row",
-          "settings": {
-            "category": "Lavelli e miscelatori",
-            "price": ""
-          }
-        },
-        "r7": {
-          "type": "row",
-          "settings": {
-            "category": "Piccoli elettrodomestici",
-            "price": ""
-          }
-        },
-        "r8": {
-          "type": "row",
-          "settings": {
-            "category": "Accessori",
-            "price": ""
+            "text": "<p>Il costo di spedizione dipende dalla categoria del prodotto ed è calcolato al checkout.</p>"
           }
         }
       },
       "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5",
-        "r6",
-        "r7",
-        "r8"
-      ]
+        "h",
+        "t"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "content_alignment": "left",
+        "padding_top": 32,
+        "padding_bottom": 16
+      }
     },
     "info": {
-      "type": "mc-info-cards",
-      "settings": {
-        "style": "bordered",
-        "columns": 3
-      },
+      "type": "multicolumn",
       "blocks": {
-        "b1": {
-          "type": "card",
+        "i0": {
+          "type": "column",
           "settings": {
-            "marker": "none",
             "title": "Estensione di garanzia 3 anni",
+            "heading_size": "h5",
             "text": "<p>Puoi aggiungere Garanzia+ dal carrello o dalla pagina prodotto.</p>"
           }
         },
-        "b2": {
-          "type": "card",
+        "i1": {
+          "type": "column",
           "settings": {
-            "marker": "none",
             "title": "Resi entro 14 giorni",
+            "heading_size": "h5",
             "text": "<p>Hai diritto di recesso entro 14 giorni dalla consegna.</p>"
           }
         },
-        "b3": {
-          "type": "card",
+        "i2": {
+          "type": "column",
           "settings": {
-            "marker": "none",
             "title": "Fattura",
+            "heading_size": "h5",
             "text": "<p>Puoi richiederla nel carrello: privato (codice fiscale) o azienda (partita IVA e codice SDI o PEC).</p>"
           }
         }
       },
       "block_order": [
-        "b1",
-        "b2",
-        "b3"
-      ]
-    },
-    "policy": {
-      "type": "mc-page-header",
+        "i0",
+        "i1",
+        "i2"
+      ],
       "settings": {
-        "title": "Condizioni di spedizione",
-        "content_only": true,
-        "show_content": true,
-        "parent_label": "",
-        "intro": ""
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "section_header_alignment": "left",
+        "heading": "",
+        "columns_desktop": 3,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "padding_top": 16,
+        "padding_bottom": 32
       }
     },
     "faq": {
-      "type": "mc-faq",
-      "settings": {
-        "heading": "Domande frequenti",
-        "open_first": true
-      },
+      "type": "collapsible-tabs",
       "blocks": {
-        "b1": {
-          "type": "question",
+        "q0": {
+          "type": "collapsible_item",
           "settings": {
-            "question": "Come richiedo la fattura?",
-            "answer": "<p>Nel carrello trovi «Ti serve la fattura?»: inserisci i dati come privato (codice fiscale) o azienda (partita IVA e codice SDI o PEC).</p>"
+            "heading": "Come richiedo la fattura?",
+            "content": "<p>Nel carrello trovi «Ti serve la fattura?»: inserisci i dati come privato (codice fiscale) o azienda (partita IVA e codice SDI o PEC).</p>",
+            "open": true
           }
         },
-        "b2": {
-          "type": "question",
+        "q1": {
+          "type": "collapsible_item",
           "settings": {
-            "question": "Quanto tempo ho per restituire un prodotto?",
-            "answer": "<p>Hai 14 giorni dalla consegna per esercitare il diritto di recesso.</p>"
+            "heading": "Quanto tempo ho per restituire un prodotto?",
+            "content": "<p>Hai 14 giorni dalla consegna per esercitare il diritto di recesso.</p>",
+            "open": false
           }
         },
-        "b3": {
-          "type": "question",
+        "q2": {
+          "type": "collapsible_item",
           "settings": {
-            "question": "Cosa vuol dire «Su ordinazione»?",
-            "answer": "<p>Il prodotto non è in magazzino ma puoi acquistarlo: lo ordiniamo al fornitore e la consegna avviene in circa 30 giorni.</p>"
+            "heading": "Cosa vuol dire «Su ordinazione»?",
+            "content": "<p>Il prodotto non è in magazzino ma puoi acquistarlo: lo ordiniamo al fornitore e la consegna avviene in circa 30 giorni.</p>",
+            "open": false
           }
         }
       },
       "block_order": [
-        "b1",
-        "b2",
-        "b3"
-      ]
+        "q0",
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "section_header_alignment": "left",
+        "heading": "Domande frequenti",
+        "heading_size": "h3",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
     },
     "cta": {
-      "type": "mc-cta-band",
+      "type": "promotion-banner",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Hai altre domande?",
+            "heading_size": "h3",
+            "heading_tag": "h2"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Il nostro servizio clienti è a tua disposizione.</p>"
+          }
+        },
+        "b": {
+          "type": "button",
+          "settings": {
+            "button_label": "Contattaci",
+            "button_link": "/pages/contact",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t",
+        "b"
+      ],
       "settings": {
-        "style": "soft",
-        "heading": "Hai altre domande?",
-        "text": "Il nostro servizio clienti è a tua disposizione.",
-        "button_label": "Contattaci"
+        "container": "fixed",
+        "color_scheme": "scheme-4",
+        "layout": "horizontal",
+        "content_alignment": "left",
+        "padding_top": 24,
+        "padding_bottom": 56
       }
     }
   },
   "order": [
-    "header",
+    "breadcrumbs",
+    "main",
     "disponibilita",
     "costi",
     "info",
     "faq",
-    "policy",
     "cta"
   ]
 }

@@ -9,10 +9,6 @@
     "main-cart": {
       "type": "main-cart",
       "blocks": {
-        "free_shipping_goal_W8bXKE": {
-          "type": "free_shipping_goal",
-          "settings": {}
-        },
         "cart_note_qpALBg": {
           "type": "cart_note",
           "settings": {}
@@ -31,7 +27,6 @@
         }
       },
       "block_order": [
-        "free_shipping_goal_W8bXKE",
         "cart_note_qpALBg",
         "cart_shipping_rate_bnhQBk",
         "subtotal_LeUiVY",
