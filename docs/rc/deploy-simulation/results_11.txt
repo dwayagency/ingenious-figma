@@ -1,0 +1,27 @@
+### S11a rollback by git revert on the source branch
+sync exit=0
+  |  * branch            tema-mc-installabile -> FETCH_HEAD
+  | [tema-mc-installabile a2b2924] Sync the Hyper theme from template-shopify-mistercucina.
+ Date: Mon Dec 21 17:15:18 2026 +0000
+sync exit=0
+  |  * branch            tema-mc-installabile -> FETCH_HEAD
+  | [tema-mc-installabile 7c2bd15] Sync the Hyper theme from template-shopify-mistercucina.
+  BAD-RELEASE on target: 0; target tree == hyper tree: yes
+### S11b rollback by resetting/force-pushing the target branch
+sync exit=0
+  |  * branch            tema-mc-installabile -> FETCH_HEAD
+  | [tema-mc-installabile 8c4224f] Sync the Hyper theme from template-shopify-mistercucina.
+  after force-push: BAD-RELEASE on target: 0
+sync exit=0
+  |  * branch            tema-mc-installabile -> FETCH_HEAD
+  | [tema-mc-installabile 6dbfef6] Sync the Hyper theme from template-shopify-mistercucina.
+  after next sync: BAD-RELEASE on target: 1  (reset was undone)
+### S11c revert on source while the editor changed the same JSON after the bad release
+sync exit=0
+  |  * branch            tema-mc-installabile -> FETCH_HEAD
+  | [tema-mc-installabile c5d3ef2] Sync the Hyper theme from template-shopify-mistercucina.
+ Date: Mon Dec 21 17:15:36 2026 +0000
+sync exit=0
+  | ::warning file=templates/index.json::templates/index.json changed both in the theme editor and in hyper/; hyper/ wins.
+  | [tema-mc-installabile 84229ce] Sync the Hyper theme from template-shopify-mistercucina.
+  slide_height=large autoplay=True

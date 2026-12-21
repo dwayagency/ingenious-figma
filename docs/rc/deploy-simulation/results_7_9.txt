@@ -1,0 +1,50 @@
+### S7 editor commit on target (index.json + settings_data.json), then CSS sync
+sync exit=0
+  | Keeping the theme-editor version of config/settings_data.json.
+  | Keeping the theme-editor version of templates/index.json.
+  | [tema-mc-installabile 824e10b] Sync the Hyper theme from template-shopify-mistercucina.
+  |  1 file changed, 1 insertion(+)
+  after sync#1: index hero.slide_height=EDITOR-7 settings_data.sim_editor_7=EDITOR-7
+### S7b second unrelated sync (no new editor change)
+sync exit=0
+  |  * branch            tema-mc-installabile -> FETCH_HEAD
+  | [tema-mc-installabile 12bf742] Sync the Hyper theme from template-shopify-mistercucina.
+  |  3 files changed, 3 insertions(+), 3 deletions(-)
+  after sync#2: index hero.slide_height=large settings_data.sim_editor_7=None
+### S7c editor changes locales/it.json (Edit default theme content) + code-editor change to a .liquid, then CSS sync
+sync exit=0
+  |  * branch            tema-mc-installabile -> FETCH_HEAD
+  | [tema-mc-installabile 443d581] Sync the Hyper theme from template-shopify-mistercucina.
+  |  3 files changed, 2 insertions(+), 2 deletions(-)
+  locale heading after sync: Entra nel negozio utilizzando la password
+  price.liquid has EDITOR-LIQ: 0
+### S8 intentional deletion in hyper/
+sync exit=0
+  | [tema-mc-installabile f5bb817] Sync the Hyper theme from template-shopify-mistercucina.
+  |  1 file changed, 86 deletions(-)
+  |  delete mode 100644 snippets/mc-spec-table.liquid
+  target still has snippets/mc-spec-table.liquid: no
+  references left in theme: hyper/assets/mc-hyper.css hyper/templates/product.json 
+### S8b editor-created template (templates/page.sim-editor.json) survives sync?
+sync exit=0
+  | Keeping the theme-editor version of templates/page.sim-editor.json.
+  | [tema-mc-installabile 77507d2] Sync the Hyper theme from template-shopify-mistercucina.
+  |  1 file changed, 1 insertion(+)
+  after sync#1: present
+sync exit=0
+  | [tema-mc-installabile ddecd77] Sync the Hyper theme from template-shopify-mistercucina.
+  |  2 files changed, 1 insertion(+), 14 deletions(-)
+  |  delete mode 100644 templates/page.sim-editor.json
+  after sync#2: GONE
+### S9a conflict: same key changed by editor and repo
+sync exit=0
+  | ::warning file=templates/index.json::templates/index.json changed both in the theme editor and in hyper/; hyper/ wins.
+  | [tema-mc-installabile f4fbfec] Sync the Hyper theme from template-shopify-mistercucina.
+  |  1 file changed, 1 insertion(+), 1 deletion(-)
+  result slide_height=REPO-9
+### S9b conflict: different keys in the same file
+sync exit=0
+  | ::warning file=templates/index.json::templates/index.json changed both in the theme editor and in hyper/; hyper/ wins.
+  | [tema-mc-installabile d1fa7fb] Sync the Hyper theme from template-shopify-mistercucina.
+  |  1 file changed, 2 insertions(+), 2 deletions(-)
+  result autoplay=True slide_height=REPO-9b

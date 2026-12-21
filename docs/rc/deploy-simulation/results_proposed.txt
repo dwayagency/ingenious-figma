@@ -1,0 +1,82 @@
+### P1 CSS-only (sanity)
+sync exit=0
+  | preflight: 0 error(s), 0 warning(s)
+  css deployed: 1; trailer: Source-Sha: 8501095860b832b7ce0ad6a406e2e7d4db4eca4b
+  target tree == hyper tree: yes
+### P7/P7b editor JSON kept across two syncs
+sync exit=0
+  | keep editor version: config/settings_data.json
+  | keep editor version: locales/it.json
+  | keep editor version: templates/index.json
+  | keep editor version: templates/page.sim-editor.json
+  | preflight: 0 error(s), 0 warning(s)
+  sync#1: slide=EDITOR-7 sd=EDITOR-7 locale=EDITOR-LOCALE newtpl=present
+sync exit=0
+  | keep editor version: config/settings_data.json
+  | keep editor version: locales/it.json
+  | keep editor version: templates/index.json
+  | keep editor version: templates/page.sim-editor.json
+  | preflight: 0 error(s), 0 warning(s)
+  sync#2: slide=EDITOR-7 sd=EDITOR-7 locale=EDITOR-LOCALE newtpl=present
+sync exit=0
+  | keep editor version: config/settings_data.json
+  | keep editor version: locales/it.json
+  | 3-way merged: templates/index.json
+  | keep editor version: templates/page.sim-editor.json
+  | preflight: 0 error(s), 0 warning(s)
+  sync#3 (repo edits another key of index.json): slide=EDITOR-7 autoplay=REPO-7c
+### P7c code editor change to .liquid -> sync must stop
+sync exit=3
+  | ::error::snippets/price.liquid: changed on the target outside Git (Shopify code editor / CLI push) and not in hyper/. Copy it into hyper/ first.
+  | 1 problem(s): nothing applied.
+  target moved: no
+  after backporting the change into hyper/:
+sync exit=0
+  | preflight: 0 error(s), 0 warning(s)
+  EDITOR-LIQ on target: 1; css: 1
+### P8 deletion
+sync exit=0
+  | preflight: 0 error(s), 0 warning(s)
+  deleted on target: yes
+### P8c deleting a snippet still rendered -> preflight blocks
+sync exit=1
+  | ::error::snippets/card-product-bundle.liquid: renders missing snippet 'price'
+  | ::error::snippets/card-product-horizontal.liquid: renders missing snippet 'price'
+  | ::error::snippets/card-product-boxed.liquid: renders missing snippet 'price'
+  | ::error::snippets/card-product-list.liquid: renders missing snippet 'price'
+  | ::error::snippets/product-information-blocks.liquid: renders missing snippet 'price'
+  | ::error::snippets/card-product-with-selection.liquid: renders missing snippet 'price'
+  | ::error::snippets/card-image-with-product.liquid: renders missing snippet 'price'
+  | preflight: 18 error(s), 0 warning(s)
+  target moved: no
+### P9a same-key conflict -> stop
+sync exit=3
+  | ::error::templates/index.json: conflict between theme editor and hyper/ at sections/hero/settings/slide_height
+  | 1 problem(s): nothing applied.
+  target moved: no
+### P9b different keys -> merged
+sync exit=0
+  | 3-way merged: templates/index.json
+  | preflight: 0 error(s), 0 warning(s)
+  autoplay=EDITOR-9b slide=REPO-9b
+### P10c race -> retry
+sync exit=0
+  | Push rejected (the target moved); retrying once on the new target tip.
+  | keep editor version: templates/index.json
+  css: 1 slide=EDITOR-RACE
+### P10d invalid JSON -> preflight blocks
+sync exit=1
+  | ::error::invalid JSON: templates/page.json: Expecting property name enclosed in double quotes: line 1 column 17 (char 16)
+  | preflight: 1 error(s), 0 warning(s)
+  target moved: no
+### P10e SHA not on source branch -> refused
+sync exit=4
+  | ::error::660adc2211a15dd902c91879c29ab932c29580ad is not on template-shopify-mistercucina; refusing to publish it to tema-mc-installabile.
+  target moved: no
+### P11c revert on source after an editor change to another key
+sync exit=0
+  | preflight: 0 error(s), 0 warning(s)
+sync exit=0
+  | 3-way merged: templates/index.json
+  | preflight: 0 error(s), 0 warning(s)
+  slide=large autoplay=EDITOR-11c
