@@ -42,7 +42,7 @@
 {{ 'section-slideshow.css' | asset_url | stylesheet_tag: preload: true }}
 <script src="{{ 'slideshow-component.js' | asset_url }}" defer="defer"></script>
 <div
-  class="section section-{{ section.id }} section--slideshow page-width page-width--{{ section.settings.container }}"
+  class="section section-{{ section.id }} section--slideshow page-width page-width--{{ section.settings.container }}{% if section.settings.mc_layout %} mc-hero{% endif %}"
   data-id="{{ section.id }}"
   role="region"
   aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
@@ -60,6 +60,7 @@
       data-media-loading
     {% endif %}
     data-section-id="{{ section.id }}"
+    {% if section.settings.mc_layout %}data-mc-hero{% endif %}
     style="{% if autoplay > 0 %}--swiper-autoplay-delay: {{ autoplay | plus: 1000 }}ms;{% endif %}"
     data-container="{{ section.settings.container }}"
     data-border-radius="{{ blocks_radius }}"
@@ -262,6 +263,12 @@
                         button_label: block.settings.button_label,
                         button_icon: block.settings.button_icon
                       %}
+                      {%- if block.settings.button2_label != blank -%}
+                        {%- comment -%} MisterCucina: second, outlined button (Figma hero "Vedi le offerte") {%- endcomment -%}
+                        <a class="btn mc-hero__btn-outline" href="{{ block.settings.button2_link | default: '#' }}">
+                          <span class="btn__text">{{ block.settings.button2_label | escape }}</span>
+                        </a>
+                      {%- endif -%}
                     </motion-element>
                   </div>
                   {%- assign animate_delay = animate_delay | plus: 50 -%}
@@ -291,6 +298,26 @@
         </button>
       </div>
     {%- endif -%}
+    {%- if section.settings.mc_layout and section.blocks.size > 1 -%}
+      {%- comment -%}
+        MisterCucina hero (Figma 1:1443 "Hero · Slider unico"): counter with arrows at the top right and the
+        numbered topics with a progress bar at the bottom. Driven by assets/mistercucina.js ([data-mc-hero]).
+      {%- endcomment -%}
+      <div class="mc-hero__nav" data-mc-hero-nav>
+        <span class="mc-hero__count"><strong data-mc-hero-current>01</strong> / {{ section.blocks.size | prepend: '0' | slice: -2, 2 }}</span>
+        <button type="button" class="mc-hero__arrow" data-mc-hero-prev aria-label="{{ 'general.slider.previous_slide' | t }}">←</button>
+        <button type="button" class="mc-hero__arrow mc-hero__arrow--next" data-mc-hero-next aria-label="{{ 'general.slider.next_slide' | t }}">→</button>
+      </div>
+      <div class="mc-hero__topics" role="tablist" aria-label="{{ section.settings.accessibility_info | escape }}">
+        {%- for block in section.blocks -%}
+          <button type="button" class="mc-hero__topic{% if forloop.first %} is-active{% endif %}" role="tab" data-mc-hero-topic="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+            <span class="mc-hero__progress" aria-hidden="true"><span></span></span>
+            <span class="mc-hero__topic-head"><span class="mc-hero__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ block.settings.topic_title | default: block.settings.subheading | strip_html | escape }}</span>
+            <span class="mc-hero__topic-text">{{ block.settings.topic_text | default: block.settings.title | strip_html | escape }}</span>
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
   </slideshow-component>
 </div>
 
@@ -298,7 +325,11 @@
 {
   "name": "t:sections.slideshow.name",
   "disabled_on": {
-    "groups": ["header", "footer", "custom.overlay"]
+    "groups": [
+      "header",
+      "footer",
+      "custom.overlay"
+    ]
   },
   "max_blocks": 6,
   "settings": [
@@ -412,6 +443,16 @@
       "label": "t:sections.slideshow.settings.accessibility.label",
       "info": "t:sections.slideshow.settings.accessibility.info",
       "default": "Slideshow about our brand"
+    },
+    {
+      "type": "header",
+      "content": "MisterCucina"
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_layout",
+      "label": "Layout MisterCucina (contatore, frecce e argomenti numerati)",
+      "default": false
     }
   ],
   "blocks": [
@@ -818,6 +859,30 @@
           "id": "enable_preload_image",
           "label": "t:general.enable_preload_image.label",
           "info": "t:general.enable_preload_image.info"
+        },
+        {
+          "type": "header",
+          "content": "MisterCucina"
+        },
+        {
+          "type": "text",
+          "id": "button2_label",
+          "label": "Secondo pulsante (bordato)"
+        },
+        {
+          "type": "url",
+          "id": "button2_link",
+          "label": "Link secondo pulsante"
+        },
+        {
+          "type": "text",
+          "id": "topic_title",
+          "label": "Argomento: titolo (sotto il banner)"
+        },
+        {
+          "type": "text",
+          "id": "topic_text",
+          "label": "Argomento: testo"
         }
       ]
     },
@@ -848,7 +913,10 @@
         {
           "type": "video_url",
           "id": "video_url",
-          "accept": ["vimeo", "youtube"],
+          "accept": [
+            "vimeo",
+            "youtube"
+          ],
           "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
           "label": "t:general.video.video_url.label",
           "info": "t:general.video.video_url.info"

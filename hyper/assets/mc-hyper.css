@@ -145,3 +145,304 @@
     font-size: 14px;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Hero slider, MisterCucina layout (sections/slideshow, mc_layout)    */
+/* Figma 1:1443 "Hero · Slider unico": 1650 x 554 banner              */
+/* ------------------------------------------------------------------ */
+.mc-hero {
+  padding-top: 40px;
+}
+
+.mc-hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mc-hero slideshow-component {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  --mc-hero-delay: var(--swiper-autoplay-delay, 6000ms);
+}
+
+.mc-hero .slideshow-wrapper {
+  --slide-height: 554px;
+}
+
+.mc-hero.section--slideshow {
+  height: auto !important;
+  min-height: 0 !important;
+  grid-template-rows: auto;
+}
+
+.mc-hero slideshow-component,
+.mc-hero .swiper-wrapper,
+.mc-hero .swiper-slide {
+  height: var(--slide-height) !important;
+}
+
+/* Figma gradient: navy from the left and from the bottom */
+.mc-hero .slideshow__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgb(27 33 64 / 0.8) 0%, rgb(27 33 64 / 0) 36%),
+    linear-gradient(90deg, rgb(27 33 64 / 0.92) 0%, rgb(27 33 64 / 0.7) 42%, rgb(27 33 64 / 0.15) 72%, rgb(27 33 64 / 0) 100%);
+}
+
+.mc-hero .swiper-controls {
+  display: none;
+}
+
+.mc-hero.section--slideshow .slideshow__content.page-width,
+.mc-hero .slideshow__content {
+  justify-content: flex-start;
+  align-items: flex-start;
+  max-width: none;
+  padding: 30px 72px 0 !important;
+}
+
+.mc-hero .slideshow__text {
+  max-width: 860px;
+  text-align: left;
+}
+
+.mc-hero .slideshow__subtitle {
+  margin-bottom: 18px;
+  color: var(--mc-orange);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.mc-hero .slideshow__title {
+  margin: 0;
+  color: #fff;
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mc-hero .slideshow__description {
+  max-width: 600px;
+  margin-top: 18px;
+  color: rgb(255 255 255 / 0.85);
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.mc-hero .slideshow__buttons {
+  margin-top: 18px;
+}
+
+.mc-hero .slideshow__buttons motion-element {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mc-hero .slideshow__buttons .btn {
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mc-hero .mc-hero__btn-outline {
+  border: 1px solid rgb(255 255 255 / 0.8);
+  background: transparent;
+  color: #fff;
+}
+
+.mc-hero .mc-hero__btn-outline:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.mc-hero__nav {
+  position: absolute;
+  top: 60px;
+  right: 60px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 18px;
+  border-radius: 999px;
+  background: rgb(27 33 64 / 0.55);
+  color: #fff;
+}
+
+.mc-hero__count {
+  font-size: 16px;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.mc-hero__count strong {
+  color: #fff;
+}
+
+.mc-hero__arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mc-hero__arrow--next {
+  background: #fff;
+  color: var(--mc-navy);
+}
+
+.mc-hero__topics,
+.mc-hero.section--slideshow .mc-hero__topics.page-width {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 66px;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--mc-hero-count, 4), minmax(0, 1fr));
+  gap: 24px;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mc-hero__topic {
+  display: grid !important;
+  justify-items: stretch;
+  justify-content: stretch;
+  align-items: start;
+  align-content: start;
+  width: 100%;
+  min-width: 0;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mc-hero__progress {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-bottom: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.28);
+  overflow: hidden;
+}
+
+.mc-hero__progress > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--mc-orange);
+}
+
+.mc-hero__topic.is-active .mc-hero__progress > span {
+  animation: mc-hero-progress var(--mc-hero-delay) linear forwards;
+}
+
+@keyframes mc-hero-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.mc-hero__topic-head {
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 10px;
+  color: rgb(255 255 255 / 0.75);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mc-hero__num {
+  color: rgb(255 255 255 / 0.6);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mc-hero__topic-text {
+  text-align: left;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 14px;
+}
+
+.mc-hero__topic.is-active .mc-hero__topic-head {
+  color: #fff;
+}
+
+.mc-hero__topic.is-active .mc-hero__num {
+  color: var(--mc-orange);
+}
+
+.mc-hero__topic.is-active .mc-hero__topic-text {
+  text-align: left;
+  color: rgb(255 255 255 / 0.85);
+}
+
+@media screen and (max-width: 1199px) {
+  .mc-hero .slideshow__title {
+    font-size: 52px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .mc-hero {
+    padding-top: 16px;
+  }
+
+  .mc-hero .slideshow-wrapper {
+    --slide-height: 520px;
+  }
+
+  .mc-hero .slideshow__content {
+    padding: 28px 20px 0 !important;
+  }
+
+  .mc-hero .slideshow__title {
+    font-size: 36px;
+  }
+
+  .mc-hero .slideshow__description {
+    font-size: 15px;
+  }
+
+  .mc-hero__nav {
+    top: auto;
+    right: 16px;
+    bottom: 16px;
+    padding-left: 14px;
+  }
+
+  .mc-hero__arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mc-hero__topics {
+    display: none;
+  }
+}

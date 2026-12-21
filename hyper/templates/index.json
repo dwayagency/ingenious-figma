@@ -17,8 +17,8 @@
           "settings": {
             "color_scheme": "scheme-inverse",
             "background": "shopify://shop_images/mc-hero-cucina.jpg",
-            "image_overlay_opacity": 35,
-            "content_position": "middle-left",
+            "image_overlay_opacity": 0,
+            "content_position": "top-left",
             "text_alignment": "left",
             "subheading": "COLLEZIONE CUCINA 2026",
             "title": "La cucina dei tuoi sogni",
@@ -30,7 +30,11 @@
             "button_link": "/collections/all",
             "button_style": "btn--secondary",
             "button_icon": "none",
-            "enable_preload_image": true
+            "enable_preload_image": true,
+            "topic_title": "Collezione 2026",
+            "topic_text": "La cucina dei tuoi sogni",
+            "button2_label": "Vedi le offerte",
+            "button2_link": "/collections/all"
           }
         },
         "s1": {
@@ -38,8 +42,8 @@
           "settings": {
             "color_scheme": "scheme-inverse",
             "background": "shopify://shop_images/mc-hero-induzione.jpg",
-            "image_overlay_opacity": 35,
-            "content_position": "middle-left",
+            "image_overlay_opacity": 0,
+            "content_position": "top-left",
             "text_alignment": "left",
             "subheading": "NOVITÀ",
             "title": "Piani a induzione",
@@ -51,7 +55,11 @@
             "button_link": "/collections/b2c-piani-a-induzione",
             "button_style": "btn--secondary",
             "button_icon": "none",
-            "enable_preload_image": false
+            "enable_preload_image": false,
+            "topic_title": "Novità",
+            "topic_text": "Piani a induzione",
+            "button2_label": "Vedi le offerte",
+            "button2_link": "/collections/all"
           }
         },
         "s2": {
@@ -59,11 +67,11 @@
           "settings": {
             "color_scheme": "scheme-inverse",
             "background": "shopify://shop_images/mc-hero-forni.jpg",
-            "image_overlay_opacity": 35,
-            "content_position": "middle-left",
+            "image_overlay_opacity": 0,
+            "content_position": "top-left",
             "text_alignment": "left",
             "subheading": "FINO AL -30%",
-            "title": "Forni da incasso",
+            "title": "Fino al -30% sui forni",
             "heading_size": "hd2",
             "heading_tag": "h2",
             "description": "<p>Forni da incasso, da 299 €.</p>",
@@ -72,7 +80,11 @@
             "button_link": "/collections/b2c-forni",
             "button_style": "btn--secondary",
             "button_icon": "none",
-            "enable_preload_image": false
+            "enable_preload_image": false,
+            "topic_title": "Fino al -30%",
+            "topic_text": "Forni da incasso, da 299 €",
+            "button2_label": "Vedi le offerte",
+            "button2_link": "/collections/all"
           }
         },
         "s3": {
@@ -80,11 +92,11 @@
           "settings": {
             "color_scheme": "scheme-inverse",
             "background": "shopify://shop_images/mc-hero-caffe.jpg",
-            "image_overlay_opacity": 35,
-            "content_position": "middle-left",
+            "image_overlay_opacity": 0,
+            "content_position": "top-left",
             "text_alignment": "left",
             "subheading": "MACCHINE CAFFÈ",
-            "title": "Macchine caffè",
+            "title": "Macchine caffè da incasso",
             "heading_size": "hd2",
             "heading_tag": "h2",
             "description": "<p>Da incasso, da 1.499 €.</p>",
@@ -93,7 +105,11 @@
             "button_link": "/collections/b2c-macchine-da-caffe",
             "button_style": "btn--secondary",
             "button_icon": "none",
-            "enable_preload_image": false
+            "enable_preload_image": false,
+            "topic_title": "Macchine caffè",
+            "topic_text": "Da incasso, da 1.499 €",
+            "button2_label": "Vedi le offerte",
+            "button2_link": "/collections/all"
           }
         }
       },
@@ -106,12 +122,13 @@
       "settings": {
         "container": "fixed",
         "slide_height": "large",
-        "show_controls": true,
+        "show_controls": false,
         "autoplay": true,
         "autoplay_delay": 6,
         "show_text_below": false,
         "text_alignment_mobile": "left",
-        "accessibility_info": "Slideshow MisterCucina"
+        "accessibility_info": "Slideshow MisterCucina",
+        "mc_layout": true
       }
     },
     "categorie": {
