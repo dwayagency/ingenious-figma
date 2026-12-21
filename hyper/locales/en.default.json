@@ -41,7 +41,8 @@
     },
     "breadcrumbs": {
       "home": "Home",
-      "collections": "Collection"
+      "collections": "Collection",
+      "label": "Breadcrumbs"
     },
     "search": {
       "search": "Search",
@@ -104,6 +105,9 @@
     },
     "discount_code": {
       "label": "Discount code"
+    },
+    "navigation": {
+      "primary": "Primary"
     }
   },
   "newsletter": {
@@ -491,7 +495,8 @@
       "title": "Login",
       "sign_in": "Sign in",
       "submit": "Submit",
-      "alternate_provider_separator": "or"
+      "alternate_provider_separator": "or",
+      "intro": "If you have an account with us, please log in."
     },
     "order": {
       "title": "Order {{ name }}",

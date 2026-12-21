@@ -41,7 +41,8 @@
     },
     "breadcrumbs": {
       "home": "Home",
-      "collections": "Collezione"
+      "collections": "Collezione",
+      "label": "Percorso di navigazione"
     },
     "search": {
       "search": "Cerca",
@@ -104,6 +105,9 @@
     },
     "discount_code": {
       "label": "Codice sconto"
+    },
+    "navigation": {
+      "primary": "Menu principale"
     }
   },
   "newsletter": {
@@ -491,7 +495,8 @@
       "title": "Accedi",
       "sign_in": "Accedi",
       "submit": "Invia",
-      "alternate_provider_separator": "oppure"
+      "alternate_provider_separator": "oppure",
+      "intro": "Se hai già un account, accedi."
     },
     "order": {
       "title": "Ordine {{ name }}",

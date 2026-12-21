@@ -59,15 +59,6 @@
   color: rgb(var(--color-subtext));
 }
 
-.mc-pcard-status {
-  margin-top: 8px;
-  min-height: 22px;
-}
-
-.mc-pcard-status:empty {
-  display: none;
-}
-
 /* Collection banner (navy): sub-category pills (block "MC · Sottocategorie") */
 .mc-collection-pills {
   padding-bottom: 32px;
@@ -706,7 +697,6 @@
   font-weight: 600;
   line-height: 1.5;
 }
-
 
 /* --- Cucinare con stile: centred header, highlighted words, tag pill top-left --- */
 [id$='__cucinare_con_stile'] .section__subheading {
@@ -3899,4 +3889,96 @@ sticky-atc-bar-minimalist .f-price-item {
   .compare-drawer .compare-table td {
     font-size: 13px;
   }
+}
+
+/* =====================================================================
+   Cart page and drawer (Figma 08 · 153:5685, 04 · 43:1932)
+   ===================================================================== */
+/* Count in the title: plain "(3)", not the orange header badge */
+.cart__title .cart-count,
+.cart-count--blank {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Services and Garanzia+ sit right under their product, indented, without a photo slot */
+.mc-cart-child td,
+.mc-cart-child {
+  border-top: 0 !important;
+}
+
+.cart-items .mc-cart-child td:first-child,
+.cart-items .mc-cart-child .cart-item__details {
+  padding-top: 0;
+}
+
+.mc-cart-child .cart-item__details,
+.mc-cart-child .cart-item__product {
+  position: relative;
+  padding-left: 18px;
+}
+
+.mc-cart-child .cart-item__details::before,
+.mc-cart-child .cart-item__product::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-left: 2px solid var(--mc-border);
+}
+
+.mc-cart-child .cart-item__name,
+.mc-cart-child .cart-item__title {
+  font-size: 14px;
+}
+
+/* "Abbinato a: <product>" on one line: label never wraps, product name cut with an ellipsis */
+.cart-item dt {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.mc-cart-child dd {
+  display: block;
+  min-width: 0;
+  max-width: min(36ch, 46vw);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cart-item .price,
+.cart-item__price-wrapper,
+.cart-item__totals,
+.cart-item .text-right {
+  white-space: nowrap;
+}
+
+.mc-cline-meta__brand {
+  margin: 0 0 2px;
+  color: var(--mc-text-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mc-cline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 4px;
+  color: var(--mc-text-2);
+  font-size: 12px;
+}
+
+.mc-cline-meta .mc-availability {
+  font-size: 12px;
 }

@@ -62,7 +62,7 @@
       {{- 'customer.login_page.title' | t -}}
     </h1>
     <div>
-      <p class="text-center text-subtext">If you have an account with us, please log in.</p>
+      <p class="text-center text-subtext">{{ 'customer.login_page.intro' | t }}</p>
       {%- if recover_success == true -%}
         <p class="form-message m-0 alert alert--success blocks-radius" tabindex="-1" autofocus>
           {% render 'icon-success', size: 'small' %}
