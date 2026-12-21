@@ -1,0 +1,614 @@
+{
+ "404": {
+  "path": "/pagina-inesistente-404",
+  "paramStatus": 302,
+  "paramLocation": "https://mistercucina-azh6x0ib.myshopify.com/pagina-inesistente-404",
+  "status": 404,
+  "xrobots": null,
+  "themeOk": true,
+  "title": "Errore 404 Not Found – mistercucina",
+  "titleCount": 1,
+  "description": null,
+  "canonical": "https://mistercucina-azh6x0ib.myshopify.com/404",
+  "canonicalCount": 1,
+  "robots": null,
+  "h1": [
+   "404 Pagina non trovata"
+  ],
+  "og": {
+   "title": "Errore 404 Not Found",
+   "description": "mistercucina",
+   "image": null,
+   "url": "https://mistercucina-azh6x0ib.myshopify.com/404",
+   "type": "website"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": "Errore 404 Not Found"
+  },
+  "hreflang": [],
+  "htmlLang": "it",
+  "htmlBytes": 400923,
+  "jsonld": [
+   {
+    "ok": true,
+    "data": {
+     "@context": "http://schema.org",
+     "@type": "Organization",
+     "name": "mistercucina",
+     "logo": "https://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/mc-logo-bianco.svg?v=1797844609&width=500",
+     "sameAs": [
+      "",
+      "https://www.facebook.com/Mistercucina/",
+      "",
+      "https://www.instagram.com/mistercucina/",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "url": "https://mistercucina-azh6x0ib.myshopify.com"
+    }
+   }
+  ],
+  "types": [
+   "Organization"
+  ]
+ },
+ "home": {
+  "path": "/",
+  "paramStatus": 302,
+  "paramLocation": "https://mistercucina-azh6x0ib.myshopify.com/",
+  "status": 200,
+  "xrobots": null,
+  "themeOk": true,
+  "title": "mistercucina",
+  "titleCount": 1,
+  "description": null,
+  "canonical": "https://mistercucina-azh6x0ib.myshopify.com/",
+  "canonicalCount": 1,
+  "robots": null,
+  "h1": [
+   "",
+   "La cucina dei tuoi sogni"
+  ],
+  "og": {
+   "title": "mistercucina",
+   "description": "mistercucina",
+   "image": null,
+   "url": "https://mistercucina-azh6x0ib.myshopify.com/",
+   "type": "website"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": "mistercucina"
+  },
+  "hreflang": [],
+  "htmlLang": "it",
+  "htmlBytes": 1327303,
+  "jsonld": [
+   {
+    "ok": true,
+    "data": {
+     "@context": "http://schema.org",
+     "@type": "Organization",
+     "name": "mistercucina",
+     "logo": "https://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/mc-logo-bianco.svg?v=1797844609&width=500",
+     "sameAs": [
+      "",
+      "https://www.facebook.com/Mistercucina/",
+      "",
+      "https://www.instagram.com/mistercucina/",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "url": "https://mistercucina-azh6x0ib.myshopify.com"
+    }
+   },
+   {
+    "ok": true,
+    "data": {
+     "@context": "http://schema.org",
+     "@type": "WebSite",
+     "name": "mistercucina",
+     "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://mistercucina-azh6x0ib.myshopify.com/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+     },
+     "url": "https://mistercucina-azh6x0ib.myshopify.com"
+    }
+   }
+  ],
+  "types": [
+   "Organization",
+   "WebSite"
+  ]
+ },
+ "cottura": {
+  "path": "/collections/b2c-cottura",
+  "paramStatus": 302,
+  "paramLocation": "https://mistercucina-azh6x0ib.myshopify.com/collections/b2c-cottura",
+  "status": 200,
+  "xrobots": null,
+  "themeOk": true,
+  "title": "Cottura – mistercucina",
+  "titleCount": 1,
+  "description": null,
+  "canonical": "https://mistercucina-azh6x0ib.myshopify.com/collections/b2c-cottura",
+  "canonicalCount": 1,
+  "robots": null,
+  "h1": [
+   "Collezione: Cottura"
+  ],
+  "og": {
+   "title": "Cottura",
+   "description": "mistercucina",
+   "image": null,
+   "url": "https://mistercucina-azh6x0ib.myshopify.com/collections/b2c-cottura",
+   "type": "website"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": "Cottura"
+  },
+  "hreflang": [],
+  "htmlLang": "it",
+  "htmlBytes": 888182,
+  "jsonld": [
+   {
+    "ok": true,
+    "data": {
+     "@context": "http://schema.org",
+     "@type": "Organization",
+     "name": "mistercucina",
+     "logo": "https://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/mc-logo-bianco.svg?v=1797844609&width=500",
+     "sameAs": [
+      "",
+      "https://www.facebook.com/Mistercucina/",
+      "",
+      "https://www.instagram.com/mistercucina/",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "url": "https://mistercucina-azh6x0ib.myshopify.com"
+    }
+   }
+  ],
+  "types": [
+   "Organization"
+  ]
+ },
+ "forni": {
+  "path": "/collections/b2c-forni",
+  "paramStatus": 302,
+  "paramLocation": "https://mistercucina-azh6x0ib.myshopify.com/collections/b2c-forni",
+  "status": 200,
+  "xrobots": null,
+  "themeOk": true,
+  "title": "Forni – mistercucina",
+  "titleCount": 1,
+  "description": null,
+  "canonical": "https://mistercucina-azh6x0ib.myshopify.com/collections/b2c-forni",
+  "canonicalCount": 1,
+  "robots": null,
+  "h1": [
+   "Collezione: Forni"
+  ],
+  "og": {
+   "title": "Forni",
+   "description": "mistercucina",
+   "image": null,
+   "url": "https://mistercucina-azh6x0ib.myshopify.com/collections/b2c-forni",
+   "type": "website"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": "Forni"
+  },
+  "hreflang": [],
+  "htmlLang": "it",
+  "htmlBytes": 863496,
+  "jsonld": [
+   {
+    "ok": true,
+    "data": {
+     "@context": "http://schema.org",
+     "@type": "Organization",
+     "name": "mistercucina",
+     "logo": "https://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/mc-logo-bianco.svg?v=1797844609&width=500",
+     "sameAs": [
+      "",
+      "https://www.facebook.com/Mistercucina/",
+      "",
+      "https://www.instagram.com/mistercucina/",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "url": "https://mistercucina-azh6x0ib.myshopify.com"
+    }
+   }
+  ],
+  "types": [
+   "Organization"
+  ]
+ },
+ "search": {
+  "path": "/search?q=forno",
+  "paramStatus": 302,
+  "paramLocation": "https://mistercucina-azh6x0ib.myshopify.com/search?q=forno",
+  "status": 200,
+  "xrobots": "noindex, nofollow",
+  "themeOk": true,
+  "title": "Ricerca: 461 risultati trovati per \"forno\" – mistercucina",
+  "titleCount": 1,
+  "description": null,
+  "canonical": "https://mistercucina-azh6x0ib.myshopify.com/search?q=forno",
+  "canonicalCount": 1,
+  "robots": null,
+  "h1": [
+   "Risultati per \"forno\""
+  ],
+  "og": {
+   "title": "Ricerca: 461 risultati trovati per \"forno\"",
+   "description": "mistercucina",
+   "image": null,
+   "url": "https://mistercucina-azh6x0ib.myshopify.com/search?q=forno",
+   "type": "website"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": "Ricerca: 461 risultati trovati per \"forno\""
+  },
+  "hreflang": [],
+  "htmlLang": "it",
+  "htmlBytes": 788610,
+  "jsonld": [
+   {
+    "ok": true,
+    "data": {
+     "@context": "http://schema.org",
+     "@type": "Organization",
+     "name": "mistercucina",
+     "logo": "https://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/mc-logo-bianco.svg?v=1797844609&width=500",
+     "sameAs": [
+      "",
+      "https://www.facebook.com/Mistercucina/",
+      "",
+      "https://www.instagram.com/mistercucina/",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "url": "https://mistercucina-azh6x0ib.myshopify.com"
+    }
+   }
+  ],
+  "types": [
+   "Organization"
+  ]
+ },
+ "product": {
+  "path": "/products/haier-i-pro-series-3-i-pro-serie-3-lavatrice-carica-frontale-9-kg-classe-a-1400-giri-bianco-direct-motion-refresh-hw90-b14939-it",
+  "paramStatus": 302,
+  "paramLocation": "https://mistercucina-azh6x0ib.myshopify.com/products/haier-i-pro-series-3-i-pro-serie-3-lavatrice-carica-frontale-9-kg-classe-a-1400-giri-bianco-direct-motion-refresh-hw90-b14939-it",
+  "status": 200,
+  "xrobots": null,
+  "themeOk": true,
+  "title": "Haier 31019071 - Lavatrici a carica frontale | Mister Cucina – mistercucina",
+  "titleCount": 1,
+  "description": "Acquista Lavatrici a carica frontale Haier 31019071 su Mistercucina. Efficienza garantita con classe energetica A. Scopri le nostre offerte.",
+  "canonical": "https://mistercucina-azh6x0ib.myshopify.com/products/haier-i-pro-series-3-i-pro-serie-3-lavatrice-carica-frontale-9-kg-classe-a-1400-giri-bianco-direct-motion-refresh-hw90-b14939-it",
+  "canonicalCount": 1,
+  "robots": null,
+  "h1": [
+   "Haier I-Pro Series 3 I-Pro Serie 3, Lavatrice Carica Frontale 9 KG, Classe A, 1400 giri, Bianco, Direct Motion, Refresh, HW90-B14939-IT"
+  ],
+  "og": {
+   "title": "Haier 31019071 - Lavatrici a carica frontale | Mister Cucina",
+   "description": "Acquista Lavatrici a carica frontale Haier 31019071 su Mistercucina. Efficienza garantita con classe energetica A. Scopri le nostre offerte.",
+   "image": "http://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/Haier-P69504-1.webp?v=1797321684",
+   "url": "https://mistercucina-azh6x0ib.myshopify.com/products/haier-i-pro-series-3-i-pro-serie-3-lavatrice-carica-frontale-9-kg-classe-a-1400-giri-bianco-direct-motion-refresh-hw90-b14939-it",
+   "type": "product"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": "Haier 31019071 - Lavatrici a carica frontale | Mister Cucina"
+  },
+  "hreflang": [],
+  "htmlLang": "it",
+  "htmlBytes": 535959,
+  "jsonld": [
+   {
+    "ok": true,
+    "data": {
+     "@context": "http://schema.org",
+     "@type": "Organization",
+     "name": "mistercucina",
+     "logo": "https://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/mc-logo-bianco.svg?v=1797844609&width=500",
+     "sameAs": [
+      "",
+      "https://www.facebook.com/Mistercucina/",
+      "",
+      "https://www.instagram.com/mistercucina/",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "url": "https://mistercucina-azh6x0ib.myshopify.com"
+    }
+   },
+   {
+    "ok": true,
+    "data": {
+     "@context": "http://schema.org/",
+     "@id": "/products/haier-i-pro-series-3-i-pro-serie-3-lavatrice-carica-frontale-9-kg-classe-a-1400-giri-bianco-direct-motion-refresh-hw90-b14939-it#product",
+     "@type": "Product",
+     "brand": {
+      "@type": "Brand",
+      "name": "Haier"
+     },
+     "category": "Lavatrici",
+     "description": "La lavatrice I-Pro Serie 3 offre soluzioni su misura e tecnologicamente avanzate, per un'esperienza di lavaggio eccezionale e sorprendente. Grazie alla tecnologia ABT (certificata dall'istituto VDE), I-Pro Serie 3 elimina il 99% dei batteri, garantendo così la perfetta igiene dei vestiti. Il risparmio energetico è garantito dalla tecnologia brevettata del motore Direct Motion, che offre una significativa riduzione del consumo di energia ed acqua, oltre all'essere estremamente silenzioso. Haier I-Pro Serie 3 è la gamma dedicata a coloro che sono alla ricerca di risultati professionali con molta più efficienza.",
+     "gtin": "6921081595930",
+     "image": "https://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/Haier-P69504-1.webp?v=1797321684&width=1920",
+     "name": "Haier I-Pro Series 3 I-Pro Serie 3, Lavatrice Carica Frontale 9 KG, Classe A, 1400 giri, Bianco, Direct Motion, Refresh, HW90-B14939-IT",
+     "offers": {
+      "@id": "/products/haier-i-pro-series-3-i-pro-serie-3-lavatrice-carica-frontale-9-kg-classe-a-1400-giri-bianco-direct-motion-refresh-hw90-b14939-it?variant=58735299920254#offer",
+      "@type": "Offer",
+      "availability": "http://schema.org/InStock",
+      "price": "458.80",
+      "priceCurrency": "EUR",
+      "url": "https://mistercucina-azh6x0ib.myshopify.com/products/haier-i-pro-series-3-i-pro-serie-3-lavatrice-carica-frontale-9-kg-classe-a-1400-giri-bianco-direct-motion-refresh-hw90-b14939-it?variant=58735299920254"
+     },
+     "sku": "P69504",
+     "url": "https://mistercucina-azh6x0ib.myshopify.com/products/haier-i-pro-series-3-i-pro-serie-3-lavatrice-carica-frontale-9-kg-classe-a-1400-giri-bianco-direct-motion-refresh-hw90-b14939-it"
+    }
+   }
+  ],
+  "types": [
+   "Organization",
+   "Product"
+  ]
+ },
+ "cart": {
+  "path": "/cart",
+  "paramStatus": 302,
+  "paramLocation": "https://mistercucina-azh6x0ib.myshopify.com/cart",
+  "status": 200,
+  "xrobots": null,
+  "themeOk": true,
+  "title": "Il tuo carrello – mistercucina",
+  "titleCount": 1,
+  "description": null,
+  "canonical": "https://mistercucina-azh6x0ib.myshopify.com/cart",
+  "canonicalCount": 1,
+  "robots": null,
+  "h1": [
+   "Il tuo carrello (0)"
+  ],
+  "og": {
+   "title": "Il tuo carrello",
+   "description": "mistercucina",
+   "image": null,
+   "url": "https://mistercucina-azh6x0ib.myshopify.com/cart",
+   "type": "website"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": "Il tuo carrello"
+  },
+  "hreflang": [],
+  "htmlLang": "it",
+  "htmlBytes": 400530,
+  "jsonld": [
+   {
+    "ok": true,
+    "data": {
+     "@context": "http://schema.org",
+     "@type": "Organization",
+     "name": "mistercucina",
+     "logo": "https://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/mc-logo-bianco.svg?v=1797844609&width=500",
+     "sameAs": [
+      "",
+      "https://www.facebook.com/Mistercucina/",
+      "",
+      "https://www.instagram.com/mistercucina/",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "url": "https://mistercucina-azh6x0ib.myshopify.com"
+    }
+   }
+  ],
+  "types": [
+   "Organization"
+  ]
+ },
+ "contact": {
+  "path": "/pages/contact",
+  "paramStatus": 302,
+  "paramLocation": "https://mistercucina-azh6x0ib.myshopify.com/pages/contact",
+  "status": 200,
+  "xrobots": null,
+  "themeOk": true,
+  "title": "Contact – mistercucina",
+  "titleCount": 1,
+  "description": null,
+  "canonical": "https://mistercucina-azh6x0ib.myshopify.com/pages/contact",
+  "canonicalCount": 1,
+  "robots": null,
+  "h1": [
+   "Contact"
+  ],
+  "og": {
+   "title": "Contact",
+   "description": "mistercucina",
+   "image": null,
+   "url": "https://mistercucina-azh6x0ib.myshopify.com/pages/contact",
+   "type": "website"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": "Contact"
+  },
+  "hreflang": [],
+  "htmlLang": "it",
+  "htmlBytes": 411577,
+  "jsonld": [
+   {
+    "ok": true,
+    "data": {
+     "@context": "http://schema.org",
+     "@type": "Organization",
+     "name": "mistercucina",
+     "logo": "https://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/mc-logo-bianco.svg?v=1797844609&width=500",
+     "sameAs": [
+      "",
+      "https://www.facebook.com/Mistercucina/",
+      "",
+      "https://www.instagram.com/mistercucina/",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "url": "https://mistercucina-azh6x0ib.myshopify.com/pages/contact"
+    }
+   }
+  ],
+  "types": [
+   "Organization"
+  ]
+ },
+ "marche": {
+  "path": "/pages/marche",
+  "paramStatus": 302,
+  "paramLocation": "https://mistercucina-azh6x0ib.myshopify.com/pages/marche",
+  "status": 200,
+  "xrobots": null,
+  "themeOk": true,
+  "title": "Marche – mistercucina",
+  "titleCount": 1,
+  "description": null,
+  "canonical": "https://mistercucina-azh6x0ib.myshopify.com/pages/marche",
+  "canonicalCount": 1,
+  "robots": null,
+  "h1": [
+   "Marche"
+  ],
+  "og": {
+   "title": "Marche",
+   "description": "mistercucina",
+   "image": null,
+   "url": "https://mistercucina-azh6x0ib.myshopify.com/pages/marche",
+   "type": "website"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": "Marche"
+  },
+  "hreflang": [],
+  "htmlLang": "it",
+  "htmlBytes": 431094,
+  "jsonld": [
+   {
+    "ok": true,
+    "data": {
+     "@context": "http://schema.org",
+     "@type": "Organization",
+     "name": "mistercucina",
+     "logo": "https://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/mc-logo-bianco.svg?v=1797844609&width=500",
+     "sameAs": [
+      "",
+      "https://www.facebook.com/Mistercucina/",
+      "",
+      "https://www.instagram.com/mistercucina/",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "url": "https://mistercucina-azh6x0ib.myshopify.com/pages/marche"
+    }
+   }
+  ],
+  "types": [
+   "Organization"
+  ]
+ },
+ "collections": {
+  "path": "/collections",
+  "paramStatus": 302,
+  "paramLocation": "https://mistercucina-azh6x0ib.myshopify.com/collections",
+  "status": 200,
+  "xrobots": null,
+  "themeOk": true,
+  "title": "Collezioni – mistercucina",
+  "titleCount": 1,
+  "description": null,
+  "canonical": "https://mistercucina-azh6x0ib.myshopify.com/collections",
+  "canonicalCount": 1,
+  "robots": null,
+  "h1": [],
+  "og": {
+   "title": "Collezioni",
+   "description": "mistercucina",
+   "image": null,
+   "url": "https://mistercucina-azh6x0ib.myshopify.com/collections",
+   "type": "website"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": "Collezioni"
+  },
+  "hreflang": [],
+  "htmlLang": "it",
+  "htmlBytes": 494050,
+  "jsonld": [
+   {
+    "ok": true,
+    "data": {
+     "@context": "http://schema.org",
+     "@type": "Organization",
+     "name": "mistercucina",
+     "logo": "https://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/mc-logo-bianco.svg?v=1797844609&width=500",
+     "sameAs": [
+      "",
+      "https://www.facebook.com/Mistercucina/",
+      "",
+      "https://www.instagram.com/mistercucina/",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "url": "https://mistercucina-azh6x0ib.myshopify.com"
+    }
+   }
+  ],
+  "types": [
+   "Organization"
+  ]
+ }
+}

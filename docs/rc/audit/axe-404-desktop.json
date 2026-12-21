@@ -1,0 +1,61 @@
+{
+ "url": "https://mistercucina-azh6x0ib.myshopify.com/pagina-inesistente-404",
+ "timestamp": "2026-12-21T17:26:35.206Z",
+ "violations": [
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "nodes": [
+    [
+     "#PBarNextFrame",
+     "._GrabberButton_3033z_8"
+    ]
+   ]
+  },
+  {
+   "id": "frame-title",
+   "impact": "serious",
+   "help": "Frames must have an accessible name",
+   "nodes": [
+    [
+     "#PBarNextFrame"
+    ]
+   ]
+  },
+  {
+   "id": "image-alt",
+   "impact": "critical",
+   "help": "Images must have alternative text",
+   "nodes": [
+    [
+     "img[width=\"1100\"]"
+    ]
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": [
+    [
+     [
+      ".dark-bg",
+      ".account-button[part=\"signed-out-avatar\"][aria-label=\"Account\"]"
+     ]
+    ]
+   ]
+  }
+ ],
+ "incomplete": [
+  {
+   "id": "aria-valid-attr-value",
+   "count": 1
+  },
+  {
+   "id": "color-contrast",
+   "count": 34
+  }
+ ],
+ "passes": 33
+}

@@ -1,0 +1,80 @@
+{
+ "url": "https://mistercucina-azh6x0ib.myshopify.com/",
+ "timestamp": "2026-12-21T17:26:47.071Z",
+ "violations": [
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "nodes": [
+    [
+     "#PBarNextFrame",
+     "._GrabberButton_3033z_8"
+    ]
+   ]
+  },
+  {
+   "id": "frame-title",
+   "impact": "serious",
+   "help": "Frames must have an accessible name",
+   "nodes": [
+    [
+     "#PBarNextFrame"
+    ]
+   ]
+  },
+  {
+   "id": "image-alt",
+   "impact": "critical",
+   "help": "Images must have alternative text",
+   "nodes": [
+    [
+     ".collection-tabs__image.mc-look-pair.is-active > .mc-look-card:nth-child(1) > .mc-look-card__img[height=\"1375\"][sizes=\"(max-width: 767px) 100vw, 28vw\"]"
+    ],
+    [
+     ".mc-look-card:nth-child(2) > .mc-look-card__img[height=\"1375\"][sizes=\"(max-width: 767px) 100vw, 28vw\"]"
+    ],
+    [
+     "img[height=\"1241\"]"
+    ]
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": [
+    [
+     [
+      ".dark-bg",
+      ".account-button[part=\"signed-out-avatar\"][aria-label=\"Account\"]"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "target-size",
+   "impact": "serious",
+   "help": "All touch targets must be 24px large, or leave sufficient space",
+   "nodes": [
+    [
+     ".collection-tab__button.block > .btn--primary.btn[href$=\"b2c-cottura\"]"
+    ],
+    [
+     "button[data-mc-cmp-group=\"lavastoviglie\"]"
+    ]
+   ]
+  }
+ ],
+ "incomplete": [
+  {
+   "id": "aria-valid-attr-value",
+   "count": 1
+  },
+  {
+   "id": "color-contrast",
+   "count": 211
+  }
+ ],
+ "passes": 38
+}

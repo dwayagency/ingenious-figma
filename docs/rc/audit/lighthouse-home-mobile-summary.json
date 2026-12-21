@@ -1,0 +1,62 @@
+{
+ "home-mobile": {
+  "runs": 3,
+  "score": 34,
+  "LCP": 13316.250750000005,
+  "CLS": 0.00047919301143634286,
+  "TBT": 22918.50000000001,
+  "FCP": 1892.364,
+  "SI": 14797.000092598755,
+  "TTFB": 417,
+  "bytes": 3869862,
+  "requests": 493,
+  "js": 1056972,
+  "css": 248455,
+  "img": 656802,
+  "font": 158965,
+  "dom": 5674,
+  "mainThread": 158944.08400000766,
+  "benchmark": 1509,
+  "warnings": [
+   "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+  ],
+  "lcpEl": {
+   "sel": "div.slideshow__slide-bg > motion-element.w-full > picture.media > img.loaded",
+   "snippet": "<img src=\"https://mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/mc-hero-caffe.j…\" alt=\"Macchine caffè da incasso\" srcset=\"//mistercucina-azh6x0ib.myshopify.com/cdn/shop/files/mc-hero-caffe.jpg?v=1…\" width=\"900\" height=\"597.9999999999999\" loading=\"lazy\" fe"
+  },
+  "lcpDiscovery": {
+   "priorityHinted": {
+    "label": "fetchpriority=high should be applied",
+    "value": false
+   },
+   "requestDiscoverable": {
+    "label": "Request is discoverable in initial document",
+    "value": false
+   },
+   "eagerlyLoaded": {
+    "label": "LCP resources shouldn’t use loading=lazy",
+    "value": false
+   }
+  },
+  "renderBlocking": [
+   "mc-hyper.css",
+   "invoice-request.css",
+   "mistercucina.css",
+   "mc-components.css",
+   "accelerated-checkout.css",
+   "section-slideshow.css",
+   "vendor.css",
+   "theme.css"
+  ],
+  "thirdParties": [
+   "Shopify 234KiB 104ms",
+   "shop.app 0KiB 4ms"
+  ],
+  "opportunities": [
+   "mainthread-work-breakdown (148.3 s)",
+   "bootup-time (4.8 s)",
+   "modern-http-insight (Est savings of 900 ms)",
+   "render-blocking-insight (Est savings of 850 ms)"
+  ]
+ }
+}
