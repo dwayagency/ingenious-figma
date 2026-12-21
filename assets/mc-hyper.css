@@ -817,3 +817,20 @@
   color: var(--mc-orange);
   font-style: normal;
 }
+
+.product-card-style-card .product-card__main-actions,
+.product-card-style-card .product-card__main-actions .product-card__atc,
+.product-card-style-card .product-card__atc .btn__text {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+[id$='__cucinare_con_stile'] .section__heading {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+[id$='__newsletter'] h2 {
+  max-width: 340px;
+}
