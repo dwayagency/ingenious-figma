@@ -43,6 +43,9 @@
   >
     <tabs-component class="collection-tabs__content tabs w-full">
       <div class="tabs__header">
+        {%- if section.settings.mc_subheading != blank -%}
+          <p class="section__subheading text-subheading mc-tabs-eyebrow">{{ section.settings.mc_subheading | escape }}</p>
+        {%- endif -%}
         <{{ section.settings.heading_tag }} class="section__heading {{ section.settings.heading_size }}">
           <motion-element class="block" data-motion="fade-up" data-motion-delay="{{ motion_delay | default: 50 }}">
             {% render 'highlight-text',
@@ -55,6 +58,9 @@
           </motion-element>
         </{{ section.settings.heading_tag }}>
         {%- assign motion_delay = motion_delay | plus: 50 -%}
+        {%- if section.settings.mc_description != blank -%}
+          <div class="mc-tabs-desc rte text-subtext">{{ section.settings.mc_description }}</div>
+        {%- endif -%}
         <div class="tabs__nav-wrap">
           <motion-element
             role="tablist"
@@ -161,7 +167,7 @@
               {% endif %}
             </div>
 
-            {% if collection_desc != blank %}
+            {% if collection_desc != blank and section.settings.mc_description == blank %}
               <div class="collection-tab__desc text-subtext rte block">
                 {{- collection_desc -}}
               </div>
@@ -210,6 +216,29 @@
           assign collection_title = block.settings.title | default: collection.title
           assign default_label = 'onboarding.collection_title' | t
         %}
+        {%- if block.settings.mc_card1_image != blank -%}
+          {%- comment -%} MisterCucina: two photo cards with a real product (Figma "Selezione cottura / freddo") {%- endcomment -%}
+          <div
+            class="collection-tabs__image mc-look-pair{% if forloop.first %} is-active{% endif %}"
+            data-index="{{ forloop.index0 }}"
+          >
+            {%- render 'mc-look-card',
+              image: block.settings.mc_card1_image,
+              title: block.settings.mc_card1_title,
+              product: block.settings.mc_card1_product,
+              link: collection.url
+            -%}
+            {%- if block.settings.mc_card2_image != blank -%}
+              {%- render 'mc-look-card',
+                image: block.settings.mc_card2_image,
+                title: block.settings.mc_card2_title,
+                product: block.settings.mc_card2_product,
+                link: collection.url
+              -%}
+            {%- endif -%}
+          </div>
+          {%- continue -%}
+        {%- endif -%}
         <a
           {% if collection != blank %}
             href="{{ collection.url }}"
@@ -260,7 +289,11 @@
 {
   "name": "t:sections.collection-tabs.name",
   "disabled_on": {
-    "groups": ["footer", "header", "custom.overlay"]
+    "groups": [
+      "footer",
+      "header",
+      "custom.overlay"
+    ]
   },
   "settings": [
     {
@@ -296,6 +329,12 @@
     {
       "type": "header",
       "content": "t:general.section_header.content"
+    },
+    {
+      "type": "text",
+      "id": "mc_subheading",
+      "label": "MC · Occhiello",
+      "info": "Es. EDIZIONE SPECIALE"
     },
     {
       "type": "inline_richtext",
@@ -424,6 +463,12 @@
           "label": "t:general.heading_tag.options__h6.label"
         }
       ]
+    },
+    {
+      "type": "richtext",
+      "id": "mc_description",
+      "label": "MC · Descrizione sopra le schede",
+      "info": "Se compilata, sostituisce la descrizione della singola scheda."
     },
     {
       "type": "header",
@@ -715,6 +760,40 @@
             }
           ],
           "default": "none"
+        },
+        {
+          "type": "header",
+          "content": "MC · Card foto (al posto dell'immagine)"
+        },
+        {
+          "type": "image_picker",
+          "id": "mc_card1_image",
+          "label": "Card 1 · foto"
+        },
+        {
+          "type": "text",
+          "id": "mc_card1_title",
+          "label": "Card 1 · titolo"
+        },
+        {
+          "type": "product",
+          "id": "mc_card1_product",
+          "label": "Card 1 · prodotto"
+        },
+        {
+          "type": "image_picker",
+          "id": "mc_card2_image",
+          "label": "Card 2 · foto"
+        },
+        {
+          "type": "text",
+          "id": "mc_card2_title",
+          "label": "Card 2 · titolo"
+        },
+        {
+          "type": "product",
+          "id": "mc_card2_product",
+          "label": "Card 2 · prodotto"
         }
       ]
     }

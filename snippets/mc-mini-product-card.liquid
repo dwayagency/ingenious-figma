@@ -1,0 +1,34 @@
+{%- doc -%}
+  MisterCucina mini product card (Figma "I preferiti dai clienti", 250 × 455): photo on grey, category (product type),
+  name and real price. The whole card links to the product.
+
+  @param {object} product - Product
+  @param {string} [image_ratio] - Photo ratio, default 3/4
+{%- enddoc -%}
+{%- liquid
+  assign mc_ratio = image_ratio | default: '0.75'
+  assign mc_price = product.selected_or_first_available_variant.price
+-%}
+<a class="mc-mini-card" href="{{ product.url }}">
+  <span class="mc-mini-card__media" style="--aspect-ratio: {{ mc_ratio }};">
+    {%- if product.featured_image != blank -%}
+      {{
+        product.featured_image
+        | image_url: width: 500
+        | image_tag:
+          loading: 'lazy',
+          widths: '220, 330, 440, 500',
+          sizes: '220px',
+          alt: product.featured_image.alt | default: product.title
+      }}
+    {%- endif -%}
+  </span>
+  {%- if product.type != blank -%}
+    <span class="mc-mini-card__type">{{ product.type | escape }}</span>
+  {%- endif -%}
+  <span class="mc-mini-card__title">{{ product.title | escape }}</span>
+  <span class="mc-mini-card__price">
+    {%- if product.price_varies -%}da {% endif -%}
+    {{ mc_price | money_without_currency }} €
+  </span>
+</a>
