@@ -1,0 +1,71 @@
+{%- doc -%}
+  Product column head of the comparison popup (section product-compare, block "MC · Prodotto"), as in the
+  Figma "Confronta · Forni" (762:26842): grey photo with a remove button, brand, name, real price (sale price
+  and compare-at only when they exist) and the native "Aggiungi al carrello" form (no variants).
+
+  @param {object} product - Product
+{%- enddoc -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'mc-compare-form-' | append: product.id
+  assign media = product.featured_media
+  if media.media_type == 'model' or media.media_type == 'video' or media.media_type == 'external_video'
+    assign media = product.featured_media.preview_image
+  endif
+-%}
+<div class="mc-cmpd-card">
+  <div class="mc-cmpd-card__media relative">
+    <a href="{{ product.url }}" class="mc-cmpd-card__img" tabindex="-1" aria-hidden="true">
+      {%- if media -%}
+        {{
+          media
+          | image_url: width: 480
+          | image_tag: loading: 'lazy', fetchpriority: 'low', widths: '240, 480', sizes: '240px', alt: product.title
+        }}
+      {%- else -%}
+        {{- 'product-1' | placeholder_svg_tag: 'placeholder-svg' -}}
+      {%- endif -%}
+    </a>
+    <button
+      is="compare-remove"
+      data-product-id="{{ product.id }}"
+      class="compare-table--remove btn btn--white"
+      aria-label="{{ 'products.compare.remove' | t }}"
+    >
+      {% render 'icon-close', size: 'extra-small' %}
+    </button>
+  </div>
+  <p class="mc-cmpd-card__brand">{{ product.vendor | escape }}</p>
+  <h3 class="mc-cmpd-card__title">
+    <a href="{{ product.url }}">{{ product.title | escape }}</a>
+  </h3>
+  <div class="mc-cmpd-card__price">{% render 'price', product: product, use_variant: true %}</div>
+  {%- form 'product',
+    product,
+    id: form_id,
+    class: 'mc-cmpd-card__form',
+    novalidate: 'novalidate',
+    data-type: 'add-to-cart-form',
+    is: 'product-form'
+  -%}
+    <input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id"{% if variant.available == false %} disabled{% endif %}>
+    <button
+      id="{{ form_id }}-submit"
+      type="submit"
+      name="add"
+      class="btn btn--primary w-full mc-cmpd-card__atc"
+      {% if variant.available == false %}
+        disabled
+      {% endif %}
+    >
+      <span class="btn__text">
+        {%- if variant.available -%}
+          {{- 'products.product.add_to_cart' | t -}}
+        {%- else -%}
+          {{- 'products.product.sold_out' | t -}}
+        {%- endif -%}
+      </span>
+      {% render 'loading-spinner' %}
+    </button>
+  {%- endform -%}
+</div>

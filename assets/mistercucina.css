@@ -3723,7 +3723,9 @@ product-card:has(.mc-card--in-horizon) .card-gallery img {
 }
 
 .mc-availability__dot {
-  margin-top: 0.15em;
+  /* centre of the first text line: (line height - dot size) / 2 */
+  margin-top: 0.34em;
+  margin-top: calc((1lh - 12px) / 2);
 }
 
 /* ------------------------------------------------------------------ */

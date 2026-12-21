@@ -1470,3 +1470,47 @@ function initMcComparison(root = document) {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initMcComparison());
 else initMcComparison();
 document.addEventListener('shopify:section:load', (event) => initMcComparison(event.target));
+
+/* Product page "Confronta" (block mc_compare): ticking the box adds the product to Hyper's comparison list
+   (compare.js); with 2+ products the popup (CompareDrawer) opens at once and "Apri il confronto (N)" reopens it;
+   with 1 product a hint explains how to add another one. */
+function initMcPdpCompare() {
+  const box = document.querySelector('.mc-pdp-compare');
+  if (!box || typeof CompareUtils === 'undefined') return;
+  const input = box.querySelector('.js-compare-checkbox');
+  const openBtn = box.querySelector('[data-mc-compare-open]');
+  const hint = box.querySelector('[data-mc-compare-hint]');
+  const countEl = box.querySelector('[data-mc-compare-count]');
+
+  const refresh = () => {
+    const count = CompareUtils.getProductsCount();
+    if (countEl) countEl.textContent = count;
+    if (openBtn) openBtn.hidden = count < 2;
+    if (hint) hint.hidden = !(input && input.checked && count < 2);
+    if (input) input.checked = !!CompareUtils.isProductInList(input.dataset.productId);
+  };
+  const openDrawer = () => {
+    const drawer = document.getElementById('CompareDrawer');
+    if (drawer && typeof drawer.show === 'function') drawer.show(openBtn || input);
+  };
+
+  if (input) {
+    input.addEventListener('change', () => {
+      // compare.js updates the list on the same event: read it on the next tick
+      setTimeout(() => {
+        refresh();
+        if (input.checked && CompareUtils.getProductsCount() >= 2) openDrawer();
+      }, 0);
+    });
+  }
+  const pubsub = window.FoxTheme && window.FoxTheme.pubsub;
+  if (pubsub && pubsub.subscribe) {
+    pubsub.subscribe('compare:add', refresh);
+    pubsub.subscribe('compare:remove', refresh);
+  }
+  document.addEventListener('mc:compare-change', refresh);
+  window.addEventListener('storage', refresh);
+  refresh();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initMcPdpCompare());
+else initMcPdpCompare();
