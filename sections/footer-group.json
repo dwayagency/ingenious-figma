@@ -8,86 +8,200 @@
  * ------------------------------------------------------------
  */
 {
+  "name": "t:sections.footer.name",
   "type": "footer",
-  "name": "t:names.footer",
   "sections": {
-    "mc_footer_contacts": {
-      "type": "mc-footer-contacts",
-      "settings": {}
-    },
-    "mc_footer": {
-      "type": "mc-footer",
+    "contatti": {
+      "type": "multicolumn-icon",
       "blocks": {
-        "col_azienda": {
-          "type": "menu",
+        "c0": {
+          "type": "column",
           "settings": {
-            "title": "Azienda",
-            "fallback_links": "Chi siamo | /pages/chi-siamo\nContattaci | /pages/contact\nFAQ | /pages/faq\nBlog | /blogs/news\nI nostri brand | /pages/marche | accent"
+            "icon": "chat",
+            "max_width": 28,
+            "max_width_mb": 28,
+            "title": "Servizio clienti",
+            "heading_size": "text-base",
+            "heading_font": "heading",
+            "text": "<p>Lun–Ven 9:00–18:00</p>",
+            "text_size": "text-base"
           }
         },
-        "col_categorie": {
-          "type": "menu",
+        "c1": {
+          "type": "column",
           "settings": {
-            "title": "Categorie",
-            "fallback_links": "Novità | /collections/all\nPiù venduti | /collections/all\nCottura | /collections/b2c-cottura\nFreddo | /collections/b2c-freddo\nLavaggio | /collections/b2c-lavaggio\nPiccoli elettrodomestici | /collections/b2c-colazione-e-caffe"
+            "icon": "paperplane",
+            "max_width": 28,
+            "max_width_mb": 28,
+            "title": "Scrivici",
+            "heading_size": "text-base",
+            "heading_font": "heading",
+            "text": "<p><a href=\"mailto:info@mistercucina.com\">info@mistercucina.com</a></p>",
+            "text_size": "text-base"
           }
         },
-        "col_assistenza": {
-          "type": "menu",
+        "c2": {
+          "type": "column",
           "settings": {
-            "title": "Assistenza",
-            "fallback_links": "Centro assistenza | /pages/contact\nChat | /pages/contact\nDiritto di recesso | /policies/refund-policy\nSpedizioni | /policies/shipping-policy\nGaranzia | /pages/garanzia"
-          }
-        },
-        "legal_accessibility": {
-          "type": "legal_link",
-          "settings": {
-            "label": "Accessibilità",
-            "link": "/pages/accessibilita"
-          }
-        },
-        "legal_terms": {
-          "type": "legal_link",
-          "settings": {
-            "label": "Termini",
-            "link": "/policies/terms-of-service"
-          }
-        },
-        "legal_privacy": {
-          "type": "legal_link",
-          "settings": {
-            "label": "Privacy policy",
-            "link": "/policies/privacy-policy"
+            "icon": "map-pin",
+            "max_width": 28,
+            "max_width_mb": 28,
+            "title": "Sede",
+            "heading_size": "text-base",
+            "heading_font": "heading",
+            "text": "<p>Mosciano Sant'Angelo (TE)</p>",
+            "text_size": "text-base"
           }
         }
       },
       "block_order": [
-        "col_azienda",
-        "col_categorie",
-        "col_assistenza",
-        "legal_accessibility",
-        "legal_terms",
-        "legal_privacy"
+        "c0",
+        "c1",
+        "c2"
       ],
       "settings": {
-        "help_title": "Hai bisogno di aiuto nella scelta?",
-        "help_button": "Contattaci",
-        "show_payment_icons": true,
-        "copyright": "MisterCucina · Lo specialista degli elettrodomestici"
+        "container": "fixed",
+        "color_scheme": "scheme-info",
+        "heading": "",
+        "content_alignment": "left",
+        "image_position": "left",
+        "icon_color": "#ca442e",
+        "columns_desktop": 3,
+        "column_gap": "large",
+        "show_divider_col": true,
+        "columns_mobile": "1",
+        "padding_top": 32,
+        "padding_bottom": 32
       }
     },
-    "mc_offers_tab": {
-      "type": "mc-offers-tab",
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "about": {
+          "type": "image_text",
+          "settings": {
+            "block_width": 31,
+            "layout": "image_top",
+            "heading": "Hai bisogno di aiuto nella scelta?",
+            "heading_size": "h5",
+            "heading_tag": "h3",
+            "image": "shopify://shop_images/mc-logo-bianco.svg",
+            "image_width": 180,
+            "image_width_mobile": 150,
+            "text": "<p>MisterCucina · Lo specialista degli elettrodomestici. I nostri esperti ti aiutano a scegliere il modello giusto.</p>",
+            "button_label": "Contattaci",
+            "button_link": "/pages/contact",
+            "button_style": "btn--primary",
+            "color_scheme": "scheme-inverse",
+            "content_alignment": "left"
+          }
+        },
+        "azienda": {
+          "type": "menu",
+          "settings": {
+            "block_width": 23,
+            "heading": "Azienda",
+            "heading_size": "h6",
+            "heading_tag": "h3",
+            "menu": "mc-footer-azienda",
+            "open_default": false,
+            "show_divider": false
+          }
+        },
+        "categorie": {
+          "type": "menu",
+          "settings": {
+            "block_width": 23,
+            "heading": "Categorie",
+            "heading_size": "h6",
+            "heading_tag": "h3",
+            "menu": "mc-footer-categorie",
+            "open_default": false,
+            "show_divider": false
+          }
+        },
+        "assistenza": {
+          "type": "menu",
+          "settings": {
+            "block_width": 23,
+            "heading": "Assistenza",
+            "heading_size": "h6",
+            "heading_tag": "h3",
+            "menu": "mc-footer-assistenza",
+            "open_default": false,
+            "show_divider": false
+          }
+        }
+      },
+      "block_order": [
+        "about",
+        "azienda",
+        "categorie",
+        "assistenza"
+      ],
       "settings": {
-        "enabled": true,
-        "label": "Offerte per te",
-        "count": 4
+        "container": "fixed",
+        "color_scheme": "scheme-inverse",
+        "enable_follow_on_shop": false,
+        "show_social": true,
+        "social_button_style": "btn--icon",
+        "enable_country_selector": true,
+        "enable_language_selector": false,
+        "payment_enable": true,
+        "footer_layout": "standard",
+        "footer_bottom_menu": "mc-footer-legal",
+        "show_sperator_line": true,
+        "show_section_divider": false,
+        "padding_top": 56,
+        "padding_bottom": 32
+      }
+    },
+    "sticky_bar": {
+      "type": "mobile-sticky-bar",
+      "blocks": {
+        "home": {
+          "type": "home",
+          "settings": {
+            "text": "Home"
+          }
+        },
+        "products": {
+          "type": "products",
+          "settings": {
+            "text": "Prodotti",
+            "collection": "all"
+          }
+        },
+        "contact": {
+          "type": "link",
+          "settings": {
+            "text": "Contattaci",
+            "url": "/pages/contact",
+            "icon": "chat"
+          }
+        },
+        "cart": {
+          "type": "cart",
+          "settings": {
+            "text": "Carrello"
+          }
+        }
+      },
+      "block_order": [
+        "home",
+        "products",
+        "contact",
+        "cart"
+      ],
+      "settings": {
+        "enable_sticky_bar": true,
+        "show_text": true
       }
     }
   },
   "order": [
-    "mc_footer_contacts",
-    "mc_footer",
-    "mc_offers_tab"
+    "contatti",
+    "footer",
+    "sticky_bar"
   ]
 }
