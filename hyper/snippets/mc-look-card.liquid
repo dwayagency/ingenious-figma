@@ -1,0 +1,46 @@
+{%- doc -%}
+  MisterCucina "La cucina su misura" photo card (Figma 532 × 455): photo, title, and a frosted bar with a real
+  product (thumbnail, name, price) and a "scopri" button. Without a product the bar is not shown.
+
+  @param {object} image - Photo
+  @param {string} title - Card title
+  @param {object} [product] - Product
+  @param {string} [button_label] - Button text
+  @param {string} [link] - Card link when there is no product
+{%- enddoc -%}
+<div class="mc-look-card">
+  {%- if image != blank -%}
+    {{
+      image
+      | image_url: width: 1100
+      | image_tag:
+        loading: 'lazy',
+        widths: '400, 600, 800, 1100',
+        sizes: '(max-width: 767px) 100vw, 28vw',
+        class: 'mc-look-card__img',
+        alt: image.alt | default: title
+    }}
+  {%- endif -%}
+  {%- if title != blank -%}
+    <h3 class="mc-look-card__title">
+      {%- if link != blank -%}<a href="{{ link }}">{{ title | escape }}</a>{%- else -%}{{ title | escape }}{%- endif -%}
+    </h3>
+  {%- endif -%}
+  {%- if product != blank -%}
+    <div class="mc-look-card__bar">
+      <span class="mc-look-card__thumb">
+        {%- if product.featured_image != blank -%}
+          {{ product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: product.title }}
+        {%- endif -%}
+      </span>
+      <span class="mc-look-card__info">
+        <span class="mc-look-card__name">{{ product.title | escape }}</span>
+        <span class="mc-look-card__price">
+          {%- if product.price_varies -%}da {% endif -%}
+          {{ product.selected_or_first_available_variant.price | money_without_currency }} €
+        </span>
+      </span>
+      <a class="mc-look-card__btn" href="{{ product.url }}">{{ button_label | default: 'scopri' | escape }}</a>
+    </div>
+  {%- endif -%}
+</div>

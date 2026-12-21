@@ -27,7 +27,7 @@
   data-id="{{ section.id }}"
 >
   <favorite-products
-    class="favorite-products favorite-products--layout-{{ layout }} favorite-products--height-{{ slide_height }} block md:flex flex-nowrap overflow-hidden"
+    class="favorite-products favorite-products--layout-{{ layout }} favorite-products--height-{{ slide_height }} block md:flex flex-nowrap overflow-hidden{% if section.settings.mc_figma_layout %} mc-fav{% endif %}"
     data-items="{{ section.blocks.size }}"
     data-section-id="{{ section.id }}"
     data-enable-slider="{{ enable_slider }}"
@@ -107,7 +107,9 @@
               </div>
 
               <div class="favorite-product__product flex items-center justify-center relative col-span-full row-span-full">
-                {%- if product != blank -%}
+                {%- if product != blank and section.settings.mc_figma_layout -%}
+                  {%- render 'mc-mini-product-card', product: product -%}
+                {%- elsif product != blank -%}
                   {% if pcard_style == 'boxed' %}
                     {% render 'card-product-boxed',
                       product: product,
@@ -379,7 +381,11 @@
 {
   "name": "t:sections.favorite-products.name",
   "disabled_on": {
-    "groups": ["header", "footer", "custom.overlay"]
+    "groups": [
+      "header",
+      "footer",
+      "custom.overlay"
+    ]
   },
   "settings": [
     {
@@ -411,6 +417,13 @@
           "label": "t:sections.favorite-products.settings.layout.options__2.label"
         }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_figma_layout",
+      "label": "MC · Layout del Figma",
+      "info": "Foto a sinistra e testo a destra (senza la foto aggiuntiva), mini-card prodotto con categoria, nome e prezzo.",
+      "default": false
     },
     {
       "type": "header",

@@ -82,3 +82,13 @@ Legend: **N** native Hyper · **C** custom MC · **P** partly implemented · **M
 - Newsletter heading "Promo e offerte, fino al -10%" on the homepage: no newsletter discount exists.
 - Hours "Lun–Ven 9:00–18:00" and the address shown in the contacts strip.
 - Hero / category texts with prices "da 299 €", "da 1.499 €" (home), outside this phase.
+
+## 6. Homepage testimonials are example content (flagged 2026-12-21)
+
+The quotes in "I preferiti dai clienti" (Giulia R. / Teramo, Marco D. / Pescara) and "Dicono di noi" (Laura M.,
+Paolo S., Anna B., Luca F., all "Acquisto verificato") come from the Figma copy, **not from real customers**. They are
+Theme Editor blocks, so the merchant must replace them with real reviews (ideally from Feedaty or a reviews app) or
+remove them before go-live. "Acquisto verificato" must not be shown for unverified quotes.
+Product links in "Dicono di noi": only products that exist and are published are linked (Elica Cruise IX/A/60,
+Bosch KBN96VSE0); the Electrolux FR53X is not in the catalogue and the Candy dishwasher is a draft, so those two cards
+have no product row.

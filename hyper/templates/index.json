@@ -544,7 +544,8 @@
         "heading_tag": "h2",
         "slide_height": "medium",
         "pcard_style": "card",
-        "pcard_image_ratio": "1/1"
+        "pcard_image_ratio": "1/1",
+        "mc_figma_layout": true
       },
       "blocks": {
         "f0": {
@@ -630,13 +631,31 @@
             "image": "shopify://shop_images/mc-reparto-lavaggio.jpg",
             "title": "Lavaggio"
           }
+        },
+        "r4": {
+          "type": "collection",
+          "settings": {
+            "collection": "b2c-lavelli-e-miscelatori",
+            "image": "shopify://shop_images/mc-prod-lavello.jpg",
+            "title": "Lavelli e miscelatori"
+          }
+        },
+        "r5": {
+          "type": "collection",
+          "settings": {
+            "collection": "b2c-piccolo-elettrodomestico",
+            "image": "shopify://shop_images/mc-hero-caffe.jpg",
+            "title": "Piccoli elettrodomestici"
+          }
         }
       },
       "block_order": [
         "r0",
         "r1",
         "r2",
-        "r3"
+        "r3",
+        "r4",
+        "r5"
       ]
     },
     "su_misura": {
@@ -650,7 +669,13 @@
             "title": "Cottura",
             "text": "<p>Elettrodomestici scelti uno a uno dai nostri esperti per una cucina bella, efficiente e fatta per durare.</p>",
             "button_label": "Vedi tutti",
-            "button_style": "btn--primary"
+            "button_style": "btn--primary",
+            "mc_card1_image": "shopify://shop_images/mc-misura-cottura.jpg",
+            "mc_card1_title": "Selezione cottura",
+            "mc_card1_product": "foster-veronika-5f-std-acciaio-inox-da-incasso-gas-5-fornelloi",
+            "mc_card2_image": "shopify://shop_images/mc-misura-freddo.jpg",
+            "mc_card2_title": "Selezione freddo",
+            "mc_card2_product": "haier-hsw79f18anmm-frigorifero-side-by-side-libera-installazione-611-l-platino-acciaio-inox"
           }
         },
         "freddo": {
@@ -661,7 +686,13 @@
             "title": "Freddo",
             "text": "<p>Frigoriferi combinati, side by side e da incasso delle migliori marche.</p>",
             "button_label": "Vedi tutti",
-            "button_style": "btn--primary"
+            "button_style": "btn--primary",
+            "mc_card1_image": "shopify://shop_images/mc-misura-freddo.jpg",
+            "mc_card1_title": "Selezione freddo",
+            "mc_card1_product": "haier-hsw79f18anmm-frigorifero-side-by-side-libera-installazione-611-l-platino-acciaio-inox",
+            "mc_card2_image": "shopify://shop_images/mc-reparto-freddo.jpg",
+            "mc_card2_title": "Frigoriferi da incasso",
+            "mc_card2_product": "bosch-serie-4-kbn96vse0-frigorifero-con-congelatore-da-incasso-383-l"
           }
         },
         "lavaggio": {
@@ -672,7 +703,10 @@
             "title": "Lavaggio",
             "text": "<p>Lavastoviglie, lavatrici e asciugatrici per ogni spazio.</p>",
             "button_label": "Vedi tutti",
-            "button_style": "btn--primary"
+            "button_style": "btn--primary",
+            "mc_card1_image": "shopify://shop_images/mc-reparto-lavaggio.jpg",
+            "mc_card1_title": "Selezione lavaggio",
+            "mc_card1_product": "bosch-serie-2-sps2hkw59e-lavastoviglie-libera-installazione-9-coperti"
           }
         }
       },
@@ -691,27 +725,29 @@
         "image_ratio": "4/3",
         "collection_heading_size": "h3",
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "mc_subheading": "EDIZIONE SPECIALE",
+        "mc_description": "<p>Elettrodomestici scelti uno a uno dai nostri esperti per una cucina bella, efficiente e fatta per durare.</p>"
       }
     },
     "dicono_di_noi": {
       "type": "testimonials",
       "settings": {
         "container": "fixed",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-info",
         "section_header_alignment": "left",
         "heading": "Dicono di noi",
         "heading_size": "h2",
         "layout": "standard",
-        "card_color_scheme": "scheme-info",
-        "card_content_color_scheme": "scheme-info",
-        "card_image_ratio": "1/1",
+        "card_color_scheme": "scheme-1",
+        "card_content_color_scheme": "scheme-1",
+        "card_image_ratio": "3/4",
         "card_heading_size": "h6",
         "card_text_size": "text-base",
         "author_info_layout": "horizontal",
         "show_image": true,
         "show_author_image": false,
-        "columns_desktop": 4,
+        "columns_desktop": 3,
         "column_gap": "small",
         "enable_slider": true,
         "columns_mobile": "1",
@@ -723,7 +759,7 @@
         "t0": {
           "type": "testimonial",
           "settings": {
-            "icon": "5-stars",
+            "icon": "none",
             "image": "shopify://shop_images/mc-prod-forno-electrolux-fr53x.jpg",
             "heading": "Forno Electrolux FR53X",
             "heading_tag": "h3",
@@ -736,7 +772,7 @@
         "t1": {
           "type": "testimonial",
           "settings": {
-            "icon": "5-stars",
+            "icon": "none",
             "image": "shopify://shop_images/mc-prod-lavastoviglie-candy.jpg",
             "heading": "Lavastoviglie Candy",
             "heading_tag": "h3",
@@ -749,27 +785,29 @@
         "t2": {
           "type": "testimonial",
           "settings": {
-            "icon": "5-stars",
+            "icon": "none",
             "image": "shopify://shop_images/mc-prod-cappa-elica-cruise.jpg",
             "heading": "Cappa Elica Cruise",
             "heading_tag": "h3",
             "text": "<p>Consegna veloce e prodotto perfetto. Il prezzo migliore che ho trovato online: consigliato!</p>",
             "author": "Anna B.",
             "author_html_tag": "p",
-            "bio": "Acquisto verificato"
+            "bio": "Acquisto verificato",
+            "product": "elica-cruise-ix-a-60-cappa-aspirante-a-parete-acciaio-inox-900-m-h"
           }
         },
         "t3": {
           "type": "testimonial",
           "settings": {
-            "icon": "5-stars",
+            "icon": "none",
             "image": "shopify://shop_images/mc-prod-frigo-bosch-kbn96.jpg",
             "heading": "Frigo Bosch Serie 4",
             "heading_tag": "h3",
             "text": "<p>Ottima assistenza post-vendita: mi hanno richiamato in giornata.</p>",
             "author": "Luca F.",
             "author_html_tag": "p",
-            "bio": "Acquisto verificato"
+            "bio": "Acquisto verificato",
+            "product": "bosch-serie-4-kbn96vse0-frigorifero-con-congelatore-da-incasso-383-l"
           }
         }
       },

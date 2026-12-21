@@ -111,3 +111,15 @@ with a past date and shown again with the real date.
 
 Content flagged, not changed: vantaggi column "Ritiro dell'usato — Gratuito…" while the service product
 "Ritiro dell'usato" costs 20 € (to confirm with the client).
+
+## Home round 4 (2026-12-21)
+
+| Section | Implementation | Theme Editor |
+|---|---|---|
+| I preferiti dai clienti | New setting "MC · Layout del Figma" on `favorite-products`: photo half + grey text half (the extra photo on the right is hidden), orange eyebrow, quote 32 / 42 px max 590 px, author 18 / SemiBold. Mini card (`snippets/mc-mini-product-card.liquid`): photo, category = product type, name, real price, link to the product (no "Scegli opzioni" and colour swatches: products have no variants). Counter = number of testimonial blocks (2) | Section setting + product/quote blocks |
+| Dicono di noi | Native `testimonials`: grey section (scheme-info), white cards, no stars (icon "none"), 3 columns with arrows, quote 15 / Medium, product row (thumbnail + name) from the native block "product" | Blocks: text, author, bio, image, product |
+| Acquista per reparto | Two more real departments (Lavelli e miscelatori, Piccoli elettrodomestici) so the native arrows have something to scroll (with 4 cards they would be buttons that do nothing). Under the name: real product count. **"da X €" not shown**: Liquid has no reliable minimum price for a collection (the price filter only exposes the maximum, and looping over products is capped at 50 of hundreds) | Blocks |
+| La cucina su misura | `collection-tabs` + settings "MC · Occhiello" (EDIZIONE SPECIALE), "MC · Descrizione sopra le schede"; per tab up to two photo cards (`snippets/mc-look-card.liquid`): photo, title, frosted bar with a real product (thumbnail, name, price) and "scopri". Columns 35 / 65 % as in the Figma. Cottura: Selezione cottura (Foster Veronika 5F) + Selezione freddo (Haier HSW79F18ANMM); Freddo: Haier + Bosch KBN96VSE0; Lavaggio: Bosch SPS2HKW59E | Block settings "MC · Card foto" |
+
+Tests (preview theme): home at 1920 / 1440 / 1024 / 390 px without JS errors or horizontal scroll; tab switch shows
+the right pair of cards.
