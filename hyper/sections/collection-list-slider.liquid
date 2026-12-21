@@ -46,6 +46,12 @@
 >
   <div class="section__container page-width page-width--{{ section.settings.container }}">
     <div class="section__wrapper">
+      {%- comment -%} MisterCucina: free HTML widget (e.g. Feedaty) in place of the heading {%- endcomment -%}
+      {%- if section.settings.mc_widget_html != blank -%}
+        <div class="section__header mc-widget-box">{{ section.settings.mc_widget_html }}</div>
+      {%- elsif request.design_mode and section.settings.mc_widget_slot -%}
+        <div class="section__header mc-widget-box mc-widget-box--empty">Widget HTML: incollalo in "MC · Widget HTML"</div>
+      {%- else -%}
       {% render 'section-heading',
         section_settings: section.settings,
         description_size: section.settings.text_size,
@@ -55,6 +61,7 @@
         button_label: button_label,
         button_icon: button_icon
       %}
+      {%- endif -%}
       <div class="section__content swiper-show-nav-on-hover relative">
         <collection-list
           class="block swiper swipe-mobile swipe-mobile--auto-cols"
@@ -200,6 +207,20 @@
           "label": "t:general.text_alignment.options__3.label"
         }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_widget_slot",
+      "label": "MC · Spazio widget a sinistra",
+      "info": "Riserva il box a sinistra delle categorie per un widget HTML (es. Feedaty).",
+      "default": false
+    },
+    {
+      "type": "html",
+      "id": "mc_widget_html",
+      "label": "MC · Widget HTML",
+      "info": "Codice HTML/script del widget (es. Feedaty). Se compilato sostituisce titolo e sottotitolo.",
+      "visible_if": "{{ section.settings.mc_widget_slot }}"
     },
     {
       "type": "inline_richtext",
