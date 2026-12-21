@@ -1,0 +1,8 @@
+TAP version 13 (output filtrato, run 4 del 2026-12-21, solo il test 1)
+# 19:34:20 login 200
+# 19:34:22 json /collections/b2c-forni/products.json?limit=50 200
+# 19:34:28 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# 19:34:34 json /cart.js 200
+ok 1 - 1 · product without services: one line, no _mc_key
+# pass 1
+# fail 0
