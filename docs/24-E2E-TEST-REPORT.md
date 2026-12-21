@@ -88,9 +88,25 @@ si potrà osservare solo dopo il 14/01/2027 (IMPLEMENTATO DA VERIFICARE).
 
 Vedi §3.
 
-## 3. Checkout
+## 3. Checkout (F1): **non verificato, bloccato dal rate limit**
 
-_Aggiornato con l'esito reale in fondo alla sessione._
+Sei tentativi tra le 19:35 e le 21:35, con 3–20 s tra le navigazioni e pause di 15–20 minuti fra un tentativo e l'altro.
+
+| Tentativo | Dove si è fermato |
+|---|---|
+| 1, 2, 3 (19:35, 20:01, 20:34) | `products.json` → 429 subito dopo il login |
+| 4 (20:47) | prodotto aperto (200), servizio selezionato, aggiunta eseguita: nel carrello **1 riga invece di 2**. Sospetto: la seconda richiesta (servizio), partita dalla pagina e non distanziata dal test, ha ricevuto 429; con quella versione del test non è dimostrabile |
+| 5 (20:53) | pagina collezione → 429 |
+| 6 (21:26) | prodotto aperto (200), aggiunta eseguita, poi `/cart.js` → 429 fino alla fine dei tentativi |
+
+**Dopo il tentativo 4 il test è stato reso diagnostico:** se le righe sono meno di 2 riporta il messaggio d'errore mostrato
+dal tema. Nel tentativo 6 non si è arrivati a quel punto.
+
+**Perché non è considerato un difetto del tema.** La stessa aggiunta elettrodomestico + servizio (stesso prodotto, stesso
+servizio) è superata nei test dei servizi 2–3, 4, 5 e 14, con il collegamento verificato sul carrello.
+
+**Stato: BLOCCATO** (rate limit dello store di sviluppo). Il passaggio al checkout Shopify e la visibilità di
+"Abbinato a" nel checkout restano **IMPLEMENTATO DA VERIFICARE**: vanno verificati durante l'ordine di prova autorizzato (28).
 
 ## 4. Come rieseguire
 

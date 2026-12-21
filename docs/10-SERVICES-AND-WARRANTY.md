@@ -61,7 +61,7 @@ valori fissi nel codice. Il tag `no-servizi` / `no-garanzia` su un prodotto nasc
 | 12 | Errore nell'aggiunta dei servizi | l'elettrodomestico resta; messaggio visibile con `role="alert"` | E2E (errore simulato) | COMPLETATO E VERIFICATO (E2E, 24) |
 | 13 | Ricarica del carrello | righe e collegamenti invariati | E2E | COMPLETATO E VERIFICATO (E2E, 24) |
 | 14 | Doppio clic su "Aggiungi al carrello" | mai più servizi che elettrodomestici per chiave | E2E | COMPLETATO E VERIFICATO (E2E, 24) |
-| 15 | Carrello → checkout | righe, quantità e "Abbinato a" uguali | E2E `checkout.test.mjs` (F1) | vedi 24 |
+| 15 | Carrello → checkout | righe, quantità e "Abbinato a" uguali | E2E `checkout.test.mjs` (F1) | IMPLEMENTATO DA VERIFICARE (F1 bloccato dal rate limit, 24 §3) |
 | 16 | Aggiunta da mobile | stesso codice e stesso form del desktop | sweep mobile (04) | IMPLEMENTATO DA VERIFICARE |
 | 17 | Ordine verso il middleware | le righe servizio si ricollegano all'elettrodomestico tramite `_mc_parent` | Contratto (fixture anonimizzata) | COMPLETATO E VERIFICATO (6/6, solo fixture) |
 | 18 | Pagina di un servizio | nessun pulsante di acquisto, nota visibile | E2E | COMPLETATO E VERIFICATO (E2E, 24) |

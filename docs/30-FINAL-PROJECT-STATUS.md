@@ -41,7 +41,7 @@ Nessuna percentuale di avanzamento: lo stato di ogni area dice che cosa è stato
 | 22 | Conformità UE (etichetta energetica, EPREL) | **B-DATI, P0** | 0 prodotti con i dati | 08, 19 |
 | 23 | Disponibilità e inventario | B-DATI | policy "continua a vendere" ovunque; regola da confermare | 08, 19 |
 | 24 | Spedizioni | B-DATI | gratuita sopra i 55 € anche per articoli fino a 204 kg; zone extra-Italia attive | 13 |
-| 25 | Checkout e pagamenti | **B-CONF, P0** | carrello → checkout (F1, vedi 24); pagamento e ordine di prova non eseguiti | 13 |
+| 25 | Checkout e pagamenti | **B-CONF, P0** | carrello → checkout: F1 non completato per il rate limit (24 §3); pagamento e ordine di prova non eseguiti | 13, 24 |
 | 26 | Middleware ordini | B-EXT | contratto e fixture verificati (6/6), nessun ordine reale | 14 |
 | 27 | Tracciamento e consenso | B-ACC | nessuna proprietà analytics fornita | 15 |
 | 28 | Localizzazione | CV | solo italiano, mercato Italia, EUR; chiavi in tutte le lingue del tema | 07 |
@@ -51,7 +51,7 @@ Nessuna percentuale di avanzamento: lo stato di ogni area dice che cosa è stato
 | 32 | Sicurezza | CV | nessun segreto, nessun `eval`/`innerHTML` nel JS MC, VIES via `textContent`, CI senza segreti, push live limitato a un branch | 20 |
 | 33 | Cross-browser | B-ACC | solo Chromium disponibile; Firefox/WebKit/Safari iOS da testare a mano | 19 |
 | 34 | Responsive | CV | 18 larghezze, fase 01 | 04 |
-| 35 | Test automatici | CV (con riserva su F1) | unit 18/18, contratto 6/6, storefront 18/18, servizi 13/13; F1 vedi 24 | 17, 24 |
+| 35 | Test automatici | CV (con riserva su F1) | unit 18/18, contratto 6/6, storefront 18/18, servizi 13/13; F1 bloccato dal rate limit | 17, 24 |
 | 36 | Deploy, sync e CI | IDV | simulazione locale; CI di sola lettura verde su GitHub; sync a 3 vie mai eseguito su GitHub | 26 |
 | 37 | Rollback, go-live, documentazione | CV (documenti) / IDV (procedura) | 27, 28, master, manuale cliente | 27, 28 |
 
@@ -62,7 +62,7 @@ Nessuna percentuale di avanzamento: lo stato di ogni area dice che cosa è stato
 Il tema è completo rispetto al Figma e senza errori noti nel codice MisterCucina.
 
 Condizioni per passare a GO:
-1. l'esito del test di checkout F1 (24): storefront 18/18 e servizi 13/13 sono già superati;
+1. il test di checkout F1 superato (24 §3; oggi bloccato dal rate limit dello store), oppure la stessa verifica fatta durante l'ordine di prova; storefront 18/18 e servizi 13/13 sono già superati;
 2. una nuova misura Lighthouse della home dopo le correzioni (21);
 3. una prova manuale su Safari iOS e Firefox.
 
