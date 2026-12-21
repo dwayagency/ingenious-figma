@@ -231,6 +231,8 @@ class CompareRemove extends HTMLButtonElement {
 
     if (CompareUtils.getProductsCount() < 2) {
       compareModal && compareModal.hide();
+      // MisterCucina: keep the product page "Confronta" box in step
+      document.dispatchEvent(new CustomEvent('mc:compare-change'));
     } else {
       const compareTable = target.closest('.compare-table');
       if (compareTable) {
@@ -536,9 +538,22 @@ class CompareDrawer extends DrawerComponent {
       });
     });
 
+    // MisterCucina: hide spec rows empty for every product, show the product count
+    this.mcTidyRows();
+
     setTimeout(() => {
       this.classList.remove(this.classesToRemoveOnLoad);
     }, 300);
+  }
+
+  mcTidyRows() {
+    this.querySelectorAll('tr[data-mc-hide-empty]').forEach((row) => {
+      const cells = Array.from(row.querySelectorAll('td:not(.td-label)'));
+      row.hidden = cells.length > 0 && cells.every((td) => !td.textContent.trim() && !td.querySelector('img, svg'));
+    });
+    this.querySelectorAll('[data-mc-cmp-count]').forEach((el) => {
+      el.textContent = CompareUtils.getProductsCount();
+    });
   }
 
   updateProductsCount(count) {

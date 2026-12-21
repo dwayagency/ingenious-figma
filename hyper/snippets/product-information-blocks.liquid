@@ -134,6 +134,21 @@
                 <span class="mc-compare-toggle__label">{{ 'products.product.compare' | t }}</span>
               </label>
             </compare-checkbox>
+            {%- comment -%}
+              MisterCucina: the comparison popup (CompareDrawer, section product-compare) opens from here as soon
+              as 2 products are in the list; with 1 the hint says what to do (assets/mistercucina.js, initMcPdpCompare).
+            {%- endcomment -%}
+            <button
+              type="button"
+              class="mc-compare-open btn--link"
+              aria-controls="CompareDrawer"
+              aria-haspopup="dialog"
+              data-mc-compare-open
+              hidden
+            >
+              {{ block.settings.open_label | default: 'Apri il confronto' | escape }} (<span data-mc-compare-count>0</span>)
+            </button>
+            <p class="mc-compare-hint" data-mc-compare-hint hidden>{{ block.settings.hint | escape }}</p>
           </div>
         {%- when 'payment_info' -%}
           <div class="{{ block_classes }}" {{ additional_attributes }} {{ block.shopify_attributes }}>

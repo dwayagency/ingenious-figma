@@ -15,13 +15,36 @@
     </button>
     {%- render 'loading-spinner', class: 'loading__spinner drawer__loading-spinner' -%}
     <div class="drawer__body v-scrollable h-full">
-      <h3 class="compare-drawer__title h3 text-center">{{- 'products.compare.modal_title' | t -}}</h3>
+      {%- comment -%} MisterCucina (Figma "Confronta · Forni", 762:26842): eyebrow + title from the section settings {%- endcomment -%}
+      <div class="mc-cmpd-head">
+        {%- if section.settings.mc_eyebrow != blank -%}<p class="mc-cmpd-head__eyebrow">{{ section.settings.mc_eyebrow | escape }}</p>{%- endif -%}
+        <h3 class="compare-drawer__title h3">
+          {%- if section.settings.mc_title != blank -%}{{- section.settings.mc_title | escape -}}{%- else -%}{{- 'products.compare.modal_title' | t -}}{%- endif -%}
+        </h3>
+      </div>
       <div class="compare-table-container h-scrollable relative z-0">
         <table class="compare-table text-subtext">
           {%- for block in section.blocks -%}
-            <tr data-compare-key="{{ block.type }}">
+            {%- if block.type == 'mc_specs' -%}
+              {%- assign mc_lines = block.settings.fields | newline_to_br | split: '<br />' -%}
+              {%- for line in mc_lines -%}
+                {%- assign mc_parts = line | strip | split: ':' -%}
+                {%- if mc_parts.size < 2 -%}{%- continue -%}{%- endif -%}
+                {%- assign mc_label = line | strip | remove_first: mc_parts.first | remove_first: ':' | strip -%}
+                <tr data-compare-key="{{ block.id }}-{{ forloop.index }}" data-mc-hide-empty>
+                  <td class="td-label background-1 text-body"><span class="mc-cmpd-dot" aria-hidden="true"></span>{{ mc_label | escape }}</td>
+                </tr>
+              {%- endfor -%}
+              {%- continue -%}
+            {%- endif -%}
+            <tr data-compare-key="{{ block.type }}"{% if block.type == 'mc_energy' %} data-mc-hide-empty{% endif %} class="mc-cmpd-row--{{ block.type }}">
               <td class="td-label background-1 text-body">
                 {%- case block.type -%}
+                  {%- when 'mc_head' -%}
+                    <strong class="mc-cmpd-count"><span data-mc-cmp-count>0</span> {{ block.settings.count_label | escape }}</strong>
+                    <small class="mc-cmpd-note">{{ block.settings.note | escape }}</small>
+                  {%- when 'mc_energy' -%}
+                    <span class="mc-cmpd-dot" aria-hidden="true"></span>{{ block.settings.label | escape }}
                   {%- when 'price' -%}
                     {{ 'products.product.price.label' | t }}
                   {%- when 'description' -%}
@@ -45,8 +68,23 @@
       <tr>
         {%- if product != blank -%}
           {%- for block in section.blocks -%}
+            {%- if block.type == 'mc_specs' -%}
+              {%- assign mc_lines = block.settings.fields | newline_to_br | split: '<br />' -%}
+              {%- for line in mc_lines -%}
+                {%- assign mc_parts = line | strip | split: ':' -%}
+                {%- if mc_parts.size < 2 -%}{%- continue -%}{%- endif -%}
+                {%- assign mc_path = mc_parts.first | strip -%}
+                {%- capture mc_value -%}{%- render 'mc-metafield-text', product: product, path: mc_path -%}{%- endcapture -%}
+                <td data-compare-key="{{ block.id }}-{{ forloop.index }}">{{ mc_value | strip }}</td>
+              {%- endfor -%}
+              {%- continue -%}
+            {%- endif -%}
             <td data-compare-key="{{ block.type }}">
               {%- case block.type -%}
+                {%- when 'mc_head' -%}
+                  {%- render 'mc-compare-card', product: product -%}
+                {%- when 'mc_energy' -%}
+                  {%- render 'mc-energy-class', product: product, badge_only: true -%}
                 {%- when 'info' -%}
                   {%- liquid
                     assign featured_media = product.featured_media
@@ -288,9 +326,75 @@
       "type": "variants",
       "limit": 1,
       "name": "t:sections.product-compare.blocks.variants.name"
+    },
+    {
+      "type": "mc_head",
+      "name": "MC · Prodotto",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Foto, marca, nome, prezzo reale e Aggiungi al carrello (Figma)."
+        },
+        {
+          "type": "text",
+          "id": "count_label",
+          "label": "Testo conteggio",
+          "default": "prodotti selezionati"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Nota",
+          "default": "Prezzi IVA inclusa"
+        }
+      ]
+    },
+    {
+      "type": "mc_specs",
+      "name": "MC · Specifiche",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "fields",
+          "label": "Righe",
+          "info": "Una riga per metafield: namespace.chiave: Etichetta. Una riga senza valori per nessun prodotto viene nascosta.",
+          "default": "icecat.filter_width: Larghezza\nicecat.filter_depth: Profondità\nicecat.filter_placement: Installazione\nicecat.filter_color: Colore\nicecat.filter_power: Potenza\nicecat.filter_cooking_zones: Zone cottura / fuochi\nicecat.filter_extraction_type: Aspirazione\nicecat.filter_net_capacity: Capacità netta\nicecat.filter_cooling_system: Raffreddamento\nicecat.filter_place_settings: Coperti\nicecat.filter_load_capacity: Capacità di carico\nicecat.filter_spin_speed: Centrifuga\nicecat.filter_wifi: Wi-Fi"
+        }
+      ]
+    },
+    {
+      "type": "mc_energy",
+      "name": "MC · Classe energetica",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Etichetta",
+          "default": "Classe energetica"
+        }
+      ]
     }
   ],
   "settings": [
+    {
+      "type": "header",
+      "content": "MC · Testi (Figma \"Confronta\")"
+    },
+    {
+      "type": "text",
+      "id": "mc_eyebrow",
+      "label": "Occhiello",
+      "default": "CONFRONTA"
+    },
+    {
+      "type": "text",
+      "id": "mc_title",
+      "label": "Titolo",
+      "default": "Confronta i prodotti"
+    },
     {
       "type": "paragraph",
       "content": "[Read How-to](https://go.foxecom.com/76YBk1A)"

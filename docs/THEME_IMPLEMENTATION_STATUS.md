@@ -239,3 +239,33 @@ What is ready for when the pages exist:
 - menus: once the pages exist, add them with `menuUpdate` using the menu ids in `CLAUDE.md` / this file, after a backup, then check each link answers 200. The Figma order for Azienda is Chi siamo, Contattaci, FAQ, Blog, I nostri brand.
 
 Tests on the preview theme at 1920 / 1440 / 1024 / 390 (home, collection, product, cart, search, Marche, contact, login): all 200, no horizontal scroll, no JS or Liquid errors; menu links 200 (`/account` answers 406 to the test bot, as before). theme-check: no new errors.
+
+## Availability dot and "Confronta" popup (2026-12-21)
+
+### Availability dot
+The dot of "Disponibile" / "Su ordinazione" sat 2.5 px above the centre of the text. Cause: `assets/mistercucina.css` gave it `margin-top: 0.15em` (about 2 px), but the centre of the first text line is at (line height − dot) / 2 = 4.4 px.
+- The fix computes the margin from the line height: `calc((1lh - 12px) / 2)`, with a 0.34em fallback. The dot stays on the first line when the label wraps.
+- The product cards, which centre the row, no longer add the margin.
+- Measured on the PDP at 1440 and 390: dot centre = text centre.
+
+### "Confronta" popup
+- The MisterCucina Figma has no popup board. The comparison design is the home block "Confronta · Forni" (`762:26842`), so it is the visual reference for Hyper's own popup (`CompareDrawer`, section `product-compare` in the overlay group).
+- **What was wrong:** on the product page "Confronta" only saved the product in the list (localStorage). The compare bar exists only on collection pages, so nothing visible happened. The popup also showed generic Hyper rows (description, type, variants).
+- **Product page now** (`mc_compare` block + `initMcPdpCompare` in `assets/mistercucina.js`):
+  - first product: the box shows a hint ("Aggiungi almeno un altro prodotto…");
+  - from the second product on, the popup opens by itself;
+  - "Apri il confronto (N)" reopens it.
+  - Texts are editable in the block.
+- **Popup now:**
+  - eyebrow "CONFRONTA" and title (section settings);
+  - column "N prodotti selezionati · Prezzi IVA inclusa";
+  - one column per product (`snippets/mc-compare-card.liquid`): grey photo with ×, brand, name on 2 lines, real price (sale and compare-at only when they exist), native "Aggiungi al carrello";
+  - rows "MC · Specifiche" (one `namespace.chiave: Etichetta` per line, default Icecat width/depth/installation/colour/power/…) plus "MC · Classe energetica".
+  - Rows empty for every product in the comparison are hidden (`compare.js`, `mcTidyRows`).
+- Collection pages keep the native flow: the "Confronta" switch in the toolbar → ticks on the cards → bar → the same popup.
+- Tested on the preview theme at 1440 and 390:
+  - PDP 1 shows the hint;
+  - PDP 2 opens the popup with 2 columns, PDP 3 with 3;
+  - "Aggiungi al carrello" in the popup adds the product;
+  - collection switch → 2 cards → bar → popup;
+  - no JS errors, no horizontal scroll.

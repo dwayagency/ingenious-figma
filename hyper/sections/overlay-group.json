@@ -22,45 +22,33 @@
     "product-compare": {
       "type": "product-compare",
       "blocks": {
-        "info_BQEhkg": {
-          "type": "info",
+        "mc_head": {
+          "type": "mc_head",
           "settings": {
-            "show_view_details_button": true
+            "count_label": "prodotti selezionati",
+            "note": "Prezzi IVA inclusa"
           }
         },
-        "description_HnwTqC": {
-          "type": "description",
+        "mc_specs": {
+          "type": "mc_specs",
+          "settings": {}
+        },
+        "mc_energy": {
+          "type": "mc_energy",
           "settings": {
-            "text_line_limit": "3-lines",
-            "show_view_more_button": false
+            "label": "Classe energetica"
           }
-        },
-        "price_BbVPd4": {
-          "type": "price",
-          "settings": {}
-        },
-        "vendor_DzTLqc": {
-          "type": "vendor",
-          "settings": {}
-        },
-        "type_AzgBQT": {
-          "type": "type",
-          "settings": {}
-        },
-        "variants_RYYmjz": {
-          "type": "variants",
-          "settings": {}
         }
       },
       "block_order": [
-        "info_BQEhkg",
-        "description_HnwTqC",
-        "price_BbVPd4",
-        "vendor_DzTLqc",
-        "type_AzgBQT",
-        "variants_RYYmjz"
+        "mc_head",
+        "mc_specs",
+        "mc_energy"
       ],
-      "settings": {}
+      "settings": {
+        "mc_eyebrow": "CONFRONTA",
+        "mc_title": "Confronta i prodotti"
+      }
     },
     "quick-view": {
       "type": "quick-view",
@@ -291,4 +279,3 @@
     "offerte"
   ]
 }
-
