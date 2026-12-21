@@ -19,8 +19,8 @@
             "heading_size": "h1",
             "heading_tag": "h1",
             "show_description": true,
-            "padding_top": 32,
-            "padding_bottom": 24
+            "padding_top": 40,
+            "padding_bottom": 40
           }
         },
         "pills": {
@@ -34,12 +34,12 @@
       ],
       "settings": {
         "container": "fixed",
-        "color_scheme": "scheme-inverse",
+        "color_scheme": "scheme-1",
         "text_alignment": "left",
         "show_collection_image": true,
         "image": "shopify://shop_images/mc-hero-cucina.jpg",
         "image_overlay_opacity": 0,
-        "image_position": "right",
+        "image_position": "as-bg",
         "image_height": "small",
         "enable_parallax": false,
         "image_height_mobile": "auto",
@@ -49,21 +49,45 @@
     },
     "product-grid": {
       "type": "main-collection-product-grid",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "promo": {
+          "type": "image_card",
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "image_position": 2,
+            "image": "shopify://shop_images/mc-forni-multifunzione.jpg",
+            "image_ratio": "adapt",
+            "image_overlay_opacity": 30,
+            "content_position": "bottom-left",
+            "content_alignment": "left",
+            "content_spacing": "medium",
+            "content_gap": "fitted",
+            "card_link": "/collections/b2c-forni",
+            "subheading": "IDEE IN CUCINA",
+            "heading": "Il forno giusto per ogni ricetta",
+            "heading_size": "h3",
+            "description": "<p>Scelti e provati in cucina dal nostro team.</p>",
+            "button_label": "Scopri i forni",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "promo"
+      ],
       "custom_css": [],
       "settings": {
         "container": "fixed",
         "color_scheme": "scheme-1",
         "products_per_page": 24,
-        "columns_desktop": 3,
-        "column_gap": "medium",
-        "row_gap": "large",
-        "pagination": "number",
+        "columns_desktop": 4,
+        "column_gap": "small",
+        "row_gap": "small",
+        "pagination": "load_more",
         "enable_filtering": true,
         "enable_color_swatch": false,
         "filter_type": "vertical",
-        "expand_filter_groups": "Disponibilità, Prezzo, Marca",
+        "expand_filter_groups": "Brand, Disponibilità, Prezzo, Classe efficienza energetica, Tipologia",
         "enable_sorting": true,
         "enable_layout_switching": true,
         "columns_mobile": "2",
