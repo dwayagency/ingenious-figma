@@ -1,6 +1,6 @@
 # MisterCucina: audit visivo finale (Figma vs tema)
 
-Data: 2026-12-10. Tema: `horizon/` sul branch `template-shopify-mistercucina`, sincronizzato sul tema dello store
+Data: 2026-12-10. Tema: `hyper/` sul branch `template-shopify-mistercucina`, sincronizzato sul tema dello store
 protetto da password. Board BACKUP escluse.
 
 **Metodo**

@@ -1,8 +1,8 @@
 # MisterCucina · Horizon theme (branch `template-shopify-mistercucina`)
 
 The Figma design of MisterCucina (file `jvPNNsPKD8nbvPFUqfd2WH`, page `MISTERCUCINA` `1:2`, homepage `1:1443`)
-implemented on top of Shopify **Horizon 4.5** in `horizon/`. Pushing `horizon/**` to this branch syncs the theme to
-`tema-mc-installabile` (see `.github/workflows/sync-horizon-installable.yml`).
+implemented on top of Shopify **Horizon 4.5** in `hyper/`. Pushing `hyper/**` to this branch syncs the theme to
+`tema-mc-installabile` (see `.github/workflows/sync-hyper-installable.yml`).
 
 Previews of the homepage with the demo content (rendered locally, Horizon header shown as a placeholder):
 [desktop](../screenshots/theme/mistercucina-home-preview.jpg) · [mobile](../screenshots/theme/mistercucina-home-preview-mobile.jpg).
@@ -71,7 +71,7 @@ Create these metafield definitions in Settings › Custom data › Products so t
 
 ## Set-up checklist
 
-1. Upload the theme from `tema-mc-installabile` (or `horizon/`) and publish a preview.
+1. Upload the theme from `tema-mc-installabile` (or `hyper/`) and publish a preview.
 2. Menus: `main-menu` with the B2C tree (Tutte le categorie, Cottura, Cappe, Freddo, Lavaggio, Lavelli e
    miscelatori, Piccoli elettrodomestici, Accessori, Marche, Offerte). A link whose URL contains `offerte` is orange.
 3. Collections used by the homepage links: `forni`, `piani-cottura`, `cappe`, `frigoriferi`, `lavastoviglie`,
@@ -196,9 +196,9 @@ its template in the admin.
   (`shop.brand.metafields.social_links`, `twitter` for X). Networks: Facebook, X, Instagram, TikTok, YouTube, LinkedIn,
   Pinterest. Icons without a link are not shown.
 - **Sync and the theme editor:** Shopify commits editor changes to `tema-mc-installabile` (settings_data.json,
-  templates/*.json, section groups). `scripts/sync-horizon-installable.sh` now keeps those files when they changed on
-  the target since the last sync and `horizon/` did not change them. If both changed, `horizon/` wins and the job logs a
-  warning, so copy editor changes into `horizon/` before editing the same JSON here.
+  templates/*.json, section groups). `scripts/sync-hyper-installable.sh` now keeps those files when they changed on
+  the target since the last sync and `hyper/` did not change them. If both changed, `hyper/` wins and the job logs a
+  warning, so copy editor changes into `hyper/` before editing the same JSON here.
 
 ## Product page gallery (2026-12-03, Figma 03 · PDP)
 
@@ -259,7 +259,7 @@ and the theme work by priority: [mistercucina-figma-audit.md](mistercucina-figma
 
 ## Hyper migration (2026-12-21)
 
-`horizon/` now holds the **Hyper 1.5.0** theme (FoxEcom), synced to `tema-mc-installabile` like before. Every page
+`hyper/` now holds the **Hyper 1.5.0** theme (FoxEcom), synced to `tema-mc-installabile` like before. Every page
 uses native Hyper sections; the 38 `mc-*` sections written for Horizon and the theme blocks were removed.
 
 | Area | Hyper sections | MisterCucina additions |

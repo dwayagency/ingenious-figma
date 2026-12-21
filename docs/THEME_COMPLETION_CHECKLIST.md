@@ -1,6 +1,6 @@
 # MisterCucina: checklist di completamento del tema
 
-Fonte: [audit del 2026-12-09](shopify/mistercucina-figma-audit.md). Tema: `horizon/` (Horizon 4.5). Ogni push sul branch
+Fonte: [audit del 2026-12-09](shopify/mistercucina-figma-audit.md). Tema: `hyper/` (Horizon 4.5). Ogni push sul branch
 `template-shopify-mistercucina` viene sincronizzato su `tema-mc-installabile`, il tema dello store protetto da
 password. Questo flusso è stato confermato dall'utente il 2026-12-10.
 

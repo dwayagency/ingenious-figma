@@ -5,7 +5,7 @@ on:
     branches:
       - template-shopify-mistercucina
     paths:
-      - "horizon/**"
+      - "hyper/**"
   workflow_dispatch:
 
 permissions:
@@ -22,5 +22,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Publish horizon into tema-mc-installabile
-        run: ./scripts/sync-horizon-installable.sh
+      - name: Publish hyper into tema-mc-installabile
+        run: ./scripts/sync-hyper-installable.sh

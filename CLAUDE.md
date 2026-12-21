@@ -76,9 +76,8 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
 - **Warranty, payments, energy class (2026-11-24, all sites):** `Garanzia+` logo and boxes in PDP / minicart / cart
   page, instalments (Klarna, Scalapay, PagoLight) and Apple Pay / Amazon Pay on the PDP, EU energy-class badge on every
   product card. See [docs/figma/garanzia-pagamenti-energia.md](docs/figma/garanzia-pagamenti-energia.md).
-- **MisterCucina theme (this branch):** since 2026-12-21 `horizon/` holds the **Hyper 1.5.0** theme. Every page uses native
-  Hyper sections styled as the MisterCucina Figma page, with MC data added as Hyper blocks and snippets. The folder
-  name is historical; it is synced to `tema-mc-installabile`, the theme connected to the store. Images are in
+- **MisterCucina theme (this branch):** since 2026-12-21 the theme is the **Hyper 1.5.0** theme in `hyper/` (it was `horizon/` until 2026-12-21). Every page uses native
+  Hyper sections styled as the MisterCucina Figma page, with MC data added as Hyper blocks and snippets. It is synced to `tema-mc-installabile`, the theme connected to the store. Images are in
   Shopify Files. Section map, menus and limits: [docs/shopify/mistercucina-theme.md](docs/shopify/mistercucina-theme.md)
   ("Hyper migration").
 - **MisterCucina theme completion (2026-12-10):**
@@ -87,7 +86,7 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
     metafield map, visual audit with screenshots in `docs/audit/screenshots/`, tests, performance, open decisions
     D1–D16, go-live checklist);
   - services and Garanzia+ are real products linked by the `_mc_parent` line property; orphan lines are removed by
-    `horizon/assets/mistercucina.js`.
+    `hyper/assets/mistercucina.js`.
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is

@@ -3,9 +3,9 @@
 Data: 2026-12-10.
 
 **Tema e branch**
-- Tema: `horizon/` (Shopify Horizon 4.5 restyled MisterCucina).
+- Tema: `hyper/` (Shopify Horizon 4.5 restyled MisterCucina).
 - Branch di lavoro: `template-shopify-mistercucina`. Ogni push viene sincronizzato da GitHub Actions
-  (`.github/workflows/sync-horizon-installable.yml`) sul branch `tema-mc-installabile`. Quel branch è il tema
+  (`.github/workflows/sync-hyper-installable.yml`) sul branch `tema-mc-installabile`. Quel branch è il tema
   dello store di sviluppo **protetto da password** `mistercucina-azh6x0ib.myshopify.com`.
 - Flusso confermato dall'utente il 2026-12-10. Nessun merge, nessuna pubblicazione sul tema di produzione.
 

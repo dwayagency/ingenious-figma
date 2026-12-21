@@ -1,7 +1,7 @@
 # MisterCucina: configurazioni nell'admin Shopify
 
 Attività da fare nell'admin dello store `mistercucina-azh6x0ib.myshopify.com`, separate dal codice del tema
-(`horizon/`). Nessuna è stata eseguita: il brief vieta di cambiare dati commerciali, prodotti, prezzi, stock o
+(`hyper/`). Nessuna è stata eseguita: il brief vieta di cambiare dati commerciali, prodotti, prezzi, stock o
 impostazioni sensibili senza autorizzazione. Il tema non le aggira con valori scritti nel codice: dove manca il dato,
 mostra un fallback neutro o nasconde il blocco. Ogni fallback è descritto sotto.
 

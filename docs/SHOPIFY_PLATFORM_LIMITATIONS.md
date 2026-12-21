@@ -97,8 +97,8 @@ Per questo **la logica non è commercialmente sicura** finché manca una delle s
 | Regole di quantità (1 servizio per unità) | Validation Function (blocca) o Cart Transform (allinea) | App custom |
 | Visualizzare servizi e garanzie negli account cliente | Customer Account UI Extension | App |
 
-Riferimenti: `horizon/assets/mistercucina.js` (sezioni "PDP add-ons" e "Orphan add-ons"),
-`horizon/snippets/mc-cart-line-meta.liquid`, `horizon/blocks/mc-pdp-services.liquid`, `horizon/blocks/mc-garanzia.liquid`.
+Riferimenti: `hyper/assets/mistercucina.js` (sezioni "PDP add-ons" e "Orphan add-ons"),
+`hyper/snippets/mc-cart-line-meta.liquid`, `hyper/blocks/mc-pdp-services.liquid`, `hyper/blocks/mc-garanzia.liquid`.
 
 **Board da aggiornare:** nessuna. È un requisito di backend. Le regole di quantità sono una decisione aperta.
 
