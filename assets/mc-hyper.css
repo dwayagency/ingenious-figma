@@ -1777,3 +1777,39 @@
   font-size: 13px !important;
   font-weight: 700;
 }
+
+[id$='__contatti'] .multicolumn-card__title,
+[id*='footer-group'] .multicolumn-card__title {
+  font-weight: 600 !important;
+}
+
+/* Reparti cards: titles 24 / Bold */
+[id$='__reparti'] .collection-cards h3,
+[id$='__reparti'] h3.font-semibold {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* PLP: hero title 52 / Bold, eyebrow 12 / SemiBold, filter group titles 18 / SemiBold */
+.collection-hero__title,
+.main-collection-banner h1 {
+  font-size: 52px !important;
+}
+
+.mc-collection-eyebrow {
+  font-weight: 600 !important;
+}
+
+.facets .h6,
+.facets__summary .h6,
+.facet-filters .h6 {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+@media (max-width: 767px) {
+  .collection-hero__title,
+  .main-collection-banner h1 {
+    font-size: 34px !important;
+  }
+}
