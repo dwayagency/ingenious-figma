@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": "Hyper",
   "installed_preset_name": "Hyper",
@@ -110,9 +119,9 @@
             "secondary_background": "#252b4d",
             "button": "#ffffff",
             "button_label": "#1b2140",
-            "secondary_button": "#252b4d",
-            "secondary_button_border": "#3a4060",
-            "secondary_button_label": "#ffffff",
+            "secondary_button": "#ffffff",
+            "secondary_button_border": "#ffffff",
+            "secondary_button_label": "#1b2140",
             "form_field": "#ffffff",
             "form_field_label": "#1b2140",
             "product_price_sale": "#ca442e",

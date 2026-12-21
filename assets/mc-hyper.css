@@ -33,8 +33,10 @@
 }
 
 /* Header: category picker of the search bar wide enough for "Tutte le categorie" */
-.search__types select {
-  min-width: 180px;
+@media screen and (min-width: 1024px) {
+  .search__types select {
+    min-width: 180px;
+  }
 }
 
 /* Product cards (snippets/card-product): brand logo + SKU, "IVA inclusa", availability and energy class */
