@@ -149,10 +149,12 @@
         "mobile_layout": "horizontal",
         "carousel_item_size": "fixed",
         "columns_desktop": 7,
-        "padding_top": 32,
-        "padding_bottom": 8,
+        "padding_top": 16,
+        "padding_bottom": 16,
         "mc_widget_slot": true,
-        "mc_widget_html": ""
+        "mc_widget_html": "",
+        "mc_band_color": "#f6f6f8",
+        "mc_band_gap": 24
       },
       "blocks": {
         "c0": {
@@ -240,13 +242,6 @@
             "heading_tag": "h2"
           }
         },
-        "t": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Valido fino al 14 gennaio 2027 · una volta per cliente</p>",
-            "text_color": "subtext"
-          }
-        },
         "code": {
           "type": "code",
           "settings": {
@@ -257,12 +252,22 @@
             "show_code_value": true,
             "code_label": "Usa il codice nel carrello"
           }
+        },
+        "scadenza": {
+          "type": "mc_expiry",
+          "settings": {
+            "expires_at": "2027-01-14T23:59:59+01:00",
+            "prefix": "Scade tra",
+            "suffix": "una volta per cliente",
+            "fallback_text": "Valido fino al 14 gennaio 2027 · una volta per cliente",
+            "hide_when_expired": true
+          }
         }
       },
       "block_order": [
         "sub",
         "h",
-        "t",
+        "scadenza",
         "code"
       ],
       "settings": {

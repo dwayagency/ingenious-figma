@@ -1,3 +1,24 @@
+{%- liquid
+  # MisterCucina: block "MC · Scadenza offerta" — once the real end date has passed the banner is not rendered
+  # (outside the theme editor), so an expired code is never shown.
+  assign mc_expired = false
+  assign mc_now = 'now' | date: '%s' | plus: 0
+  for block in section.blocks
+    if block.type == 'mc_expiry' and block.settings.expires_at != blank and block.settings.hide_when_expired
+      assign mc_end = block.settings.expires_at | date: '%s' | plus: 0
+      if mc_end > 0 and mc_end < mc_now
+        assign mc_expired = true
+      endif
+    endif
+  endfor
+-%}
+{%- liquid
+  assign mc_render = true
+  if mc_expired and request.design_mode == false
+    assign mc_render = false
+  endif
+-%}
+{%- if mc_render -%}
 {{ 'section-promotion-banner.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign image = section.settings.image
@@ -126,6 +147,27 @@
               {{ block.shopify_attributes }}
             >
               {{ block.settings.text }}
+            </motion-element>
+            {%- assign motion_delay = motion_delay | plus: 50 -%}
+          {%- when 'mc_expiry' -%}
+            <motion-element
+              class="block rte rich-text__text text-subtext mc-expiry"
+              data-motion="fade-up"
+              data-motion-delay="{{ motion_delay }}"
+              {{ block.shopify_attributes }}
+            >
+              <p
+                class="m-0"
+                data-mc-expires="{{ block.settings.expires_at | escape }}"
+                data-mc-expires-prefix="{{ block.settings.prefix | escape }}"
+                data-mc-expires-suffix="{{ block.settings.suffix | escape }}"
+              >
+                {%- if mc_expired -%}
+                  Offerta scaduta (visibile solo nell'editor)
+                {%- else -%}
+                  {{- block.settings.fallback_text | escape -}}
+                {%- endif -%}
+              </p>
             </motion-element>
             {%- assign motion_delay = motion_delay | plus: 50 -%}
           {%- when 'button' -%}
@@ -257,6 +299,7 @@
     </div>
   </div>
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:sections.promotion-banner.name",
@@ -998,6 +1041,48 @@
           "id": "code_label",
           "label": "MisterCucina: testo sopra il codice",
           "default": "Usa il codice nel carrello"
+        }
+      ]
+    },
+    {
+      "type": "mc_expiry",
+      "name": "MC · Scadenza offerta",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Mostra \"Scade tra N giorni e H ore\" calcolato dalla data reale di fine dello sconto (Shopify > Sconti)."
+        },
+        {
+          "type": "text",
+          "id": "expires_at",
+          "label": "Fine dell'offerta",
+          "info": "Formato AAAA-MM-GGThh:mm:ss+01:00, es. 2027-01-14T23:59:59+01:00. Copiala dallo sconto in Shopify.",
+          "placeholder": "2027-01-14T23:59:59+01:00"
+        },
+        {
+          "type": "text",
+          "id": "prefix",
+          "label": "Testo prima del conto alla rovescia",
+          "default": "Scade tra"
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Testo dopo (facoltativo)",
+          "info": "Solo condizioni reali dello sconto, es. \"una volta per cliente\"."
+        },
+        {
+          "type": "text",
+          "id": "fallback_text",
+          "label": "Testo senza JavaScript",
+          "default": "Offerta a tempo limitato"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_when_expired",
+          "label": "Nascondi il banner dopo la scadenza",
+          "default": true
         }
       ]
     },
