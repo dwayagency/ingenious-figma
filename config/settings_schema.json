@@ -1962,12 +1962,24 @@
     "name": "MisterCucina",
     "settings": [
       {
-        "type": "paragraph",
-        "content": "Impostazioni del brand MisterCucina (design Figma \"Ingenious Holding Shopify\", pagina MISTERCUCINA)."
-      },
-      {
         "type": "header",
         "content": "Contatti"
+      },
+      {
+        "type": "paragraph",
+        "content": "Usati nella fascia contatti del footer (blocchi colonna con \"MC · Contenuto dinamico\"). Lascia vuoto un campo per nascondere il blocco corrispondente."
+      },
+      {
+        "type": "text",
+        "id": "mc_phone",
+        "label": "Telefono (Chiamaci)",
+        "info": "Es. +39 0861 000000. Vuoto: il blocco Chiamaci non compare."
+      },
+      {
+        "type": "text",
+        "id": "mc_email",
+        "label": "Email (Scrivici)",
+        "info": "Vuoto: si usa l'email del negozio impostata in Shopify."
       },
       {
         "type": "text",
@@ -1977,94 +1989,31 @@
       },
       {
         "type": "text",
-        "id": "mc_phone",
-        "label": "Telefono",
-        "default": "Numero da definire"
-      },
-      {
-        "type": "text",
-        "id": "mc_email",
-        "label": "Email",
-        "default": "info@mistercucina.com"
-      },
-      {
-        "type": "text",
         "id": "mc_address",
         "label": "Sede",
         "default": "Mosciano Sant'Angelo (TE)"
       },
       {
-        "type": "url",
-        "id": "mc_contact_url",
-        "label": "Pagina Contattaci"
+        "type": "header",
+        "content": "Ricerca"
+      },
+      {
+        "type": "text",
+        "id": "mc_search_placeholder",
+        "label": "Testo della barra di ricerca",
+        "default": "Cerca forni, frigoriferi, cappe…",
+        "info": "Vuoto: testo standard del tema."
       },
       {
         "type": "header",
-        "content": "Recensioni (Feedaty)"
+        "content": "Footer"
       },
       {
         "type": "text",
-        "id": "mc_reviews_platform",
-        "label": "Piattaforma",
-        "default": "Feedaty",
-        "info": "Mostra la piattaforma con il punteggio più alto (Feedaty o Trustpilot)."
-      },
-      {
-        "type": "text",
-        "id": "mc_reviews_score",
-        "label": "Punteggio",
-        "default": "4,8"
-      },
-      {
-        "type": "text",
-        "id": "mc_reviews_count",
-        "label": "Numero recensioni",
-        "default": "1.250"
-      },
-      {
-        "type": "url",
-        "id": "mc_reviews_url",
-        "label": "Link alla pagina recensioni"
-      },
-      {
-        "type": "header",
-        "content": "Social"
-      },
-      {
-        "type": "url",
-        "id": "mc_social_facebook",
-        "label": "Facebook"
-      },
-      {
-        "type": "url",
-        "id": "mc_social_x",
-        "label": "X"
-      },
-      {
-        "type": "url",
-        "id": "mc_social_instagram",
-        "label": "Instagram"
-      },
-      {
-        "type": "url",
-        "id": "mc_social_tiktok",
-        "label": "TikTok"
-      },
-      {
-        "type": "url",
-        "id": "mc_social_youtube",
-        "label": "YouTube"
-      },
-      {
-        "type": "url",
-        "id": "mc_social_linkedin",
-        "label": "LinkedIn"
-      },
-      {
-        "type": "url",
-        "id": "mc_social_pinterest",
-        "label": "Pinterest",
-        "info": "Vuoti: si usano i link di Impostazioni › Marchio › Link ai social."
+        "id": "mc_copyright_text",
+        "label": "Testo copyright",
+        "default": "MisterCucina · Lo specialista degli elettrodomestici",
+        "info": "Preceduto da © e dall'anno corrente, aggiornato automaticamente."
       },
       {
         "type": "header",
@@ -2101,27 +2050,6 @@
         "default": "Su ordinazione · 30 gg"
       },
       {
-        "type": "checkbox",
-        "id": "mc_show_energy_class",
-        "label": "Mostra la classe energetica",
-        "default": true,
-        "info": "Legge il metafield icecat.filter_energy_class (es. A+, A, D), in alternativa custom.classe_energetica; il link alla scheda da custom.scheda_energetica (file o URL)."
-      },
-      {
-        "type": "checkbox",
-        "id": "mc_show_lowest_price",
-        "label": "Mostra \"Prezzo più basso degli ultimi 30 giorni\"",
-        "default": true,
-        "info": "Mostrato solo se il prodotto ha il metafield custom.prezzo_minimo_30_giorni (tipo prezzo): nessun valore inventato."
-      },
-      {
-        "type": "checkbox",
-        "id": "mc_show_rating",
-        "label": "Mostra le stelle delle recensioni",
-        "default": true,
-        "info": "Legge i metafield standard reviews.rating e reviews.rating_count."
-      },
-      {
         "type": "header",
         "content": "Megamenu"
       },
@@ -2131,126 +2059,10 @@
       },
       {
         "type": "checkbox",
-        "id": "mc_mega_enabled",
-        "label": "Usa il megamenu MisterCucina su desktop",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "mc_mega_all_label",
-        "label": "Voce che apre il megamenu",
-        "default": "Tutte le categorie"
-      },
-      {
-        "type": "link_list",
-        "id": "mc_mega_types_menu",
-        "label": "Menu tipologie (4° livello)",
-        "info": "Facoltativo: il tema include già l'albero B2C a 4 livelli (documento \"Albero B2C\"). Per cambiarlo crea un menu in cui ogni voce è una sottocategoria (es. Forni → collezione b2c-forni) con sotto le sue tipologie."
-      },
-      {
-        "type": "checkbox",
-        "id": "mc_collection_landing",
-        "label": "Pagina categoria livello 1 (Figma 07)",
-        "default": true,
-        "info": "Reparti, famiglie e categorie (metafield custom.e_un_reparto / e_una_famiglia / e_una_categoria) mostrano le sottocategorie a schede; le sottocategorie mostrano l'elenco prodotti (Figma 02)."
-      },
-      {
-        "type": "checkbox",
         "id": "mc_mega_show_empty_types",
         "label": "Mostra nel menu le collezioni senza prodotti",
         "default": false,
         "info": "Spento: megamenu, menu mobile, schede e pillole delle categorie nascondono a ogni livello le collezioni senza prodotti visibili nel negozio online."
-      },
-      {
-        "type": "image_picker",
-        "id": "mc_mega_promo_image",
-        "label": "Foto promo"
-      },
-      {
-        "type": "text",
-        "id": "mc_mega_promo_eyebrow",
-        "label": "Promo · occhiello",
-        "default": "Collezione cucina 2026"
-      },
-      {
-        "type": "text",
-        "id": "mc_mega_promo_title",
-        "label": "Promo · titolo",
-        "default": "La cucina|dei tuoi sogni",
-        "info": "Usa | per andare a capo."
-      },
-      {
-        "type": "text",
-        "id": "mc_mega_promo_button",
-        "label": "Promo · pulsante",
-        "default": "Scopri la collezione"
-      },
-      {
-        "type": "url",
-        "id": "mc_mega_promo_link",
-        "label": "Promo · link"
-      },
-      {
-        "type": "checkbox",
-        "id": "mc_mega_brands",
-        "label": "Mostra la voce \"Marche\"",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "mc_mega_top_brands",
-        "label": "Marche più cercate (separate da virgola)",
-        "default": "Smeg, Bosch, Electrolux, Franke, Elica, Neff, Samsung, Whirlpool, Candy, Beko, Haier"
-      },
-      {
-        "type": "text",
-        "id": "mc_mega_featured_brand",
-        "label": "Marca in evidenza",
-        "default": "Smeg"
-      },
-      {
-        "type": "text",
-        "id": "mc_mega_featured_title",
-        "label": "Marca in evidenza · titolo",
-        "default": "Settimana Smeg: fino al -15% su cucine e forni"
-      },
-      {
-        "type": "text",
-        "id": "mc_mega_featured_button",
-        "label": "Marca in evidenza · pulsante",
-        "default": "Scopri Smeg →"
-      },
-      {
-        "type": "url",
-        "id": "mc_mega_featured_link",
-        "label": "Marca in evidenza · link"
-      },
-      {
-        "type": "text",
-        "id": "mc_menu_offers_label",
-        "label": "Voce \"Offerte\" (arancio)",
-        "default": "Offerte"
-      },
-      {
-        "type": "url",
-        "id": "mc_menu_offers_link",
-        "label": "Link \"Offerte\""
-      },
-      {
-        "type": "link_list",
-        "id": "mc_mobile_secondary_menu",
-        "label": "Menu mobile · link secondari",
-        "info": "Link grigi sotto le categorie (es. Chi siamo, Spedizioni, Contatti, Assistenza)."
-      },
-      {
-        "type": "header",
-        "content": "Ricerca"
-      },
-      {
-        "type": "text",
-        "id": "mc_search_placeholder",
-        "label": "Testo della barra di ricerca",
-        "default": "Cerca forni, frigoriferi, cappe…"
       },
       {
         "type": "header",
@@ -2261,41 +2073,6 @@
         "id": "mc_warranty_product",
         "label": "Prodotto Garanzia+",
         "info": "Prodotto Shopify \"Garanzia+ 3 anni\" (senza spedizione). Usato nella scheda prodotto (se il blocco non ne indica un altro), nel carrello e nel carrello laterale. Senza prodotto Garanzia+ non viene proposta."
-      },
-      {
-        "type": "text",
-        "id": "mc_warranty_hide_tag",
-        "label": "Non proporre Garanzia+ per i prodotti con il tag",
-        "default": "no-garanzia"
-      },
-      {
-        "type": "header",
-        "content": "Carrello"
-      },
-      {
-        "type": "text",
-        "id": "mc_cart_summary_title",
-        "label": "Titolo del riepilogo (pagina carrello)",
-        "default": "Riepilogo ordine"
-      },
-      {
-        "type": "textarea",
-        "id": "mc_cart_delivery_note",
-        "label": "Nota sulla consegna sotto il pulsante",
-        "default": "Consegna stimata: 3/5 giorni lavorativi per i prodotti disponibili; circa 30 giorni per i prodotti su ordinazione."
-      },
-      {
-        "type": "textarea",
-        "id": "mc_cart_trust",
-        "label": "Vantaggi sotto il riepilogo (uno per riga)",
-        "default": "Reso entro 14 giorni\nAssistenza dedicata",
-        "info": "Scrivi solo condizioni reali e già attive (es. reso, assistenza, consegna al piano con il suo prezzo)."
-      },
-      {
-        "type": "checkbox",
-        "id": "mc_cart_payment_pills",
-        "label": "Mostra i metodi di pagamento",
-        "default": true
       }
     ]
   }

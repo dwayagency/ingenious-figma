@@ -9,7 +9,8 @@
     {% for pos in position %}
       <div class="topbar__column topbar__{{ pos }}{% unless pos == 'center' %} hidden{% else %} flex{% endunless %} lg:flex flex-wrap flex-col lg:flex-row items-center lg:justify-{{ pos | replace: 'left','start' | replace: 'right','end' }} text-center lg:text-{{ pos }}">
         {% for block in section.blocks %}
-          {% unless block.settings.position == pos %}
+          {%- assign block_position = block.settings.position | default: 'left' -%}
+          {% unless block_position == pos %}
             {% continue %}
           {% endunless %}
           {%- case block.type -%}
@@ -30,10 +31,12 @@
                 {% endif %}
                 <p>{{- block.settings.text -}}</p>
               </div>
+            {% when '@app' %}
+              <div class="topbar__app mc-topbar-widget">{% render block %}</div>
             {% when 'mc_html' %}
               {%- comment -%} MisterCucina: free HTML widget (e.g. Feedaty) {%- endcomment -%}
               {%- if block.settings.html != blank -%}
-                <div class="topbar__widget mc-topbar-widget" {{ block.shopify_attributes }}>{{ block.settings.html }}</div>
+                <div class="topbar__widget mc-topbar-widget{% if block.settings.show_mobile %} mc-topbar-widget--mobile{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.html }}</div>
               {%- elsif request.design_mode -%}
                 <div class="topbar__widget mc-topbar-widget mc-topbar-widget--empty" {{ block.shopify_attributes }}>Widget HTML (Feedaty): incollalo nel blocco</div>
               {%- endif -%}
@@ -183,6 +186,9 @@
       ]
     },
     {
+      "type": "@app"
+    },
+    {
       "type": "mc_html",
       "name": "MC · Widget HTML",
       "settings": [
@@ -190,7 +196,13 @@
           "type": "html",
           "id": "html",
           "label": "Codice HTML del widget",
-          "info": "Incolla qui il codice del widget (es. Feedaty). Vuoto: sul sito non compare nulla."
+          "info": "Incolla qui il codice ufficiale del widget (es. Feedaty). Vuoto: sul sito non compare nulla. In alternativa aggiungi il blocco dell'app."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_mobile",
+          "label": "Mostra anche su mobile",
+          "default": true
         },
         {
           "type": "select",

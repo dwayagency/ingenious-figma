@@ -1385,3 +1385,14 @@ function initMcHeroes() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMcHeroes);
 else initMcHeroes();
 document.addEventListener('shopify:section:load', initMcHeroes);
+
+/* Header (mobile): the search icon next to the menu moves the focus into the visible search bar. */
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-mc-search-focus]');
+  if (!button) return;
+  const header = button.closest('header') || document;
+  const input = header.querySelector('.header__search input[type="search"]');
+  if (!input) return;
+  input.scrollIntoView({ block: 'nearest' });
+  input.focus();
+});

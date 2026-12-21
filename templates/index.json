@@ -1178,7 +1178,7 @@
         "alignment": "left",
         "width_settings": "custom",
         "form_width": 500,
-        "newsletter_term": "<p>Iscrivendoti accetti i <a href=\"/policies/terms-of-service\">Termini d'uso</a> e la <a href=\"/policies/privacy-policy\">Privacy Policy</a>.</p>",
+        "newsletter_term": "<p>Iscrivendoti accetti la <a href=\"/policies/privacy-policy\">Privacy Policy</a>.</p>",
         "newsletter_term_size": "text-sm",
         "button_style": "btn--primary",
         "padding_top": 48,

@@ -1934,3 +1934,330 @@
   font-size: 12px;
   opacity: 0.8;
 }
+
+/* =====================================================================
+   Header and global components (Figma "Header / Barra annunci", "Header / Principale")
+   ===================================================================== */
+
+/* Topbar widget on mobile (block "MC · Widget HTML" with "Mostra anche su mobile") */
+@media (max-width: 1023px) {
+  .topbar__column:has(.mc-topbar-widget--mobile) {
+    display: flex !important;
+    justify-content: center;
+  }
+
+  .topbar__column:has(.mc-topbar-widget--mobile) > :not(.mc-topbar-widget--mobile) {
+    display: none;
+  }
+}
+
+/* Navigation: no caret on the first-level items (Figma); the item still opens its menu */
+.header__menu > ul > li > details > summary .icon-caret-down {
+  display: none;
+}
+
+/* Cart: white 48 px circle, navy icon (Theme settings > Cart > style "solid"), orange count */
+.cart-count {
+  background-color: var(--mc-orange);
+  color: #fff;
+  font-weight: 600;
+}
+
+.cart-icon--solid {
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cart-icon--solid:hover {
+  background-color: var(--mc-surface);
+}
+
+.cart-icon:focus-visible,
+.mc-search-focus:focus-visible {
+  outline: 2px solid var(--mc-orange);
+  outline-offset: 3px;
+}
+
+/* Mobile header (Figma M01): menu + search icon left, logo centred, account + cart right,
+   search pill under the logo without the category picker */
+@media (max-width: 1023px) {
+  .header__icons--left .header__buttons {
+    column-gap: 1.2rem;
+  }
+
+  .mc-search-focus {
+    width: 2.8rem;
+    height: 2.8rem;
+    padding: 0;
+  }
+
+  .header__top .header__logo {
+    justify-content: center;
+  }
+
+  .header__icons .cusstom-button {
+    display: none;
+  }
+
+  .header__search .search__types {
+    display: none !important;
+  }
+
+  .header__search .search__input {
+    padding-inline-start: 2rem !important;
+    text-align: left;
+  }
+}
+
+/* =====================================================================
+   Footer (Figma "Footer / Contatti", "Footer"; mobile M01)
+   ===================================================================== */
+
+/* "I nostri brand": orange label as in the Figma, on whatever footer menu it sits */
+.footer .linklist a[href$='/pages/marche'] {
+  color: var(--mc-orange);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Single market: "Italia (EUR €)" as plain text with the flag */
+.mc-market-label {
+  color: var(--mc-navy);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.mc-market-label__flag {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-position: center;
+  background-size: cover;
+}
+
+/* Social icons: 48 px circles with a light border */
+.footer__list-social .social__link {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #e5e5e5;
+}
+
+/* Copyright: 15 / Medium navy */
+.footer__copyright-content {
+  color: var(--mc-navy);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Contacts strip: Chiamaci column hidden while the phone is empty, so the visible columns share the row */
+[id$='__contatti'] .multicolumn__items {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+/* Footer newsletter box: mobile only (desktop uses the homepage newsletter section) */
+@media (min-width: 1024px) {
+  .footer-block--newsletter {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* Homepage: the footer box replaces the newsletter section on mobile (Figma M01) */
+  [id$='__newsletter'] {
+    display: none;
+  }
+
+  [id$='__contatti'] .multicolumn__items {
+    grid-auto-flow: row;
+  }
+
+  /* Navy footer as in M01 */
+  [id$='__contatti'],
+  .footer {
+    --color-background: 27, 33, 64;
+    --color-foreground: 255, 255, 255;
+    background: var(--mc-navy);
+    color: #fff;
+  }
+
+  [id$='__contatti'] .section,
+  [id$='__contatti'] .multicolumn,
+  [id$='__contatti'] .multicolumn-card {
+    background: var(--mc-navy) !important;
+  }
+
+  [id$='__contatti'] .multicolumn-card {
+    padding: 0;
+  }
+
+  [id$='__contatti'] .multicolumn-card-wrapper::after,
+  [id$='__contatti'] .multicolumn-card-wrapper::before {
+    display: none;
+  }
+
+  [id$='__contatti'] .multicolumn__items {
+    row-gap: 6px;
+  }
+
+  [id$='__contatti'] .multicolumn-card__image {
+    display: none;
+  }
+
+  [id$='__contatti'] .multicolumn-card__title,
+  [id$='__contatti'] .multicolumn-card__text,
+  [id$='__contatti'] .multicolumn-card__text a,
+  .footer .accordion-details__summary,
+  .footer .footer-block__heading,
+  .footer .linklist a,
+  .footer .footer__copyright-content,
+  .footer .mc-market-label {
+    color: #fff !important;
+  }
+
+  [id$='__contatti'] .multicolumn-card__info {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    font-size: 14px;
+  }
+
+  [id$='__contatti'] .multicolumn-card__title::after {
+    content: ' ·';
+  }
+
+  [id$='__contatti'] .multicolumn-card__text {
+    color: rgb(255 255 255 / 0.8) !important;
+  }
+
+  .footer .footer-block--image_text {
+    display: none;
+  }
+
+  .footer .footer-accordion-details {
+    border-bottom: 1px solid rgb(255 255 255 / 0.15);
+  }
+
+  .footer .linklist a {
+    opacity: 0.85;
+  }
+
+  .footer .linklist a[href$='/pages/marche'] {
+    color: #f6a08f !important;
+    opacity: 1;
+  }
+
+  .footer__list-social .social__link {
+    border-color: rgb(255 255 255 / 0.3);
+    color: #fff;
+  }
+
+  .footer-block--newsletter {
+    order: -1;
+    margin-bottom: 8px;
+    padding: 24px 20px;
+    border-radius: 12px;
+    background: var(--mc-orange);
+    color: #fff;
+  }
+
+  .footer-block--newsletter .footer-block__heading {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .footer-block--newsletter .footer-newsletter__description,
+  .footer-block--newsletter .footer-newsletter__term,
+  .footer-block--newsletter .footer-newsletter__term a {
+    color: #fff !important;
+  }
+
+  .footer-block--newsletter .newsletter-form__field-wrapper,
+  .footer-block--newsletter .field {
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  .footer-block--newsletter input[type='email'] {
+    color: var(--mc-navy);
+  }
+
+  .footer-block--newsletter .btn--primary {
+    --color-button: 202, 68, 46;
+    --color-button-text: 255, 255, 255;
+  }
+}
+
+/* Tablet (750–1279 px): slideshow topics in 2 columns, header fits one row */
+@media screen and (min-width: 750px) and (max-width: 1023px) {
+  .mc-hero__topics,
+  .mc-hero.section--slideshow .mc-hero__topics.page-width {
+    left: 40px;
+    right: 40px;
+    bottom: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+
+  .mc-hero .slideshow-wrapper {
+    --slide-height: 620px;
+  }
+
+  .mc-hero .slideshow__content {
+    padding: 30px 40px 0 !important;
+  }
+
+  .mc-hero .slideshow__title {
+    font-size: 44px;
+  }
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+  .header__top {
+    --header-grid-template: "logo search icons" / auto minmax(0, 1fr) auto !important;
+    --search-form-width: auto !important;
+  }
+
+  .topbar__menu a,
+  .topbar__text {
+    white-space: nowrap;
+  }
+
+  .topbar ul[class*='socials--'] {
+    flex-wrap: nowrap;
+  }
+
+  .topbar__column {
+    column-gap: 2rem;
+  }
+
+  .header__search .search__form {
+    min-width: 0 !important;
+    max-width: none !important;
+    width: 100%;
+  }
+
+  .header__search {
+    padding-inline: 2.4rem !important;
+  }
+
+  .header__menu > ul {
+    flex-wrap: nowrap;
+    column-gap: 0;
+  }
+
+  .header__menu .menu__item {
+    padding-inline: 0.8rem;
+    font-size: 14px;
+  }
+
+  .topbar__column {
+    flex-wrap: nowrap;
+  }
+
+  .topbar__menu {
+    flex-wrap: nowrap;
+  }
+}

@@ -88,8 +88,8 @@
           "settings": {
             "show_facebook": true,
             "show_instagram": true,
-            "show_twitter": false,
-            "show_tiktok": false,
+            "show_twitter": true,
+            "show_tiktok": true,
             "position": "right"
           }
         },
@@ -97,7 +97,8 @@
           "type": "mc_html",
           "settings": {
             "html": "",
-            "position": "left"
+            "position": "left",
+            "show_mobile": true
           }
         }
       },
@@ -254,7 +255,10 @@
         "navigation_color_scheme": "scheme-inverse",
         "navigation_content_alignment": "start",
         "navigation_padding_top": 4,
-        "navigation_padding_bottom": 16
+        "navigation_padding_bottom": 16,
+        "mc_search_variant": "extended",
+        "mc_search_width": 700,
+        "mc_mobile_search_button": true
       }
     }
   },

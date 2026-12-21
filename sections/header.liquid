@@ -41,6 +41,23 @@
     --section-padding-top: {{ section.settings.header_top_padding_top }}px;
     --section-padding-bottom: {{ section.settings.header_top_padding_bottom }}px;
   }
+  /* MisterCucina: search bar width (setting "MC · Barra di ricerca") */
+  @media (min-width: 1024px) {
+    {%- if section.settings.mc_search_variant == 'figma' -%}
+      #shopify-section-{{ section.id }} .header__top {
+        --header-grid-template: "logo search icons" / auto auto 1fr;
+        --search-form-width: 48.1rem;
+      }
+      #shopify-section-{{ section.id }} .header__search {
+        justify-content: flex-start;
+        padding-inline: 4.8rem 0;
+      }
+    {%- else -%}
+      #shopify-section-{{ section.id }} .header__top {
+        --search-form-width: {{ section.settings.mc_search_width | default: 700 | divided_by: 10.0 }}rem;
+      }
+    {%- endif -%}
+  }
   @media (max-width: 1023px) {
     #shopify-section-{{ section.id }} .header__bottom {
       --section-padding-top: 0;
@@ -74,6 +91,16 @@
           >
             <span class="hamburger-line"></span>
           </button>
+          {%- if section.settings.mc_mobile_search_button -%}
+            <button
+              class="mc-search-focus btn btn--inherit flex items-center justify-center lg:hidden"
+              type="button"
+              aria-label="{{ 'general.search.search' | t }}"
+              data-mc-search-focus
+            >
+              {%- render 'icon-search', size: 'large' -%}
+            </button>
+          {%- endif -%}
         </div>
       </div>
     {%- endif -%}
@@ -367,6 +394,35 @@
           "label": "t:sections.header.settings.header_layout.options__3.label"
         }
       ]
+    },
+    {
+      "type": "select",
+      "id": "mc_search_variant",
+      "label": "MC · Barra di ricerca (desktop)",
+      "options": [
+        { "value": "extended", "label": "Estesa (larghezza personalizzata)" },
+        { "value": "figma", "label": "Compatta come il Figma (481 px dopo il logo)" }
+      ],
+      "default": "extended",
+      "info": "Il testo della barra si imposta in Impostazioni tema > MisterCucina > Ricerca."
+    },
+    {
+      "type": "range",
+      "id": "mc_search_width",
+      "label": "MC · Larghezza barra estesa",
+      "min": 400,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 700,
+      "visible_if": "{{ section.settings.mc_search_variant == 'extended' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_mobile_search_button",
+      "label": "MC · Icona cerca su mobile",
+      "info": "Icona lente accanto al menu (mobile): porta il cursore nella barra di ricerca, come nel Figma.",
+      "default": true
     },
     {
       "type": "select",

@@ -257,6 +257,23 @@
             <div class="footer__localization relative z-2 flex items-center">
               {%- if enable_country_selector -%}
                 {% render 'country-selector', position: 'up', plain: true, form_id: section.id %}
+              {%- elsif section.settings.enable_country_selector and localization.available_countries.size == 1 -%}
+                {%- comment -%}
+                  MisterCucina: with a single market the native selector renders nothing; show the real market
+                  as plain text (not a fake selector).
+                {%- endcomment -%}
+                <p class="mc-market-label flex items-center gap-2 m-0">
+                  <span
+                    class="mc-market-label__flag"
+                    style="background-image: url({{ localization.country | image_url: width: 32 }});"
+                    aria-hidden="true"
+                  ></span>
+                  <span>
+                    {{- localization.country.name }} ({{ localization.country.currency.iso_code }}
+                    {{ localization.country.currency.symbol -}}
+                    )</span
+                  >
+                </p>
               {%- endif -%}
 
               {%- if enable_language_selector -%}
@@ -290,9 +307,14 @@
       <div class="footer__bottom-row flex justify-between items-start">
         <div class="footer__copyright">
           <p class="footer__copyright-content">
-            &copy; {{ 'now' | date: '%Y' }}
-            <a class="link-underline" href="{{ routes.root_url }}">{{ shop.name }}</a>.
-            {{ powered_by_link }}
+            {%- comment -%} MisterCucina: "© <year> <text>" (Theme settings > MisterCucina > Footer), no "Powered by Shopify" {%- endcomment -%}
+            {%- if settings.mc_copyright_text != blank -%}
+              &copy; {{ 'now' | date: '%Y' }} {{ settings.mc_copyright_text | escape }}
+            {%- else -%}
+              &copy; {{ 'now' | date: '%Y' }}
+              <a class="link-underline" href="{{ routes.root_url }}">{{ shop.name }}</a>.
+              {{ powered_by_link }}
+            {%- endif -%}
           </p>
 
           {%- if shop.features.follow_on_shop? and section.settings.enable_follow_on_shop -%}
