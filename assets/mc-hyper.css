@@ -651,7 +651,12 @@
   order: 1;
   display: block;
   padding: 20px 40px;
-  background: var(--mc-surface);
+  background: transparent;
+}
+
+.product-card-style-card .product-card__image-wrapper,
+.product-card-style-card .product-card__image-wrapper .media-wrapper {
+  background: transparent !important;
 }
 
 .product-card-style-card .product-card__info {
@@ -660,14 +665,14 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 16px 16px 8px;
+  padding: 16px 20px 8px !important;
 }
 
 .product-card-style-card .product-card__main-actions {
   position: static !important;
   order: 3;
   width: auto;
-  margin: 0 16px 16px;
+  margin: 0 20px 20px;
   opacity: 1 !important;
   visibility: visible !important;
   transform: none !important;
@@ -1183,4 +1188,234 @@
     width: 40px !important;
     height: 40px !important;
   }
+}
+
+/* --- Mega menu from the B2C tree (snippet mc-mega-menu): Figma "06 · Menu · Tutte le categorie" --- */
+.mc-mega-wrapper {
+  display: block;
+  border-top: 0;
+  padding-block: 36px 44px;
+}
+
+.mc-mega {
+  width: 100%;
+  color: var(--mc-navy);
+  font-family: var(--font-body-family);
+}
+
+.mc-mega a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mc-mega__panel {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.mc-mega__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.mc-mega__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.mc-mega__title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.mc-mega__all,
+.mc-mega__more {
+  color: var(--mc-orange) !important;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mc-mega__all {
+  font-size: 15px;
+}
+
+.mc-mega__all:hover,
+.mc-mega__more:hover {
+  text-decoration: underline;
+}
+
+.mc-mega__arrow {
+  margin-inline-start: 4px;
+}
+
+.mc-mega__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 24px;
+}
+
+.mc-mega__col-title {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.mc-mega__col-title:hover,
+.mc-mega__list a:hover {
+  color: var(--mc-orange);
+}
+
+.mc-mega__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-mega__list a {
+  display: block;
+  padding-block: 5px;
+  color: var(--mc-text-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.mc-mega__more {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.mc-mega__promo {
+  position: relative;
+  flex: 0 0 340px;
+  height: 440px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--mc-navy);
+  color: #fff !important;
+}
+
+.mc-mega__promo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.mc-mega__promo:hover .mc-mega__promo-img {
+  transform: scale(1.03);
+}
+
+.mc-mega__promo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(27, 33, 64, 0) 35%, rgba(27, 33, 64, 0.85) 100%);
+}
+
+.mc-mega__promo-body {
+  position: absolute;
+  z-index: 1;
+  inset: auto 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.mc-mega__promo-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mc-mega__promo-title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.mc-mega__promo-btn {
+  margin-top: 10px;
+  padding: 11px 28px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mc-navy);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* "Tutte le categorie": sidebar grouped by Reparto, Hyper's menu-sidebar does the hover switch */
+.mc-mega__sidebar {
+  --toggle-width: 30rem;
+  min-height: max(var(--sidebar-height, 0px), 620px);
+}
+
+.mc-mega__group {
+  width: var(--toggle-width);
+  margin: 24px 0 8px;
+  color: var(--mc-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mc-mega__group:first-child {
+  margin-top: 0;
+}
+
+.mc-mega__sidebar .menu-sidebar__item:first-child,
+.mc-mega__sidebar .menu-sidebar__item {
+  padding: 0;
+}
+
+.mc-mega__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 43px;
+  margin-bottom: 4px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: var(--mc-navy);
+  font-size: 15px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mc-mega__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.mc-mega__toggle.is-visible {
+  background: var(--mc-soft);
+  font-weight: 600;
+}
+
+.mc-mega__chevron {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.mc-mega__toggle.is-visible .mc-mega__chevron {
+  color: var(--mc-orange);
+}
+
+.mc-mega__sidebar .mc-mega__content {
+  margin-inline-start: 48px;
+  padding: 0;
+  border: 0;
+  min-height: 0;
 }
