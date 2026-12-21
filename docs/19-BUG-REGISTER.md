@@ -85,3 +85,4 @@ Aggiornato al 2026-12-21, branch `mc-release-candidate`.
 | BUG-058 | Accessibilità | id duplicati nei template quick-add di Hyper | APERTO (codice Hyper) |
 | BUG-059 | Contenuti | Blog `news` senza articoli | link nascosti finché il blog è vuoto: COMPLETATO E VERIFICATO (sweep, fase 01) |
 | BUG-060 | Catalogo | 45 bozze con prezzo 0 | BLOCCATO DA DATI CLIENTE (non visibili al pubblico) |
+| BUG-061 | Visivo | Hero mobile: con descrizioni lunghe il secondo pulsante si sovrappone al contatore delle slide (visto nella baseline, 25) | APERTO |
