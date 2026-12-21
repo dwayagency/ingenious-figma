@@ -41,8 +41,8 @@
   divider_width: section.settings.divider_width
 %}
 <div
-  class="section section-{{ section.id }} section--padding collection-list-slider color-{{ section.settings.color_scheme }}"
-  style="--section-padding-top: {{ section.settings.padding_top }}px;--section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  class="section section-{{ section.id }} section--padding collection-list-slider color-{{ section.settings.color_scheme }}{% if section.settings.mc_band_color != blank and section.settings.mc_band_color != 'rgba(0,0,0,0)' %} mc-band{% endif %}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px;--section-padding-bottom: {{ section.settings.padding_bottom }}px;{% if section.settings.mc_band_color != blank and section.settings.mc_band_color != 'rgba(0,0,0,0)' %}--mc-band-color: {{ section.settings.mc_band_color }};--mc-band-gap: {{ section.settings.mc_band_gap }}px;{% endif %}"
 >
   <div class="section__container page-width page-width--{{ section.settings.container }}">
     <div class="section__wrapper">
@@ -207,6 +207,22 @@
           "label": "t:general.text_alignment.options__3.label"
         }
       ]
+    },
+    {
+      "type": "color",
+      "id": "mc_band_color",
+      "label": "MC · Fascia a tutta larghezza",
+      "info": "Colore di sfondo della fascia da bordo a bordo (vuoto: nessuna fascia)."
+    },
+    {
+      "type": "range",
+      "id": "mc_band_gap",
+      "label": "MC · Spazio bianco sopra la fascia",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 24
     },
     {
       "type": "checkbox",

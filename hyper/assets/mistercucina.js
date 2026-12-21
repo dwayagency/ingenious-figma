@@ -1396,3 +1396,39 @@ document.addEventListener('click', (event) => {
   input.scrollIntoView({ block: 'nearest' });
   input.focus();
 });
+
+/* Promotion banner, block "MC · Scadenza offerta": "Scade tra N giorni e H ore" from the real end date.
+   Past the end date the banner is hidden (the server also stops rendering it). */
+function mcExpiryText(ms) {
+  const minutes = Math.floor(ms / 60000);
+  const days = Math.floor(minutes / 1440);
+  const hours = Math.floor((minutes % 1440) / 60);
+  const mins = minutes % 60;
+  const unit = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  if (days > 0) return `${unit(days, 'giorno', 'giorni')} e ${unit(hours, 'ora', 'ore')}`;
+  if (hours > 0) return `${unit(hours, 'ora', 'ore')} e ${unit(mins, 'minuto', 'minuti')}`;
+  return unit(Math.max(mins, 1), 'minuto', 'minuti');
+}
+
+function initMcExpiry() {
+  document.querySelectorAll('[data-mc-expires]').forEach((el) => {
+    const end = Date.parse(el.getAttribute('data-mc-expires'));
+    if (Number.isNaN(end)) return;
+    const prefix = el.getAttribute('data-mc-expires-prefix') || '';
+    const suffix = el.getAttribute('data-mc-expires-suffix') || '';
+    const render = () => {
+      const left = end - Date.now();
+      if (left <= 0) {
+        if (!window.Shopify?.designMode) el.closest('.shopify-section')?.setAttribute('hidden', '');
+        return false;
+      }
+      el.textContent = [`${prefix} ${mcExpiryText(left)}`.trim(), suffix].filter(Boolean).join('  ·  ');
+      return true;
+    };
+    if (el.mcExpiryTimer) clearInterval(el.mcExpiryTimer);
+    if (render()) el.mcExpiryTimer = setInterval(render, 60000);
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMcExpiry);
+else initMcExpiry();
+document.addEventListener('shopify:section:load', initMcExpiry);

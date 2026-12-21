@@ -94,3 +94,20 @@ file, check the store theme after the sync and, if the value is missing, push th
 
 Verified on the published theme after the sync: header (search text and width, white cart, no carets), footer
 (contacts with store email, "Italia (EUR €)", copyright), side tab (opens, Esc closes, below the cart drawer).
+
+## Home round 3 (2026-12-21): category band, CUCINA30 ticket, "Cucinare con stile", vantaggi
+
+| Item | Implementation | Theme Editor |
+|---|---|---|
+| Category band | Full-width band behind the chips (16 px top/bottom, Figma 102 px band), 24 px white gap under the hero. Colour `#f6f6f8`: the Figma band is `#fdfdfd` on a white page, but the store page is already `#fdfdfd`, so a slightly darker tone keeps the band visible | Home > Categorie > "MC · Fascia a tutta larghezza", "MC · Spazio bianco sopra la fascia" |
+| CUCINA30 ticket | Navy frame (radius 16, 16/40 px inset), white coupon, dashed separator with two navy notches, code box with 1.5 px dashed orange border and 7 % orange fill, sizes from the Figma | Home > Promo blocks |
+| Expiry | New block "MC · Scadenza offerta" (`sections/promotion-banner.liquid` + `assets/mistercucina.js`): "Scade tra N giorni e H ore · una volta per cliente" from the real end date of the discount (CUCINA30 ends 2027-01-14 23:59 Italian time). Without JS it shows "Valido fino al 14 gennaio 2027 · una volta per cliente". After the end date the banner is not rendered (server) and is hidden (client); in the editor it stays visible with "Offerta scaduta". No "fino a esaurimento scorte" (not a real condition) | Block settings: end date, prefix, suffix, fallback text, hide when expired |
+| "Cucinare con stile" | Eyebrow 14 / Bold / +10 % orange; title 40 / 48 px on two lines; highlighted words upright on `#f8e4e0` (they were italic). Card tags as in the Figma: **white** outlined pills, 16 / SemiBold uppercase (the request said orange, but in the Figma only the eyebrow is orange) | Section heading / blocks |
+| Vantaggi | Title breaks after "assistenza" at ≥ 1280 px (Figma column 277 px) | — |
+| Promo on mobile/tablet (< 1024 px) | Was broken before this round (two-column grid squeezed the text into one letter per line, also on the published theme): now one column, code under a dashed line | — |
+
+Tests (preview theme): home at 1920 / 1440 / 1024 / 390 px without JS errors or horizontal scroll; expiry hidden
+with a past date and shown again with the real date.
+
+Content flagged, not changed: vantaggi column "Ritiro dell'usato — Gratuito…" while the service product
+"Ritiro dell'usato" costs 20 € (to confirm with the client).
