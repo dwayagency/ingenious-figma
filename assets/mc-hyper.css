@@ -321,7 +321,10 @@
 }
 
 .mc-hero__topic {
-  display: grid;
+  display: grid !important;
+  justify-items: stretch;
+  justify-content: stretch;
+  align-items: start;
   align-content: start;
   width: 100%;
   min-width: 0;
@@ -336,6 +339,7 @@
 
 .mc-hero__progress {
   display: block;
+  width: 100%;
   height: 3px;
   margin-bottom: 4px;
   border-radius: 2px;
@@ -366,6 +370,7 @@
 
 .mc-hero__topic-head {
   display: flex;
+  justify-content: flex-start;
   align-items: baseline;
   gap: 10px;
   color: rgb(255 255 255 / 0.75);
@@ -380,6 +385,7 @@
 }
 
 .mc-hero__topic-text {
+  text-align: left;
   color: rgb(255 255 255 / 0.55);
   font-size: 14px;
 }
@@ -393,6 +399,7 @@
 }
 
 .mc-hero__topic.is-active .mc-hero__topic-text {
+  text-align: left;
   color: rgb(255 255 255 / 0.85);
 }
 
