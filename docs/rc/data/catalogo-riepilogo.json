@@ -1,0 +1,212 @@
+{
+ "prodotti": 3879,
+ "stato": {
+  "ACTIVE": 3834,
+  "DRAFT": 45
+ },
+ "tipo": {
+  "fisico": 3875,
+  "servizio": 4
+ },
+ "categorie": {
+  "Frigoriferi": 761,
+  "Lavatrici": 500,
+  "Macchine da caffè": 415,
+  "Forni": 379,
+  "Piani cottura": 362,
+  "Lavastoviglie": 285,
+  "Asciugatrici": 214,
+  "Cappe aspiranti e filtranti": 169,
+  "Lavelli": 160,
+  "Congelatori": 154,
+  "Cottura da banco": 149,
+  "Frullatori e mixer": 134,
+  "Lavasciuga": 97,
+  "Colazione": 43,
+  "Cantine vino": 40,
+  "(nessuna categoria)": 16,
+  "Abbattitori e ice maker": 1
+ },
+ "anomalie": {
+  "vendita_oltre_disponibilita (CONTINUE)": 3875,
+  "quantita_zero_o_negativa": 3117,
+  "attivo_non_pubblicato": 794,
+  "descrizione_duplicata": 431,
+  "senza_immagini": 70,
+  "prezzo_zero_o_mancante": 45,
+  "peso_mancante_o_zero": 31,
+  "categoria_mancante": 12,
+  "titolo_corto (<15 caratteri)": 7,
+  "sku_mancante": 4
+ },
+ "copertura_metafield": {
+  "icecat.filter_pronta_consegna": 3875,
+  "global.title_tag": 3875,
+  "global.description_tag": 3875,
+  "catalog.reparto": 3863,
+  "catalog.famiglia": 3863,
+  "catalog.categoria": 3863,
+  "icecat.filter_width": 3648,
+  "icecat.filter_depth": 3605,
+  "icecat.filter_color": 3436,
+  "catalog.sottocategoria": 3206,
+  "icecat.filter_placement": 3110,
+  "icecat.filter_energy_class": 2454,
+  "icecat.filter_wifi": 1151,
+  "icecat.filter_net_capacity": 875,
+  "icecat.filter_cooling_system": 751,
+  "icecat.filter_freezer_position": 699,
+  "icecat.filter_spin_speed": 598,
+  "icecat.filter_power": 597,
+  "icecat.filter_coffee_type": 385,
+  "icecat.filter_cooking_zones": 360,
+  "icecat.filter_place_settings": 285,
+  "icecat.filter_extraction_type": 166,
+  "icecat.filter_sink_bowls": 159,
+  "icecat.filter_sink_material": 116,
+  "icecat.filter_load_capacity": 98
+ },
+ "dati_tecnici_mancanti_per_categoria": {
+  "Lavatrici": {
+   "custom.etichetta_energetica": 500,
+   "custom.scheda_eprel": 500,
+   "custom.manuale": 500,
+   "filter_energy_class": 1,
+   "filter_width": 2
+  },
+  "Lavastoviglie": {
+   "filter_color": 285,
+   "custom.etichetta_energetica": 285,
+   "custom.scheda_eprel": 285,
+   "custom.manuale": 285
+  },
+  "Piani cottura": {
+   "filter_energy_class": 352,
+   "custom.etichetta_energetica": 362,
+   "custom.scheda_eprel": 362,
+   "custom.manuale": 362,
+   "filter_depth": 1,
+   "filter_placement": 3
+  },
+  "Congelatori": {
+   "custom.etichetta_energetica": 154,
+   "custom.scheda_eprel": 154,
+   "custom.manuale": 154
+  },
+  "Forni": {
+   "custom.etichetta_energetica": 379,
+   "custom.scheda_eprel": 379,
+   "custom.manuale": 379,
+   "filter_energy_class": 136,
+   "filter_placement": 11,
+   "filter_color": 2,
+   "filter_width": 3,
+   "filter_depth": 3
+  },
+  "Frigoriferi": {
+   "custom.etichetta_energetica": 761,
+   "custom.scheda_eprel": 761,
+   "custom.manuale": 761,
+   "filter_color": 5,
+   "filter_depth": 8
+  },
+  "(nessuna categoria)": {
+   "filter_energy_class": 12,
+   "filter_placement": 12,
+   "custom.etichetta_energetica": 12,
+   "custom.scheda_eprel": 12,
+   "custom.manuale": 12,
+   "filter_width": 1,
+   "filter_depth": 1
+  },
+  "Asciugatrici": {
+   "custom.etichetta_energetica": 214,
+   "custom.scheda_eprel": 214,
+   "custom.manuale": 214,
+   "filter_energy_class": 2,
+   "filter_width": 2,
+   "filter_depth": 1,
+   "filter_color": 1,
+   "filter_placement": 1
+  },
+  "Lavasciuga": {
+   "custom.etichetta_energetica": 97,
+   "custom.scheda_eprel": 97,
+   "custom.manuale": 97
+  },
+  "Colazione": {
+   "filter_energy_class": 43,
+   "filter_placement": 43,
+   "custom.etichetta_energetica": 43,
+   "custom.scheda_eprel": 43,
+   "custom.manuale": 43,
+   "filter_width": 6,
+   "filter_depth": 5,
+   "filter_color": 1
+  },
+  "Cantine vino": {
+   "filter_color": 27,
+   "custom.etichetta_energetica": 40,
+   "custom.scheda_eprel": 40,
+   "custom.manuale": 40,
+   "filter_energy_class": 8
+  },
+  "Lavelli": {
+   "filter_energy_class": 160,
+   "filter_placement": 160,
+   "custom.etichetta_energetica": 160,
+   "custom.scheda_eprel": 160,
+   "custom.manuale": 160,
+   "filter_color": 5,
+   "filter_width": 4,
+   "filter_depth": 2
+  },
+  "Cappe aspiranti e filtranti": {
+   "filter_energy_class": 35,
+   "filter_placement": 169,
+   "custom.etichetta_energetica": 169,
+   "custom.scheda_eprel": 169,
+   "custom.manuale": 169,
+   "filter_depth": 30,
+   "filter_width": 2,
+   "filter_color": 1
+  },
+  "Macchine da caffè": {
+   "filter_energy_class": 388,
+   "custom.etichetta_energetica": 415,
+   "custom.scheda_eprel": 415,
+   "custom.manuale": 415,
+   "filter_depth": 170,
+   "filter_width": 163,
+   "filter_placement": 177,
+   "filter_color": 92
+  },
+  "Cottura da banco": {
+   "filter_energy_class": 149,
+   "filter_placement": 55,
+   "custom.etichetta_energetica": 149,
+   "custom.scheda_eprel": 149,
+   "custom.manuale": 149,
+   "filter_width": 18,
+   "filter_depth": 19,
+   "filter_color": 14
+  },
+  "Frullatori e mixer": {
+   "filter_energy_class": 134,
+   "filter_width": 26,
+   "filter_depth": 30,
+   "filter_placement": 134,
+   "custom.etichetta_energetica": 134,
+   "custom.scheda_eprel": 134,
+   "custom.manuale": 134,
+   "filter_color": 5
+  },
+  "Abbattitori e ice maker": {
+   "filter_energy_class": 1,
+   "filter_color": 1,
+   "custom.etichetta_energetica": 1,
+   "custom.scheda_eprel": 1,
+   "custom.manuale": 1
+  }
+ }
+}
