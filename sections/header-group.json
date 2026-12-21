@@ -88,7 +88,7 @@
         "feedaty": {
           "type": "text",
           "settings": {
-            "text": "Feedaty ★★★★★ 4,8/5 · 1.250 recensioni",
+            "text": "★★★★★ 4,8/5 · 1.250 recensioni",
             "position": "left",
             "highlight_text": "Feedaty",
             "highlight_text_style": "text-color",

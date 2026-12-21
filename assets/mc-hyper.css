@@ -31,3 +31,8 @@
 .cart__invoice {
   width: 100%;
 }
+
+/* Header: category picker of the search bar wide enough for "Tutte le categorie" */
+.search__types select {
+  min-width: 180px;
+}
