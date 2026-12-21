@@ -166,30 +166,31 @@
   --mc-hero-delay: var(--swiper-autoplay-delay, 6000ms);
 }
 
-.mc-hero slideshow-component,
-.mc-hero .swiper-wrapper,
-.mc-hero .swiper-slide,
-.mc-hero .slideshow__item-wrap {
-  height: 554px;
-  min-height: 0;
+.mc-hero .slideshow-wrapper {
+  --slide-height: 554px;
+}
+
+/* Figma gradient: navy from the left and from the bottom */
+.mc-hero .slideshow__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgb(27 33 64 / 0.8) 0%, rgb(27 33 64 / 0) 36%),
+    linear-gradient(90deg, rgb(27 33 64 / 0.92) 0%, rgb(27 33 64 / 0.7) 42%, rgb(27 33 64 / 0.15) 72%, rgb(27 33 64 / 0) 100%);
 }
 
 .mc-hero .swiper-controls {
   display: none;
 }
 
-.mc-hero .slideshow__overlay {
-  opacity: 1;
-  background:
-    linear-gradient(0deg, rgb(27 33 64 / 0.75) 0%, rgb(27 33 64 / 0) 34%),
-    linear-gradient(90deg, rgb(27 33 64 / 0.82) 0%, rgb(27 33 64 / 0.45) 50%, rgb(27 33 64 / 0) 78%);
-}
-
+.mc-hero.section--slideshow .slideshow__content.page-width,
 .mc-hero .slideshow__content {
   justify-content: flex-start;
   align-items: flex-start;
   max-width: none;
-  padding: 70px 72px 0;
+  padding: 70px 72px 0 !important;
 }
 
 .mc-hero .slideshow__text {
@@ -291,7 +292,8 @@
   color: var(--mc-navy);
 }
 
-.mc-hero__topics {
+.mc-hero__topics,
+.mc-hero.section--slideshow .mc-hero__topics.page-width {
   position: absolute;
   left: 72px;
   right: 72px;
@@ -300,12 +302,17 @@
   display: grid;
   grid-template-columns: repeat(var(--mc-hero-count, 4), minmax(0, 1fr));
   gap: 24px;
+  width: auto;
   max-width: none;
+  margin: 0;
   padding: 0;
 }
 
 .mc-hero__topic {
   display: grid;
+  align-content: start;
+  width: 100%;
+  min-width: 0;
   gap: 8px;
   padding: 0;
   border: 0;
@@ -388,15 +395,12 @@
     padding-top: 16px;
   }
 
-  .mc-hero slideshow-component,
-  .mc-hero .swiper-wrapper,
-  .mc-hero .swiper-slide,
-  .mc-hero .slideshow__item-wrap {
-    height: 520px;
+  .mc-hero .slideshow-wrapper {
+    --slide-height: 520px;
   }
 
   .mc-hero .slideshow__content {
-    padding: 28px 20px 0;
+    padding: 28px 20px 0 !important;
   }
 
   .mc-hero .slideshow__title {
