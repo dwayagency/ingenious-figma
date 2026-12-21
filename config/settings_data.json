@@ -12,8 +12,8 @@
   "installed_preset_name": "Hyper",
   "presets": {
     "Hyper": {
-      "logo_width": 150,
-      "logo_width_mobile": 110,
+      "logo_width": 220,
+      "logo_width_mobile": 150,
       "color_badge_hot": "#ca442e",
       "color_badge_new": "#1e9e5a",
       "type_body_font": "instrument_sans_n5",
@@ -377,7 +377,10 @@
         }
       },
       "pcard_image_ratio": "1/1",
-      "pcard_button_style": "btn--primary"
+      "pcard_button_style": "btn--primary",
+      "logo": "shopify://shop_images/mc-logo-bianco.svg",
+      "social_facebook_link": "https://www.facebook.com/Mistercucina/",
+      "social_instagram_link": "https://www.instagram.com/mistercucina/"
     },
     "Ceramide": {
       "logo_width": 125,
