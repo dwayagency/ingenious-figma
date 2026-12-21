@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "Overlay group",
   "type": "custom.overlay",
@@ -8,14 +17,14 @@
         "show_cart_note": true,
         "show_shipping_rates_calculator": true,
         "show_cart_coupon": true,
-        "show_free_shipping_goal": true,
+        "show_free_shipping_goal": false,
         "enable_cart_recommendations": true,
         "cart_recommendations_color_scheme": "",
         "cart_recommendations_heading": "Abbinati spesso",
         "cart_recommendations_limit": 3,
         "cart_recommendations_layout": "grid",
         "cart_mess_color_scheme": "scheme-2",
-        "cart_message": "Spedizione express gratuita sopra i 500 €",
+        "cart_message": "",
         "cart_message_alignment": "center"
       }
     },
@@ -163,27 +172,28 @@
         "image": {
           "type": "image",
           "settings": {
-            "image_position": "left"
+            "image_position": "left",
+            "image": "shopify://shop_images/mc-hero-cucina.jpg"
           }
         },
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Sign up to get 10% OFF <br>your first order",
+            "heading": "Iscriviti e ricevi <br>le offerte riservate",
             "text_size": "h2"
           }
         },
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Sexy and sustainable goodies? Sign me up</p>",
+            "text": "<p>Promo, novità e consigli per la tua cucina.</p>",
             "text_size": "text-base"
           }
         },
         "form": {
           "type": "form",
           "settings": {
-            "button_label": "Get 10% OFF",
+            "button_label": "Iscriviti ora",
             "button_icon": "none"
           }
         },
@@ -200,7 +210,7 @@
         "socials"
       ],
       "settings": {
-        "enable": false,
+        "enable": true,
         "show_for_homepage_only": true,
         "show_for_visitors_only": true,
         "trigger_open": "delay",
@@ -209,7 +219,7 @@
         "width": 880,
         "show_teaser": false,
         "teaser_button_text": "Newsletter",
-        "teaser_popup_bg": "#d63a2f",
+        "teaser_popup_bg": "#ca442e",
         "teaser_popup_text": "#ffffff"
       }
     }
