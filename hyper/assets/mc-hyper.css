@@ -940,3 +940,14 @@
   align-items: flex-start !important;
   justify-content: flex-start !important;
 }
+
+[id$='__confronto'] tr:first-child .td-label::before {
+  display: none;
+}
+
+[id$='__confronto'] .comparison-table__product .btn,
+[id$='__confronto'] .comparison-table__product .btn * {
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
