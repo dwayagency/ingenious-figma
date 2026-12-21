@@ -1,195 +1,101 @@
-
-
-{% liquid
-  if section.settings.background_color != blank
-    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
-  endif
-%}
-
+{% style %}
+  .template-404 p {
+    margin: 1.6rem 0 0;
+  }
+  .template-404 .btn {
+    margin-top: 3.2rem;
+  }
+{% endstyle %}
 <div
-  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
-></div>
-<div
-  class="
-    section section--{{ section.settings.section_width }}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}
-    {% if section.settings.section_height != "" %} {{ section.settings.section_height | prepend: "section--height-" }}{% endif %}
-  "
+  class="template-404 section section--padding"
+  style="--section-padding-top: 100px;--section-padding-bottom: 100px;"
 >
-  <div>
-    <div
-      class="
-        spacing-style
-        layout-panel-flex
-        layout-panel-flex--column
-        section-content-wrapper
-        mobile-column
-      "
-      style="
-        {% render 'layout-panel-style', settings: section.settings %}
-        {% render 'spacing-style', settings: section.settings %}
-      "
-    >
-      {% content_for 'blocks' %}
-    </div>
+  <div class="page-width text-center">
+    <{{ section.settings.heading_tag }} class="title {{ section.settings.heading_size }}">{{ 'templates.404.title' | t }}</{{ section.settings.heading_tag }}>
+    <p class="text-base text-subtext">{{ 'templates.404.subtext' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">
+      <span class="btn__text">
+        {{ 'general.continue_shopping' | t }}
+      </span>
+    </a>
   </div>
 </div>
-
 {% schema %}
 {
-  "name": "t:names.404",
-  "class": "section-wrapper",
-  "blocks": [
-    {
-      "type": "@theme"
-    },
-    {
-      "type": "@app"
-    },
-    {
-      "type": "_divider"
-    }
-  ],
+  "name": "t:sections.main-404.name",
   "settings": [
     {
-      "type": "select",
-      "id": "content_direction",
-      "label": "t:settings.direction",
-      "options": [
-        {
-          "value": "column",
-          "label": "t:options.vertical"
-        }
-      ],
-      "default": "column",
-      "visible_if": "{{ section.settings.horizontal_alignment_flex_direction_column == 'fake-value' }}"
-    },
-    {
       "type": "header",
-      "content": "t:content.layout"
+      "content": "t:general.header__heading.content"
     },
     {
       "type": "select",
-      "id": "section_width",
-      "label": "t:settings.width",
+      "id": "heading_size",
+      "label": "t:general.text_size.heading.label",
+      "default": "h2",
       "options": [
         {
-          "value": "page-width",
-          "label": "t:options.page"
+          "value": "h5",
+          "label": "t:general.text_size.options__h5.label"
         },
         {
-          "value": "full-width",
-          "label": "t:options.full"
+          "value": "h4",
+          "label": "t:general.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:general.text_size.options__h1.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:general.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:general.text_size.options__hd1.label"
         }
-      ],
-      "default": "page-width"
+      ]
     },
     {
       "type": "select",
-      "id": "section_height",
-      "label": "t:settings.height",
+      "id": "heading_tag",
+      "label": "t:general.heading_tag.label",
+      "info": "t:general.heading_tag.info",
+      "default": "h1",
       "options": [
         {
-          "value": "",
-          "label": "t:options.auto"
+          "value": "h1",
+          "label": "t:general.heading_tag.options__h1.label"
         },
         {
-          "value": "small",
-          "label": "t:options.small"
+          "value": "h2",
+          "label": "t:general.heading_tag.options__h2.label"
         },
         {
-          "value": "medium",
-          "label": "t:options.medium"
+          "value": "h3",
+          "label": "t:general.heading_tag.options__h3.label"
         },
         {
-          "value": "large",
-          "label": "t:options.large"
+          "value": "h4",
+          "label": "t:general.heading_tag.options__h4.label"
         },
         {
-          "value": "full-screen",
-          "label": "t:options.full_screen"
+          "value": "h5",
+          "label": "t:general.heading_tag.options__h5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:general.heading_tag.options__h6.label"
         }
-      ],
-      "default": ""
-    },
-    {
-      "type": "select",
-      "id": "horizontal_alignment_flex_direction_column",
-      "label": "t:settings.alignment",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.direction_start"
-        },
-        {
-          "value": "center",
-          "label": "t:options.direction_center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.direction_end"
-        }
-      ],
-      "default": "center"
-    },
-    {
-      "type": "select",
-      "id": "vertical_alignment_flex_direction_column",
-      "label": "t:settings.position",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.top"
-        },
-        {
-          "value": "center",
-          "label": "t:options.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.bottom"
-        }
-      ],
-      "default": "center"
-    },
-    {
-      "type": "range",
-      "id": "gap",
-      "label": "t:settings.gap",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 12
-    },
-    {
-      "type": "color",
-      "id": "background_color",
-      "label": "t:settings.background_color",
-      "placeholder": "t:settings.default"
-    },
-    {
-      "type": "header",
-      "content": "t:content.padding"
-    },
-    {
-      "type": "range",
-      "id": "padding-block-start",
-      "label": "t:settings.top",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding-block-end",
-      "label": "t:settings.bottom",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      ]
     }
   ]
 }

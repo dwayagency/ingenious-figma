@@ -13,7 +13,7 @@
   assign rating = p.metafields.reviews.rating.value
   assign rating_count = p.metafields.reviews.rating_count.value
 -%}
-{%- capture app_blocks -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- assign app_blocks = '' -%}
 {%- assign app_blocks = app_blocks | strip -%}
 
 {%- if rating != blank or app_blocks != blank -%}

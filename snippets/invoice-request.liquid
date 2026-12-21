@@ -6,7 +6,7 @@
   attributes (order note_attributes). Horizon morph skips this subtree so a cart refresh
   does not wipe what the customer is typing.
 
-  @param {string} [form_id] - Cart form id. Horizon uses `cart-form`.
+  @param {string} [form_id] - Cart form id. Hyper uses `cart`.
   @param {string} [id_prefix] - Makes ids unique if the snippet is rendered more than once.
   @param {string} [placement] - `drawer` for the compact link, anything else for the form.
   @param {string} [vies_endpoint] - Optional VAT check URL.
@@ -14,7 +14,7 @@
 {%- enddoc -%}
 
 {%- liquid
-  assign form_id = form_id | default: 'cart-form'
+  assign form_id = form_id | default: 'cart'
   assign id_prefix = id_prefix | default: 'cart'
   assign a = cart.attributes
   assign requested = false

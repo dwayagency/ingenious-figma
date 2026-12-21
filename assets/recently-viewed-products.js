@@ -1,35 +1,90 @@
-/**
- * Updates the recently viewed products in localStorage.
- */
-export class RecentlyViewed {
-  /** @static @constant {string} The key used to store the viewed products in session storage */
-  static #STORAGE_KEY = 'viewedProducts';
-  /** @static @constant {number} The maximum number of products to store */
-  static #MAX_PRODUCTS = 4;
+if (!customElements.get('recently-viewed-products')) {
+  customElements.define(
+    'recently-viewed-products',
+    class RecentlyViewedProducts extends HTMLElement {
+      constructor() {
+        super();
 
-  /**
-   * Adds a product to the recently viewed products list.
-   * @param {string} productId - The ID of the product to add.
-   */
-  static addProduct(productId) {
-    let viewedProducts = this.getProducts();
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(this.init.bind(this), { timeout: 1500 });
+        } else {
+          FoxTheme.Motion.inView(this, this.init.bind(this), { margin: '0px 0px 400px 0px' });
+        }
+      }
 
-    viewedProducts = viewedProducts.filter((/** @type {string} */ id) => id !== productId);
-    viewedProducts.unshift(productId);
-    viewedProducts = viewedProducts.slice(0, this.#MAX_PRODUCTS);
+      init() {
+        const queryUrl = this.getQueryUrl();
+        if (!queryUrl) {
+          this.removeSection();
+          return;
+        }
 
-    localStorage.setItem(this.#STORAGE_KEY, JSON.stringify(viewedProducts));
-  }
+        fetch(queryUrl)
+          .then((response) => response.text())
+          .then((responseText) => {
+            const sectionInnerHTML = new DOMParser()
+              .parseFromString(responseText, 'text/html')
+              .querySelector('.shopify-section');
 
-  static clearProducts() {
-    localStorage.removeItem(this.#STORAGE_KEY);
-  }
+            if (sectionInnerHTML === null) return;
 
-  /**
-   * Retrieves the list of recently viewed products from session storage.
-   * @returns {string[]} The list of viewed products.
-   */
-  static getProducts() {
-    return JSON.parse(localStorage.getItem(this.#STORAGE_KEY) || '[]');
-  }
+            const recommendations = sectionInnerHTML.querySelector('recently-viewed-products');
+            if (recommendations && recommendations.innerHTML.trim().length) {
+              const section = recommendations.querySelector('.section');
+              section.classList.remove('hidden');
+
+              this.innerHTML = recommendations.innerHTML;
+            }
+
+            if (recommendations.querySelector('.product-card')) {
+              this.dispatchEvent(new CustomEvent('recommendations:loaded'));
+            } else {
+              this.removeSection();
+              this.dispatchEvent(new CustomEvent('recommendations:empty'));
+            }
+          })
+          .catch((e) => {
+            console.error(e);
+          });
+      }
+
+      getQueryUrl() {
+        const items = JSON.parse(window.localStorage.getItem('hypertheme:recently-viewed') || '[]');
+        const productId = parseInt(this.dataset.productId);
+        const productsToShow = parseInt(this.dataset.productsToShow);
+
+        if (items.includes(productId)) {
+          items.splice(items.indexOf(productId), 1);
+        }
+
+        if (items.length > 0) {
+          const queryParams = items
+            .map((item) => 'id:' + item)
+            .slice(0, productsToShow)
+            .join(' OR ');
+
+          return this.dataset.url + queryParams;
+        }
+
+        return false;
+      }
+
+      removeSection() {
+        this.remove();
+      }
+
+      sendTrekkieEvent(numberProducts) {
+        if (!window.ShopifyAnalytics || !window.ShopifyAnalytics.lib || !window.ShopifyAnalytics.lib.track) {
+          return;
+        }
+        let didPageJumpOccur = this.getBoundingClientRect().top <= window.innerHeight;
+
+        window.ShopifyAnalytics.lib.track('Recently Viewed Products Displayed', {
+          theme: Shopify.theme.name,
+          didPageJumpOccur: didPageJumpOccur,
+          numberOfRecommendationsDisplayed: numberProducts,
+        });
+      }
+    }
+  );
 }

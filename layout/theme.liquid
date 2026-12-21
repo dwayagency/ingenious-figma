@@ -1,165 +1,171 @@
+{% liquid
+  assign enable_rtl = settings.enable_rtl
+  assign language_support_rtl = settings.language_support_rtl
+  if enable_rtl and language_support_rtl != blank
+    assign shop_locale = localization.language.iso_code
+    assign language_support_rtl_list = language_support_rtl | split: ','
+    assign is_rtl = language_support_rtl_list | where: shop_locale
+    if is_rtl.size > 0
+      assign enable_rtl = true
+    else
+      assign enable_rtl = false
+    endif 
+  endif
+%}
 <!doctype html>
 <html
-  {% if request.design_mode %}
-    class="shopify-design-mode"
-  {% endif %}
+  class="no-js{% if cart != empty %} cart-has-items{% endif %}"
   lang="{{ request.locale.iso_code }}"
-  dir="{{ request.locale.direction | default: 'ltr' }}"
+  {% if enable_rtl %}
+    dir="rtl"
+  {% endif %}
 >
   <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
     {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    <title>
+      {{- page_title -}}
+      {%- if current_tags -%}
+        {%- assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags -}}
+      {%- endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+      {%- if template == 'password' -%}
+        {{- shop.name -}}
+      {%- else -%}
+        {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- endif -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {%- liquid
+      render 'meta-tags'
+      render 'css-variables'
+
+      echo 'vendor.css' | asset_url | stylesheet_tag: preload: true
+      echo 'theme.css' | asset_url | stylesheet_tag: preload: true
+      render 'mc-brand-styles'
+      echo 'mistercucina.css' | asset_url | stylesheet_tag
+      echo 'mc-components.css' | asset_url | stylesheet_tag
+      echo 'invoice-request.css' | asset_url | stylesheet_tag
+      echo 'mc-hyper.css' | asset_url | stylesheet_tag
+
+      if enable_rtl 
+        echo 'rtl.css' | asset_url | stylesheet_tag: preload: true
+      endif
+    -%}
+
+    {%- comment -%}
+      Not on the critical path: compare.css styles the compare checkboxes and drawer, which only
+      show after an interaction, so it loads with the print/onload swap the cart drawer already
+      uses instead of blocking first paint. On collection pages the compare bar renders before any
+      interaction and links it itself, blocking (snippets/product-compare-bar.liquid): skipped here
+      so that request isn't started at low priority first.
+    {%- endcomment -%}
+    {%- if settings.enable_product_compare and template.name != 'collection' -%}
       <link
-        rel="icon"
-        type="image/png"
-        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+        rel="stylesheet"
+        href="{{ 'compare.css' | asset_url }}"
+        media="print"
+        fetchpriority="low"
+        onload="this.media='all'"
       >
     {%- endif -%}
 
-    {%- render 'view-transition-opt-in' -%}
-
-    {%- render 'meta-tags' -%}
-    {%- render 'stylesheets' -%}
-    {%- render 'card-hover-effect-styles' -%}
-    {%- render 'scripts' -%}
-    {%- render 'theme-styles-variables' -%}
-    {%- render 'color-palette' -%}
-    {%- render 'mc-brand-styles' -%}
-
-    {% if request.design_mode %}
-      {%- render 'theme-editor' -%}
-    {% endif %}
-
+    {%- render 'storefront-events', position: 'before_header' -%}
     {{ content_for_header }}
+    <script src="{{ 'vendor.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+    {%- render 'storefront-events', position: 'after_theme' -%}
+
+    {%- if request.page_type contains 'customers/' -%}
+      <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+    <script>
+      if (Shopify.designMode) {
+        document.documentElement.classList.add('shopify-design-mode');
+      }
+    </script>
+
+    {%- if request.design_mode -%}
+      <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+    {%- render 'js-variables' -%}
+
+    {% comment %} Custom metafield for head tag like GTag tracking {% endcomment %}
+    {{ shop.metafields.foxtheme.code_head.value }}
+    {% comment %} End custom metafield for head tag like GTag tracking {% endcomment %}
   </head>
 
-  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
-    {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
+  <body
+    class="{{ request.page_type }}-template {{ template.suffix }} blocks-corner--{{ settings.blocks_corner_radius }}{% if request.design_mode %} shopify-design-mode{% endif %}"
+    data-initializing
+    data-scroll-animations="{{ settings.enable_scroll_animations }}"
+    data-image-hover-effects="{{ settings.enable_image_hover_effects }}"
+  >
+    {% comment %} Custom metafield for body tag like GTag tracking {% endcomment %}
+    {{ shop.metafields.foxtheme.code_body.value }}
+    {% comment %} End custom metafield for body tab like GTag tracking {% endcomment %}
 
-    {% render 'chat-drawer' %}
+    <a class="skip-to-content-link btn btn--outline visually-hidden" href="#MainContent">
+      <span class="btn__text">{{ 'accessibility.skip_to_text' | t }}</span>
+    </a>
 
-    <div class="page-wrapper">
-      <div id="header-group">
-        {% sections 'header-group' %}
-      </div>
+    {%- liquid
+      if settings.enable_page_transition
+        render 'page-transition'
+      endif
+    -%}
 
-      <script>
-        /**
-         * Sets `--header-height` and `--header-group-height` to measured values before first paint.
-         *
-         * A few CSS rules position content relative to the header at first paint — a hero sized to
-         * the remaining viewport, a transparent header's negative margin. Without a measured value
-         * those rules use the `60px` fallback from `sections/header.liquid`, and the content visibly
-         * jumps once `header.js` corrects the values after load.
-         *
-         * Measuring forces layout mid-parse, so it only runs where a consuming rule exists.
-         * Callers opt in: the transparent-header branch below, or `snippets/measure-header-heights.liquid`,
-         * which any new first-paint consumer must render too.
-         *
-         * Measures once per page; after load, header.js's ResizeObservers keep the values fresh.
-         * The group-height walk mimics calculateHeaderGroupHeight() in utilities.js — keep them
-         * in sync.
-         */
-        window.measureHeaderHeights = (function () {
-          let measured = false;
+    <div class="site-wrapper min-height-screen">
+      {% sections 'header-group' %}
 
-          return function measureHeaderHeights() {
-            if (measured) return;
-
-            const header = document.querySelector('#header-component');
-            const headerGroup = document.querySelector('#header-group');
-
-            if (!header || !headerGroup) return;
-            measured = true;
-
-            const headerHeight = header.offsetHeight;
-
-            let headerGroupHeight = 0;
-            for (const element of headerGroup.children) {
-              if (element instanceof HTMLElement) headerGroupHeight += element.offsetHeight;
-            }
-
-            /**
-             * A transparent header is absolutely positioned, so the loop above counts its section
-             * wrapper as 0px. When a section follows it in the group, header.liquid pushes that
-             * section down by the header's height using a margin, which offsetHeight also
-             * excludes — so the header's height has to be added back manually.
-             */
-            if (header.hasAttribute('transparent') && header.parentElement?.nextElementSibling) {
-              headerGroupHeight += headerHeight;
-            }
-
-            document.body.style.setProperty('--header-height', `${headerHeight}px`);
-            document.body.style.setProperty('--header-group-height', `${headerGroupHeight}px`);
-          };
-        })();
-
-        /**
-         * Transparent-header rules consume the measured heights at first paint on every
-         * template, so the transparent case opts in globally here instead of per-section.
-         */
-        if (document.querySelector('#header-component')?.hasAttribute('transparent')) {
-          measureHeaderHeights();
-        }
-
-        /**
-         * Sets `--top-row-height`, consumed by the header underlays and submenus. Deferred to a
-         * rAF so the height read doesn't force layout mid-parse, and scoped to the
-         * header, where all consumers live, so the write only invalidates the header subtree.
-         * Mimics the `--top-row-height` write in updateHeaderHeights() in utilities.js
-         */
-        (function setTopRowHeight() {
-          const header = document.querySelector('#header-component');
-          const headerTopRow = header?.querySelector('.header__row--top');
-          if (!headerTopRow) return;
-
-          window.requestAnimationFrame(function () {
-            header.style.setProperty('--top-row-height', `${headerTopRow.getBoundingClientRect().height}px`);
-          });
-        })();
-
-        /**
-         * Sets `--transparent-header-offset-boolean` when the first section must offset itself
-         * under a transparent header. The non-offset case relies on the `0` default declared in
-         * sections/header.liquid — unlike updateTransparentHeaderOffset() in utilities.js, which
-         * re-runs on editor changes and must write '0' to reset a previously written '1'.
-         */
-        (function updateTransparentHeaderOffset() {
-          const header = document.querySelector('#header-component');
-          const headerSection = document.querySelector('#header-group .header-section');
-          if (!headerSection || !header?.hasAttribute('transparent')) return;
-
-          const hasImmediateSection = headerSection.nextElementSibling?.classList.contains('shopify-section');
-          if (!hasImmediateSection) {
-            document.body.style.setProperty('--transparent-header-offset-boolean', '1');
-          }
-        })();
-      </script>
-
-      <main
-        id="MainContent"
-        class="content-for-layout"
-        role="main"
-        data-page-transition-enabled="{{ settings.page_transition_enabled }}"
-        data-product-transition="{{ settings.transition_to_main_product }}"
-        data-template="{{ template }}"
-      >
+      <main id="MainContent" class="main-content content-for-layout focus-none" role="main" tabindex="-1">
         {{ content_for_layout }}
       </main>
 
-      <footer>
-        {% sections 'footer-group' %}
-      </footer>
+      {% sections 'footer-group' %}
     </div>
 
+    {% sections 'overlay-group' %}
     {% section 'mc-newsletter-popup' %}
+    {%- liquid
+      if settings.enable_back_to_top
+        render 'back-to-top'
+      endif
+    -%}
 
-    {% render 'cart-drawer', render_wrapper: true %}
-    {% render 'theme-drawer' %}
+    <ul hidden>
+      <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
+      <li id="a11y-new-window-message">{{ 'accessibility.link_messages.new_window' | t }}</li>
+    </ul>
 
-    {% render 'search-modal' %}
-
-    {% if settings.quick_add or settings.mobile_quick_add %}
-      {% render 'quick-add-modal' %}
+    {% if settings.pcard_show_quickview_button or settings.pcard_choose_options_actions == 'open_popup' %}
+      <script src="{{ 'quick-view.js' | asset_url }}" defer="defer"></script>
     {% endif %}
+
+    {%- if settings.enable_product_compare -%}
+      <script src="{{ 'compare.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+    <script src="{{ 'mistercucina.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'invoice-core.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'invoice-request.js' | asset_url }}" defer="defer"></script>
   </body>
 </html>

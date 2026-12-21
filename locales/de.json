@@ -1,374 +1,581 @@
 {
-  "blocks": {
-    "load_video": "Video laden: {{ description }}",
-    "sold_out": "Ausverkauft",
-    "email_signup": {
-      "label": "E-Mail",
-      "placeholder": "E-Mail-Adresse",
-      "success": "Danke für deine Anmeldung!"
+  "general": {
+    "password_page": {
+      "login_form_heading": "Mit Passwort im Shop anmelden",
+      "login_password_button": "Mit Passwort anmelden",
+      "login_form_password_label": "Passwort",
+      "login_form_password_placeholder": "Ihr Passwort",
+      "login_form_error": "Falsches Passwort!",
+      "login_form_submit": "Betreten",
+      "admin_link_html": "Sind Sie der Shop-Betreiber? Melden Sie sich <a href=\"/admin\" class=\"btn--link\">hier</a> an",
+      "powered_by_shopify_html": "Dieser Shop wird von {{ shopify }} betrieben"
     },
-    "filter": "Filtern",
-    "payment_methods": "Zahlungsmethoden",
-    "contact_form": {
-      "name": "Name",
-      "email": "E-Mail-Adresse",
-      "phone": "Telefonnummer",
-      "comment": "Kommentar",
-      "post_success": "Danke, dass du uns kontaktiert hast. Wir werden uns so schnell wie möglich bei dir melden.",
-      "error_heading": "Bitte passe Folgendes an:"
+    "social": {
+      "links": {
+        "twitter": "X (Twitter)",
+        "facebook": "Facebook",
+        "pinterest": "Pinterest",
+        "instagram": "Instagram",
+        "tumblr": "Tumblr",
+        "snapchat": "Snapchat",
+        "youtube": "YouTube",
+        "vimeo": "Vimeo",
+        "tiktok": "TikTok"
+      }
     },
-    "slider_label": "Slider"
-  },
-  "accessibility": {
-    "play_model": "3D-Modell abspielen",
-    "play_video": "Video abspielen",
-    "unit_price": "Stückpreis",
-    "country_results_count": "{{ count }} Ergebnisse",
-    "slideshow_pause": "Slideshow pausieren",
-    "slideshow_play": "Slideshow abspielen",
-    "remove_item": "Entferne {{ title}}",
-    "skip_to_text": "Direkt zum Inhalt",
-    "skip_to_product_info": "Zu Produktinformationen springen",
-    "skip_to_results_list": "Zur Ergebnisliste springen",
-    "new_window": "Wird in einem neuen Fenster geöffnet.",
-    "slideshow_next": "Nächste Folie",
-    "slideshow_previous": "Vorherige Folie",
-    "close_dialog": "Dialogfeld schließen",
-    "reset_search": "Suche zurücksetzen",
-    "search_results_count": "{{ count }} Suchergebnisse für „{{ query }}“ gefunden",
-    "search_results_no_results": "Keine Ergebnisse für „{{ query }}“ gefunden",
-    "filters": "Filter",
-    "account": "Konto",
-    "cart": "Warenkorb",
-    "cart_count": "Artikel im Warenkorb insgesamt",
-    "filter_count": {
-      "one": "{{ count }} Filter angewandt",
-      "other": "{{ count }} Filter angewandt"
+    "share": {
+      "title": "Teilen:",
+      "share_on_facebook": "Auf Facebook teilen",
+      "share_on_x": "Auf X teilen",
+      "share_on_pinterest": "Auf Pinterest pinnen",
+      "copy": "Kopieren",
+      "copied": "Kopiert"
     },
-    "menu": "Menü",
-    "country_region": "Land/Region",
-    "slide_status": "Folie {{ index }} von {{ length }}",
-    "scroll_to": "Zu {{ title }} scrollen",
-    "discount": "Rabattcode anwenden",
-    "discount_menu": "Rabattcodes",
-    "loading_product_recommendations": "Produktempfehlungen werden geladen",
-    "discount_applied": "Angewendeter Rabattcode: {{ code }}",
-    "inventory_status": "Inventarstatus",
-    "pause_video": "Video pausieren",
-    "find_country": "Land finden",
-    "localization_region_and_language": "Region- und Sprachwahl",
-    "decrease_quantity": "Menge verringern",
-    "increase_quantity": "Menge erhöhen",
-    "quantity": "Anzahl",
-    "rating": "Die Bewertung für dieses Produkts lautet {{ rating }} von 5 Sternen",
-    "nested_product": "{{ product_title }} für {{ parent_title }}",
-    "remove": "Entfernen",
-    "view_pricing_info": "Preisinformationen anzeigen",
-    "slideshow": "Slideshow",
-    "header_navigation_label": "Primär",
-    "home_logo_alt": "{{ store_name }} - Startseite",
-    "active_filters": "Aktive Filter:",
-    "product_details": "Produktdetails",
-    "show_product_details": "Produktdetails für {{ product_name }} anzeigen",
-    "featured_product": "Vorgestelltes Produkt",
-    "search_suggestions_available": "Nach Vorschlägen für „{{ query }}“ suchen",
-    "price_filter_low": "Niedriger Preis",
-    "price_filter_high": "Hoher Preis",
-    "view_disclosure_information_for_product": "Offenlegungsinformationen für {{ product_title }} anzeigen",
-    "show_submenu": "Untermenü {{ title }} anzeigen",
-    "link_to_product": "Produkt: {{ title }}",
-    "link_to_blog": "Blog: {{ title }}",
-    "link_to_page": "Seite: {{ title }}",
-    "link_to_article": "Beitrag: {{ title }}",
-    "link_to_policy": "Richtlinie: {{ title }}",
-    "link_to_home": "Startseite",
-    "link_to_catalog": "Alle Produkte",
-    "link_to_collections": "Alle Kollektionen",
-    "link_to_collection": "Kollektion: {{ title }}"
-  },
-  "actions": {
-    "add_to_cart": "In den Warenkorb legen",
-    "clear_all": "Alle löschen",
-    "remove": "Entfernen",
-    "view_in_your_space": "In deinem Raum ansehen",
-    "show_filters": "Filtern",
-    "clear": "Löschen",
     "continue_shopping": "Weiter einkaufen",
-    "log_in_html": "Hast du ein Konto? <a href=\"{{ link }}\">Logge dich ein</a>, damit es beim Checkout schneller geht.",
-    "see_items": {
-      "one": "{{ count }} Artikel anzeigen",
-      "other": "{{ count }} Artikel ansehen"
-    },
-    "view_all": "Alle ansehen",
-    "add": "Hinzufügen",
-    "choose": "Auswählen",
-    "added": "Hinzugefügt",
-    "show_less": "Weniger anzeigen",
-    "show_more": "Mehr anzeigen",
-    "close": "Schließen",
-    "more": "Mehr",
-    "reset": "Zurücksetzen",
-    "zoom": "Zoomen",
-    "close_dialog": "Dialogfeld schließen",
-    "back": "Zurück",
-    "log_in": "Anmelden",
-    "log_out": "Abmelden",
-    "remove_discount": "Rabatt {{ code }} entfernen",
-    "enter_using_password": "Mit Passwort anmelden",
-    "submit": "Senden",
-    "enter_password": "Passwort eingeben",
-    "view_store_information": "Shop-Informationen anzeigen",
-    "apply": "Anwenden",
-    "sign_in_options": "Andere Anmeldeoptionen",
-    "sign_up": "Registrieren",
-    "open_image_in_full_screen": "Bild im Vollbildmodus öffnen",
-    "sort": "Sortieren",
-    "show_all_options": "Alle Optionen anzeigen",
-    "open": "Öffnen",
-    "back_to": "Zurück zu {{ title }}",
-    "zoom_media": "Medien {{ index }} zoomen",
-    "back_to_main_menu": "Zurück zum Hauptmenü"
-  },
-  "content": {
-    "reviews": "Reviews",
-    "language": "Sprache",
-    "localization_region_and_language": "Region und Sprache",
-    "no_results_found": "Keine Ergebnisse gefunden",
-    "cart_total": "Gesamtbetrag im Warenkorb",
-    "your_cart_is_empty": "Dein Warenkorb ist leer",
-    "product_image": "Produktbild",
-    "product_information": "Produktinformationen",
-    "quantity": "Anzahl",
-    "product_total": "Produkt insgesamt",
-    "cart_estimated_total": "Geschätzter Gesamtbetrag",
-    "seller_note": "Besondere Hinweise",
-    "cart_subtotal": "Zwischensumme",
-    "discounts": "Rabatte",
-    "discount": "Rabatt",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Inkl. Zollgebühren und Steuern. Rabatte und <a href=\"{{ link }}\">Versand</a> werden beim Checkout berechnet.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy": "Inkl. Zollgebühren und Steuern. Rabatte und Versand werden beim Checkout berechnet.",
-    "taxes_included_shipping_at_checkout_with_policy_html": "Inkl. Steuern. Rabatte und <a href=\"{{ link }}\">Versand</a> werden beim Checkout berechnet.",
-    "taxes_included_shipping_at_checkout_without_policy": "Inkl. Steuern. Rabatte und Versand werden beim Checkout berechnet.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Inkl. Zollgebühren. Steuern, Rabatte und <a href=\"{{ link }}\">Versand</a> werden beim Checkout berechnet.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Inkl. Zollgebühren. Steuern, Rabatte und Versand werden beim Checkout berechnet.",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Steuern, Rabatte und <a href=\"{{ link }}\">Versand</a> werden beim Checkout berechnet.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy": "Steuern, Rabatte und Versand werden beim Checkout berechnet.",
-    "checkout": "Auschecken",
-    "cart_title": "Warenkorb",
-    "price": "Preis",
-    "price_regular": "Normaler Preis",
-    "price_compare_at": "Vergleichspreis",
-    "price_sale": "Angebotspreis",
-    "duties_and_taxes_included": "Inkl. Zollgebühren und Steuern.",
-    "duties_included": "Inkl. Zollgebühren.",
-    "shipping_policy_html": "<a href=\"{{ link }}\">Versand</a> wird beim Checkout berechnet.",
-    "taxes_included": "Inkl. Steuern.",
-    "product_badge_sold_out": "Ausverkauft",
-    "product_badge_sale": "Sale",
-    "search_input_label": "Suchen",
-    "search_input_placeholder": "Suchen",
-    "search_results": "Suchergebnisse",
-    "search_results_label": "Suchergebnisse",
-    "search_results_no_results": "Keine Ergebnisse für „{{ terms }}“ gefunden. Versuche es mit einem anderen Suchbegriff.",
-    "search_results_resource_articles": "Blog-Beiträge",
-    "search_results_resource_collections": "Kollektionen",
-    "search_results_resource_pages": "Seiten",
-    "search_results_resource_products": "Produkte",
-    "search_results_resource_queries": "Suchvorschläge",
-    "search_results_view_all": "Alle ansehen",
-    "search_results_view_all_button": "Alle anzeigen",
-    "search_results_resource_products_count": {
-      "one": "{{ count }} Produkt",
-      "other": "{{ count }} Produkte"
-    },
-    "grid_view": {
-      "default_view": "Standard",
-      "grid_fieldset": "Spaltenraster",
-      "single_item": "Einzeln",
-      "zoom_out": "Herauszoomen"
-    },
-    "recently_viewed_products": "Zuletzt angesehen",
-    "unavailable": "Nicht verfügbar",
-    "collection_placeholder": "Kollektionstitel",
-    "product_card_placeholder": "Produkttitel",
-    "product_count": "Produktanzahl",
-    "item_count": {
-      "one": "{{ count }} Artikel",
-      "other": "{{ count }} Artikel"
-    },
-    "errors": "Fehler",
-    "price_from": "Ab {{ price }}",
-    "search": "Suche",
-    "search_results_no_results_check_spelling": "Keine Ergebnisse für „{{ terms }}“ gefunden. Überprüfe die Schreibweise oder versuche es mit einer anderen Suchanfrage.",
-    "featured_products": "Vorgestellte Produkte",
-    "filters": "Filter",
-    "no_products_found": "Keine Produkte gefunden.",
-    "price_filter_html": "Der höchste Preis ist {{ price }}",
-    "use_fewer_filters_html": "Versuche, weniger Filter zu verwenden oder <a class=\"{{ class }}\" href=\"{{ link }}\">alle Filter zu löschen</a>.",
-    "account_title": "Konto",
-    "account_title_personalized": "Hallo {{ first_name }}",
-    "account_orders": "Bestellungen",
-    "account_profile": "Profil",
-    "blog_details_separator": "|",
-    "discount_code": "Rabattcode",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Inkl. Zollgebühren und Steuern. Versand wird beim Checkout berechnet.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts": "Inkl. Zollgebühren und Steuern. Versand wird beim Checkout berechnet.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Inkl. Zollgebühren. Versand wird beim Checkout berechnet.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Inkl. Zollgebühren. Versand wird beim Checkout berechnet.",
-    "pickup_available_at_html": "Abholung bei <b>{{ location }}</b> verfügbar",
-    "pickup_available_in": "Abholung verfügbar, {{ pickup_time }}",
-    "pickup_not_available": "Abholung derzeit nicht verfügbar",
-    "pickup_ready_in": "{{ pickup_time }}",
-    "read_more": "Mehr lesen …",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Steuern und <a href=\"{{ link }}\">Versand</a> werden beim Checkout berechnet.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Steuern und Versand werden beim Checkout berechnet.",
-    "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Inkl. Steuern. Versand wird beim Checkout berechnet.",
-    "taxes_included_shipping_at_checkout_without_policy_without_discounts": "Inkl. Steuern. Versand wird beim Checkout berechnet.",
-    "wrong_password": "Falsches Passwort",
-    "view_more_details": "Weitere Details anzeigen",
-    "inventory_low_stock": "Niedriger Lagerbestand",
-    "inventory_in_stock": "Auf Lager",
-    "inventory_out_of_stock": "Nicht vorrätig",
-    "page_placeholder_title": "Seitentitel",
-    "page_placeholder_content": "Wähle eine Seite aus, die angezeigt werden soll.",
-    "placeholder_image": "Platzhalterbild",
-    "shipping_policy": "Versandkosten werden beim Checkout berechnet.",
-    "inventory_low_stock_show_count": {
-      "one": "{{ count }} übrig",
-      "other": "{{ count }} übrig"
-    },
-    "powered_by": "Dieser Shop wird unterstützt werden von",
-    "store_owner_link_html": "Bist du der Shop-Inhaber? <a href=\"{{ link }}\">Hier einloggen</a>",
-    "shipping_discount_error": "Versandrabatte werden beim Checkout angezeigt, nachdem die Adresse hinzugefügt wurde",
-    "discount_code_error": "Rabattcode kann nicht auf den Warenkorb angewendet werden",
-    "recipient_form_send_to": "Senden an",
-    "recipient_form_email_label": "E-Mail-Adresse des Empfängers",
-    "recipient_form_email_label_my_email": "Meine E-Mail-Adresse",
-    "recipient_form_email_address": "Empfänger-E-Mail-Adresse",
-    "recipient_form_name_label": "Name des Empfängers (optional)",
-    "recipient_form_message": "Nachricht (optional)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }} Zeichen verwendet",
-    "recipient_form_send_on": "JJJJ-MM-TT",
-    "recipient_form_send_on_label": "Senden am (optional)",
-    "recipient_form_fields_visible": "Empfängerformularfelder sind jetzt sichtbar.",
-    "recipient_form_fields_hidden": "Empfängerformularfelder sind jetzt ausgeblendet.",
-    "recipient_form_error": "Beim Absenden des Formulars ist ein Fehler aufgetreten.",
-    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} Zeichen verwendet",
-    "terms_and_policies": "Geschäftsbedingungen und Richtlinien",
     "pagination": {
-      "nav_label": "Seitennummerierung",
-      "previous": "Zurück",
+      "label": "Seitennummerierung",
+      "page": "Seite {{ number }}",
       "next": "Weiter",
+      "previous": "Zurück",
+      "show_more": "Mehr anzeigen"
+    },
+    "breadcrumbs": {
+      "home": "Startseite",
+      "collections": "Kollektion"
+    },
+    "search": {
+      "search": "Suchen",
+      "reset": "Suchbegriff löschen",
+      "placeholder": "Was suchen Sie?",
+      "all_products": "Alle Kategorien",
+      "search_type": "Suchart",
+      "close_search": "Such-Popup schließen"
+    },
+    "cart": {
+      "title": "Ihr Warenkorb",
+      "view_empty_cart": "Warenkorb anzeigen",
+      "remove": "Entfernen",
+      "continue_shopping": "Weiter einkaufen",
+      "note": {
+        "title": "Bestellhinweis",
+        "caption": "Besondere Anweisungen zur Bestellung",
+        "button": "Übernehmen"
+      },
+      "coupon": {
+        "title": "Gutschein",
+        "remove": "{{ code }} entfernen",
+        "caption": "Geben Sie hier den Rabattcode ein",
+        "button": "Übernehmen",
+        "duplicate_error_message": "Der Rabattcode wurde bereits auf Ihren Warenkorb angewendet.",
+        "apply_error_message": "Der Rabattcode kann nicht auf Ihren Warenkorb angewendet werden."
+      },
+      "free_shipping": {
+        "remaining_html": "Geben Sie noch {{ remaining_amount }} aus, um versandkostenfrei zu bestellen!",
+        "congratulations_html": "Sie haben Anspruch auf kostenlosen Versand."
+      },
+      "shipping_calculator": {
+        "title": "Versandkosten schätzen",
+        "button": "Berechnen",
+        "error": "Beim Abrufen der Versandkosten sind ein oder mehrere Fehler aufgetreten:",
+        "not_found": "Leider liefern wir nicht an Ihre Adresse.",
+        "one_result": "Für Ihre Adresse gibt es einen Versandtarif:",
+        "multiple_results": "Für Ihre Adresse gibt es mehrere Versandtarife:"
+      },
+      "cart_count": {
+        "one": "{{ count }} Artikel",
+        "other": "{{ count }} Artikel"
+      },
+      "gift_wrapping": {
+        "message_html": "Bitte verpacken Sie die Artikel dieser Bestellung als Geschenk für {{ price }}.",
+        "note_placeholder": "Geschenkbotschaft (kostenlos und optional)",
+        "note": "Notiz"
+      }
+    },
+    "slider": {
+      "next_slide": "Nach rechts wischen",
+      "previous_slide": "Nach links wischen"
+    },
+    "meta": {
+      "tags": "Mit „{{ tags }}“ getaggt",
       "page": "Seite {{ page }}"
     },
-    "volume_pricing_available": "Volumenabhängige Preisgestaltung verfügbar",
-    "volume_pricing": "Mengenrabatte",
-    "at_price_each": "bei {{ price }}/Stück",
-    "each": "({{ price }}/Stück)",
-    "each_abbreviation": "Stück",
-    "price_at": "bei",
-    "price_range": "Preisspanne",
-    "item_count_cutoff": "Mehr als {{ count }} Artikel",
-    "cancel": "Abbrechen",
-    "product_subtotal": "Produktzwischensumme",
-    "quantity_per_item": "/Stk.",
-    "remove_all": "Alle entfernen",
-    "remove_all_items_confirmation": "Alle {{ count }} Artikel aus deinem Warenkorb entfernen?",
-    "remove_one_item_confirmation": "1 Artikel aus dem Warenkorb entfernen?",
-    "total_items": "Artikel gesamt",
-    "variant": "Variante",
-    "variant_total": "Varianten insgesamt",
-    "view_cart": "Warenkorb ansehen",
-    "your_cart": "Dein Warenkorb",
-    "items_added_to_cart": {
-      "one": "1 Artikel zum Warenkorb hinzugefügt",
-      "other": "{{ count }} Artikel zum Warenkorb hinzugefügt"
+    "payment": {
+      "methods": "Zahlungsmethoden"
     },
-    "quick_order_list": "Schnellbestellliste",
-    "product_disclosures": "Produktoffenlegungen",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Zollgebühren und Steuern inbegriffen. Rabatte, Gebühren und <a href=\"{{ link }}\">Versand</a> werden im Checkout berechnet.",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Zollgebühren und Steuern inbegriffen. Gebühren und Versand werden im Checkout berechnet.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Zollgebühren und Steuern inbegriffen. Rabatte, Gebühren und Versand werden im Checkout berechnet.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Zollgebühren und Steuern inbegriffen. Gebühren und Versand werden im Checkout berechnet.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Zollgebühren inbegriffen. Steuern, Rabatte, Gebühren und <a href=\"{{ link }}\">Versand</a> werden im Checkout berechnet.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Zollgebühren inbegriffen. Gebühren und Versand werden im Checkout berechnet.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Zollgebühren inbegriffen. Steuern, Rabatte, Gebühren und Versand werden im Checkout berechnet.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Zollgebühren inbegriffen. Gebühren und Versand werden im Checkout berechnet.",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Steuern, Rabatte, Gebühren und <a href=\"{{ link }}\">Versand</a> werden im Checkout berechnet.",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Steuern, Gebühren und <a href=\"{{ link }}\">Versand</a> werden im Checkout berechnet.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Steuern, Rabatte, Gebühren und Versand werden im Checkout berechnet.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Steuern, Gebühren und Versand werden im Checkout berechnet.",
-    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Steuern inbegriffen. Rabatte, Gebühren und <a href=\"{{ link }}\">Versand</a> werden im Checkout berechnet.",
-    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Steuern inbegriffen. Rabatte, Gebühren und Versand werden im Checkout berechnet.",
-    "in_store_available": "Im Geschäft vorrätig",
-    "in_store_also_available": "Auch im Geschäft erhältlich – du kannst diesen Artikel hier vor Ort kaufen.",
-    "in_store_only": "Kauf vor Ort in diesem Geschäft möglich. Eine Abholung wird hier nicht angeboten.",
-    "in_store_available_at_html": "Vorrätig in <b>{{ location }}</b>"
-  },
-  "gift_cards": {
-    "issued": {
-      "how_to_use_gift_card": "Verwende diesen Geschenkgutscheincode online oder verwende den QR-Code im Shop",
-      "title": "Hier ist dein {{ value }}-Gutschein für {{ shop }}!",
-      "subtext": "Dein Gutschein",
-      "shop_link": "Onlineshop besuchen",
-      "add_to_apple_wallet": "Zu Apple Wallet hinzufügen",
-      "qr_image_alt": "QR-Code – Scannen, um Gutschein einzulösen",
-      "copy_code": "Geschenkgutscheincode kopieren",
-      "copy_code_success": "Code erfolgreich kopiert",
-      "expired": "Abgelaufen",
-      "expiration_date_html": "Läuft ab am <bdi>{{ expires_on }}</bdi>"
+    "discount_code": {
+      "label": "Rabattcode"
     }
   },
-  "placeholders": {
-    "password": "Passwort",
-    "search": "Suchen",
-    "product_title": "Produkttitel",
-    "collection_title": "Kollektionstitel",
-    "blog_posts": "Blog-Beiträge",
-    "blog_post_title": "Titel",
-    "blog_post_author": "Autor",
-    "blog_post_date": "Datum",
-    "blog_post_description": "Ein Auszug aus dem Inhalt deines Blog-Beitrags"
+  "newsletter": {
+    "label": "E-Mail",
+    "success": "Vielen Dank für Ihre Anmeldung",
+    "already_subscribed": "Sie sind bereits angemeldet!",
+    "button_label": "Anmelden",
+    "placeholder": "Geben Sie Ihre E-Mail-Adresse ein"
+  },
+  "accessibility": {
+    "skip_to_text": "Zum Inhalt springen",
+    "skip_to_product_info": "Zu den Produktinformationen springen",
+    "close": "Schließen",
+    "unit_price_separator": "pro",
+    "vendor": "Anbieter:",
+    "product_type": "Typ:",
+    "error": "Fehler",
+    "refresh_page": "Wenn Sie eine Auswahl treffen, wird die Seite vollständig neu geladen.",
+    "link_messages": {
+      "new_window": "Wird in einem neuen Fenster geöffnet."
+    },
+    "complementary_products": "Passende Produkte",
+    "menu_drawer": "Menü ein-/ausblenden",
+    "layout_switcher": {
+      "view_as": "Anzeigen als",
+      "list": "Als Liste anzeigen",
+      "grid": "Als Raster anzeigen"
+    },
+    "view_more": "Mehr anzeigen",
+    "view_less": "Weniger anzeigen",
+    "show_more": "Mehr anzeigen",
+    "show_less": "Weniger anzeigen",
+    "play_video": "Video abspielen",
+    "load_video": "Video laden: {{ description }}",
+    "select_variant": "Variante auswählen"
+  },
+  "blogs": {
+    "article": {
+      "comments": {
+        "one": "{{ count }} Kommentar",
+        "other": "{{ count }} Kommentare"
+      },
+      "moderated": "Bitte beachten Sie, dass Kommentare erst freigegeben werden müssen, bevor sie veröffentlicht werden.",
+      "comment_form_title": "Kommentar hinterlassen",
+      "name": "Name",
+      "email": "E-Mail",
+      "message": "Kommentar",
+      "post": "Kommentar schreiben",
+      "success": "Ihr Kommentar wurde erfolgreich veröffentlicht! Vielen Dank!",
+      "success_moderated": "Ihr Kommentar wurde erfolgreich veröffentlicht. Wir werden ihn in Kürze veröffentlichen, da unser Blog moderiert wird.",
+      "article_button_label": "Weiterlesen",
+      "tags": "Tags:",
+      "previous_post": "Vorheriger Beitrag",
+      "next_post": "Nächster Beitrag",
+      "related_posts_title": "Ähnliche Beiträge"
+    }
+  },
+  "onboarding": {
+    "article_title": "Blogbeitrag",
+    "article_date": "27. Mai 2024",
+    "article_content": "Geben Sie Ihren Kunden eine Zusammenfassung Ihres Blogbeitrags",
+    "product_title": "Beispiel für einen Produkttitel",
+    "product_description": "In diesem Bereich beschreiben Sie die Details Ihres Produkts. Beschreiben Sie Ihren Kunden das Aussehen, die Haptik und den Stil Ihres Produkts. Fügen Sie Angaben zu Farbe, verwendeten Materialien, Größen und Herstellungsort hinzu.",
+    "collection_title": "Name der Kollektion",
+    "collection_description": "Hier finden Sie eine Beschreibung der Kollektion mit weiteren Details.",
+    "no_script_alert": "Bitte aktivieren Sie JavaScript, um diese Funktion nutzen zu können."
   },
   "products": {
     "product": {
       "add_to_cart": "In den Warenkorb legen",
-      "added_to_cart": "Zum Warenkorb hinzugefügt",
-      "adding_to_cart": "Wird hinzugefügt...",
-      "add_to_cart_error": "Fehler beim Hinzufügen zum Warenkorb",
+      "add_to_cart_short": "Hinzufügen",
+      "add_all_to_cart": "Alles in den Warenkorb legen",
+      "buy_it_now": "Jetzt kaufen",
+      "choose_options": "Optionen auswählen",
+      "choose_options_short": "Anzeigen",
+      "quick_view": "Schnellansicht",
+      "quick_view_title": "Option auswählen",
+      "shop": "Shop",
+      "view_product_list": "Produktliste anzeigen",
+      "description": "Beschreibung",
+      "inventory_in_stock": "Auf Lager verfügbar",
+      "inventory_in_stock_show_count_html": "Auf Lager verfügbar <strong>({{ quantity }})</strong>",
+      "inventory_low_stock": "Nur noch wenige auf Lager",
+      "inventory_low_stock_one_item_html": "Beeilen Sie sich, nur noch <strong>{{ quantity }}</strong> Artikel auf Lager.",
+      "inventory_low_stock_many_items_html": "Beeilen Sie sich, nur noch <strong>{{ quantity }}</strong> Artikel auf Lager.",
+      "inventory_out_of_stock": "Nicht vorrätig",
+      "inventory_out_of_stock_continue_selling": "Auf Lager",
+      "on_sale": "Angebot",
+      "product_variants": "Produktvarianten",
+      "open_size_chart": "Größentabelle",
+      "media": {
+        "gallery_viewer": "Bildergalerie",
+        "image_available": "Das Bild {{ index }} ist nun in der Galerieansicht verfügbar",
+        "open_media": "Mediendatei {{ index }} im Modalfenster öffnen",
+        "play_model": "3D-Viewer abspielen"
+      },
+      "quantity": {
+        "label": "Menge",
+        "input_label": "Anzahl für {{ product }}",
+        "increase": "Anzahl für {{ product }} erhöhen",
+        "decrease": "Anzahl für {{ product }} verringern",
+        "minimum_of": "Mindestmenge: {{ quantity }}",
+        "maximum_of": "Höchstmenge: {{ quantity }}",
+        "multiples_of": "Schritte: {{ quantity }}",
+        "min_of": "Min. {{ quantity }}",
+        "max_of": "Max. {{ quantity }}",
+        "in_cart_html": "<span class=\"quantity-cart\">{{ quantity }}</span> im Warenkorb",
+        "note": "Mengenregeln anzeigen"
+      },
+      "volume_pricing": {
+        "title": "Mengenrabatt",
+        "note": "Mengenrabatte verfügbar",
+        "minimum": "{{ quantity }}+",
+        "price_at_each": "zu {{ price }}/Stück",
+        "price_range": "{{ minimum }} – {{ maximum }}",
+        "each": "{{ money }}/Stück"
+      },
+      "pickup_availability": {
+        "view_store_info": "Shop-Informationen anzeigen",
+        "check_other_stores": "Verfügbarkeit in anderen Filialen prüfen",
+        "pick_up_available": "Abholung möglich",
+        "pick_up_available_at_html": "Abholung möglich in <span class=\"color-foreground\">{{ location_name }}</span>",
+        "pick_up_unavailable_at_html": "Abholung derzeit nicht verfügbar in <span class=\"color-foreground\">{{ location_name }}</span>",
+        "unavailable": "Verfügbarkeit der Abholung konnte nicht geladen werden",
+        "refresh": "Aktualisieren"
+      },
+      "price": {
+        "label": "Preis",
+        "from_price_html": "Ab {{ price }}",
+        "regular_price": "Normalpreis",
+        "sale_price": "Angebotspreis",
+        "unit_price": "Grundpreis",
+        "save_price_html": "<span data-sale-value>{{ amount }}</span> sparen"
+      },
+      "share": "Dieses Produkt teilen",
+      "share_label": "Teilen",
+      "question_form": {
+        "label": "Eine Frage stellen",
+        "form_title": "Eine Frage stellen",
+        "field_name": "Ihr Name",
+        "field_email": "Ihre E-Mail-Adresse",
+        "field_phone": "Ihre Telefonnummer",
+        "field_message": "Ihre Nachricht",
+        "submit_button": "Frage senden",
+        "note": "Die mit * gekennzeichneten Felder sind Pflichtfelder.",
+        "success_message": "Vielen Dank für Ihre Kontaktaufnahme. Wir melden uns so schnell wie möglich bei Ihnen."
+      },
       "sold_out": "Ausverkauft",
       "unavailable": "Nicht verfügbar",
-      "quantity_error_max": "Dieser Artikel hat ein Maximum von {{ maximum }}",
-      "quantity": "Menge",
-      "quantity_increments": "In {{ increment }}er Schritten",
-      "quantity_minimum": "Mindestens {{ minimum }}",
-      "quantity_maximum": "Maximal {{ maximum }}",
-      "in_cart": "im Warenkorb",
-      "default_title": "Standardtitel",
-      "sticky_add_to_cart": "Leiste „Schnell in den Warenkorb“"
+      "sku": "Artikelnummer",
+      "barcode": "Barcode",
+      "vendor": "Anbieter",
+      "type": "Typ",
+      "value_unavailable": "{{ option_value }} – Nicht verfügbar",
+      "variant_sold_out_or_unavailable": "Variante ausverkauft oder nicht verfügbar",
+      "view_details": "Details ansehen",
+      "view_full_details": "Alle Details anzeigen",
+      "compare": "Vergleichen",
+      "xr_button": "In Ihrem Bereich anzeigen",
+      "xr_button_label": "In Ihrem Raum anzeigen – Artikel wird im Augmented-Reality-Fenster geladen",
+      "include_taxes": "Preis inkl. MwSt.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Versandkosten</a> werden an der Kasse berechnet."
+    },
+    "compare": {
+      "alert_message": "Sie können maximal {{ maximum }} Produkte zum Vergleich hinzufügen.",
+      "modal_title": "Produktvergleich",
+      "remove": "Entfernen",
+      "toggle_compare_list": "Vergleichsliste ein-/ausblenden"
+    },
+    "facets": {
+      "filter_and_operator_subtitle": "Alle Kriterien erfüllen",
+      "apply": "Übernehmen",
+      "clear": "Löschen",
+      "clear_all": "Alle löschen",
+      "from": "Von",
+      "filter_button": "Filtern",
+      "filters_selected": {
+        "one": "{{ count }} ausgewählt",
+        "other": "{{ count }} ausgewählt"
+      },
+      "show_more": "Mehr anzeigen",
+      "show_less": "Weniger anzeigen",
+      "max_price": "Der Höchstpreis beträgt {{ price }}",
+      "product_count": {
+        "one": "{{ product_count }} von {{ count }} Produkt",
+        "other": "{{ product_count }} von {{ count }} Produkten"
+      },
+      "product_count_simple": {
+        "one": "{{ count }} Produkt",
+        "other": "{{ count }} Produkte"
+      },
+      "sort_by_label": "Sortieren nach",
+      "to": "Bis"
     }
   },
-  "fields": {
-    "separator": "bis"
+  "collections": {
+    "general": {
+      "empty": "Leider gibt es keine Produkte in dieser Kollektion.",
+      "continue_shopping": "Weiter einkaufen",
+      "no_results": "Es wurden keine Produkte gefunden, die diesen Filtern entsprechen.",
+      "use_fewer_filters": "Verwenden Sie weniger Filter oder",
+      "items": "Artikel"
+    }
   },
-  "blogs": {
-    "article": {
-      "comment_author_separator": "•",
-      "comments_heading": {
-        "one": "{{ count }} Kommentar",
-        "other": "{{ count }} Kommentare"
+  "templates": {
+    "collections": {
+      "title": "Kollektionen"
+    },
+    "search": {
+      "no_results_text": "Es wurden keine Ergebnisse für „{{ terms }}“ gefunden.",
+      "no_results_message": "Bitte überprüfen Sie die Schreibweise oder verwenden Sie ein anderes Wort oder einen anderen Ausdruck.",
+      "products": "Ähnliche Produkte",
+      "results_with_count": {
+        "one": "{{ count }} Ergebnis",
+        "other": "{{ count }} Ergebnisse"
+      },
+      "results_with_count_and_term": {
+        "one": "{{ count }} Ergebnis für „{{ terms }}“ gefunden",
+        "other": "{{ count }} Ergebnisse für „{{ terms }}“ gefunden"
+      },
+      "title": "Suchergebnisse",
+      "search_for": "Alle Ergebnisse für „{{ terms }}“ anzeigen",
+      "suggestions": "Vorschläge",
+      "articles_pages": "Artikel & Seiten",
+      "collections": "Kollektionen",
+      "clear": "Löschen",
+      "most_searched_keywords": "Meistgesuchte Suchbegriffe",
+      "most_searched_products": "Meistgesuchte Produkte"
+    },
+    "cart": {
+      "cart": "Warenkorb"
+    },
+    "contact": {
+      "form": {
+        "title": "Kontaktformular",
+        "name": "Name",
+        "email": "E-Mail",
+        "phone": "Telefonnummer",
+        "comment": "Ihre Nachricht",
+        "send": "Senden",
+        "post_success": "Vielen Dank für Ihre Kontaktaufnahme. Wir melden uns so schnell wie möglich bei Ihnen.",
+        "error_heading": "Bitte passen Sie Folgendes an:"
       }
     },
-    "comment_form": {
+    "404": {
+      "title": "404 Seite nicht gefunden",
+      "subtext": "Die von Ihnen angeforderte Seite existiert nicht."
+    }
+  },
+  "sections": {
+    "cart": {
+      "title": "Ihr Warenkorb",
+      "remove_title": "{{ title }} entfernen",
+      "estimated_total": "Geschätzter Gesamtbetrag",
+      "checkout": "Zur Kasse",
+      "empty": "Ihr Warenkorb ist derzeit leer.",
+      "taxes_and_shipping_policy_at_checkout_html": "Steuern und <a href=\"{{ link }}\" class=\"btn--link text-sm-extra\">Versandkosten</a> werden an der Kasse berechnet",
+      "taxes_included_but_shipping_at_checkout": "Preise inkl. MwSt., Versandkosten werden an der Kasse berechnet",
+      "taxes_included_and_shipping_policy_html": "Preis inkl. MwSt. <a href=\"{{ link }}\" class=\"btn--link text-sm-extra\">Versandkosten</a> und Rabatte werden an der Kasse berechnet.",
+      "taxes_and_shipping_at_checkout": "MwSt. und Versandkosten werden an der Kasse berechnet",
+      "headings": {
+        "product": "Artikel",
+        "total": "Gesamtbetrag",
+        "quantity": "Menge"
+      },
+      "update": "Aktualisieren",
+      "cart_error": "Beim Aktualisieren Ihres Warenkorbs ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+      "cart_quantity_error_html": "Sie können nur {{ quantity }} Stück dieses Artikels in Ihren Warenkorb legen."
+    },
+    "collection_template": {
+      "title": "Kollektion"
+    },
+    "slideshow": {
+      "pause_slideshow": "Diashow anhalten",
+      "play_slideshow": "Diashow abspielen",
+      "carousel": "Karussell",
+      "slide": "Folie",
+      "of": "von"
+    },
+    "main-blog": {
+      "all_posts": "Alle Beiträge"
+    },
+    "mobile-sticky-bar": {
+      "home": "Startseite",
+      "products": "Produkte",
+      "cart": "Warenkorb"
+    },
+    "countdown-timer": {
+      "days": "Tage",
+      "hours": "Stunden",
+      "minutes": "Minuten",
+      "seconds": "Sekunden"
+    },
+    "products-bundle-selection": {
+      "heading": "Ihr Paket",
+      "help": "Rabatte werden an der Kasse abgezogen.",
+      "total": "Gesamtbetrag",
+      "remove": "Entfernen",
+      "add_one_more": "%%count%% weiteren Artikel hinzufügen",
+      "add_few_more": "%%count%% weitere Artikel hinzufügen",
+      "add": "Bundle in den Warenkorb legen",
+      "limit_message": "Sie können maximal {{ maximum }} Produkte zum Paket hinzufügen.",
+      "duplicate_message": "Dieses Produkt ist bereits im Paket enthalten."
+    },
+    "quick_order_list": {
+      "product_total": "Zwischensumme des Produkts",
+      "view_cart": "Warenkorb anzeigen",
+      "each": "{{ money }}/Stück",
+      "product": "Artikel",
+      "variant": "Variante",
+      "variant_total": "Gesamtbetrag der Variante",
+      "items_added": {
+        "one": "{{ quantity }} Artikel hinzugefügt",
+        "other": "{{ quantity }} Artikel hinzugefügt"
+      },
+      "items_removed": {
+        "one": "{{ quantity }} Artikel entfernt",
+        "other": "{{ quantity }} Artikel entfernt"
+      },
+      "product_variants": "Produktvarianten",
+      "total_items": "Gesamtanzahl der Artikel",
+      "remove_all_single_item_confirmation": "Möchten Sie 1 Artikel aus Ihrem Warenkorb entfernen?",
+      "remove_all_items_confirmation": "Möchten Sie alle {{ quantity }} Artikel aus Ihrem Warenkorb entfernen?",
+      "remove_all": "Alle entfernen",
+      "cancel": "Abbrechen",
+      "min_error": "Für diesen Artikel gilt eine Mindestbestellmenge von {{ min }}",
+      "max_error": "Dieser Artikel hat eine Höchstmenge von {{ max }}",
+      "step_error": "Sie können diesen Artikel nur in Schritten von {{ step }} hinzufügen"
+    }
+  },
+  "localization": {
+    "country_label": "Land/Region",
+    "language_label": "Sprache",
+    "country_results_count": "{{ count }} Länder/Regionen gefunden"
+  },
+  "customer": {
+    "account": {
+      "title": "Konto",
+      "details": "Kontoangaben",
+      "view_addresses": "Adressen anzeigen",
+      "return": "Zurück zu den Kontodaten"
+    },
+    "account_fallback": "Konto",
+    "activate_account": {
+      "title": "Konto aktivieren",
+      "subtext": "Legen Sie ein Passwort fest, um Ihr Konto zu aktivieren.",
+      "password": "Passwort",
+      "password_confirm": "Passwort bestätigen",
+      "submit": "Konto aktivieren",
+      "cancel": "Einladung ablehnen"
+    },
+    "addresses": {
+      "title": "Adressen",
+      "default": "Standard",
+      "add_new": "Neue Adresse hinzufügen",
+      "edit_address": "Adresse bearbeiten",
+      "first_name": "Vorname",
+      "last_name": "Nachname",
+      "company": "Firma",
+      "address1": "Adresse 1",
+      "address2": "Adresse 2",
+      "city": "Stadt",
+      "country": "Land/Region",
+      "province": "Bundesland",
+      "zip": "Postleitzahl",
+      "phone": "Telefon",
+      "set_default": "Als Standardadresse festlegen",
+      "add": "Adresse hinzufügen",
+      "update": "Adresse aktualisieren",
+      "cancel": "Abbrechen",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "delete_confirm": "Möchten Sie diese Adresse wirklich löschen?"
+    },
+    "log_out": "Abmelden",
+    "account_action": "Anmelden/Registrieren",
+    "login_page": {
+      "cancel": "Abbrechen",
+      "create_account": "Konto erstellen",
       "email": "E-Mail",
-      "error": "Kommentar konnte nicht gepostet werden. Bitte beachte Folgendes:",
-      "heading": "Hinterlasse einen Kommentar",
-      "message": "Nachricht",
-      "moderated": "Bitte beachte, dass Kommentare vor der Veröffentlichung freigegeben werden müssen.",
+      "forgot_password": "Passwort vergessen?",
+      "guest_continue": "Weiter",
+      "guest_title": "Als Gast fortfahren",
+      "password": "Passwort",
+      "title": "Anmelden",
+      "sign_in": "Einloggen",
+      "submit": "Absenden",
+      "alternate_provider_separator": "oder"
+    },
+    "order": {
+      "title": "Bestellung {{ name }}",
+      "date_html": "Aufgegeben am {{ date }}",
+      "cancelled_html": "Bestellung storniert am {{ date }}",
+      "cancelled_reason": "Grund: {{ reason }}",
+      "billing_address": "Rechnungsadresse",
+      "payment_status": "Zahlungsstatus",
+      "shipping_address": "Lieferadresse",
+      "fulfillment_status": "Lieferstatus",
+      "discount": "Rabatt",
+      "shipping": "Versandkosten",
+      "tax": "Steuer",
+      "product": "Artikel",
+      "sku": "Artikelnummer",
+      "price": "Preis",
+      "quantity": "Menge",
+      "total": "Gesamtbetrag",
+      "total_refunded": "Rückerstattung",
+      "fulfilled_at_html": "Versandt am {{ date }}",
+      "track_shipment": "Sendung verfolgen",
+      "subtotal": "Zwischensumme",
+      "total_duties": "Zölle"
+    },
+    "orders": {
+      "title": "Bestellhistorie",
+      "order_number": "Bestellung",
+      "order_number_link": "Bestellnummer {{ number }}",
+      "date": "Datum",
+      "payment_status": "Zahlungsstatus",
+      "fulfillment_status": "Lieferstatus",
+      "total": "Gesamtbetrag",
+      "none": "Sie haben noch keine Bestellungen aufgegeben."
+    },
+    "recover_password": {
+      "title": "Passwort zurücksetzen",
+      "subtext": "Wir senden Ihnen eine E-Mail, um Ihr Passwort zurückzusetzen.",
+      "success": "Wir haben Ihnen eine E-Mail mit einem Link zum Aktualisieren Ihres Passworts gesendet."
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "first_name": "Vorname",
+      "last_name": "Nachname",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "submit": "Erstellen"
+    },
+    "reset_password": {
+      "title": "Passwort für das Konto zurücksetzen",
+      "subtext": "Neues Passwort eingeben",
+      "password": "Passwort",
+      "password_confirm": "Passwort bestätigen",
+      "submit": "Passwort zurücksetzen"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "how_to_use_gift_card": "Lösen Sie den Gutscheincode online oder den QR-Code im Shop ein",
+      "title": "Hier ist Ihr Gutschein im Wert von {{ value }} für {{ shop }}!",
+      "subtext": "Ihre Geschenkkarte",
+      "shop_link": "Zum Online-Shop",
+      "add_to_apple_wallet": "Zu Apple Wallet hinzufügen",
+      "qr_image_alt": "QR-Code – zum Einlösen der Geschenkkarte scannen",
+      "copy_code": "Gutscheincode kopieren",
+      "expired": "Abgelaufen",
+      "copy_code_success": "Code erfolgreich kopiert",
+      "expiration_date": "Gültig bis {{ expires_on }}"
+    }
+  },
+  "recipient": {
+    "form": {
+      "checkbox": "Ich möchte diesen Artikel als Geschenk versenden",
+      "expanded": "Formular für den Empfänger der Geschenkkarte aufgeklappt",
+      "collapsed": "Formular für den Empfänger der Geschenkkarte zugeklappt",
+      "email_label": "E-Mail-Adresse des Empfängers",
+      "email_label_optional_for_no_js_behavior": "E-Mail-Adresse des Empfängers (optional)",
+      "email": "E-Mail",
+      "name_label": "Name des Empfängers (optional)",
       "name": "Name",
-      "post": "Kommentar posten",
-      "success_moderated": "Kommentar gepostet, Moderation ausstehend",
-      "success": "Kommentar gepostet"
+      "message_label": "Nachricht (optional)",
+      "message": "Mitteilung",
+      "max_characters": "Maximal {{ max_chars }} Zeichen",
+      "send_on": "JJJJ-MM-TT",
+      "send_on_label": "Versanddatum (optional)"
     }
   }
 }
