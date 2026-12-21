@@ -224,7 +224,7 @@
         "t": {
           "type": "text",
           "settings": {
-            "text": "<p>Usa il codice nel carrello · valido fino al 14 gennaio 2027, una volta per cliente.</p>",
+            "text": "<p>Usa il codice <strong>CUCINA30</strong> nel carrello · valido fino al 14 gennaio 2027, una volta per cliente.</p>",
             "text_color": "subtext"
           }
         },
