@@ -1,0 +1,58 @@
+{%- doc -%}
+  "Tutte le marche A–Z" for the Marche page (Figma 06b / M06b), rendered by the Hyper "Custom Liquid"
+  section of templates/page.marche.json. The list is shop.vendors; each brand links to the collection
+  with the same handle when it has products, otherwise to the vendor page. The search field filters the
+  list (assets/mistercucina.js, [data-mc-brands-search]).
+
+  @param {string} [title] - Heading of the list
+{%- enddoc -%}
+
+{%- assign vendors = shop.vendors | sort_natural -%}
+<div class="mc-bp" data-mc-brands-page>
+  <label class="mc-bp__search">
+    {% render 'mc-icon', name: 'search', size: 18 %}
+    <span class="visually-hidden">Cerca una marca</span>
+    <input type="search" placeholder="Cerca una marca…" data-mc-brands-search autocomplete="off">
+  </label>
+  <section class="mc-bp__az" id="McBrandsAZ" aria-labelledby="McBrandsAZTitle">
+          <div class="mc-bp__az-head">
+            <h2 class="mc-bp__h2 mc-bp__h2--az" id="McBrandsAZTitle">{{ title | default: 'Tutte le marche A–Z' | escape }}</h2>
+            <nav class="mc-bp__letters" aria-label="Indice marche">
+              {%- assign last_letter = '' -%}
+              {%- for vendor in vendors -%}
+                {%- assign letter = vendor | slice: 0 | upcase -%}
+                {%- if letter != last_letter -%}
+                  <a href="#McBrandsLetter-{{ letter | handleize | default: 'x' }}" data-mc-brands-jump data-mc-brands-letter="{{ letter | handleize | default: 'x' }}">{{ letter }}</a>
+                  {%- assign last_letter = letter -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </nav>
+          </div>
+
+          <div class="mc-bp__list" data-mc-brands-list>
+            {%- assign last_letter = '' -%}
+            {%- for vendor in vendors -%}
+              {%- liquid
+                assign letter = vendor | slice: 0 | upcase
+                assign vh = vendor | handleize
+                assign vc = collections[vh]
+                if vc != blank and vc.products_count > 0
+                  assign v_url = vc.url
+                else
+                  assign v_url = vendor | url_for_vendor
+                endif
+              -%}
+              {%- if letter != last_letter -%}
+                {%- unless forloop.first -%}</ul></div>{%- endunless -%}
+                <div class="mc-bp__group" id="McBrandsLetter-{{ letter | handleize | default: 'x' }}" data-mc-brands-group="{{ letter | handleize | default: 'x' }}">
+                  <p class="mc-bp__letter">{{ letter }}</p>
+                  <ul role="list">
+                {%- assign last_letter = letter -%}
+              {%- endif -%}
+              <li data-mc-brand="{{ vendor | downcase | escape }}"><a href="{{ v_url }}">{{ vendor | escape }}</a></li>
+              {%- if forloop.last -%}</ul></div>{%- endif -%}
+            {%- endfor -%}
+          </div>
+          <p class="mc-bp__empty" data-mc-brands-empty hidden>Nessuna marca trovata.</p>
+        </section>
+</div>

@@ -1,134 +1,307 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "hero": {
-      "type": "mc-page-hero",
+    "breadcrumbs": {
+      "type": "breadcrumbs",
       "settings": {
-        "eyebrow": "Chi siamo",
-        "show_logo": true,
-        "title": "Lo specialista degli elettrodomestici",
-        "text": "<p>Selezioniamo i migliori elettrodomestici per la cucina e per la casa e ti aiutiamo a scegliere quello giusto per i tuoi spazi e il tuo budget.</p>",
-        "use_page_content": true,
-        "button_label": "Parla con un esperto",
-        "demo_images": true
+        "container": "fixed",
+        "text_alignment": "start",
+        "padding_top": 16,
+        "padding_bottom": 8
+      }
+    },
+    "hero": {
+      "type": "image-with-text",
+      "blocks": {
+        "sub": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "CHI SIAMO"
+          }
+        },
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Lo specialista degli elettrodomestici",
+            "heading_size": "h1",
+            "heading_tag": "h1"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Selezioniamo i migliori elettrodomestici per la cucina e per la casa e ti aiutiamo a scegliere quello giusto per i tuoi spazi e il tuo budget.</p>",
+            "subtext_color": true
+          }
+        },
+        "b": {
+          "type": "button",
+          "settings": {
+            "button_label": "Scopri i prodotti",
+            "button_link": "/collections/all",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "sub",
+        "h",
+        "t",
+        "b"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-info",
+        "image": "shopify://shop_images/mc-hero-cucina.jpg",
+        "image_position": "right",
+        "image_width": 50,
+        "desktop_content_position": "center",
+        "desktop_content_alignment": "left",
+        "padding_top": 24,
+        "padding_bottom": 40
       }
     },
     "perche": {
-      "type": "mc-info-cards",
-      "settings": {
-        "heading": "Perché scegliere MisterCucina",
-        "intro": "Non vendiamo solo elettrodomestici: ti aiutiamo a scegliere quello giusto per la tua cucina.",
-        "style": "surface",
-        "columns": 4
-      },
+      "type": "multicolumn",
       "blocks": {
-        "b1": {
-          "type": "card",
+        "c0": {
+          "type": "column",
           "settings": {
-            "marker": "number",
-            "title": "Grandi marche",
-            "text": "<p>AEG, Bosch, Electrolux, Haier, Samsung, Smeg e tanti altri marchi, sempre originali.</p>"
+            "title": "1. Grandi marche",
+            "heading_size": "h5",
+            "text": "<p>AEG, Bosch, Electrolux, Haier, Samsung, Smeg e tanti altri marchi, sempre originali.</p>",
+            "text_size": "text-base"
           }
         },
-        "b2": {
-          "type": "card",
+        "c1": {
+          "type": "column",
           "settings": {
-            "marker": "number",
-            "title": "Consulenza",
-            "text": "<p>Ti aiutiamo a scegliere in base alle misure, all'installazione e alle tue abitudini.</p>"
+            "title": "2. Consulenza",
+            "heading_size": "h5",
+            "text": "<p>Ti aiutiamo a scegliere in base alle misure, all'installazione e alle tue abitudini.</p>",
+            "text_size": "text-base"
           }
         },
-        "b3": {
-          "type": "card",
+        "c2": {
+          "type": "column",
           "settings": {
-            "marker": "number",
-            "title": "Tempi chiari",
-            "text": "<p>Su ogni prodotto vedi quando arriva: 3/5 giorni se disponibile, circa 30 giorni su ordinazione.</p>"
+            "title": "3. Tempi chiari",
+            "heading_size": "h5",
+            "text": "<p>Su ogni prodotto vedi quando arriva: 3/5 giorni se disponibile, circa 30 giorni su ordinazione.</p>",
+            "text_size": "text-base"
           }
         },
-        "b4": {
-          "type": "card",
+        "c3": {
+          "type": "column",
           "settings": {
-            "marker": "number",
-            "title": "Garanzia+",
-            "text": "<p>Garanzia di legge su tutti i prodotti ed estensione Garanzia+ a 3 anni.</p>"
+            "title": "4. Garanzia+",
+            "heading_size": "h5",
+            "text": "<p>Garanzia di legge su tutti i prodotti ed estensione Garanzia+ a 3 anni.</p>",
+            "text_size": "text-base"
           }
         }
       },
       "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4"
-      ]
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "section_header_alignment": "left",
+        "heading": "Perché scegliere MisterCucina",
+        "heading_size": "h2",
+        "description": "<p>Non vendiamo solo elettrodomestici: ti aiutiamo a scegliere quello giusto per la tua cucina.</p>",
+        "columns_desktop": 4,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
     },
     "come": {
-      "type": "mc-info-cards",
-      "settings": {
-        "heading": "Come lavoriamo",
-        "intro": "Dall'idea alla cucina pronta, in quattro passaggi.",
-        "style": "joined",
-        "columns": 4
-      },
+      "type": "multicolumn",
       "blocks": {
-        "b1": {
-          "type": "card",
+        "c0": {
+          "type": "column",
           "settings": {
-            "marker": "step",
-            "title": "Scegli",
-            "text": "<p>Online o con un nostro esperto, confrontando modelli e prezzi.</p>"
+            "title": "1. Scegli",
+            "heading_size": "h5",
+            "text": "<p>Online o con un nostro esperto, confrontando modelli e prezzi.</p>",
+            "text_size": "text-base"
           }
         },
-        "b2": {
-          "type": "card",
+        "c1": {
+          "type": "column",
           "settings": {
-            "marker": "step",
-            "title": "Ordina",
-            "text": "<p>Paga con i metodi disponibili al checkout, anche a rate con Klarna. Fattura su richiesta.</p>"
+            "title": "2. Ordina",
+            "heading_size": "h5",
+            "text": "<p>Paga con i metodi disponibili al checkout, anche a rate con Klarna. Fattura su richiesta.</p>",
+            "text_size": "text-base"
           }
         },
-        "b3": {
-          "type": "card",
+        "c2": {
+          "type": "column",
           "settings": {
-            "marker": "step",
-            "title": "Ricevi",
-            "text": "<p>Consegna a domicilio nei tempi indicati sulla scheda prodotto.</p>"
+            "title": "3. Ricevi",
+            "heading_size": "h5",
+            "text": "<p>Consegna a domicilio nei tempi indicati sulla scheda prodotto.</p>",
+            "text_size": "text-base"
           }
         },
-        "b4": {
-          "type": "card",
+        "c3": {
+          "type": "column",
           "settings": {
-            "marker": "step",
-            "title": "Goditi la cucina",
-            "text": "<p>Assistenza e garanzia anche dopo l'acquisto.</p>"
+            "title": "4. Goditi la cucina",
+            "heading_size": "h5",
+            "text": "<p>Assistenza e garanzia anche dopo l'acquisto.</p>",
+            "text_size": "text-base"
           }
         }
       },
       "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4"
-      ]
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-info",
+        "section_header_alignment": "left",
+        "heading": "Come lavoriamo",
+        "heading_size": "h2",
+        "description": "<p>Dall'idea alla cucina pronta, in quattro passaggi.</p>",
+        "columns_desktop": 4,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
     },
     "categorie": {
-      "type": "mc-link-pills",
+      "type": "collection-list-slider",
+      "blocks": {
+        "c0": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "b2c-cottura",
+            "title": "Cottura"
+          }
+        },
+        "c1": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "b2c-cappe",
+            "title": "Cappe"
+          }
+        },
+        "c2": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "b2c-freddo",
+            "title": "Freddo"
+          }
+        },
+        "c3": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "b2c-lavaggio",
+            "title": "Lavaggio"
+          }
+        },
+        "c4": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "b2c-lavelli-e-miscelatori",
+            "title": "Lavelli e miscelatori"
+          }
+        },
+        "c5": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "b2c-piccolo-elettrodomestico",
+            "title": "Piccoli elettrodomestici"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
       "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "section_header_alignment": "left",
         "heading": "Le nostre categorie",
-        "intro": "Tutto per la cucina, dal grande elettrodomestico alla macchina del caffè.",
-        "menu": "main-menu"
+        "heading_size": "h2",
+        "card_style": "card",
+        "card_color_scheme": "scheme-info",
+        "card_image_ratio": "1/1",
+        "columns_desktop": 6,
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     },
     "cta": {
-      "type": "mc-cta-band",
+      "type": "promotion-banner",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Hai bisogno di un consiglio?",
+            "heading_size": "h2",
+            "heading_tag": "h2"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Scrivici: un esperto MisterCucina ti aiuta a scegliere l'elettrodomestico giusto.</p>"
+          }
+        },
+        "b": {
+          "type": "button",
+          "settings": {
+            "button_label": "Contattaci",
+            "button_link": "/pages/contact",
+            "button_style": "btn--secondary"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t",
+        "b"
+      ],
       "settings": {
-        "style": "orange",
-        "heading": "Hai bisogno di un consiglio?",
-        "text": "Scrivici: un esperto MisterCucina ti aiuta a scegliere l'elettrodomestico giusto.",
-        "button_label": "Contattaci"
+        "container": "fixed",
+        "color_scheme": "scheme-8",
+        "layout": "horizontal",
+        "content_alignment": "left",
+        "padding_top": 24,
+        "padding_bottom": 56
       }
     }
   },
   "order": [
+    "breadcrumbs",
     "hero",
     "perche",
     "come",
