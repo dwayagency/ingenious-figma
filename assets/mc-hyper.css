@@ -1682,3 +1682,13 @@
   font-size: 13px;
   text-align: center;
 }
+
+/* Product card title: one line, then "…" (full title on hover via the link title) */
+.product-card-style-card .product-card__title a,
+.product-card-style-card .product-card__title .reversed-link__text {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: unset;
+}

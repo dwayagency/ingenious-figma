@@ -335,6 +335,7 @@
       <h3 class="product-card__title text-pcard-title">
         <a
           id="{{ card_link_id }}"
+          title="{{ product_title_escape }}"
           class="reversed-link block {% if settings.pcard_title_line_limit != 'none' %} text-limit-{{ settings.pcard_title_line_limit }}{% endif %}"
           href="{{- product_url -}}"
         >
