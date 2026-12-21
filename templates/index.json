@@ -151,7 +151,7 @@
         "card_image_padding": "small",
         "rounded_card_image": true,
         "mobile_layout": "horizontal",
-        "carousel_item_size": "auto",
+        "carousel_item_size": "fixed",
         "columns_desktop": 7,
         "padding_top": 8,
         "padding_bottom": 24
@@ -277,70 +277,70 @@
       ]
     },
     "protagonisti": {
-      "type": "featured-products-tab",
+      "type": "featured-collection",
       "settings": {
         "container": "fixed",
         "color_scheme": "scheme-1",
+        "section_header_alignment": "left",
         "heading": "I protagonisti della cucina",
         "heading_size": "h2",
         "button_label": "Vedi tutti",
         "button_link": "/collections/b2c-cottura",
         "button_style": "btn--underline",
+        "limit": 10,
+        "columns": 5,
+        "column_gap": "small",
+        "enable_slider": true,
         "pcard_image_ratio": "1/1",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "show_progress_bar": true,
         "padding_top": 40,
         "padding_bottom": 40
       },
       "blocks": {
-        "tab0": {
-          "type": "tab",
+        "forni": {
+          "type": "collection",
           "settings": {
-            "color_scheme": "scheme-1",
-            "title": "Novità",
-            "products": [
-              "bosch-serie-8-hbg7721b2-forno-multifunzione-pirolitico-air-fry-nero-classe-a",
-              "hotpoint-ariston-ariston-piano-cottura-a-gas-phn-960mst-av-r-ha-made-in-italy",
-              "smeg-sr264x2-piano-cottura-argento-da-incasso-60-cm-gas-4-fornelloi",
-              "aeg-bss572260m-72-l-2990-w-acciaio-inox",
-              "elica-nikolatesla-prime-s-nero-da-incasso-83-cm-piano-cottura-a-induzione-4-fornelloi-cappa-da-incasso",
-              "whirlpool-extraspace-microonde-a-libera-installazione-mwf-259-sb"
-            ]
+            "collection": "b2c-forni",
+            "title": "Forni",
+            "show_banner": false,
+            "color_scheme": "scheme-inverse"
           }
         },
-        "tab1": {
-          "type": "tab",
+        "piani": {
+          "type": "collection",
           "settings": {
-            "color_scheme": "scheme-1",
-            "title": "In evidenza",
-            "products": [
-              "hisense-bi62220ab-forno-61-l-nero",
-              "electrolux-forno-incasso-pirolitico-classe-a-60-cm-made-in-italy-coffp46tx0",
-              "haier-gas-on-glass-series-4-havg6bf4tb-pb-nero-da-incasso-60-cm-4-fornelloi",
-              "aeg-piano-gas-comandi-frontali-60-cm-hgb64400sm",
-              "electrolux-piano-gas-comandi-laterali-60-cm-made-in-italy-egs6404sx",
-              "electrolux-piano-gas-comandi-frontali-60-cm-made-in-italy-rgg6243lon"
-            ]
+            "collection": "b2c-piani-cottura",
+            "title": "Piani cottura",
+            "show_banner": false,
+            "color_scheme": "scheme-inverse"
           }
         },
-        "tab2": {
-          "type": "tab",
+        "cappe": {
+          "type": "collection",
           "settings": {
-            "color_scheme": "scheme-1",
-            "title": "Più venduti",
-            "products": [
-              "bosch-serie-8-hbg7721b2-forno-multifunzione-pirolitico-air-fry-nero-classe-a",
-              "aeg-bss572260m-72-l-2990-w-acciaio-inox",
-              "whirlpool-extraspace-microonde-a-libera-installazione-mwf-259-sb",
-              "smeg-sf64m3vb-forno-70-l-bianco",
-              "de-longhi-slm-7n-ppp-ed-forno-59-l-nero",
-              "whirlpool-cook30-combi-microonde-a-libera-installazione-mwp-295-b"
-            ]
+            "collection": "b2c-cappe",
+            "title": "Cappe",
+            "show_banner": false,
+            "color_scheme": "scheme-inverse"
+          }
+        },
+        "freddo": {
+          "type": "collection",
+          "settings": {
+            "collection": "b2c-frigoriferi",
+            "title": "Frigoriferi",
+            "show_banner": false,
+            "color_scheme": "scheme-inverse"
           }
         }
       },
       "block_order": [
-        "tab0",
-        "tab1",
-        "tab2"
+        "forni",
+        "piani",
+        "cappe",
+        "freddo"
       ]
     },
     "cucinare_con_stile": {
@@ -705,14 +705,14 @@
         "section_header_alignment": "left",
         "heading": "Dicono di noi",
         "heading_size": "h2",
-        "layout": "card",
+        "layout": "standard",
         "card_color_scheme": "scheme-info",
         "card_content_color_scheme": "scheme-info",
         "card_image_ratio": "1/1",
         "card_heading_size": "h6",
         "card_text_size": "text-base",
         "author_info_layout": "horizontal",
-        "show_image": true,
+        "show_image": false,
         "show_author_image": false,
         "columns_desktop": 4,
         "column_gap": "small",
@@ -789,10 +789,10 @@
         "container": "fixed",
         "color_scheme": "scheme-1",
         "section_header_alignment": "left",
-        "subheading": "DI TENDENZA",
-        "heading": "Forni multifunzione",
+        "subheading": "",
+        "heading": "Il meglio della cucina",
         "heading_size": "h2",
-        "button_label": "Scopri la collezione",
+        "button_label": "",
         "button_link": "/collections/b2c-forni-multifunzione",
         "button_style": "btn--underline",
         "limit": 8,
@@ -810,24 +810,40 @@
           "type": "collection",
           "settings": {
             "collection": "b2c-forni-multifunzione",
-            "title": "Il meglio della cottura",
+            "title": "Cottura",
             "show_banner": true,
             "color_scheme": "scheme-inverse",
             "card_link": "/collections/b2c-forni-multifunzione",
             "banner_image": "shopify://shop_images/mc-forni-multifunzione.jpg",
-            "image_overlay_opacity": 20
+            "image_overlay_opacity": 20,
+            "content_position": "bottom-left",
+            "content_alignment": "left",
+            "subheading": "DI TENDENZA",
+            "heading": "Forni multifunzione",
+            "heading_size": "h3",
+            "description": "<p>Cottura uniforme, pirolisi e funzioni vapore dei migliori brand.</p>",
+            "button_label": "Scopri la collezione",
+            "button_style": "btn--secondary"
           }
         },
         "freddo": {
           "type": "collection",
           "settings": {
             "collection": "b2c-freddo",
-            "title": "Il meglio del freddo",
+            "title": "Freddo",
             "show_banner": true,
             "color_scheme": "scheme-inverse",
             "card_link": "/collections/b2c-freddo",
             "banner_image": "shopify://shop_images/mc-slide-freddo.jpg",
-            "image_overlay_opacity": 20
+            "image_overlay_opacity": 20,
+            "content_position": "bottom-left",
+            "content_alignment": "left",
+            "subheading": "IL MEGLIO DEL FREDDO",
+            "heading": "Frigoriferi",
+            "heading_size": "h3",
+            "description": "<p>Combinati, side by side e da incasso.</p>",
+            "button_label": "Scopri",
+            "button_style": "btn--secondary"
           }
         }
       },
