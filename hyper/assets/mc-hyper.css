@@ -340,8 +340,10 @@
 
 .mc-hero__progress > span {
   display: block;
-  width: 0;
+  width: 100%;
   height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
   border-radius: 2px;
   background: var(--mc-orange);
 }
@@ -350,12 +352,20 @@
   animation: mc-hero-progress var(--mc-hero-delay) linear forwards;
 }
 
+/* transform only: animating width re-ran layout on the whole page every frame */
 @keyframes mc-hero-progress {
   from {
-    width: 0;
+    transform: scaleX(0);
   }
   to {
-    width: 100%;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-hero__topic.is-active .mc-hero__progress > span {
+    animation: none;
+    transform: scaleX(1);
   }
 }
 
@@ -2866,6 +2876,7 @@
 }
 
 .mc-cmp-pill {
+  min-height: 32px;
   padding: 6px 13px;
   border: 1px solid var(--mc-border);
   border-radius: 999px;
@@ -4030,4 +4041,12 @@ sticky-atc-bar-minimalist .f-price-item {
   background: var(--mc-surface);
   color: var(--mc-text-2);
   font-size: 14px;
+}
+
+/* WCAG 2.5.8: minimum 24x24 px targets (audit 2026-12-21) */
+.collection-tab__button .btn,
+.collection-tab__button a {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
 }

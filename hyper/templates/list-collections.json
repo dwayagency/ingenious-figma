@@ -26,7 +26,8 @@
         "image_ratio": "3/4",
         "show_product_count": true,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "heading_tag": "h1"
       },
       "blocks": {
         "r0": {

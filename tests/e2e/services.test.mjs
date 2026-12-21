@@ -1,7 +1,7 @@
 // D · Cart with services and Garanzia+ (docs/10-SERVICES-AND-WARRANTY.md, scenarios 1–20).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { launch, newSession, go, cart, clearCart, pickProducts, u } from './helpers.mjs';
+import { launch, newSession, go, cart, clearCart, pickProducts, getJson, u } from './helpers.mjs';
 
 let browser, s, products;
 before(async () => {
@@ -127,7 +127,7 @@ test('18 · a service product page does not sell the service alone', async () =>
 
 test('19 · an orphan service (parent missing) is removed when the cart page opens', async () => {
   await clearCart(s.page);
-  const svc = await s.page.evaluate(async () => (await (await fetch('/products/servizio-installazione.js')).json()).variants[0].id);
+  const svc = (await getJson(s.page, '/products/servizio-installazione.js')).variants[0].id;
   await s.page.evaluate((id) => fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id, quantity: 1, properties: { 'Abbinato a': 'Test', _mc_parent: 'mc-missing' } }] }) }), svc);
   assert.equal((await cart(s.page)).items.length, 1);
   await go(s.page, '/cart', 3500);

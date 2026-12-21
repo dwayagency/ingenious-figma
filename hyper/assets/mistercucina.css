@@ -101,11 +101,6 @@ body {
   background: var(--mc-status-available);
 }
 
-@keyframes mc-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
 
 /* Horizon header: navy rows, white text */
 #header-component {

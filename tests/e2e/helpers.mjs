@@ -56,16 +56,24 @@ export async function themeId(page) {
   return page.evaluate(() => String(window.Shopify?.theme?.id || ''));
 }
 
-export async function cart(page) {
+/** GET a storefront JSON endpoint; on a rate-limit / challenge page (HTML) wait and retry. */
+export async function getJson(page, path) {
+  let status = 0;
   for (let attempt = 0; attempt < 6; attempt++) {
-    const data = await page.evaluate(async () => {
-      const r = await fetch('/cart.js', { headers: { Accept: 'application/json' } });
-      return r.headers.get('content-type')?.includes('json') ? r.json() : null;
-    });
-    if (data) return data;
+    const res = await page.evaluate(async (p) => {
+      const r = await fetch(p, { headers: { Accept: 'application/json' } });
+      const json = r.headers.get('content-type')?.includes('json');
+      return { status: r.status, data: json ? await r.json() : null };
+    }, path);
+    if (res.data) return res.data;
+    status = res.status;
     await sleep(30000 * (attempt + 1));
   }
-  throw new Error('cart.js not available (rate limited)');
+  throw new Error(`${path} returned no JSON (last HTTP ${status}, rate limited?)`);
+}
+
+export async function cart(page) {
+  return getJson(page, '/cart.js');
 }
 
 export async function clearCart(page) {
@@ -74,7 +82,7 @@ export async function clearCart(page) {
 
 /** First active, available, published appliance with an image from a collection (not a service). */
 export async function pickProducts(page, collection = 'b2c-forni', count = 2) {
-  const data = await page.evaluate(async (c) => (await fetch(`/collections/${c}/products.json?limit=50`)).json(), collection);
+  const data = await getJson(page, `/collections/${collection}/products.json?limit=50`);
   return data.products
     .filter((p) => p.images.length && p.variants.some((v) => v.available) && !p.tags.includes('mc-addon'))
     .slice(0, count)

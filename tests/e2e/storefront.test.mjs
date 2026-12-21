@@ -1,7 +1,7 @@
 // A · Global components, B · Collection, C · Product, E · Search, G · Edge cases (read-only).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { launch, newSession, go, themeId, THEME, pickProducts, hasHScroll, clearCart } from './helpers.mjs';
+import { launch, newSession, go, themeId, THEME, pickProducts, hasHScroll, clearCart, getJson } from './helpers.mjs';
 
 let browser, d, m;
 before(async () => {
@@ -130,7 +130,7 @@ test('E1 · search: real query, no results, services not listed', async () => {
 
 test('E2 · search by SKU and by brand returns that product', async () => {
   const [p] = await pickProducts(d.page, 'b2c-frigoriferi', 1);
-  const sku = await d.page.evaluate(async (h) => (await (await fetch(`/products/${h}.js`)).json()).variants[0].sku, p.handle);
+  const sku = (await getJson(d.page, `/products/${p.handle}.js`)).variants[0].sku;
   await go(d.page, `/search?q=${encodeURIComponent(sku)}`);
   assert.ok((await d.page.locator(`#ProductGridContainer a[href*="/products/${p.handle}"]`).count()) > 0, `SKU ${sku} finds its product`);
 });
