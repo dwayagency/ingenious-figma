@@ -1138,3 +1138,49 @@
 [id$='__tabs'] .tabs__tab[aria-selected='true'] .tabs__tab-name {
   color: var(--mc-navy);
 }
+
+/* Hero arrows as in the Figma: 48 x 48 circles, bold arrows */
+.mc-hero .mc-hero__arrow {
+  flex: 0 0 48px;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 1.5px solid rgb(255 255 255 / 0.7);
+  border-radius: 50% !important;
+  line-height: 0;
+}
+
+.mc-hero .mc-hero__arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mc-hero .mc-hero__arrow--next {
+  border-color: #fff;
+}
+
+.mc-hero__count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-right: 0;
+}
+
+.mc-hero__count strong {
+  font-weight: 700;
+}
+
+.mc-hero__nav {
+  gap: 12px;
+  padding: 6px 6px 6px 18px;
+}
+
+@media screen and (max-width: 749px) {
+  .mc-hero .mc-hero__arrow {
+    flex-basis: 40px;
+    width: 40px !important;
+    height: 40px !important;
+  }
+}

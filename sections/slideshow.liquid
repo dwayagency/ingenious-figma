@@ -304,9 +304,9 @@
         numbered topics with a progress bar at the bottom. Driven by assets/mistercucina.js ([data-mc-hero]).
       {%- endcomment -%}
       <div class="mc-hero__nav" data-mc-hero-nav>
-        <span class="mc-hero__count"><strong data-mc-hero-current>01</strong> / {{ section.blocks.size | prepend: '0' | slice: -2, 2 }}</span>
-        <button type="button" class="mc-hero__arrow" data-mc-hero-prev aria-label="{{ 'general.slider.previous_slide' | t }}">←</button>
-        <button type="button" class="mc-hero__arrow mc-hero__arrow--next" data-mc-hero-next aria-label="{{ 'general.slider.next_slide' | t }}">→</button>
+        <span class="mc-hero__count"><strong data-mc-hero-current>01</strong><span class="mc-hero__total">/ {{ section.blocks.size | prepend: '0' | slice: -2, 2 }}</span></span>
+        <button type="button" class="mc-hero__arrow" data-mc-hero-prev aria-label="{{ 'general.slider.previous_slide' | t }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="mc-hero__arrow mc-hero__arrow--next" data-mc-hero-next aria-label="{{ 'general.slider.next_slide' | t }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="mc-hero__topics" role="tablist" aria-label="{{ section.settings.accessibility_info | escape }}">
         {%- for block in section.blocks -%}
