@@ -185,3 +185,57 @@ errors, no horizontal scroll. No product is on sale and none has low stock. To c
 forced compare price (+15 %) and quantity (3) were uploaded **to the preview theme only**. The screenshots were
 correct (badge -13 %, orange price, chip, "Risparmi 68,82 €", red bar). The real files were then uploaded again,
 and the preview theme was checked to hold no forced code. No store data was changed.
+
+## Product page round 2, header keyboard, footer mobile, policies (2026-12-21)
+
+### "Altre misure e colori" (block `mc_alternatives`, `snippets/mc-pdp-alternatives-block.liquid`)
+The block works. It is hidden because **the data does not exist**:
+- the metafield `custom.altri_modelli` (list of products) has no definition and no values;
+- the Search & Discovery fallback (`shopify--discovery--product_recommendation.related_products`) has 0 values.
+
+To show the chips, create `custom.altri_modelli` (list.product_reference) and fill it from the middleware, grouped by base model. Optionally also create `custom.dimensione_colore` (single line text, e.g. "90 cm · Nero"); without it, the chip shows the product title. The chip check was done with a forced list, uploaded to the preview theme only and then removed.
+
+### Services, Garanzia+, links under the cart
+- Services: real prices from the service products ("+ 10,00 €", "+ 15,00 €", "+ 20,00 €"), shown on the right in bold navy, with a filled navy tick when chosen. Hyper forces every checkbox to `position: relative`, which left an empty gap: the real inputs are now kept out of the flow.
+- Home "Vantaggi": the "Gratuito" text for "Ritiro dell'usato" is gone, because the service costs 20 €.
+- Garanzia+: two cards side by side, "Garanzia di legge · 2 anni · inclusa" (texts in the block settings) and "Garanzia+ 3 anni · +25,00 € · 0,69 €/mese" (real price of the product). The logic is unchanged: tested, the warranty and a service go to the cart as lines with `_mc_parent`.
+- New block "MC · Link sotto carrello": "Chiedi consiglio a un esperto" → `/pages/contact` (link editable; empty = hidden). There is **no "Aggiungi ai preferiti"**: the theme has no wishlist.
+- Payments: only the native Shopify dynamic checkout buttons. They show Shop Pay, plus Apple Pay / Amazon Pay when they are active and the device supports them. No Scalapay, no PagoLight, no delivery/returns box.
+
+### "In evidenza", tabs, sticky bar
+- "In evidenza": up to 4 tiles including the energy class. The links "Etichetta energetica", "Scheda informativa EPREL" and "Manuale d'uso (PDF)" read `custom.etichetta_energetica`, `custom.scheda_eprel` and `custom.manuale` (names from `docs/METAFIELDS_AND_DATA_MAPPING.md`). **Missing data:** none of these metafields exists yet, so the links are hidden.
+- Tabs: new setting "MC · Tab aperta all'inizio" in `tabs-content`. It is set to 2 on the product page, so "Specifiche tecniche" opens first; `theme.js` TabsComponent reads `data-default-index`. The spec table already has alternating rows.
+- "Descrizione": new `snippets/mc-description.liquid`. It splits the Icecat text into paragraphs: `<br>` / `</p>` start a new segment, bold-only segments become small headings, and long plain text is cut every 3 sentences. The words are not changed.
+- Sticky bar: native Hyper "minimalist" bar, now full width on desktop: photo, name on one line, price, button. It still submits the main form, so the chosen services and Garanzia+ are added too.
+
+### Header keyboard (`assets/header.js`, `DetailsDropdown`)
+- Enter / Space toggle the top-level panel instead of navigating.
+- `aria-expanded` follows the state.
+- Focus alone no longer opens a panel (before, Tab opened every menu it crossed).
+- Tab enters the panel; Esc closes it and puts the focus back on the item.
+- Mouse: hover opens as before, and a click still goes to the collection.
+
+Tested on the preview theme: Cottura, "Tutte le categorie", hover, click → `/collections/b2c-cappe`, and the mobile drawer.
+
+### Footer mobile (Figma 115:2836)
+Three new settings in the footer section, all on by default:
+- compact contacts after the accordions, from Theme settings > MisterCucina > Contatti. The "contatti" section above the footer is hidden on mobile. The phone is empty, so it is not shown;
+- payment methods as text pills, built from `shop.enabled_payment_types`;
+- socials as a text row with only the configured profiles (today Facebook · Instagram).
+
+Desktop is unchanged.
+
+### Pages, policies and menus
+The merchant's prompt still contained the placeholder "[elenca le pagine/policy create…]". Checked in the Admin API on 2026-12-21:
+- pages: only `contact` and `marche`;
+- policies: only the Privacy policy;
+- the `news` blog has no articles.
+
+Chi siamo, FAQ, Spedizioni, Garanzia, Diritto di recesso, Termini and Accessibilità **do not exist**. So **no menu was changed** (mc-topbar, mc-footer-azienda, mc-footer-assistenza and mc-footer-legal are as before): a link to a missing page would be a 404.
+
+What is ready for when the pages exist:
+- newsletter consent (home and footer): `snippets/mc-newsletter-consent.liquid` adds "e i Termini e condizioni" with the link by itself, as soon as the store publishes Terms of service;
+- Servizi "Diritto di recesso": already linked to `refund_policy`; the button appears by itself once the refund policy exists;
+- menus: once the pages exist, add them with `menuUpdate` using the menu ids in `CLAUDE.md` / this file, after a backup, then check each link answers 200. The Figma order for Azienda is Chi siamo, Contattaci, FAQ, Blog, I nostri brand.
+
+Tests on the preview theme at 1920 / 1440 / 1024 / 390 (home, collection, product, cart, search, Marche, contact, login): all 200, no horizontal scroll, no JS or Liquid errors; menu links 200 (`/account` answers 406 to the test bot, as before). theme-check: no new errors.

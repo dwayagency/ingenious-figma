@@ -85,7 +85,7 @@
             {%- if mc_cat != blank -%}<span class="mc-pdp-brand__cat">{{ mc_cat | escape }}</span>{%- endif -%}
             {%- if block.settings.show_sku and mc_sku != blank -%}<span class="mc-pdp-brand__sku">Cod. {{ mc_sku | escape }}</span>{%- endif -%}
           </div>
-        {%- when 'mc_rating_sku', 'mc_savings', 'mc_low_stock' -%}
+        {%- when 'mc_rating_sku', 'mc_savings', 'mc_low_stock', 'mc_help_links' -%}
           {%- render 'mc-pdp-info-block',
             block: block,
             product: product,

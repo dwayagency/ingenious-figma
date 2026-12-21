@@ -222,7 +222,7 @@
                       </div>
                       {%- if block.settings.newsletter_term != blank -%}
                         <div class="footer-newsletter__term rte text-subtext">
-                          {{ block.settings.newsletter_term }}
+                          {% render 'mc-newsletter-consent', text: block.settings.newsletter_term %}
                         </div>
                       {%- endif -%}
                     </div>
@@ -233,6 +233,33 @@
         </div>
       </div>
     {% endif %}
+    {%- if section.settings.mc_mobile_contacts -%}
+      {%- comment -%}
+        MisterCucina (Figma 115:2836): compact contacts after the accordions on mobile, from Theme settings >
+        MisterCucina > Contatti. Empty values are left out; the "contatti" section above the footer is hidden
+        on mobile (assets/mc-hyper.css).
+      {%- endcomment -%}
+      {%- liquid
+        assign mc_hours = settings.mc_hours | strip
+        assign mc_phone = settings.mc_phone | strip
+        assign mc_email = settings.mc_email | strip | default: shop.email
+        assign mc_address = settings.mc_address | strip
+        assign mc_tel = mc_phone | remove: ' ' | remove: '.' | remove: '-' | remove: '/'
+      -%}
+      {%- if mc_hours != blank or mc_phone != blank or mc_email != blank or mc_address != blank -%}
+        <div class="mc-foot-contacts page-width md:hidden">
+          {%- if mc_hours != blank -%}<p>Servizio clienti · {{ mc_hours | escape }}</p>{%- endif -%}
+          {%- if mc_phone != blank or mc_email != blank -%}
+            <p>
+              {%- if mc_phone != blank -%}Tel. <a href="tel:{{ mc_tel }}">{{ mc_phone | escape }}</a>{%- endif -%}
+              {%- if mc_phone != blank and mc_email != blank %} · {% endif -%}
+              {%- if mc_email != blank -%}<a href="mailto:{{ mc_email }}">{{ mc_email | escape }}</a>{%- endif -%}
+            </p>
+          {%- endif -%}
+          {%- if mc_address != blank -%}<p>Sede: {{ mc_address | escape }}</p>{%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
     <div class="footer__bottom page-width page-width--{{ section.settings.container }}">
       {% liquid
         assign enable_country_selector = false
@@ -284,7 +311,37 @@
             {%- if section.settings.payment_enable -%}
               <div class="footer__payment">
                 <span class="visually-hidden">{{ 'general.payment.methods' | t }}</span>
-                <ul class="list list-payment" role="list">
+                {%- if section.settings.mc_payment_pills_mobile -%}
+                  {%- comment -%} MisterCucina (Figma 115:2836): on mobile the methods are text pills {%- endcomment -%}
+                  <ul class="mc-pay-pills md:hidden" role="list">
+                    {%- for type in shop.enabled_payment_types -%}
+                      {%- liquid
+                        case type
+                          when 'visa'
+                            assign mc_pay = 'VISA'
+                          when 'master'
+                            assign mc_pay = 'Mastercard'
+                          when 'american_express'
+                            assign mc_pay = 'Amex'
+                          when 'paypal'
+                            assign mc_pay = 'PayPal'
+                          when 'apple_pay'
+                            assign mc_pay = 'Apple Pay'
+                          when 'google_pay'
+                            assign mc_pay = 'Google Pay'
+                          when 'shopify_pay'
+                            assign mc_pay = 'Shop Pay'
+                          when 'unionpay'
+                            assign mc_pay = 'UnionPay'
+                          else
+                            assign mc_pay = type | replace: '_', ' ' | capitalize
+                        endcase
+                      -%}
+                      <li class="mc-pay-pill">{{ mc_pay }}</li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+                <ul class="list list-payment{% if section.settings.mc_payment_pills_mobile %} hidden md:flex{% endif %}" role="list">
                   {%- for type in shop.enabled_payment_types -%}
                     <li class="list-payment__item">
                       {% comment %} {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }} {% endcomment %}
@@ -300,7 +357,26 @@
             {%- liquid
               assign button_style = 'btn btn--icon-circle ' | append: section.settings.social_button_style
             -%}
-            {%- render 'social-icons', class: 'footer__list-social', item_class: button_style, size: 'large' -%}
+            {%- if section.settings.mc_social_text_mobile -%}
+              {%- comment -%}
+                MisterCucina (Figma 115:2836): on mobile the socials are one text row, only the profiles set in
+                Theme settings > Social media.
+              {%- endcomment -%}
+              {%- capture mc_social_links -%}
+                {%- if settings.social_facebook_link != blank -%}<a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener">Facebook</a>|{%- endif -%}
+                {%- if settings.social_twitter_link != blank -%}<a href="{{ settings.social_twitter_link }}" target="_blank" rel="noopener">X</a>|{%- endif -%}
+                {%- if settings.social_instagram_link != blank -%}<a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram</a>|{%- endif -%}
+                {%- if settings.social_tiktok_link != blank -%}<a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener">TikTok</a>|{%- endif -%}
+                {%- if settings.social_pinterest_link != blank -%}<a href="{{ settings.social_pinterest_link }}" target="_blank" rel="noopener">Pinterest</a>|{%- endif -%}
+                {%- if settings.social_youtube_link != blank -%}<a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener">YouTube</a>|{%- endif -%}
+              {%- endcapture -%}
+              <p class="mc-social-text md:hidden">{{ mc_social_links | strip | split: '|' | join: ' · ' }}</p>
+              <div class="hidden md:block">
+                {%- render 'social-icons', class: 'footer__list-social', item_class: button_style, size: 'large' -%}
+              </div>
+            {%- else -%}
+              {%- render 'social-icons', class: 'footer__list-social', item_class: button_style, size: 'large' -%}
+            {%- endif -%}
           {%- endif -%}
         </div>
       {% endif %}
@@ -1296,6 +1372,29 @@
       "max": 100,
       "step": 2,
       "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "MC · Footer mobile (Figma)"
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_mobile_contacts",
+      "label": "Contatti compatti dopo le fisarmoniche",
+      "info": "Da Impostazioni tema > MisterCucina > Contatti. Su mobile nasconde la sezione contatti sopra il footer.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_payment_pills_mobile",
+      "label": "Metodi di pagamento come pillole di testo",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_social_text_mobile",
+      "label": "Social come riga di testo",
+      "default": true
     }
   ],
   "default": {
@@ -1306,7 +1405,9 @@
     ]
   },
   "enabled_on": {
-    "groups": ["footer"]
+    "groups": [
+      "footer"
+    ]
   }
 }
 {% endschema %}

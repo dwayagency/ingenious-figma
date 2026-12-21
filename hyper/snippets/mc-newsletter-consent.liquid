@@ -1,0 +1,18 @@
+{%- doc -%}
+  Newsletter consent text (home "newsletter" section and footer newsletter block). Prints the text set in
+  the Theme Editor; when the store has published Terms of service (Settings > Policies) and the text does not
+  link them yet, it adds "e i Termini e condizioni" after the Privacy Policy link. Without Terms nothing is
+  added, so the link never points to a missing page.
+
+  @param {string} text - Consent rich text from the section or block setting
+{%- enddoc -%}
+{%- liquid
+  assign out = text
+  if shop.terms_of_service.body != blank and text contains 'Privacy Policy</a>'
+    unless text contains shop.terms_of_service.url or text contains 'terms-of-service'
+      assign terms_link = 'Privacy Policy</a> e i <a href="' | append: shop.terms_of_service.url | append: '">Termini e condizioni</a>'
+      assign out = text | replace_first: 'Privacy Policy</a>', terms_link
+    endunless
+  endif
+  echo out
+-%}

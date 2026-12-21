@@ -2449,8 +2449,11 @@ class TabsComponent extends HTMLElement {
     this.scrollOffset = 20;
     this.headerEl = document.querySelector('.header-section header[is="sticky-header"]');
 
+    // MisterCucina: the section can open on another tab (tabs-content setting "mc_default_tab")
+    this.defaultIndex = Math.min(Number(this.dataset.defaultIndex) || 0, this.domNodes.tabPanels.length - 1);
+
     this.init();
-    this.setActiveTab(0);
+    this.setActiveTab(this.defaultIndex);
 
     this.tabChange = new CustomEvent('tabChange', {
       bubbles: true,
@@ -2459,7 +2462,7 @@ class TabsComponent extends HTMLElement {
   }
 
   connectedCallback() {
-    this.setActiveTab(0);
+    this.setActiveTab(this.defaultIndex || 0);
   }
 
   init = () => {

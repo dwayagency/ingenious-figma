@@ -1,0 +1,55 @@
+{%- doc -%}
+  "Descrizione" tab of the product page (Figma 43:1421). The Icecat description arrives in mixed shapes:
+  one long run of sentences, "<b>Title</b><br>text" pairs, or a single <p>. This splits it into readable
+  paragraphs without changing the words:
+  - <br> and </p> break the text into segments; a segment that is only bold becomes a small heading;
+  - a long segment without breaks is cut every N sentences (setting "sentences", default 3);
+  - a segment with a bold tag opened or closed across a <br> is shown as plain text.
+
+  @param {object} product - Product
+  @param {number} [sentences] - Sentences per paragraph for long plain text (default 3)
+{%- enddoc -%}
+
+{%- liquid
+  assign per_paragraph = sentences | default: 3
+  assign html = product.description | strip
+  assign html = html | replace: '<br />', '<br>' | replace: '<br/>', '<br>'
+  assign html = html | replace: '<p>', '' | replace: '</p>', '<br>'
+  assign segments = html | split: '<br>'
+-%}
+
+{%- if html != blank -%}
+  <div class="rte mc-desc">
+    {%- for segment in segments -%}
+      {%- assign seg = segment | strip -%}
+      {%- if seg == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign seg_text = seg | strip_html | strip -%}
+      {%- comment -%} A bold tag split across a <br> would leak into the next paragraphs: use plain text {%- endcomment -%}
+      {%- assign seg_x = seg | prepend: '|' | append: '|' -%}
+      {%- assign b_open = seg_x | split: '<b>' | size -%}
+      {%- assign b_close = seg_x | split: '</b>' | size -%}
+      {%- if b_open != b_close -%}{%- assign seg = seg_text -%}{%- endif -%}
+      {%- assign first4 = seg | slice: 0, 3 -%}
+      {%- assign last4 = seg | slice: -4, 4 -%}
+      {%- if first4 == '<b>' and last4 == '</b>' and seg_text.size < 140 -%}
+        <h3 class="mc-desc__heading">{{ seg_text }}</h3>
+      {%- elsif seg_text.size > 360 and seg contains '. ' -%}
+        {%- assign parts = seg | split: '. ' -%}
+        {%- assign chunk = '' -%}
+        {%- for part in parts -%}
+          {%- assign chunk = chunk | append: part -%}
+          {%- unless forloop.last -%}{%- assign chunk = chunk | append: '.' -%}{%- endunless -%}
+          {%- assign n = forloop.index | modulo: per_paragraph -%}
+          {%- if n == 0 or forloop.last -%}
+            <p>{{ chunk | strip }}</p>
+            {%- assign chunk = '' -%}
+          {%- else -%}
+            {%- assign chunk = chunk | append: ' ' -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        <p>{{ seg }}</p>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}

@@ -3392,3 +3392,261 @@
   word-break: normal;
   hyphens: manual;
 }
+
+/* =====================================================================
+   PDP round 3 (Figma 43:1421): services, Garanzia+ cards, links under the cart, description, sticky bar
+   ===================================================================== */
+
+/* Services: filled navy tick when chosen, price on the right in bold */
+.mc-services__item {
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.mc-services__price {
+  color: var(--mc-navy);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Garanzia+: the two options side by side as cards */
+.mc-warranty__options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mc-warranty__option {
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+}
+
+.mc-warranty__option:has(input:checked) {
+  border: 1.5px solid var(--mc-orange);
+}
+
+.mc-warranty__option input:checked + .mc-warranty__radio {
+  border-color: var(--mc-orange);
+}
+
+.mc-warranty__radio {
+  margin-top: 1px;
+}
+
+.mc-warranty__option-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mc-warranty__option-text strong {
+  color: var(--mc-navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mc-warranty__option-text small {
+  color: var(--mc-text-2);
+  font-size: 12px;
+}
+
+.mc-warranty__option-text .mc-warranty__option-price {
+  display: block;
+  color: var(--mc-orange);
+  font-weight: 500;
+}
+
+@media (max-width: 389px) {
+  .mc-warranty__options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Links under "Aggiungi al carrello" */
+.mc-pdp-links {
+  gap: 8px 24px;
+  margin-top: -6px;
+}
+
+.mc-pdp-links__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mc-navy);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mc-pdp-links__item:hover {
+  color: var(--mc-orange);
+}
+
+/* Description tab: Icecat text in paragraphs with small headings */
+.mc-desc {
+  max-width: 860px;
+  color: var(--mc-text-2);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.mc-desc p {
+  margin: 0 0 14px;
+}
+
+.mc-desc__heading {
+  margin: 22px 0 6px;
+  color: var(--mc-navy);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.mc-desc__heading:first-child {
+  margin-top: 0;
+}
+
+/* Sticky add to cart (native Hyper "minimalist" bar): full width as in the Figma */
+@media (min-width: 768px) {
+  sticky-atc-bar-minimalist.sticky-atc-bar {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 12px max(5rem, calc((100vw - var(--page-width)) / 2 + 5rem));
+    border-radius: 0;
+    background: #f8f8fa;
+    box-shadow: inset 0 1px 0 var(--mc-border);
+  }
+
+  sticky-atc-bar-minimalist .sticky-atc-bar__product {
+    flex: 1;
+    min-width: 0;
+  }
+
+  sticky-atc-bar-minimalist .sticky-atc-bar__product-image {
+    width: 56px;
+  }
+
+  sticky-atc-bar-minimalist .sticky-atc-bar__product-info {
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  sticky-atc-bar-minimalist .sticky-atc-bar__product-title {
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+  }
+
+  sticky-atc-bar-minimalist .product-form__buttons {
+    margin-inline-start: 24px;
+  }
+
+  sticky-atc-bar-minimalist .product-form__submit {
+    min-width: 200px;
+  }
+}
+
+sticky-atc-bar-minimalist .f-price-item {
+  color: var(--mc-navy);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+sticky-atc-bar-minimalist .f-price--on-sale .f-price-item--sale {
+  color: var(--mc-orange);
+}
+
+sticky-atc-bar-minimalist .f-price__sale .f-price-item--regular {
+  color: var(--mc-text-2);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Hyper styles every checkbox as position: relative: keep the real inputs of the MC boxes out of the
+   flow (they stay focusable; the custom box shows the state) */
+.mc-services__check,
+.mc-warranty__option input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  opacity: 0;
+}
+
+sticky-atc-bar-minimalist .f-price,
+sticky-atc-bar-minimalist .f-price-item {
+  white-space: nowrap;
+}
+
+/* =====================================================================
+   Footer mobile (Figma 115:2836): compact contacts after the accordions, payment pills, social text row
+   ===================================================================== */
+@media (max-width: 767.98px) {
+  .section-group-footer [id$='__contatti'],
+  [id^='shopify-section-sections--'][id$='__contatti'] {
+    display: none;
+  }
+
+  .mc-foot-contacts {
+    display: grid;
+    gap: 8px;
+    padding-top: 20px;
+    padding-bottom: 4px;
+    color: rgb(255 255 255 / 0.85);
+    font-size: 13px;
+  }
+
+  .mc-foot-contacts p {
+    margin: 0;
+  }
+
+  .mc-foot-contacts a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .mc-pay-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mc-pay-pill {
+    padding: 4px 8px;
+    border-radius: 3px;
+    background: #fff;
+    color: var(--mc-navy);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .mc-social-text {
+    margin: 0;
+    color: rgb(255 255 255 / 0.85);
+    font-size: 13px;
+  }
+
+  .mc-social-text a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .footer__payment .list-payment.hidden {
+    display: none !important;
+  }
+}

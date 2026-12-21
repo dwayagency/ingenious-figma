@@ -284,6 +284,13 @@
             "text": "Solo [n] pezzi rimasti",
             "text_one": "Solo [n] pezzo rimasto"
           }
+        },
+        "mc_help_links": {
+          "type": "mc_help_links",
+          "settings": {
+            "advice_label": "Chiedi consiglio a un esperto",
+            "advice_link": "shopify://pages/contact"
+          }
         }
       },
       "block_order": [
@@ -303,6 +310,7 @@
         "mc_services",
         "mc_garanzia",
         "buy_buttons",
+        "mc_help_links",
         "mc_compare",
         "pickup_availability",
         "mc_highlights",
@@ -332,7 +340,7 @@
           "type": "tab",
           "settings": {
             "navigation_title": "Descrizione",
-            "custom_liquid": "<div class=\"rte\">{{ product.description }}</div>",
+            "custom_liquid": "{% render 'mc-description', product: product %}",
             "content": ""
           }
         },
@@ -371,7 +379,8 @@
         "navigation_style": "headings",
         "navigation_alignment": "start",
         "padding_top": 24,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "mc_default_tab": 2
       }
     },
     "related-products": {

@@ -151,7 +151,7 @@
         %}
         {%- if section.settings.newsletter_term != blank -%}
           <div class="rich-text__text rte text-subtext {{ section.settings.newsletter_term_size }}">
-            {{ section.settings.newsletter_term }}
+            {% render 'mc-newsletter-consent', text: section.settings.newsletter_term %}
           </div>
         {%- endif -%}
       </motion-element>
