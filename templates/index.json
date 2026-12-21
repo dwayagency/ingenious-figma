@@ -10,130 +10,109 @@
 {
   "sections": {
     "hero": {
-      "type": "grid-banner",
-      "settings": {
-        "container": "fixed",
-        "color_scheme": "scheme-1",
-        "heading": "",
-        "columns": 4,
-        "banner_height": "large",
-        "gap": "extra-small",
-        "enable_swiper_mobile": false,
-        "padding_top": 24,
-        "padding_bottom": 16
-      },
+      "type": "slideshow",
       "blocks": {
-        "card_1": {
-          "type": "banner-card",
+        "s0": {
+          "type": "slide",
           "settings": {
             "color_scheme": "scheme-inverse",
-            "image": "shopify://shop_images/mc-hero-cucina.jpg",
-            "image_overlay_opacity": 25,
-            "column_span": 2,
-            "row_span": 2,
-            "content_spacing": "large",
-            "content_gap": "fitted",
-            "content_position": "bottom-left",
-            "content_alignment": "left",
-            "content_position_mobile": "bottom-center",
-            "content_alignment_mobile": "center",
-            "card_link": "/collections/all",
+            "background": "shopify://shop_images/mc-hero-cucina.jpg",
+            "image_overlay_opacity": 35,
+            "content_position": "middle-left",
+            "text_alignment": "left",
             "subheading": "COLLEZIONE CUCINA 2026",
-            "heading": "La cucina dei tuoi sogni",
+            "title": "La cucina dei tuoi sogni",
+            "heading_size": "hd2",
+            "heading_tag": "h1",
+            "description": "<p>Cucine a libera installazione, forni e piani cottura delle migliori marche. Consegna al piano e installazione su richiesta.</p>",
+            "description_size": "text-lg",
+            "button_label": "Scopri la collezione",
+            "button_link": "/collections/all",
+            "button_style": "btn--secondary",
+            "button_icon": "none",
+            "enable_preload_image": true
+          }
+        },
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "background": "shopify://shop_images/mc-hero-induzione.jpg",
+            "image_overlay_opacity": 35,
+            "content_position": "middle-left",
+            "text_alignment": "left",
+            "subheading": "NOVITÀ",
+            "title": "Piani a induzione",
             "heading_size": "hd2",
             "heading_tag": "h2",
-            "text": "",
-            "button_label": "Scopri la collezione",
-            "button_style": "btn--secondary",
-            "button_size": "btn--medium",
-            "enable_preload_image": true
-          }
-        },
-        "card_2": {
-          "type": "banner-card",
-          "settings": {
-            "color_scheme": "scheme-inverse",
-            "image": "shopify://shop_images/mc-hero-induzione.jpg",
-            "image_overlay_opacity": 25,
-            "column_span": 1,
-            "row_span": 2,
-            "content_spacing": "large",
-            "content_gap": "fitted",
-            "content_position": "top-center",
-            "content_alignment": "center",
-            "content_position_mobile": "bottom-center",
-            "content_alignment_mobile": "center",
-            "card_link": "/collections/b2c-piani-a-induzione",
-            "subheading": "NOVITÀ",
-            "heading": "Piani a induzione",
-            "heading_size": "h2",
-            "heading_tag": "h3",
-            "text": "",
+            "description": "<p>Potenza e controllo per una cottura precisa.</p>",
+            "description_size": "text-lg",
             "button_label": "Acquista",
+            "button_link": "/collections/b2c-piani-a-induzione",
             "button_style": "btn--secondary",
-            "button_size": "btn--medium",
-            "enable_preload_image": true
-          }
-        },
-        "card_3": {
-          "type": "banner-card",
-          "settings": {
-            "color_scheme": "scheme-inverse",
-            "image": "shopify://shop_images/mc-hero-forni.jpg",
-            "image_overlay_opacity": 25,
-            "column_span": 1,
-            "row_span": 1,
-            "content_spacing": "large",
-            "content_gap": "fitted",
-            "content_position": "top-left",
-            "content_alignment": "left",
-            "content_position_mobile": "bottom-center",
-            "content_alignment_mobile": "center",
-            "card_link": "/collections/b2c-forni",
-            "subheading": "",
-            "heading": "Fino al -30% sui forni",
-            "heading_size": "h3",
-            "heading_tag": "h3",
-            "text": "<p>Da 299 €</p>",
-            "button_label": "Scopri",
-            "button_style": "btn--secondary",
-            "button_size": "btn--medium",
+            "button_icon": "none",
             "enable_preload_image": false
           }
         },
-        "card_4": {
-          "type": "banner-card",
+        "s2": {
+          "type": "slide",
           "settings": {
             "color_scheme": "scheme-inverse",
-            "image": "shopify://shop_images/mc-hero-caffe.jpg",
-            "image_overlay_opacity": 25,
-            "column_span": 1,
-            "row_span": 1,
-            "content_spacing": "large",
-            "content_gap": "fitted",
-            "content_position": "top-left",
-            "content_alignment": "left",
-            "content_position_mobile": "bottom-center",
-            "content_alignment_mobile": "center",
-            "card_link": "/collections/b2c-macchine-da-caffe",
-            "subheading": "",
-            "heading": "Macchine caffè",
-            "heading_size": "h3",
-            "heading_tag": "h3",
-            "text": "<p>Da 1.499 €</p>",
+            "background": "shopify://shop_images/mc-hero-forni.jpg",
+            "image_overlay_opacity": 35,
+            "content_position": "middle-left",
+            "text_alignment": "left",
+            "subheading": "FINO AL -30%",
+            "title": "Forni da incasso",
+            "heading_size": "hd2",
+            "heading_tag": "h2",
+            "description": "<p>Forni da incasso, da 299 €.</p>",
+            "description_size": "text-lg",
             "button_label": "Scopri",
+            "button_link": "/collections/b2c-forni",
             "button_style": "btn--secondary",
-            "button_size": "btn--medium",
+            "button_icon": "none",
+            "enable_preload_image": false
+          }
+        },
+        "s3": {
+          "type": "slide",
+          "settings": {
+            "color_scheme": "scheme-inverse",
+            "background": "shopify://shop_images/mc-hero-caffe.jpg",
+            "image_overlay_opacity": 35,
+            "content_position": "middle-left",
+            "text_alignment": "left",
+            "subheading": "MACCHINE CAFFÈ",
+            "title": "Macchine caffè",
+            "heading_size": "hd2",
+            "heading_tag": "h2",
+            "description": "<p>Da incasso, da 1.499 €.</p>",
+            "description_size": "text-lg",
+            "button_label": "Scopri",
+            "button_link": "/collections/b2c-macchine-da-caffe",
+            "button_style": "btn--secondary",
+            "button_icon": "none",
             "enable_preload_image": false
           }
         }
       },
       "block_order": [
-        "card_1",
-        "card_2",
-        "card_3",
-        "card_4"
-      ]
+        "s0",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "container": "fixed",
+        "slide_height": "large",
+        "show_controls": true,
+        "autoplay": true,
+        "autoplay_delay": 6,
+        "show_text_below": false,
+        "text_alignment_mobile": "left",
+        "accessibility_info": "Slideshow MisterCucina"
+      }
     },
     "categorie": {
       "type": "collection-list-slider",
@@ -224,57 +203,55 @@
         "c6"
       ]
     },
-    "promo_lampo": {
-      "type": "countdown-timer",
-      "settings": {
-        "container": "fixed",
-        "color_schema": "scheme-2",
-        "content_alignment": "center",
-        "text_alignment": "center",
-        "padding_top": 40,
-        "padding_bottom": 40
-      },
+    "promo": {
+      "type": "promotion-banner",
       "blocks": {
-        "heading": {
+        "sub": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "ULTIMA OCCASIONE",
+            "subheading_icon": "none"
+          }
+        },
+        "h": {
           "type": "heading",
           "settings": {
-            "heading": "Promo lampo in corso!",
-            "heading_size": "h1",
+            "heading": "Fino al -30% sui più venduti per la tua cucina",
+            "heading_size": "h3",
             "heading_tag": "h2"
           }
         },
-        "text": {
+        "t": {
           "type": "text",
           "settings": {
-            "text": "<p>Non perderti gli sconti del mese più black dell’anno</p>",
-            "text_size": "text-lg"
+            "text": "<p>Fino a esaurimento scorte.</p>",
+            "text_color": "subtext"
           }
         },
-        "timer": {
-          "type": "timer",
-          "settings": {
-            "type": "fixed_time",
-            "style": "with_text",
-            "number_size": "h2",
-            "time": "2026/12/31 11:59 PM"
-          }
-        },
-        "button": {
+        "b": {
           "type": "button",
           "settings": {
-            "button_label": "Scopri le offerte",
+            "button_label": "Vedi le offerte",
             "button_link": "/collections/all",
-            "button_style": "btn--primary",
-            "button_icon": "arrow-right"
+            "button_style": "btn--primary"
           }
         }
       },
       "block_order": [
-        "heading",
-        "text",
-        "timer",
-        "button"
-      ]
+        "sub",
+        "h",
+        "t",
+        "b"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-inverse",
+        "layout": "horizontal",
+        "content_alignment": "left",
+        "content_alignment_mobile": "left",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
     },
     "protagonisti": {
       "type": "featured-collection",
@@ -290,11 +267,11 @@
         "limit": 10,
         "columns": 5,
         "column_gap": "small",
-        "enable_slider": true,
+        "enable_slider": false,
         "pcard_image_ratio": "1/1",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "show_progress_bar": true,
+        "show_progress_bar": false,
         "padding_top": 40,
         "padding_bottom": 40
       },
@@ -646,56 +623,59 @@
       ]
     },
     "su_misura": {
-      "type": "image-with-text",
-      "settings": {
-        "container": "fixed",
-        "color_scheme": "scheme-info",
-        "image": "shopify://shop_images/mc-misura-cottura.jpg",
-        "image_position": "left",
-        "image_width": 55,
-        "desktop_content_position": "center",
-        "desktop_content_alignment": "left",
-        "padding_top": 40,
-        "padding_bottom": 40
-      },
+      "type": "collection-tabs",
       "blocks": {
-        "sub": {
-          "type": "subheading",
+        "cottura": {
+          "type": "collection",
           "settings": {
-            "subheading": "EDIZIONE SPECIALE"
-          }
-        },
-        "h": {
-          "type": "heading",
-          "settings": {
-            "heading": "La cucina su misura",
-            "heading_size": "h1",
-            "heading_tag": "h2"
-          }
-        },
-        "t": {
-          "type": "text",
-          "settings": {
+            "collection": "b2c-cottura",
+            "image": "shopify://shop_images/mc-misura-cottura.jpg",
+            "title": "Cottura",
             "text": "<p>Elettrodomestici scelti uno a uno dai nostri esperti per una cucina bella, efficiente e fatta per durare.</p>",
-            "subtext_color": true
+            "button_label": "Vedi tutti",
+            "button_style": "btn--primary"
           }
         },
-        "b": {
-          "type": "button",
+        "freddo": {
+          "type": "collection",
           "settings": {
+            "collection": "b2c-freddo",
+            "image": "shopify://shop_images/mc-misura-freddo.jpg",
+            "title": "Freddo",
+            "text": "<p>Frigoriferi combinati, side by side e da incasso delle migliori marche.</p>",
             "button_label": "Vedi tutti",
-            "button_link": "/collections/all",
-            "button_style": "btn--primary",
-            "button_icon": "arrow-right"
+            "button_style": "btn--primary"
+          }
+        },
+        "lavaggio": {
+          "type": "collection",
+          "settings": {
+            "collection": "b2c-lavaggio",
+            "image": "shopify://shop_images/mc-reparto-lavaggio.jpg",
+            "title": "Lavaggio",
+            "text": "<p>Lavastoviglie, lavatrici e asciugatrici per ogni spazio.</p>",
+            "button_label": "Vedi tutti",
+            "button_style": "btn--primary"
           }
         }
       },
       "block_order": [
-        "sub",
-        "h",
-        "t",
-        "b"
-      ]
+        "cottura",
+        "freddo",
+        "lavaggio"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "heading": "La cucina su misura",
+        "heading_size": "h2",
+        "heading_tag": "h2",
+        "image_position": "right",
+        "image_ratio": "4/3",
+        "collection_heading_size": "h3",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
     },
     "dicono_di_noi": {
       "type": "testimonials",
@@ -852,114 +832,92 @@
         "freddo"
       ]
     },
-    "cucina_completa": {
-      "type": "lookbook-slider",
+    "confronto": {
+      "type": "comparison-table",
+      "blocks": {
+        "head": {
+          "type": "heading",
+          "settings": {
+            "icon-1": "none",
+            "title-1": "Classe energetica",
+            "icon-2": "none",
+            "title-2": "Larghezza",
+            "icon-3": "none",
+            "title-3": "Profondità",
+            "icon-4": "none",
+            "title-4": "Installazione",
+            "icon-5": "none",
+            "title-5": "Colore",
+            "icon-6": "none",
+            "title-6": "Potenza"
+          }
+        },
+        "p0": {
+          "type": "content",
+          "settings": {
+            "product": "bosch-serie-8-hbg7721b2-forno-multifunzione-pirolitico-air-fry-nero-classe-a",
+            "text-1": "<p>A+</p>",
+            "text-2": "<p>60 cm</p>",
+            "text-3": "<p>51-60 cm</p>",
+            "text-4": "<p>Da incasso</p>",
+            "text-5": "<p>Nero</p>",
+            "text-6": "<p>1500-2200 W</p>"
+          }
+        },
+        "p1": {
+          "type": "content",
+          "settings": {
+            "product": "lofra-frnm99ee-forno-101-l-nero",
+            "text-1": "<p>A</p>",
+            "text-2": "<p>90 cm</p>",
+            "text-3": "<p>51-60 cm</p>",
+            "text-4": "<p>Da incasso</p>",
+            "text-5": "<p>Nero</p>",
+            "text-6": "<p>> 2200 W</p>"
+          }
+        },
+        "p2": {
+          "type": "content",
+          "settings": {
+            "product": "smeg-classic-classica-forno-sf6301tn-nero",
+            "text-1": "<p>A+</p>",
+            "text-2": "<p>60 cm</p>",
+            "text-3": "<p>51-60 cm</p>",
+            "text-4": "<p>Da incasso</p>",
+            "text-5": "<p>Nero</p>",
+            "text-6": "<p>1500-2200 W</p>"
+          }
+        }
+      },
+      "block_order": [
+        "head",
+        "p0",
+        "p1",
+        "p2"
+      ],
       "settings": {
         "container": "fixed",
         "color_scheme": "scheme-1",
+        "header_layout": "standing-column",
         "section_header_alignment": "left",
-        "heading": "La cucina completa",
+        "subheading": "CONFRONTA",
+        "heading": "Quale forno fa per te?",
         "heading_size": "h2",
-        "column_gap": "small",
-        "enable_slider": true,
-        "slide_height": "large",
-        "enable_swiper_mobile": true,
-        "show_progress_bar": true,
+        "description": "<p>Tre forni da incasso a confronto: classe energetica, misure, installazione e potenza, per scegliere senza dubbi.</p>",
+        "button_label": "Confronta altri forni",
+        "button_link": "/collections/b2c-forni",
+        "button_style": "btn--secondary",
+        "text_line_limit": "none",
         "padding_top": 40,
-        "padding_bottom": 24
-      },
-      "blocks": {
-        "look1": {
-          "type": "lookbook_card",
-          "settings": {
-            "product_list": [
-              "lofra-dolcevita-90-cappa-aspirante-a-parete-acciaio-inox-800-m-h",
-              "smeg-sf64m3vb-forno-70-l-bianco",
-              "smeg-sr264x2-piano-cottura-argento-da-incasso-60-cm-gas-4-fornelloi"
-            ],
-            "width": 60,
-            "width_mobile": 90,
-            "image": "shopify://shop_images/mc-look-cucina.jpg",
-            "heading": "Acquista il look",
-            "heading_size": "h5"
-          }
-        },
-        "look2": {
-          "type": "lookbook_card",
-          "settings": {
-            "product_list": [
-              "elica-nikolatesla-prime-s-nero-da-incasso-83-cm-piano-cottura-a-induzione-4-fornelloi-cappa-da-incasso",
-              "aeg-ike64473ib-nero-da-incasso-60-cm-piano-cottura-a-induzione-4-fornelloi",
-              "franke-inca-smart-fbi-525-bk-integrato-nero-335-m-h"
-            ],
-            "width": 60,
-            "width_mobile": 90,
-            "image": "shopify://shop_images/mc-look-isola.jpg",
-            "heading": "Acquista il look",
-            "heading_size": "h5"
-          }
-        }
-      },
-      "block_order": [
-        "look1",
-        "look2"
-      ]
-    },
-    "promo_cappe": {
-      "type": "promotion-banner",
-      "settings": {
-        "container": "fixed",
-        "color_scheme": "scheme-2",
-        "layout": "horizontal",
-        "content_alignment": "left",
-        "content_alignment_mobile": "left",
-        "image": "shopify://shop_images/mc-look-cappe.jpg",
-        "padding_top": 24,
         "padding_bottom": 40
-      },
-      "blocks": {
-        "sub": {
-          "type": "subheading",
-          "settings": {
-            "subheading": "FINO A ESAURIMENTO"
-          }
-        },
-        "h": {
-          "type": "heading",
-          "settings": {
-            "heading": "-30% sulle cappe",
-            "heading_size": "h1",
-            "heading_tag": "h2"
-          }
-        },
-        "t": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Aspirazione potente e silenziosa, acciaio inox e vetro.</p>"
-          }
-        },
-        "b": {
-          "type": "button",
-          "settings": {
-            "button_label": "Scopri le cappe",
-            "button_link": "/collections/b2c-cappe",
-            "button_style": "btn--primary"
-          }
-        }
-      },
-      "block_order": [
-        "sub",
-        "h",
-        "t",
-        "b"
-      ]
+      }
     },
     "ricerche_popolari": {
       "type": "buttons-with-icon",
       "settings": {
         "container": "fixed",
         "color_scheme": "scheme-1",
-        "section_header_alignment": "left",
+        "section_header_alignment": "center",
         "heading": "Ricerche popolari",
         "heading_size": "h3",
         "heading_tag": "h2",
@@ -1064,57 +1022,6 @@
         "p6",
         "p7",
         "p8"
-      ]
-    },
-    "set_incasso": {
-      "type": "products-bundle",
-      "settings": {
-        "container": "fixed",
-        "color_scheme": "scheme-info",
-        "image": "shopify://shop_images/mc-set-incasso.jpg",
-        "image_position": "left",
-        "image_ratio": "adapt",
-        "show_hotspot": false,
-        "subheading": "COMPONI LA TUA CUCINA",
-        "heading": "Set incasso completo",
-        "heading_size": "h2",
-        "columns": 3,
-        "column_gap": "small",
-        "pcard_image_ratio": "1/1",
-        "columns_mobile": "1",
-        "padding_top": 40,
-        "padding_bottom": 40
-      },
-      "blocks": {
-        "b0": {
-          "type": "product",
-          "settings": {
-            "product": "aeg-bss572260m-72-l-2990-w-acciaio-inox",
-            "horizontal_position": 30,
-            "vertical_position": 60
-          }
-        },
-        "b1": {
-          "type": "product",
-          "settings": {
-            "product": "aeg-ike64473ib-nero-da-incasso-60-cm-piano-cottura-a-induzione-4-fornelloi",
-            "horizontal_position": 60,
-            "vertical_position": 45
-          }
-        },
-        "b2": {
-          "type": "product",
-          "settings": {
-            "product": "lofra-dolcevita-90-cappa-aspirante-a-parete-acciaio-inox-800-m-h",
-            "horizontal_position": 50,
-            "vertical_position": 20
-          }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1",
-        "b2"
       ]
     },
     "brand": {
@@ -1367,7 +1274,7 @@
   "order": [
     "hero",
     "categorie",
-    "promo_lampo",
+    "promo",
     "protagonisti",
     "cucinare_con_stile",
     "vantaggi",
@@ -1376,10 +1283,8 @@
     "su_misura",
     "dicono_di_noi",
     "forni_multifunzione",
-    "cucina_completa",
-    "promo_cappe",
+    "confronto",
     "ricerche_popolari",
-    "set_incasso",
     "brand",
     "servizi",
     "newsletter",
