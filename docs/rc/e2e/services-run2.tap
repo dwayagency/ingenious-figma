@@ -1,0 +1,191 @@
+TAP version 13
+# 18:47:29 login 200
+# 18:47:32 json /collections/b2c-forni/products.json?limit=50 200
+# 18:47:38 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# 18:47:43 json /cart.js 429
+# 18:48:13 json /cart.js 429
+# 18:49:13 json /cart.js 429
+# 18:50:44 json /cart.js 429
+# 18:52:44 json /cart.js 429
+# 18:55:15 json /cart.js 429
+# Subtest: 1 · product without services: one line, no _mc_key
+not ok 1 - 1 · product without services: one line, no _mc_key
+  ---
+  duration_ms: 646882.747297
+  type: 'test'
+  location: '/home/user/ingenious-figma/tests/e2e/services.test.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: '/cart.js returned no JSON (last HTTP 429, rate limited?)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    getJson (file:///home/user/ingenious-figma/tests/e2e/helpers.mjs:100:9)
+    async TestContext.<anonymous> (file:///home/user/ingenious-figma/tests/e2e/services.test.mjs:33:13)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# 18:58:19 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# 18:58:25 json /cart.js 200
+# Subtest: 2–3 · product with one service and with Garanzia+: linked by a unique key
+ok 2 - 2–3 · product with one service and with Garanzia+: linked by a unique key
+  ---
+  duration_ms: 10390.513857
+  type: 'test'
+  ...
+# 18:58:31 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# 18:58:39 go /products/lofra-frnm99ee-forno-101-l-nero 200
+# 18:58:44 json /cart.js 200
+# Subtest: 4 · two different products with the same service: two separate service lines
+ok 3 - 4 · two different products with the same service: two separate service lines
+  ---
+  duration_ms: 19266.411496
+  type: 'test'
+  ...
+# 18:58:50 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# 18:58:58 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# 18:59:04 json /cart.js 200
+# Subtest: 5 · same product twice with different services: two appliance lines, each with its own services
+ok 4 - 5 · same product twice with different services: two appliance lines, each with its own services
+  ---
+  duration_ms: 19328.47239
+  type: 'test'
+  ...
+# 18:59:07 json /cart.js 200
+# 18:59:12 go /cart 200
+# 18:59:15 json /cart.js 200
+# Subtest: 8 · removing the appliance removes its services (orphan clean-up on the cart page)
+ok 5 - 8 · removing the appliance removes its services (orphan clean-up on the cart page)
+  ---
+  duration_ms: 11684.825227
+  type: 'test'
+  ...
+# 18:59:18 json /cart.js 200
+# 18:59:21 json /cart.js 200
+# Subtest: 9 · removing a single service keeps the appliance and the other add-ons
+ok 6 - 9 · removing a single service keeps the appliance and the other add-ons
+  ---
+  duration_ms: 6021.484938
+  type: 'test'
+  ...
+# 18:59:27 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# 18:59:32 json /cart.js 429
+# 19:00:02 json /cart.js 429
+# 19:01:03 json /cart.js 429
+# 19:02:33 json /cart.js 429
+# 19:04:34 json /cart.js 429
+# 19:07:04 json /cart.js 429
+# Subtest: 6–7 · changing the appliance quantity does not change service quantities (rule pending, see docs/10)
+not ok 7 - 6–7 · changing the appliance quantity does not change service quantities (rule pending, see docs/10)
+  ---
+  duration_ms: 642690.885845
+  type: 'test'
+  location: '/home/user/ingenious-figma/tests/e2e/services.test.mjs:95:1'
+  failureType: 'testCodeFailure'
+  error: '/cart.js returned no JSON (last HTTP 429, rate limited?)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    getJson (file:///home/user/ingenious-figma/tests/e2e/helpers.mjs:100:9)
+    async TestContext.<anonymous> (file:///home/user/ingenious-figma/tests/e2e/services.test.mjs:98:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# 19:10:08 go /products/lofra-frnm99ee-forno-101-l-nero 200
+# 19:10:14 json /cart.js 200
+# Subtest: 12 · error while adding the add-ons: the appliance stays, a visible message appears
+not ok 8 - 12 · error while adding the add-ons: the appliance stays, a visible message appears
+  ---
+  duration_ms: 9658.28241
+  type: 'test'
+  location: '/home/user/ingenious-figma/tests/e2e/services.test.mjs:106:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    only the appliance
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/ingenious-figma/tests/e2e/services.test.mjs:117:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# 19:10:19 go /products/servizio-consegna-al-piano 200
+# Subtest: 18 · a service product page does not sell the service alone
+not ok 9 - 18 · a service product page does not sell the service alone
+  ---
+  duration_ms: 6916.606141
+  type: 'test'
+  location: '/home/user/ingenious-figma/tests/e2e/services.test.mjs:122:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/ingenious-figma/tests/e2e/services.test.mjs:125:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# 19:10:21 json /products/servizio-installazione.js 200
+# 19:10:24 json /cart.js 200
+# 19:10:29 go /cart 200
+# 19:10:33 json /cart.js 200
+# Subtest: 19 · an orphan service (parent missing) is removed when the cart page opens
+ok 10 - 19 · an orphan service (parent missing) is removed when the cart page opens
+  ---
+  duration_ms: 12293.339846
+  type: 'test'
+  ...
+# 19:10:38 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# 19:10:44 json /cart.js 200
+# 19:10:49 json /cart.js 200
+# Subtest: 13 / 20 · cart survives a reload and a new page in the same session
+ok 11 - 13 / 20 · cart survives a reload and a new page in the same session
+  ---
+  duration_ms: 15826.533945
+  type: 'test'
+  ...
+# 19:10:54 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# Subtest: 14 · double click on add to cart does not duplicate the add-ons of one add
+not ok 12 - 14 · double click on add to cart does not duplicate the add-ons of one add
+  ---
+  duration_ms: 6398.089557
+  type: 'test'
+  location: '/home/user/ingenious-figma/tests/e2e/services.test.mjs:150:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.click: Error: strict mode violation: locator('form[is="product-form"] .product-form__submit[name="add"]') resolved to 2 elements:
+        1) <button name="add" type="submit" class="product-form__submit btn btn--secondary" id="ProductSubmitButton-template--30888258503038__main">…</button> aka locator('#ProductSubmitButton-template--30888258503038__main')
+        2) <button name="add" type="submit" class="product-form__submit btn btn--secondary" id="ProductSubmitButton-sections--30888250868094__quick-view">…</button> aka locator('#ProductSubmitButton-sections--30888250868094__quick-view')
+    
+    Call log:
+    [2m  - waiting for locator('form[is="product-form"] .product-form__submit[name="add"]')[22m
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (/home/user/ingenious-figma/tests/e2e/services.test.mjs:155:13)
+  ...
+# Subtest: no JS errors during the scenarios
+ok 13 - no JS errors during the scenarios
+  ---
+  duration_ms: 0.912564
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 8
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1408194.254521

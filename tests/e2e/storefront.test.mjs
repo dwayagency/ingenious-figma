@@ -101,7 +101,7 @@ test('C1 · product page: title, price "x,xx €", SKU, gallery, specs tab, add 
   assert.match(await d.page.locator('.mc-pdp-rating__sku, .mc-pdp-brand__sku').first().innerText(), /Cod\./);
   assert.ok((await d.page.locator('.product__media-item').count()) >= 1);
   assert.equal(await d.page.locator('tabs-component [role=tab][aria-selected=true]').innerText(), 'Specifiche tecniche');
-  assert.ok(await d.page.locator('form[is="product-form"] .product-form__submit[name="add"]').isEnabled());
+  assert.ok(await d.page.locator('form[is="product-form"] .product-form__submit[name="add"]').first().isEnabled());
 });
 
 test('C2 · product without documents hides the document links; without reviews no stars', async () => {

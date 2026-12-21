@@ -1,0 +1,74 @@
+TAP version 13
+# 19:17:57 login 200
+# 19:18:00 json /collections/b2c-forni/products.json?limit=50 200
+# 19:18:04 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 429
+# 19:18:34 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 429
+# 19:19:35 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 429
+# 19:21:06 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 429
+# 19:23:07 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 429
+# 19:25:37 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 429
+# Subtest: 1 · product without services: one line, no _mc_key
+not ok 1 - 1 · product without services: one line, no _mc_key
+  ---
+  duration_ms: 671951.535698
+  type: 'test'
+  location: '/home/user/ingenious-figma/tests/e2e/services.test.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.click: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('form[is="product-form"] .product-form__submit[name="add"]').first()[22m
+    
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    addWith (/home/user/ingenious-figma/tests/e2e/services.test.mjs:26:91)
+    async TestContext.<anonymous> (/home/user/ingenious-figma/tests/e2e/services.test.mjs:32:3)
+  ...
+# 19:29:13 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# 19:29:18 json /cart.js 200
+# 19:29:21 json /cart.js 200
+# Subtest: 6–7 · changing the appliance quantity does not change service quantities (rule pending, see docs/10)
+ok 2 - 6–7 · changing the appliance quantity does not change service quantities (rule pending, see docs/10)
+  ---
+  duration_ms: 12883.54142
+  type: 'test'
+  ...
+# 19:29:27 go /products/lofra-frnm99ee-forno-101-l-nero 200
+# 19:29:33 json /cart.js 200
+# Subtest: 12 · error while adding the add-ons: the appliance stays, a visible message appears
+ok 3 - 12 · error while adding the add-ons: the appliance stays, a visible message appears
+  ---
+  duration_ms: 11491.932846
+  type: 'test'
+  ...
+# 19:29:39 go /products/servizio-consegna-al-piano 200
+# Subtest: 18 · a service product page does not sell the service alone
+ok 4 - 18 · a service product page does not sell the service alone
+  ---
+  duration_ms: 7023.164076
+  type: 'test'
+  ...
+# 19:29:43 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# 19:29:49 json /cart.js 200
+# Subtest: 14 · double click on add to cart does not duplicate the add-ons of one add
+ok 5 - 14 · double click on add to cart does not duplicate the add-ons of one add
+  ---
+  duration_ms: 9701.678264
+  type: 'test'
+  ...
+# Subtest: no JS errors during the scenarios
+ok 6 - no JS errors during the scenarios
+  ---
+  duration_ms: 1.564451
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 713864.673498

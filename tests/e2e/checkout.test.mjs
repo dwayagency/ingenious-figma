@@ -19,7 +19,7 @@ test('F1 · cart → checkout keeps lines, quantities, totals and the service li
   const [p] = await pickProducts(s.page, 'b2c-forni', 1);
   await go(s.page, `/products/${p.handle}`);
   await s.page.click('.mc-services__item >> nth=0');
-  await s.page.click('form[is="product-form"] .product-form__submit[name="add"]');
+  await s.page.locator('form[is="product-form"] .product-form__submit[name="add"]').first().click();
   await s.page.waitForTimeout(4500);
   const c = await cart(s.page);
   assert.equal(c.items.length, 2);

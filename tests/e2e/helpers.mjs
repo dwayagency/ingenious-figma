@@ -71,6 +71,7 @@ export async function go(page, path, wait = 1200) {
     if (response && response.status() !== 429 && !(await page.locator('#challenge-form, [id*=cf-challenge]').count())) break;
     await sleep(30000 * (attempt + 1));
   }
+  if (response && response.status() === 429) throw new Error(`${path}: still HTTP 429 after retries (store rate limit, not a theme failure)`);
   await page.addStyleTag({ content: '#preview-bar-iframe,#PBarNextFrameWrapper,#shopify-pc__banner,[data-toggle-spotlight]{display:none!important}' });
   await page.waitForTimeout(wait);
   return response;

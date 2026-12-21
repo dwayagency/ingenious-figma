@@ -23,7 +23,7 @@ async function addWith(page, handle, { services = [], warranty = false, qty = 1 
   for (const i of services) await page.locator('.mc-services__item').nth(i).click();
   if (warranty) await page.click('.mc-warranty__option--plus');
   if (qty > 1) await page.fill('form[is="product-form"] input[name="quantity"]', String(qty)).catch(() => {});
-  await page.click('form[is="product-form"] .product-form__submit[name="add"]');
+  await page.locator('form[is="product-form"] .product-form__submit[name="add"]').first().click();
   await page.waitForTimeout(4000);
 }
 
@@ -109,10 +109,12 @@ test('12 · error while adding the add-ons: the appliance stays, a visible messa
   await s.page.click('.mc-services__item >> nth=0');
   // Fail only the second /cart/add.js call (the add-ons one)
   let calls = 0;
-  await s.page.route('**/cart/add.js', (route) => (++calls === 2 ? route.fulfill({ status: 422, contentType: 'application/json', body: JSON.stringify({ status: 422, message: 'Error', description: 'Simulated' }) }) : route.continue()));
-  await s.page.click('form[is="product-form"] .product-form__submit[name="add"]');
+  // The theme posts to routes.cart_add_url (/cart/add), mistercucina.js to the same route: match both spellings
+  const ADD = /\/cart\/add(\.js)?(\?|$)/;
+  await s.page.route(ADD, (route) => (++calls === 2 ? route.fulfill({ status: 422, contentType: 'application/json', body: JSON.stringify({ status: 422, message: 'Error', description: 'Simulated' }) }) : route.continue()));
+  await s.page.locator('form[is="product-form"] .product-form__submit[name="add"]').first().click();
   await s.page.waitForTimeout(4000);
-  await s.page.unroute('**/cart/add.js');
+  await s.page.unroute(ADD);
   const c = await cart(s.page);
   assert.equal(c.items.length, 1, 'only the appliance');
   const msg = await s.page.locator('.mc-addons-error').first().textContent();
@@ -122,7 +124,8 @@ test('12 · error while adding the add-ons: the appliance stays, a visible messa
 test('18 · a service product page does not sell the service alone', async () => {
   await go(s.page, '/products/servizio-consegna-al-piano');
   assert.equal(await s.page.locator('form[is="product-form"] .product-form__submit[name="add"]:visible').count(), 0);
-  assert.equal(await s.page.locator('.mc-addon-note').count(), 1);
+  // the hidden quick-view overlay renders the same product: count the visible note only
+  assert.equal(await s.page.locator('.mc-addon-note:visible').count(), 1);
 });
 
 test('19 · an orphan service (parent missing) is removed when the cart page opens', async () => {
@@ -151,7 +154,8 @@ test('14 · double click on add to cart does not duplicate the add-ons of one ad
   await clearCart(s.page);
   await go(s.page, `/products/${products[0].handle}`);
   await s.page.click('.mc-services__item >> nth=0');
-  const btn = s.page.locator('form[is="product-form"] .product-form__submit[name="add"]');
+  // first() = the buy box; the sticky add-to-cart bar repeats the same button further down the page
+  const btn = s.page.locator('form[is="product-form"] .product-form__submit[name="add"]').first();
   await btn.click();
   await btn.click({ force: true }).catch(() => {});
   await s.page.waitForTimeout(5000);
