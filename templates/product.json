@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "breadcrumbs": {
@@ -34,7 +43,8 @@
             "show_product_type": false,
             "show_sku": true,
             "show_barcode": false
-          }
+          },
+          "disabled": true
         },
         "price": {
           "type": "price",
@@ -252,10 +262,15 @@
           "settings": {
             "show_below_product_media": true
           }
+        },
+        "mc_brand": {
+          "type": "mc_brand",
+          "settings": {}
         }
       },
       "block_order": [
         "badges",
+        "mc_brand",
         "title",
         "meta",
         "price",

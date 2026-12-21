@@ -1055,3 +1055,86 @@
 .collection-hero--image-as-bg .media-wrapper img {
   object-fit: cover;
 }
+
+/* ================================================================== */
+/* Product page as in the Figma (board 03)                            */
+/* ================================================================== */
+.product__media-gallery-viewer {
+  background: var(--mc-surface);
+  border-radius: 12px;
+}
+
+.product__media-gallery-viewer img {
+  mix-blend-mode: multiply;
+}
+
+.mc-pdp-brand {
+  gap: 6px 12px;
+  margin-bottom: -4px;
+}
+
+.mc-pdp-brand .mc-brand-logo {
+  max-height: 24px;
+}
+
+.mc-pdp-brand__cat,
+.mc-pdp-brand__sku {
+  color: var(--mc-text-2);
+  font-size: 14px;
+}
+
+.mc-pdp-brand__sku::before {
+  content: '·';
+  margin-right: 12px;
+}
+
+.product__block--title .product__title,
+.product__block--title h1 {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.product__block--price .f-price-item {
+  color: var(--mc-navy);
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.product__block--price .f-price__sale .f-price-item--sale {
+  color: var(--mc-orange);
+}
+
+.product__block--price .product__tax {
+  color: var(--mc-text-2);
+  font-size: 14px;
+}
+
+.product-form__submit {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--mc-orange) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.product-form__submit:hover {
+  background: var(--mc-orange-dark) !important;
+}
+
+.product-form__quantity {
+  border-radius: 999px;
+}
+
+[id$='__tabs'] .tabs__tab-name {
+  font-size: 20px !important;
+  font-weight: 600;
+}
+
+[id$='__tabs'] .tabs__tab {
+  padding-bottom: 6px;
+}
+
+[id$='__tabs'] .tabs__tab[aria-selected='true'] .tabs__tab-name {
+  color: var(--mc-navy);
+}

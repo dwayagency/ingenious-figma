@@ -73,6 +73,18 @@
               </product-promotion-alert>
             {%- endif -%}
           </div>
+        {%- when 'mc_brand' -%}
+          {%- liquid
+            assign mc_sku = product.selected_or_first_available_variant.sku
+            assign mc_cat = product.metafields.catalog.sottocategoria.value | default: product.type
+          -%}
+          <div class="{{ block_classes }} mc-pdp-brand flex items-center flex-wrap" {{ additional_attributes }} {{ block.shopify_attributes }}>
+            <a href="{{ product.vendor | url_for_vendor }}" class="mc-pdp-brand__logo" aria-label="{{ product.vendor | escape }}">
+              {%- render 'mc-brand-logo', vendor: product.vendor, size: 'm' -%}
+            </a>
+            {%- if mc_cat != blank -%}<span class="mc-pdp-brand__cat">{{ mc_cat | escape }}</span>{%- endif -%}
+            {%- if mc_sku != blank -%}<span class="mc-pdp-brand__sku">Cod. {{ mc_sku | escape }}</span>{%- endif -%}
+          </div>
         {%- when 'mc_services' -%}
           <div class="{{ block_classes }}" {{ additional_attributes }}>{% render 'mc-pdp-services-block', product: product, block: block %}</div>
         {%- when 'mc_garanzia' -%}
