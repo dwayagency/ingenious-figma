@@ -4,16 +4,16 @@
 |---|---|
 | Nome | MisterCucina · Hyper 1.5.0 · RC del 2026-12-21 |
 | Branch | `mc-release-candidate` (pushato, isolato: **non** avvia il deploy) |
-| Commit del tema (ultimo che tocca `hyper/`) | `15bc353` |
+| Commit del tema (ultimo che tocca `hyper/`) | `5abdc85` |
 | Base in produzione | `68803f5` (ultimo `hyper/` consegnato al MAIN dal sync `335282c`), antenato della RC |
-| ZIP installabile | `dist/mistercucina-hyper-1.5.0-rc-15bc353.zip`. Non è nel repository (`dist/` è in `.gitignore`): si rigenera con `scripts/build-release-zip.sh` |
-| SHA-256 | `4b28a6a2498d43d705c47c22d5e0d286f5436782928846b0390dfb7235118b75` |
+| ZIP installabile | `dist/mistercucina-hyper-1.5.0-rc-5abdc85.zip`. Non è nel repository (`dist/` è in `.gitignore`): si rigenera con `scripts/build-release-zip.sh` |
+| SHA-256 | `141c784ec8ce42f51f19f2fc7dd1fd615d54900b059a055019974ae9307d8a06` |
 | Contenuto | 556 file nelle 7 cartelle del tema (assets, config, layout, locales, sections, snippets, templates). Nessun documento, test o script |
 | Riproducibilità | due build consecutive danno lo stesso SHA-256; il contenuto estratto è identico a `hyper/` (`diff -r`) |
 | Validazione | theme-check 0 errori; preflight 0 errori / 0 avvisi; Theme CI su GitHub verde (run `50864297391`) |
 | Pubblicata? | **No.** Caricata solo sul tema di anteprima `201294348670` |
 
-## 1. Changelog rispetto alla produzione (`68803f5` → `15bc353`)
+## 1. Changelog rispetto alla produzione (`68803f5` → `5abdc85`)
 
 Il diff su `hyper/` tocca 67 file: 49 modificati, 3 aggiunti, 15 rimossi.
 
@@ -52,6 +52,7 @@ Il diff su `hyper/` tocca 67 file: 49 modificati, 3 aggiunti, 15 rimossi.
   - `sameAs` pulito;
   - noindex su carrello e 404;
   - animazione dell'hero e observer della richiesta fattura più leggeri.
+- `5abdc85` commenti obsoleti (Horizon) nelle intestazioni dello strato MC; nessun cambio di comportamento.
 
 ## 2. Installazione e prova
 
@@ -73,7 +74,7 @@ scripts/build-release-zip.sh
 ```
 
 ```bash
-sha256sum -c dist/mistercucina-hyper-1.5.0-rc-15bc353.zip.sha256
+sha256sum -c dist/mistercucina-hyper-1.5.0-rc-5abdc85.zip.sha256
 ```
 
 ## 3. Che cosa questa RC non risolve
