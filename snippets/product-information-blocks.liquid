@@ -101,7 +101,7 @@
           -%}
           <div class="{{ block_classes }}" {{ additional_attributes }} {{ block.shopify_attributes }}>
             <p class="mc-pdp__instalments m-0">
-              Oppure <strong>{{ mc_rate }} rate da {{ mc_amount | money }}</strong> senza interessi con
+              Oppure <strong>{{ mc_rate }} rate da {{ mc_amount | money_without_currency }} €</strong> senza interessi con
               <span class="mc-pay-mark mc-pay-mark--klarna">Klarna.</span>
             </p>
           </div>

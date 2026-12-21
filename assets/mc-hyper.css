@@ -1085,14 +1085,14 @@
 
 .product__block--title .product__title,
 .product__block--title h1 {
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .product__block--price .f-price-item {
   color: var(--mc-navy);
-  font-size: 40px;
+  font-size: 44px;
   font-weight: 700;
 }
 
@@ -1812,4 +1812,35 @@
   .main-collection-banner h1 {
     font-size: 34px !important;
   }
+}
+
+/* Cucinare con stile: tag pills on the cards 12 / SemiBold uppercase */
+[id$='__cucinare_con_stile'] .card-media__content .text-subheading {
+  font-weight: 600 !important;
+}
+
+/* PDP: "In evidenza" title and values 24 / Bold, Garanzia+ title 20 / SemiBold, "Consigliato" 11 / SemiBold */
+.mc-hl__title,
+.mc-hl__value {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+}
+
+.mc-warranty__title {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+}
+
+.mc-warranty__tag {
+  font-weight: 600 !important;
+}
+
+/* PDP instalments line: 15 / Regular as in the Figma */
+.mc-pdp__instalments {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.mc-pdp__instalments strong {
+  font-weight: 600;
 }
