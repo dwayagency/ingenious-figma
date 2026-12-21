@@ -4,18 +4,24 @@ Branch: `mc-release-candidate` (da `mc-completamento-tema`). Isolato: nessun pus
 Ambiente di prova: tema di anteprima 201294348670. Lo store di sviluppo è condiviso tra i temi (prodotti, sconti, menu, pagine…): solo letture o dry-run.
 
 ## Attività
-- [ ] W1 Inventario store completo (API, paginazione) → 07
-- [ ] W2 Qualità catalogo → 08
-- [ ] W3 Modello dati metafield → 09
-- [ ] W4 Servizi + Garanzia+ (chiave univoca di associazione, scenari) → 10
-- [ ] W5 Promozioni (CUCINA30, marquee, offerte, newsletter) → 11
-- [ ] W6 Feedaty / recensioni demo → 12
-- [ ] W7 Checkout e spedizioni (fino all'ultimo passo verificabile) → 13
-- [ ] W8 Contratto middleware + fixture + test di contratto → 14
-- [ ] W9 Tracking → 15
-- [ ] W10 Requisiti cliente → 16; test funzionali → 17
-- [ ] W11 Audit indipendente, bug register, code review → 18–20
-- [ ] W12 Performance, SEO, accessibilità → 21–23
+- [x] W1 Inventario store completo (API, paginazione) → 07
+- [x] W2 Qualità catalogo → 08
+- [x] W3 Modello dati metafield → 09
+- [x] W4 Servizi + Garanzia+ (chiave univoca di associazione, scenari) → 10
+- [x] W5 Promozioni (CUCINA30, marquee, offerte, newsletter) → 11
+- [x] W6 Feedaty / recensioni demo → 12
+- [x] W7 Checkout e spedizioni (fino all'ultimo passo verificabile) → 13
+- [x] W8 Contratto middleware + fixture + test di contratto → 14
+- [x] W9 Tracking → 15
+- [x] W10 Requisiti cliente → 16; test funzionali → 17
+- [x] W11 Audit indipendente, bug register, code review → 18–20
+- [x] W12 Performance, SEO, accessibilità → 21–23
 - [ ] W13 Suite E2E Playwright → 24; regressione visiva → 25
-- [ ] W14 Deploy / sync simulato, rollback, go-live → 26–28
+- [x] W14 Deploy / sync simulato, rollback, go-live → 26–28
 - [ ] W15 Release candidate ZIP → 29; stato finale → 30; master + manuale cliente
+
+## Note di esecuzione (2026-12-21)
+- 17:15–17:43 e di nuovo dalle ~17:50: lo store risponde HTTP 429 + challenge Cloudflare. La causa è il traffico di audit (Lighthouse e crawl dei link in parallelo).
+  La suite E2E ora distanzia le richieste e fa backoff anche al login. Le esecuzioni interrotte dal 429 non contano come fallimenti del tema.
+- Correzioni dall'audit caricate sul tema di anteprima: commit `15bc353`.
+- ZIP riproducibile: `scripts/build-release-zip.sh` (due build, stesso sha256).
