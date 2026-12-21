@@ -1,10 +1,10 @@
 {%- doc -%}
-  "Richiedi la fattura" for Horizon.
+  "Richiedi la fattura" for the Hyper theme (sections main-cart and cart-drawer).
 
   The cart drawer summary stays pinned, so the drawer only shows a link to the cart page.
   The full form is rendered in the cart page summary, above checkout. Values are cart
-  attributes (order note_attributes). Horizon morph skips this subtree so a cart refresh
-  does not wipe what the customer is typing.
+  attributes (order note_attributes). The inputs carry data-skip-node-update so a cart re-render does not
+  wipe what the customer is typing.
 
   @param {string} [form_id] - Cart form id. Hyper uses `cart`.
   @param {string} [id_prefix] - Makes ids unique if the snippet is rendered more than once.
