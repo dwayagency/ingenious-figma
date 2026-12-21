@@ -269,3 +269,20 @@ The dot of "Disponibile" / "Su ordinazione" sat 2.5 px above the centre of the t
   - "Aggiungi al carrello" in the popup adds the product;
   - collection switch → 2 cards → bar → popup;
   - no JS errors, no horizontal scroll.
+
+## Completion phase (2026-12-21, branch `mc-completamento-tema`)
+
+Work for the full completion brief is on the isolated branch `mc-completamento-tema`. Only the preview theme was changed; the MAIN theme was not. Documents:
+- `docs/01-ARCHITECTURE.md` … `docs/06-REMAINING-DEPENDENCIES.md`;
+- evidence and test scripts in `docs/completamento/`.
+
+Summary of the changes:
+- menus and links hide empty collections and blogs;
+- cart and drawer redone to Figma 08 / 04;
+- unused demo templates removed;
+- real `/collections` page;
+- PDP mobile accordion;
+- search header as in Figma 09;
+- Horizon dead code removed (about 9,200 lines), verified with a pixel diff.
+
+To go live, merge the branch into `template-shopify-mistercucina`.

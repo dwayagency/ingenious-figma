@@ -90,6 +90,8 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
 - **Header, footer and global components (2026-12-21):** audit and status in [docs/THEME_AUDIT.md](docs/THEME_AUDIT.md)
   and [docs/THEME_IMPLEMENTATION_STATUS.md](docs/THEME_IMPLEMENTATION_STATUS.md). Test changes on the unpublished preview
   theme "MC · Anteprima sviluppo (Claude)" (`201294348670`) before pushing; the store theme changes only through Git.
+- **Completion phase (2026-12-21):** branch `mc-completamento-tema`, not yet merged; only the preview theme was changed.
+  Read `docs/01-ARCHITECTURE.md` first (deploy flow, MC layers, mega menu generator), then `docs/02`–`06`.
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is
