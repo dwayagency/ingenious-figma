@@ -30,6 +30,13 @@
                 {% endif %}
                 <p>{{- block.settings.text -}}</p>
               </div>
+            {% when 'mc_html' %}
+              {%- comment -%} MisterCucina: free HTML widget (e.g. Feedaty) {%- endcomment -%}
+              {%- if block.settings.html != blank -%}
+                <div class="topbar__widget mc-topbar-widget" {{ block.shopify_attributes }}>{{ block.settings.html }}</div>
+              {%- elsif request.design_mode -%}
+                <div class="topbar__widget mc-topbar-widget mc-topbar-widget--empty" {{ block.shopify_attributes }}>Widget HTML (Feedaty): incollalo nel blocco</div>
+              {%- endif -%}
             {% when 'language_country' %}
               <div class="topbar__country flex items-center gap-4">
                 {% liquid
@@ -152,6 +159,38 @@
           "id": "menu",
           "label": "t:general.menu.label",
           "default": "main-menu"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "t:general.position.label",
+          "options": [
+            {
+              "value": "left",
+              "label": "t:general.content_alignment.options__1.label"
+            },
+            {
+              "value": "center",
+              "label": "t:general.content_alignment.options__2.label"
+            },
+            {
+              "value": "right",
+              "label": "t:general.content_alignment.options__3.label"
+            }
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    {
+      "type": "mc_html",
+      "name": "MC · Widget HTML",
+      "settings": [
+        {
+          "type": "html",
+          "id": "html",
+          "label": "Codice HTML del widget",
+          "info": "Incolla qui il codice del widget (es. Feedaty). Vuoto: sul sito non compare nulla."
         },
         {
           "type": "select",

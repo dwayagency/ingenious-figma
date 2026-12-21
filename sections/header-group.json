@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "t:sections.header.name",
   "type": "header",
@@ -76,16 +85,6 @@
     "topbar": {
       "type": "topbar",
       "blocks": {
-        "feedaty": {
-          "type": "text",
-          "settings": {
-            "text": "★★★★★ 4,8/5 · 1.250 recensioni",
-            "position": "left",
-            "highlight_text": "Feedaty",
-            "highlight_text_style": "text-color",
-            "highlight_text_color": "#ffffff"
-          }
-        },
         "links": {
           "type": "link_list",
           "settings": {
@@ -102,10 +101,17 @@
             "show_tiktok": false,
             "position": "right"
           }
+        },
+        "feedaty_widget": {
+          "type": "mc_html",
+          "settings": {
+            "html": "",
+            "position": "left"
+          }
         }
       },
       "block_order": [
-        "feedaty",
+        "feedaty_widget",
         "links",
         "social"
       ],
