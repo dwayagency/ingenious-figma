@@ -32,7 +32,7 @@
 -%}
 
 {%- if hide == false and has_service -%}
-  <fieldset class="mc-services" data-mc-addons {{ block.shopify_attributes }}>
+  <fieldset class="mc-services" data-mc-addons data-mc-addon-error="{{ 'products.product.mc_addon_error' | t | escape }}" {{ block.shopify_attributes }}>
     <legend class="mc-services__title">{{ block.settings.heading | escape }}</legend>
     <ul class="mc-services__list" role="list">
       {%- for key in service_keys -%}

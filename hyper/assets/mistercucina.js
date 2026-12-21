@@ -72,58 +72,125 @@ async function addToCart(source, items) {
 
 /* ------------------------------------------------------------------ */
 /* PDP add-ons: services and Garanzia+ (blocks mc-pdp-services,        */
-/* mc-garanzia). When the product form adds the product, the ticked     */
-/* add-ons (real Shopify products) are added right after it as separate */
-/* lines with the property "Abbinato a" (product title) and the hidden  */
-/* "_mc_parent" (variant id), so cart and order show the link.          */
+/* mc-garanzia). Link between an appliance line and its add-ons:        */
+/* - while add-ons are ticked, the product form carries a hidden line   */
+/*   property "_mc_key" (a new random key for every add), so the        */
+/*   appliance gets its own cart line, even when the same product is    */
+/*   already in the cart with other services;                           */
+/* - after Hyper adds the product, the ticked add-ons (real products)   */
+/*   are added as separate lines with "Abbinato a" (product title),     */
+/*   "_mc_parent" (= that key) and "_mc_parent_variant" (variant id).   */
+/* Lines added before this scheme have "_mc_parent" = variant id: still */
+/* understood. Quantities are not synced (commercial rule pending).     */
 /* ------------------------------------------------------------------ */
 
-// Hyper's product form fires "product-ajax:added" (assets/theme.js, ProductForm) after the add.
+const MC_KEY_FIELD = 'properties[_mc_key]';
+const mcNewKey = () => `mc${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+
+/** The product form of the section that holds an add-on box (sticky bars submit the same form). */
+function mcAddonForm(/** @type {Element} */ host) {
+  const section = host.closest('.shopify-section') || document;
+  return section.querySelector('form[is="product-form"]');
+}
+
+/** Adds / removes the hidden "_mc_key" on the product form, depending on the ticked add-ons. */
+function mcSyncParentKey(/** @type {Element} */ host, renew = false) {
+  const form = mcAddonForm(host);
+  if (!(form instanceof HTMLFormElement)) return;
+  const section = host.closest('.shopify-section') || document;
+  const ticked = section.querySelectorAll('[data-mc-addons] input[data-mc-addon]:checked').length > 0;
+  let input = form.querySelector(`input[name="${MC_KEY_FIELD}"]`);
+  if (!ticked) {
+    if (input) input.remove();
+    return;
+  }
+  if (!(input instanceof HTMLInputElement)) {
+    input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = MC_KEY_FIELD;
+    form.appendChild(input);
+  }
+  if (renew || !input.value) input.value = mcNewKey();
+}
+
+document.addEventListener('change', (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement)) return;
+  const host = target.closest('[data-mc-addons]');
+  if (host) mcSyncParentKey(host);
+});
+
+/** Shows the add-on error next to the box, with the text set in the theme (data-mc-addon-error). */
+document.addEventListener('mc:cart-error', (event) => {
+  const host = event.target instanceof Element ? event.target.closest('[data-mc-addons]') : null;
+  if (!host) return;
+  let box = host.querySelector('.mc-addons-error');
+  if (!box) {
+    box = document.createElement('p');
+    box.className = 'mc-addons-error';
+    box.setAttribute('role', 'alert');
+    host.appendChild(box);
+  }
+  const detail = /** @type {any} */ (event).detail || {};
+  box.textContent = host.getAttribute('data-mc-addon-error') || detail.description || detail.message || '';
+});
+
+// Hyper's product form fires "product-ajax:added" (assets/theme.js, ProductForm) after the add, with the
+// added line (cart/add.js response) in detail.product.
 document.addEventListener('product-ajax:added', (event) => {
   const added = /** @type {any} */ (event).detail?.product;
+  const key = added?.properties?._mc_key;
+  if (!key) return; // added without add-ons
   const variantId = String(added?.variant_id || added?.id || '');
-  if (!variantId) return;
-  // The section whose product form holds this variant, with ticked add-ons
-  const section = Array.from(document.querySelectorAll('.shopify-section')).find((el) =>
-    Array.from(el.querySelectorAll('form[is="product-form"] [name="id"]')).some(
-      (input) => input instanceof HTMLInputElement || input instanceof HTMLSelectElement ? input.value === variantId : false
-    )
+  const keyInput = Array.from(document.querySelectorAll(`form[is="product-form"] input[name="${MC_KEY_FIELD}"]`)).find(
+    (input) => input instanceof HTMLInputElement && input.value === key
   );
+  const section = keyInput ? keyInput.closest('.shopify-section') : null;
   if (!section) return;
   const ticked = Array.from(section.querySelectorAll('[data-mc-addons] input[data-mc-addon]:checked'));
-  if (!ticked.length) return;
   const title = added?.product_title || document.title;
   const items = ticked
     .map((input) => Number(input instanceof HTMLElement ? input.dataset.variantId : 0))
     .filter(Boolean)
-    .map((id) => ({ id, quantity: 1, properties: { 'Abbinato a': title, _mc_parent: variantId } }));
-  if (!items.length) return;
-  const host = ticked[0].closest('[data-mc-addons]');
-  if (host instanceof HTMLElement) addToCart(host, items);
+    .map((id) => ({ id, quantity: 1, properties: { 'Abbinato a': title, _mc_parent: key, _mc_parent_variant: variantId } }));
+  const host = ticked[0] ? ticked[0].closest('[data-mc-addons]') : null;
+  section.querySelectorAll('.mc-addons-error').forEach((el) => el.remove());
+  // A new key for the next add: the same product added again becomes its own line
+  if (host) mcSyncParentKey(host, true);
+  if (items.length && host instanceof HTMLElement) addToCart(host, items);
 });
 
 /* ------------------------------------------------------------------ */
-/* Orphan add-ons: when a product leaves the cart, its services and     */
-/* Garanzia+ lines (property _mc_parent = its variant id) go too.       */
+/* Orphan add-ons: when an appliance leaves the cart, its services and  */
+/* Garanzia+ lines go too. Parent = a line without "_mc_parent"; it is  */
+/* identified by its "_mc_key" or, for older lines, by its variant id.  */
 /* Theme-level only: a shopper editing the cart through the Ajax API    */
-/* can bypass it (see docs/SHOPIFY_PLATFORM_LIMITATIONS.md).            */
+/* can bypass it (docs/10-SERVICES-AND-WARRANTY.md).                    */
 /* ------------------------------------------------------------------ */
 
 let mcOrphanCheck = false;
+
+/** @param {Array<{key: string, variant_id: number, properties?: Record<string, string>}>} items */
+function mcOrphanLines(items) {
+  const parents = new Set();
+  items.forEach((i) => {
+    if (i.properties?._mc_parent) return;
+    if (i.properties?._mc_key) parents.add(String(i.properties._mc_key));
+    else parents.add(String(i.variant_id));
+  });
+  return items.filter((i) => i.properties?._mc_parent && !parents.has(String(i.properties._mc_parent)));
+}
 
 async function removeOrphanAddons() {
   if (mcOrphanCheck) return;
   mcOrphanCheck = true;
   try {
-    const cart = await (await fetch(`${root()}cart.js`, { headers: { Accept: 'application/json' } })).json();
-    /** @type {Array<{key: string, variant_id: number, properties?: Record<string, string>}>} */
-    const items = cart.items || [];
-    const parents = new Set(items.filter((i) => !i.properties?._mc_parent).map((i) => String(i.variant_id)));
-    const index = items.findIndex((i) => i.properties?._mc_parent && !parents.has(String(i.properties._mc_parent)));
-    if (index < 0) return;
-    const updates = Object.fromEntries(
-      items.filter((i) => i.properties?._mc_parent && !parents.has(String(i.properties._mc_parent))).map((i) => [i.key, 0])
-    );
+    const response = await fetch(`${root()}cart.js`, { headers: { Accept: 'application/json' } });
+    if (!response.ok) return;
+    const cart = await response.json();
+    const orphans = mcOrphanLines(cart.items || []);
+    if (!orphans.length) return;
+    const updates = Object.fromEntries(orphans.map((i) => [i.key, 0]));
     await fetch(`${root()}cart/update.js`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -149,6 +216,7 @@ document.addEventListener('shopify:cart:lines-update', (event) => {
   }
 });
 
+// Also on every cart page view and on the first page view of a session with an older cart
 if (/\/cart\/?$/.test(window.location.pathname)) {
   window.setTimeout(removeOrphanAddons, 800);
 }

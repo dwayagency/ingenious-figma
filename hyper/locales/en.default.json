@@ -269,7 +269,9 @@
       "xr_button": "View in your space",
       "xr_button_label": "View in your space, loads item in augmented reality window",
       "include_taxes": "Tax included.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+      "mc_addon_note": "This service is added from the product page of the appliance it refers to, together with the product.",
+      "mc_addon_error": "The product is in the cart, but the selected services could not be added. Please try again or contact us."
     },
     "compare": {
       "alert_message": "You can only add a maximum of {{ maximum }} products to compare.",

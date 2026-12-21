@@ -269,7 +269,9 @@
       "xr_button": "Xem trong không gian của bạn",
       "xr_button_label": "Xem sản phẩm trong không gian thực tế ảo (AR)",
       "include_taxes": "Đã bao gồm thuế.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Phí vận chuyển</a> được tính khi thanh toán."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Phí vận chuyển</a> được tính khi thanh toán.",
+      "mc_addon_note": "Dịch vụ này được thêm từ trang sản phẩm của thiết bị, cùng với sản phẩm.",
+      "mc_addon_error": "Sản phẩm đã có trong giỏ hàng, nhưng không thể thêm các dịch vụ đã chọn."
     },
     "compare": {
       "alert_message": "Bạn chỉ có thể so sánh tối đa {{ maximum }} sản phẩm.",

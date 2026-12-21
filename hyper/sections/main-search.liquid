@@ -177,6 +177,8 @@
               {%- for item in search.results -%}
                 {%- case item.object_type -%}
                   {%- when 'product' -%}
+                    {%- comment -%} MisterCucina: services / Garanzia+ (tag mc-addon) are sold with an appliance, not listed as products {%- endcomment -%}
+                    {%- if item.tags contains 'mc-addon' -%}{%- continue -%}{%- endif -%}
                     <div class="f-column card">
                       {%- render 'card-product',
                         view_context: 'search',

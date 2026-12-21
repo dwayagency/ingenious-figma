@@ -269,7 +269,9 @@
       "xr_button": "Visualizza nel tuo spazio",
       "xr_button_label": "Visualizza nel tuo spazio, apre l'articolo in una finestra di realtà aumentata",
       "include_taxes": "IVA inclusa",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Spedizione</a> calcolata al checkout."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Spedizione</a> calcolata al checkout.",
+      "mc_addon_note": "Questo servizio si aggiunge dalla scheda dell'elettrodomestico a cui si riferisce, insieme al prodotto.",
+      "mc_addon_error": "Il prodotto è nel carrello, ma non è stato possibile aggiungere i servizi selezionati. Riprova o contattaci."
     },
     "compare": {
       "alert_message": "Puoi aggiungere al confronto un massimo di {{ maximum }} prodotti.",

@@ -30,7 +30,7 @@
 -%}
 
 {%- unless hide -%}
-  <div class="mc-warranty" data-mc-warranty data-mc-addons {{ block.shopify_attributes }}>
+  <div class="mc-warranty" data-mc-warranty data-mc-addons data-mc-addon-error="{{ 'products.product.mc_addon_error' | t | escape }}" {{ block.shopify_attributes }}>
     <div class="mc-warranty__head">
       {% render 'mc-warranty-logo' %}
       <span class="mc-warranty__tag">Consigliato</span>

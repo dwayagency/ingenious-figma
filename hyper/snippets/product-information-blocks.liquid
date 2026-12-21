@@ -496,6 +496,16 @@
             %}
           </div>
         {%- when 'buy_buttons' -%}
+          {%- if product.tags contains 'mc-addon' -%}
+            {%- comment -%}
+              MisterCucina: a service / Garanzia+ is bought together with an appliance (it is linked to it with
+              _mc_parent); sold alone it would be removed from the cart as an orphan, so no add to cart here.
+            {%- endcomment -%}
+            <div class="{{ block_classes }} mc-addon-note" {{ additional_attributes }} {{ block.shopify_attributes }}>
+              <p class="m-0">{{ 'products.product.mc_addon_note' | t }}</p>
+            </div>
+            {%- continue -%}
+          {%- endif -%}
           <div class="{{ block_classes }}" {{ additional_attributes }} {{ block.shopify_attributes }}>
             {%- render 'buy-buttons',
               block: block,

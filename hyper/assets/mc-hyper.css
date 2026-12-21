@@ -4015,3 +4015,19 @@ sticky-atc-bar-minimalist .f-price-item {
     flex-basis: 100%;
   }
 }
+
+/* Add-ons: error when services / Garanzia+ could not be added; note on a service product page */
+.mc-addons-error {
+  margin: 8px 0 0;
+  color: var(--mc-orange);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mc-addon-note {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--mc-surface);
+  color: var(--mc-text-2);
+  font-size: 14px;
+}

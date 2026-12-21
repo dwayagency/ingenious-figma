@@ -269,7 +269,9 @@
       "xr_button": "Voir dans votre espace",
       "xr_button_label": "Afficher dans votre espace, charge l’article dans une fenêtre de réalité augmentée",
       "include_taxes": "Taxes comprises.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Frais de livraison</a> calculés lors du paiement."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Frais de livraison</a> calculés lors du paiement.",
+      "mc_addon_note": "Ce service s'ajoute depuis la fiche de l'appareil, avec le produit.",
+      "mc_addon_error": "Le produit est dans le panier, mais les services choisis n’ont pas pu être ajoutés."
     },
     "compare": {
       "alert_message": "Vous ne pouvez ajouter qu’un maximum de {{ maximum }} produits à comparer.",
