@@ -1,0 +1,84 @@
+{%- comment -%}
+  MisterCucina: buying guide of the collection (metafields custom.guida_titolo / custom.guida_testo), target of the
+  "Guida dell'esperto" link in the collection banner. Not rendered when the collection has no guide.
+{%- endcomment -%}
+{%- assign mc_guide_title = collection.metafields.custom.guida_titolo.value -%}
+{%- assign mc_guide_text = collection.metafields.custom.guida_testo.value -%}
+{%- if mc_guide_title != blank and mc_guide_text != blank -%}
+  <div
+    id="mc-guida"
+    class="section section--padding page-width page-width--{{ section.settings.container }} color-{{ section.settings.color_scheme }} mc-guide"
+    style="--section-padding-top: {{ section.settings.padding_top }}px;--section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="mc-guide__inner">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="mc-guide__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="mc-guide__title h3">{{ mc_guide_title | escape }}</h2>
+      <div class="mc-guide__text rte">{{ mc_guide_text | escape | newline_to_br }}</div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Guida collezione",
+  "class": "mc-guide-section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Mostra la guida all'acquisto dai metafield della collezione custom.guida_titolo e custom.guida_testo. Senza metafield la sezione non compare."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Occhiello",
+      "default": "Guida dell'esperto"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Larghezza",
+      "options": [
+        { "value": "fixed", "label": "Fissa" },
+        { "value": "full", "label": "Piena" }
+      ],
+      "default": "fixed"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schema colori",
+      "default": "scheme-info"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Spazio sopra",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Spazio sotto",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "MC · Guida della collezione"
+    }
+  ]
+}
+{% endschema %}

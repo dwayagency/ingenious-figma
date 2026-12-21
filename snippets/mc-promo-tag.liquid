@@ -1,0 +1,25 @@
+{%- doc -%}
+  MisterCucina tag on a promo card of the collection grid: "Fino al -X% <suffix>", where X is the highest real
+  discount (compare-at price vs price) among the first 50 products of the chosen collection. Nothing is shown when
+  no product of that collection is discounted.
+
+  @param {object} block - image_card block (settings mc_tag_collection, mc_tag_suffix)
+{%- enddoc -%}
+{%- liquid
+  assign mc_coll = block.settings.mc_tag_collection
+  assign mc_max = 0
+  if mc_coll != blank
+    for p in mc_coll.products limit: 50
+      assign v = p.selected_or_first_available_variant
+      if v.compare_at_price > v.price
+        assign pct = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price
+        if pct > mc_max
+          assign mc_max = pct
+        endif
+      endif
+    endfor
+  endif
+-%}
+{%- if mc_max > 0 -%}
+  <span class="mc-promo-tag">Fino al -{{ mc_max }}% {{ block.settings.mc_tag_suffix | escape }}</span>
+{%- endif -%}

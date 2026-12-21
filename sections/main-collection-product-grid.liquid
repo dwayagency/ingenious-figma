@@ -64,6 +64,22 @@
                     echo 'products.facets.product_count' | t: product_count: collection.products_count, count: collection.all_products_count
                   endif
                 -%}
+                {%- comment -%} MisterCucina: active filter values after the count ("· filtri attivi: Smeg") {%- endcomment -%}
+                {%- liquid
+                  assign mc_active = ''
+                  for filter in collection.filters
+                    for v in filter.active_values
+                      assign mc_active = mc_active | append: ', ' | append: v.label
+                    endfor
+                    if filter.type == 'price_range' and filter.min_value.value != nil or filter.type == 'price_range' and filter.max_value.value != nil
+                      assign mc_active = mc_active | append: ', ' | append: filter.label
+                    endif
+                  endfor
+                  assign mc_active = mc_active | remove_first: ', '
+                -%}
+                {%- if mc_active != blank -%}
+                  <span class="mc-active-filters"> · filtri attivi: {{ mc_active | escape }}</span>
+                {%- endif -%}
               </p>
             </div>
             {%- if enable_filtering -%}
@@ -180,7 +196,8 @@
             {%- for product in collection.products -%}
               {%- for block in section.blocks -%}
                 {%- if block.type == 'image_card' and block.settings.image_position == current_position -%}
-                  <div class="f-column image-column">
+                  <div class="f-column image-column relative">
+                    {%- render 'mc-promo-tag', block: block -%}
                     {% render 'card-image',
                       color_scheme: block.settings.color_scheme,
                       link: block.settings.card_link,
@@ -231,7 +248,8 @@
 
               {%- for block in section.blocks -%}
                 {%- if block.type == 'image_card' and block.settings.image_position == current_position -%}
-                  <div class="f-column image-column">
+                  <div class="f-column image-column relative">
+                    {%- render 'mc-promo-tag', block: block -%}
                     {% render 'card-image',
                       color_scheme: block.settings.color_scheme,
                       link: block.settings.card_link,
@@ -267,7 +285,7 @@
           </div>
           {%- liquid
             if paginate.pages > 1
-              render 'pagination', paginate: paginate, type: section.settings.pagination
+              render 'pagination', paginate: paginate, type: section.settings.pagination, mc_progress: section.settings.mc_pagination_progress, mc_label: section.settings.mc_load_more_label
             endif
           -%}
         </div>
@@ -417,6 +435,17 @@
         }
       ],
       "default": "number"
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_pagination_progress",
+      "label": "MC · \"Stai visualizzando X di Y\" e barra di avanzamento",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "mc_load_more_label",
+      "label": "MC · Testo del bottone \"Carica altri\""
     },
     {
       "type": "header",
@@ -905,7 +934,6 @@
             }
           ]
         },
-
         {
           "type": "select",
           "id": "heading_size_mobile",
@@ -1111,6 +1139,22 @@
           "id": "enable_preload_image",
           "label": "t:general.enable_preload_image.label",
           "info": "t:general.enable_preload_image.info"
+        },
+        {
+          "type": "header",
+          "content": "MC · Etichetta sconto"
+        },
+        {
+          "type": "collection",
+          "id": "mc_tag_collection",
+          "label": "Collezione da cui calcolare lo sconto",
+          "info": "Mostra \"Fino al -X% …\" con lo sconto massimo reale (prezzo barrato) dei prodotti. Nessuno sconto: etichetta nascosta."
+        },
+        {
+          "type": "text",
+          "id": "mc_tag_suffix",
+          "label": "Testo dopo la percentuale",
+          "info": "Es. sui forni"
         }
       ]
     }
