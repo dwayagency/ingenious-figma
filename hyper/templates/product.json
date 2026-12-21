@@ -254,7 +254,8 @@
         "navigation_alignment": "start",
         "padding_top": 24,
         "padding_bottom": 40,
-        "mc_default_tab": 2
+        "mc_default_tab": 2,
+        "mc_mobile_accordion": true
       }
     },
     "related-products": {
