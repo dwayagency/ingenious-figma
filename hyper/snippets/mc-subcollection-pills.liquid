@@ -108,21 +108,24 @@
       {%- endif -%}
       {%- if subs != blank -%}
         {%- for sub in subs limit: 12 -%}
+          {%- if sub.products_count == 0 -%}{%- continue -%}{%- endif -%}
           <li><a class="mc-plp-pill" href="{{ sub.url }}">{{ sub.title | escape }}</a></li>
         {%- endfor -%}
       {%- elsif hier != nil -%}
         {%- for h in hier limit: 16 -%}
           {%- assign t = collections[h] -%}
-          {%- if t != blank -%}
+          {%- if t != blank and t.products_count > 0 or t.handle == c.handle -%}
             <li><a class="mc-plp-pill{% if t.handle == c.handle %} is-active{% endif %}" href="{{ t.url }}"{% if t.handle == c.handle %} aria-current="page"{% endif %}>{{ t.title | escape }}</a></li>
           {%- endif -%}
         {%- endfor -%}
       {%- elsif menu_links > 0 -%}
         {%- for link in menu.links limit: 12 -%}
+          {%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
           <li><a class="mc-plp-pill" href="{{ link.url }}">{{ link.title | escape }}</a></li>
         {%- endfor -%}
       {%- elsif node_links != nil -%}
         {%- for link in node_links limit: 12 -%}
+          {%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
           <li><a class="mc-plp-pill" href="{{ link.url }}">{{ link.title | escape }}</a></li>
         {%- endfor -%}
       {%- else -%}

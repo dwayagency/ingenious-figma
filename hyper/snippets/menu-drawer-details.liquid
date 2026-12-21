@@ -76,6 +76,9 @@
     </button>
     <ul class="flex flex-col h-full v-scrollable" data-parent role="list">
       {%- for childlink in link.links -%}
+{%- comment -%} MisterCucina: a menu item pointing to an empty collection or a blog without articles is left out {%- endcomment -%}
+{%- if childlink.type == 'collection_link' and childlink.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+{%- if childlink.type == 'blog_link' and childlink.object.articles_count == 0 -%}{%- continue -%}{%- endif -%}
         <li class="menu-drawer__item menu-drawer__item--{{ block.type }}" level="child">
           {%- if childlink.links != blank -%}
             <details is="accordion-details" class="accordion-details">

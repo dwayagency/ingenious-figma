@@ -34,7 +34,8 @@ PROMO = {
 ARROW = '<span class="mc-tm__arrow" aria-hidden="true">&rarr;</span>'
 CHEVRON = '<span class="mc-tm__chevron" aria-hidden="true">&rsaquo;</span>'
 
-# Nodes with 0 products have no collection in the store: leave them out (no dead links).
+# Nodes with 0 products in the CSV have no collection in the store: leave them out (no dead links).
+# The others are also checked live (guard): a collection emptied later disappears from the menu by itself.
 rows = [r for r in csv.DictReader(CSV.open(encoding='utf-8')) if r['prodotti'] not in ('', '0')]
 node = {r['handle']: r for r in rows}
 children = {}
@@ -48,6 +49,11 @@ def e(s):
 
 def url(h):
     return f'/collections/{h}'
+
+
+def guard(h, html_str):
+    """Show the item only while the collection exists and has products (checked live by Liquid)."""
+    return f"{{%- if collections['{h}'].products_count > 0 -%}}{html_str}{{%- endif -%}}"
 
 
 def promo(h):
@@ -75,29 +81,30 @@ def panel(h):
     ]
     for c in children.get(h, []):
         subs = children.get(c, [])
-        out.append(f'<div class="mc-tm__col"><a class="mc-tm__col-title" href="{url(c)}">{e(node[c]["titolo"])}</a>')
+        col = [f'<div class="mc-tm__col"><a class="mc-tm__col-title" href="{url(c)}">{e(node[c]["titolo"])}</a>']
         if subs:
-            out.append('<ul class="mc-tm__list">')
-            out += [f'<li><a href="{url(s)}">{e(node[s]["titolo"])}</a></li>' for s in subs]
-            out.append(f'</ul><a class="mc-tm__more" href="{url(c)}">Vedi tutti {ARROW}</a>')
-        out.append('</div>')
+            col.append('<ul class="mc-tm__list">')
+            col += [guard(s, f'<li><a href="{url(s)}">{e(node[s]["titolo"])}</a></li>') for s in subs]
+            col.append(f'</ul><a class="mc-tm__more" href="{url(c)}">Vedi tutti {ARROW}</a>')
+        col.append('</div>')
+        out.append(guard(c, ''.join(col)))
     out.append('</div></div>')
     out.append(promo(h))
     out.append('</div>')
-    return ''.join(out)
+    return guard(h, ''.join(out))
 
 
 def sidebar():
     out = ['<menu-sidebar class="block menu-sidebar mc-tm__sidebar relative w-full">']
     for rep in children.get('', []):
-        out.append(f'<p class="mc-tm__group">{e(node[rep]["titolo"])}</p>')
+        out.append(guard(rep, f'<p class="mc-tm__group">{e(node[rep]["titolo"])}</p>'))
         for fam in children.get(rep, []):
-            out.append(
+            out.append(guard(fam,
                 '<details class="menu-sidebar__item" open>'
                 f'<summary class="menu-sidebar__toggle mc-tm__toggle" data-href="{url(fam)}">'
                 f'<span>{e(node[fam]["titolo"])}</span>{CHEVRON}</summary>'
                 f'<div class="menu-sidebar__content mc-tm__content">{panel(fam)}</div></details>'
-            )
+            ))
     out.append('</menu-sidebar>')
     return ''.join(out)
 

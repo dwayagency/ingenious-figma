@@ -17,6 +17,9 @@
             {% when 'link_list' %}
               <ul class="topbar__menu flex flex-wrap items-center justify-center lg:justify-{{ pos | replace: 'left','start' | replace: 'right','end' }}">
                 {% for link in linklists[block.settings.menu].links %}
+{%- comment -%} MisterCucina: no links to empty collections or blogs without articles {%- endcomment -%}
+{%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+{%- if link.type == 'blog_link' and link.object.articles_count == 0 -%}{%- continue -%}{%- endif -%}
                   <li class="topbar__menu-item">
                     <a href="{{ link.url }}" class="block reversed-link">{{ link.title }}</a>
                   </li>

@@ -1,6 +1,9 @@
-<nav class="header__menu flex" role="navigation" aria-label="Primary">
+<nav class="header__menu flex" role="navigation" aria-label="{{ 'general.navigation.primary' | t }}">
   <ul class="flex flex-wrap">
     {%- for link in menu.links -%}
+{%- comment -%} MisterCucina: a menu item pointing to an empty collection or a blog without articles is left out {%- endcomment -%}
+{%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+{%- if link.type == 'blog_link' and link.object.articles_count == 0 -%}{%- continue -%}{%- endif -%}
       {%- liquid
         assign enable_mega_menu = false
         assign is_hl_item = false
@@ -98,6 +101,9 @@
                 <div class="dropdown__container color-{{ settings.overlay_color_scheme }}">
                   <ul class="dropdown__nav" role="list">
                     {%- for childlink in link.links -%}
+{%- comment -%} MisterCucina: a menu item pointing to an empty collection or a blog without articles is left out {%- endcomment -%}
+{%- if childlink.type == 'collection_link' and childlink.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+{%- if childlink.type == 'blog_link' and childlink.object.articles_count == 0 -%}{%- continue -%}{%- endif -%}
                       {%- if childlink.links != blank -%}
                         <li class="relative text-subtext">
                           <details level="child" trigger="hover" is="details-dropdown">
