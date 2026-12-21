@@ -1,0 +1,228 @@
+{
+  "_comment": "Anonymised orders/create webhook payload (Shopify Admin REST shape, trimmed to the fields the middleware needs). Same oven twice: one with delivery + Garanzia+, one with installation. Prices EUR, taxes included, CUCINA30 applied.",
+  "id": 1000000000001,
+  "name": "#MC1001",
+  "currency": "EUR",
+  "taxes_included": true,
+  "total_price": "819.00",
+  "subtotal_price": "819.00",
+  "total_discounts": "351.00",
+  "discount_codes": [
+    {
+      "code": "CUCINA30",
+      "amount": "351.00",
+      "type": "percentage"
+    }
+  ],
+  "shipping_lines": [
+    {
+      "title": "Standard",
+      "price": "0.00",
+      "code": "Standard"
+    }
+  ],
+  "customer": {
+    "id": 0,
+    "email": "redacted@example.invalid"
+  },
+  "line_items": [
+    {
+      "id": 1,
+      "variant_id": 58735299920254,
+      "product_id": 16254980194686,
+      "sku": "P69504",
+      "title": "Forno da incasso (anonimizzato)",
+      "quantity": 1,
+      "price": "400.00",
+      "requires_shipping": true,
+      "grams": 35000,
+      "vendor": "Haier",
+      "product_type": "",
+      "properties": [
+        {
+          "name": "_mc_key",
+          "value": "mck1a2b3c"
+        }
+      ],
+      "discount_allocations": [
+        {
+          "amount": "120.00",
+          "discount_application_index": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "variant_id": 58837167079806,
+      "product_id": 16276043956606,
+      "sku": null,
+      "title": "Consegna al piano",
+      "quantity": 1,
+      "price": "10.00",
+      "requires_shipping": false,
+      "grams": 0,
+      "vendor": "mistercucina",
+      "product_type": "Servizio",
+      "properties": [
+        {
+          "name": "Abbinato a",
+          "value": "Forno da incasso (anonimizzato)"
+        },
+        {
+          "name": "_mc_parent",
+          "value": "mck1a2b3c"
+        },
+        {
+          "name": "_mc_parent_variant",
+          "value": "58735299920254"
+        }
+      ],
+      "discount_allocations": [
+        {
+          "amount": "3.00",
+          "discount_application_index": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "variant_id": 58837167669630,
+      "product_id": 16276044382590,
+      "sku": null,
+      "title": "Garanzia+ 3 anni",
+      "quantity": 1,
+      "price": "25.00",
+      "requires_shipping": false,
+      "grams": 0,
+      "vendor": "mistercucina",
+      "product_type": "Servizio",
+      "properties": [
+        {
+          "name": "Abbinato a",
+          "value": "Forno da incasso (anonimizzato)"
+        },
+        {
+          "name": "_mc_parent",
+          "value": "mck1a2b3c"
+        },
+        {
+          "name": "_mc_parent_variant",
+          "value": "58735299920254"
+        }
+      ],
+      "discount_allocations": [
+        {
+          "amount": "7.50",
+          "discount_application_index": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "variant_id": 58735299920254,
+      "product_id": 16254980194686,
+      "sku": "P69504",
+      "title": "Forno da incasso (anonimizzato)",
+      "quantity": 1,
+      "price": "400.00",
+      "requires_shipping": true,
+      "grams": 35000,
+      "vendor": "Haier",
+      "product_type": "",
+      "properties": [
+        {
+          "name": "_mc_key",
+          "value": "mck9z8y7x"
+        }
+      ],
+      "discount_allocations": [
+        {
+          "amount": "120.00",
+          "discount_application_index": 0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "variant_id": 58837167341950,
+      "product_id": 16276044153214,
+      "sku": null,
+      "title": "Installazione e allacciamento",
+      "quantity": 1,
+      "price": "15.00",
+      "requires_shipping": false,
+      "grams": 0,
+      "vendor": "mistercucina",
+      "product_type": "Servizio",
+      "properties": [
+        {
+          "name": "Abbinato a",
+          "value": "Forno da incasso (anonimizzato)"
+        },
+        {
+          "name": "_mc_parent",
+          "value": "mck9z8y7x"
+        },
+        {
+          "name": "_mc_parent_variant",
+          "value": "58735299920254"
+        }
+      ],
+      "discount_allocations": [
+        {
+          "amount": "4.50",
+          "discount_application_index": 0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "variant_id": 58837167407486,
+      "product_id": 16276044218750,
+      "sku": null,
+      "title": "Ritiro dell'usato",
+      "quantity": 1,
+      "price": "20.00",
+      "requires_shipping": false,
+      "grams": 0,
+      "vendor": "mistercucina",
+      "product_type": "Servizio",
+      "properties": [
+        {
+          "name": "Abbinato a",
+          "value": "Lavatrice (vecchio carrello)"
+        },
+        {
+          "name": "_mc_parent",
+          "value": "58000000000001"
+        }
+      ],
+      "discount_allocations": [
+        {
+          "amount": "6.00",
+          "discount_application_index": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "variant_id": 58000000000001,
+      "product_id": 16000000000001,
+      "sku": "P10001",
+      "title": "Lavatrice (vecchio carrello)",
+      "quantity": 1,
+      "price": "300.00",
+      "requires_shipping": true,
+      "grams": 70000,
+      "vendor": "Candy",
+      "product_type": "",
+      "properties": [],
+      "discount_allocations": [
+        {
+          "amount": "90.00",
+          "discount_application_index": 0
+        }
+      ]
+    }
+  ]
+}

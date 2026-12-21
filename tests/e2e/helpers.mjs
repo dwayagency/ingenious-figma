@@ -36,8 +36,16 @@ export async function newSession(browser, { width = 1440, height = 1000, mobile 
   return { context, page, errors };
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Shopify rate-limits busy dev stores (HTTP 429 / challenge page): wait and retry instead of failing. */
 export async function go(page, path, wait = 1200) {
-  const response = await page.goto(u(path), { waitUntil: 'load' });
+  let response;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    response = await page.goto(u(path), { waitUntil: 'load' });
+    if (response && response.status() !== 429 && !(await page.locator('#challenge-form, [id*=cf-challenge]').count())) break;
+    await sleep(30000 * (attempt + 1));
+  }
   await page.addStyleTag({ content: '#preview-bar-iframe,#PBarNextFrameWrapper,#shopify-pc__banner,[data-toggle-spotlight]{display:none!important}' });
   await page.waitForTimeout(wait);
   return response;
@@ -49,7 +57,15 @@ export async function themeId(page) {
 }
 
 export async function cart(page) {
-  return page.evaluate(async () => (await fetch('/cart.js', { headers: { Accept: 'application/json' } })).json());
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const data = await page.evaluate(async () => {
+      const r = await fetch('/cart.js', { headers: { Accept: 'application/json' } });
+      return r.headers.get('content-type')?.includes('json') ? r.json() : null;
+    });
+    if (data) return data;
+    await sleep(30000 * (attempt + 1));
+  }
+  throw new Error('cart.js not available (rate limited)');
 }
 
 export async function clearCart(page) {
