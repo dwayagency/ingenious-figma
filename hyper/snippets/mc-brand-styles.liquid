@@ -63,17 +63,7 @@
     --mc-container: 1650px;
     --mc-gutter: clamp(16px, 7vw, 135px);
 
-    /* Horizon "normal" page width = the 1650 px content width of the Figma desktop */
-    --normal-page-width: 1650px;
-
+    /* Hyper reads its own font variables (assets/mc-hyper.css); --mc-font is the brand stack for MC components */
     --mc-font: 'Atyp Display', 'Albert Sans', {{ settings.type_body_font.fallback_families }};
-    --font-body--family: var(--mc-font);
-    --font-subheading--family: var(--mc-font);
-    --font-heading--family: var(--mc-font);
-    --font-accent--family: var(--mc-font);
-    --font-body--weight: 400;
-    --font-subheading--weight: 500;
-    --font-heading--weight: 700;
-    --font-accent--weight: 700;
   }
 {% endstyle %}
