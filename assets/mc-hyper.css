@@ -1692,3 +1692,40 @@
   text-overflow: ellipsis;
   -webkit-line-clamp: unset;
 }
+
+/* --- Type scale = Figma text styles "MisterCucina/*" (Albert Sans 400/500/600/700) ---
+   Body / Small / energy link are Regular in Figma: the Hyper body font picker is a weight-500 library font,
+   so the weights are set here. */
+:root {
+  --font-body-weight: 400;
+  --font-body-weight-bold: 700;
+}
+
+.mc-brand-logo__text {
+  font-weight: 700 !important;
+}
+
+.mc-hero__topic-text {
+  font-weight: 400;
+}
+
+.mc-hero__topic-head {
+  font-weight: 700;
+}
+
+/* Scrolling promo bar: Figma 14 / SemiBold */
+.scrolling-promotion .promotion__text,
+[id$='__promo'] .promotion__text {
+  font-size: 14px !important;
+  font-weight: 600;
+}
+
+/* Footer column titles: Figma 16 / SemiBold; links 15 / Medium */
+.footer-block__heading:not(.h3, .h2) {
+  font-weight: 600;
+}
+
+.footer .linklist a,
+.topbar__menu a {
+  font-weight: 500;
+}
