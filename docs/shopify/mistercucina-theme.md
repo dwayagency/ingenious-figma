@@ -257,6 +257,36 @@ and the theme work by priority: [mistercucina-figma-audit.md](mistercucina-figma
     settings, update the template too.
   - Code: `assets/mistercucina.js` (end of file), CSS at the end of `assets/mc-components.css`.
 
+## Hyper migration (2026-12-21)
+
+`horizon/` now holds the **Hyper 1.5.0** theme (FoxEcom), synced to `tema-mc-installabile` like before. Every page
+uses native Hyper sections; the 38 `mc-*` sections written for Horizon and the theme blocks were removed.
+
+| Area | Hyper sections | MisterCucina additions |
+|---|---|---|
+| Brand | Theme settings: colour schemes (`scheme-1` page, `scheme-inverse` navy, `scheme-2` navy + orange button, `scheme-8` orange, `scheme-info` grey, `scheme-4` soft pink), buttons, corners, cards | Albert Sans through `assets/mc-hyper.css` (not in the Shopify font library) |
+| Header group | scrolling-promotion, topbar, header (mega menu) | Menus `mc-header` (Tutte le categorie, reparti, Marche, Offerte) and `mc-topbar`, created from `main-menu`, which is unchanged |
+| Homepage | grid-banner, collection-list-slider, countdown-timer, featured-collection, image-cards, multicolumn-icon, favorite-products, collection-cards, image-with-text, testimonials, lookbook-slider, promotion-banner, buttons-with-icon, products-bundle, brand-logos, newsletter, shop-the-feed | — |
+| Footer group | multicolumn-icon, footer, mobile-sticky-bar | Menus `mc-footer-azienda`, `mc-footer-categorie`, `mc-footer-assistenza`, `mc-footer-legal` |
+| Collection | breadcrumbs, main-collection-banner, main-collection-product-grid | Breadcrumb from the hierarchy metafields; banner eyebrow (parent · N prodotti); block "MC · Sottocategorie" (`snippets/mc-subcollection-pills`) |
+| Product card | `snippets/card-product` | Brand logo + SKU, "IVA inclusa", availability (3 states), energy class |
+| Product page | breadcrumbs, main-product, tabs-content, related-products | Blocks MC · Rate Klarna, MC · Disponibilità, MC · Altre misure, MC · Servizi, MC · Garanzia+, MC · Confronta (Hyper comparison), MC · In evidenza (`snippets/*-block.liquid`); spec table `snippets/mc-spec-table` |
+| Pages | main-page, brand-logos, custom-liquid (A–Z list, `snippets/mc-brands-az`), image-with-text, multicolumn, rich-text, collapsible-tabs, promotion-banner, contact-form | — |
+| Overlay group | cart-drawer (invoice request), product-compare, quick-view, popup (newsletter) | — |
+
+- **Images** (photos, icons, logos, brand logos) are in Shopify Files with the same names as the old theme assets
+  (`mc-*.jpg/png/svg`, `mc-logo-<brand>.svg`). Image pickers point to `shopify://shop_images/<name>`.
+- **Services and Garanzia+** are added after the product on Hyper's `product-ajax:added` event, with the line
+  properties `Abbinato a` and `_mc_parent`. Orphan add-ons are removed and the cart is re-rendered through
+  `FoxTheme.storefrontActions.refreshCart` (`assets/mistercucina.js`). The service products and the Garanzia+
+  product still have to be chosen in the theme editor (blocks MC · Servizi / theme setting `mc_warranty_product`).
+- **Links that would 404 were removed:** the store has only the privacy policy, with no shipping, refund or terms
+  policy and no "Spedizioni" or "Chi siamo" page yet. The `page.spedizioni` / `page.chi-siamo` templates are ready
+  for when the pages exist.
+- **Not shown until confirmed:** free-shipping goal and shipping message in the cart, the free-shipping threshold
+  in the shipping tab.
+- **Licence:** Hyper is a paid Theme Store theme. Publishing it on the live store needs the licence for that store.
+
 ## Limits and open points
 
 - **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.

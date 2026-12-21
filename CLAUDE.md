@@ -76,9 +76,11 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
 - **Warranty, payments, energy class (2026-11-24, all sites):** `Garanzia+` logo and boxes in PDP / minicart / cart
   page, instalments (Klarna, Scalapay, PagoLight) and Apple Pay / Amazon Pay on the PDP, EU energy-class badge on every
   product card. See [docs/figma/garanzia-pagamenti-energia.md](docs/figma/garanzia-pagamenti-energia.md).
-- **MisterCucina Horizon theme (2026-12-02, this branch):** `horizon/` is the Horizon 4.5 theme restyled from the
-  MisterCucina Figma page (header, footer, homepage `mc-*` sections, product cards, PDP blocks). Files, data sources and
-  set-up: [docs/shopify/mistercucina-theme.md](docs/shopify/mistercucina-theme.md).
+- **MisterCucina theme (this branch):** since 2026-12-21 `horizon/` holds the **Hyper 1.5.0** theme. Every page uses native
+  Hyper sections styled as the MisterCucina Figma page, with MC data added as Hyper blocks and snippets. The folder
+  name is historical; it is synced to `tema-mc-installabile`, the theme connected to the store. Images are in
+  Shopify Files. Section map, menus and limits: [docs/shopify/mistercucina-theme.md](docs/shopify/mistercucina-theme.md)
+  ("Hyper migration").
 - **MisterCucina theme completion (2026-12-10):**
   - status: CODE COMPLETE, not production ready;
   - report: `THEME_COMPLETION_REPORT.md`; the docs it links are in `docs/` (admin checklist A1–A16, platform limits,
