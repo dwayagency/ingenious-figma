@@ -18,6 +18,15 @@
     aria-label="{{ 'general.pagination.label' | t }}"
   >
     {%- if type == 'infinite' or type == 'load_more' -%}
+      {%- if mc_progress -%}
+        {%- liquid
+          # MisterCucina: "Stai visualizzando X di Y prodotti" + progress bar (the nav is replaced at each load)
+          assign mc_shown = paginate.current_offset | plus: paginate.page_size | at_most: paginate.items
+          assign mc_pct = mc_shown | times: 100 | divided_by: paginate.items
+        -%}
+        <p class="mc-pg-status">Stai visualizzando {{ mc_shown }} di {{ paginate.items }} prodotti</p>
+        <span class="mc-pg-bar" aria-hidden="true"><span style="width: {{ mc_pct }}%;"></span></span>
+      {%- endif -%}
       {%- if paginate.next -%}
         <button
           class="btn btn--primary"
@@ -25,7 +34,13 @@
           type="{{ type }}"
           is="load-more-button"
         >
-          <span class="btn__text">{{ 'general.pagination.show_more' | t }}</span>
+          {%- liquid
+            assign mc_btn = mc_label
+            if mc_btn == blank
+              assign mc_btn = 'general.pagination.show_more' | t
+            endif
+          -%}
+          <span class="btn__text">{{ mc_btn | escape }}</span>
           {%- render 'loading-spinner' -%}
         </button>
       {%- endif -%}

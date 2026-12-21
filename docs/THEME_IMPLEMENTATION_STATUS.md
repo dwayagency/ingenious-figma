@@ -137,3 +137,18 @@ the right pair of cards.
 
 Tests (preview theme): home at 1920 / 1440 / 1024 / 390 px without JS errors or horizontal scroll; comparison pills
 switch groups and rows; "Aggiungi al carrello" in the comparison adds the product and opens the drawer.
+
+## Collection page (2026-12-21, Figma 41:1026)
+
+| Item | Implementation | Theme Editor / data |
+|---|---|---|
+| Hero card | Eyebrow + title as before. **Description**: `collection.description`, shown when filled — Cottura has none in Shopify today (data missing). **Guide link** "Forno e piano cottura: come sceglierli → Guida dell'esperto · N min" from the real collection metafields `custom.guida_titolo` / `custom.guida_testo` (reading time from the word count); it jumps to the new section "MC · Guida collezione" (`sections/mc-collection-guide.liquid`, `#mc-guida`) that shows the guide text. No metafields → no link, no section | Banner block "MC · Link alla guida", section "MC · Guida collezione" |
+| Photo caption | Setting "MC · Didascalia della foto" on the banner, empty by default (the stock photo shows no identified product, so no caption is invented) | Banner section setting |
+| Sub-category pills | Cottura shows Forni and Piani cottura only. **Data, not theme**: "Cucine a libera installazione" and "Macchine caffè e cassetti da incasso" are smart collections on the metafield `catalog.categoria`, and no product in the store has those values (0 products; the client CSV lists 164 and 14). They appear automatically once products carry those values | Catalogue import |
+| Toolbar | Moved into the products column (CSS grid: 300 px filters + products), bordered box 70 px / radius 10. Count + "· filtri attivi: …" (active filter values). Sort, compare switch and grid/list switch stay native. The "Filtra" toggle is hidden at ≥ 1280 px (sidebar always visible) and kept on smaller screens. **"Mostra 12 · 24 · 36" not implemented**: Liquid cannot read a page-size parameter from the URL; the page size is the section setting (24) | Section settings |
+| Filters | Counts in brackets next to the label; price filter shows the slider only (inputs kept for the form, visually hidden). **Order and missing filters are store configuration** (Search & Discovery app, not the theme): order Tipologia, Marca, Alimentazione, Prezzo, Colore; add "Colore" from the product metafield `icecat.filter_color` (exists) and set swatches; "Alimentazione" needs a metafield (gas / elettrico / induzione) that the Icecat import does not provide today | Search & Discovery |
+| Promo card tag | Block settings "MC · Etichetta sconto": "Fino al -X% sui forni" with X = the highest real discount (compare-at vs price) among the first 50 products of the chosen collection; hidden when nothing is discounted (today) | Grid block settings |
+| Pagination | "Stai visualizzando X di Y prodotti" + progress bar + white "Carica altri prodotti" button; native load-more kept (the status updates at each load) | Section settings "MC · …" |
+
+Tests (preview theme): Cottura at 1920 / 1440 / 1024 / 390 px without JS errors, Liquid errors or horizontal scroll;
+load more 23 → 46 products with the status updated; vendor filter shows "71 di 569 prodotti · filtri attivi: Smeg".

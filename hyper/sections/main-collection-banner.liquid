@@ -110,6 +110,9 @@
                 alt: alt_image,
                 class: 'collection-hero__image'
             -}}
+            {%- if section.settings.mc_caption != blank -%}
+              <span class="mc-hero-caption">{{ section.settings.mc_caption | escape }}</span>
+            {%- endif -%}
             {% if section.settings.image_overlay_opacity > 0 %}
               <div
                 class="bg-overlay"
@@ -163,6 +166,22 @@
                     {{- collection.description }}
                   </motion-element>
                 </div>
+              {%- endif -%}
+              {%- comment -%}
+                MisterCucina: guide link from the collection metafields custom.guida_titolo / custom.guida_testo; it jumps to
+                the section "MC · Guida della collezione" (#mc-guida). Reading time from the word count.
+              {%- endcomment -%}
+              {%- assign mc_guide_title = collection.metafields.custom.guida_titolo.value -%}
+              {%- assign mc_guide_text = collection.metafields.custom.guida_testo.value -%}
+              {%- if block.settings.mc_show_guide and mc_guide_title != blank and mc_guide_text != blank -%}
+                {%- liquid
+                  assign mc_words = mc_guide_text | strip_html | split: ' ' | size
+                  assign mc_minutes = mc_words | divided_by: 200 | at_least: 1
+                -%}
+                <p class="mc-guide-link">
+                  <a href="#mc-guida">{{ mc_guide_title | escape }} <span aria-hidden="true">→</span></a>
+                  <span class="mc-guide-link__meta">{{ block.settings.mc_guide_label | default: "Guida dell'esperto" | escape }} · {{ mc_minutes }} min</span>
+                </p>
               {%- endif -%}
             </div>
           {%- when 'mc_subcollections' -%}
@@ -262,6 +281,12 @@
       "unit": "%",
       "label": "t:general.image_overlay_opacity.label",
       "default": 0
+    },
+    {
+      "type": "text",
+      "id": "mc_caption",
+      "label": "MC · Didascalia della foto",
+      "info": "Es. \"In foto: …\". Vuoto: nessuna didascalia."
     },
     {
       "type": "select",
@@ -504,6 +529,19 @@
           "unit": "px",
           "label": "t:general.padding.bottom.label",
           "default": 50
+        },
+        {
+          "type": "checkbox",
+          "id": "mc_show_guide",
+          "label": "MC · Link alla guida della collezione",
+          "info": "Usa i metafield della collezione custom.guida_titolo e custom.guida_testo. Senza metafield il link non compare.",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "mc_guide_label",
+          "label": "MC · Etichetta della guida",
+          "default": "Guida dell'esperto"
         }
       ]
     },
