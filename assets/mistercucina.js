@@ -1336,3 +1336,52 @@ new MutationObserver((records) => {
   }
 }).observe(document.body, { childList: true, subtree: true });
 syncCompareUi();
+
+/* ------------------------------------------------------------------ */
+/* Hero slider, MisterCucina layout (Hyper slideshow with "Layout      */
+/* MisterCucina" on, Figma 1:1443): counter "01 / 04", arrows and the  */
+/* numbered topics with a progress bar, synced with Hyper's Swiper.     */
+/* ------------------------------------------------------------------ */
+
+function initMcHero(/** @type {any} */ host) {
+  if (host.dataset.mcHeroReady) return;
+  const slider = host.sliderInstance?.slider;
+  if (!slider) {
+    window.setTimeout(() => initMcHero(host), 200);
+    return;
+  }
+  host.dataset.mcHeroReady = '1';
+  const topics = Array.from(host.querySelectorAll('[data-mc-hero-topic]'));
+  const current = host.querySelector('[data-mc-hero-current]');
+  const pad = (/** @type {number} */ n) => String(n).padStart(2, '0');
+  const update = () => {
+    const index = slider.realIndex || 0;
+    if (current) current.textContent = pad(index + 1);
+    topics.forEach((topic, i) => {
+      const active = i === index;
+      topic.classList.toggle('is-active', active);
+      topic.setAttribute('aria-selected', active ? 'true' : 'false');
+      // restart the progress animation
+      const bar = topic.querySelector('.mc-hero__progress > span');
+      if (bar instanceof HTMLElement && active) {
+        bar.style.animation = 'none';
+        void bar.offsetWidth;
+        bar.style.animation = '';
+      }
+    });
+  };
+  host.querySelector('[data-mc-hero-prev]')?.addEventListener('click', () => slider.slidePrev());
+  host.querySelector('[data-mc-hero-next]')?.addEventListener('click', () => slider.slideNext());
+  topics.forEach((topic) =>
+    topic.addEventListener('click', () => slider.slideToLoop(Number(topic.getAttribute('data-mc-hero-topic'))))
+  );
+  slider.on('realIndexChange', update);
+  update();
+}
+
+function initMcHeroes() {
+  document.querySelectorAll('slideshow-component[data-mc-hero]').forEach((host) => initMcHero(host));
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMcHeroes);
+else initMcHeroes();
+document.addEventListener('shopify:section:load', initMcHeroes);
