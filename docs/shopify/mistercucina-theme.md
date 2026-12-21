@@ -287,6 +287,21 @@ uses native Hyper sections; the 38 `mc-*` sections written for Horizon and the t
   in the shipping tab.
 - **Licence:** Hyper is a paid Theme Store theme. Publishing it on the live store needs the licence for that store.
 
+## Mega menu from the category tree (2026-12-21)
+
+- The header mega menus follow Figma board 06 "Menu · Tutte le categorie" (`151:5211`).
+- Data source: `docs/shopify/mistercucina-collezioni-gerarchia.csv` (Reparto › Famiglia › Categoria › Sottocategoria).
+  `scripts/build-mc-megamenu.py` turns it into `hyper/snippets/mc-mega-menu.liquid`. Do not edit the snippet by hand:
+  change the CSV and run `python3 scripts/build-mc-megamenu.py`. Nodes with 0 products are left out (no collection in
+  the store, so no dead links).
+- Header blocks: every category item is a `sidebar` block with the new setting **MC · Albero categorie** (`mc_tree`).
+  The item's link decides the panel: `/collections/all` = full tree with the Reparto-grouped sidebar (hover switches the
+  Famiglia, Hyper's `menu-sidebar`), a Reparto or Famiglia collection = that panel only (columns + sub-levels, "Vedi tutti",
+  promo photo from Shopify Files).
+- The `mc-header` menu (`gid://shopify/Menu/372003406206`) was rebuilt from the same tree, so the mobile drawer has
+  the same levels (Famiglia › Categoria › Sottocategoria). Marche and Offerte unchanged.
+- CSS classes use the `mc-tm__*` prefix because the legacy Horizon stylesheets still define `.mc-mega*`.
+
 ## Limits and open points
 
 - **Font:** Atyp Display is not in the Shopify library; Albert Sans (OFL) is bundled as the stand-in used in Figma.

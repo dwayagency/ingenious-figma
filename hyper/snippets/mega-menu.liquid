@@ -99,8 +99,11 @@
   </summary>
   <div class="mega-menu v-scrollable">
     <div class="mega-menu__container color-{{ settings.overlay_color_scheme }}">
-      <div class="page-width mega-menu__wrapper{{ mega_menu_wrapper_class }}">
-        {%- if link.links != blank -%}
+      <div class="page-width mega-menu__wrapper{{ mega_menu_wrapper_class }}{% if block.settings.mc_tree %} mc-tm-wrapper{% endif %}">
+        {%- if block.settings.mc_tree -%}
+          {%- assign mc_handle = link.url | split: '?' | first | split: '/' | last -%}
+          {%- render 'mc-mega-menu', handle: mc_handle -%}
+        {%- elsif link.links != blank -%}
           {%- if block.type != 'sidebar' -%}
             <div class="mega-menu__list">
               {%- for i in (1..menu_columns) -%}
@@ -220,6 +223,7 @@
             </menu-sidebar>
           {%- endif -%}
         {%- endif -%}
+        {%- unless block.settings.mc_tree -%}
         {%- case block.type -%}
           {%- when 'promotion_banner' -%}
             {%- if has_promo -%}
@@ -396,6 +400,7 @@
               </div>
             {%- endif -%}
         {%- endcase -%}
+        {%- endunless -%}
       </div>
     </div>
   </div>
