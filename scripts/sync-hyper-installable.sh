@@ -1,69 +1,63 @@
 #!/usr/bin/env bash
-# Copy the hyper/ tree from template-shopify-mistercucina onto the root of
-# tema-mc-installabile and push that branch when the theme actually changed.
+# Sync hyper/ (template-shopify-mistercucina) onto tema-mc-installabile, the branch Shopify publishes.
+# Differences from the current script:
+#  - 3-way merge against the hyper/ tree of the PREVIOUS synced source commit (recorded as a
+#    "Source-Sha:" trailer), so editor changes survive every later sync, not only the next one;
+#  - locales/*.json are editor-managed too; editor-created/deleted templates are kept;
+#  - conflicts and code changed outside Git stop the sync (exit 3) instead of "hyper/ wins";
+#  - refuses a SOURCE_SHA that is not on the source branch;
+#  - runs the preflight validation on the merged tree before committing;
+#  - retries once when Shopify commits to the target between fetch and push.
 set -euo pipefail
 
-# The checkout below replaces this repository copy. Keep running from /tmp.
 if [[ "${SYNC_REEXEC:-}" != "1" ]]; then
-  copy="$(mktemp)"
-  cp "$0" "$copy"
-  chmod +x "$copy"
-  export SYNC_REEXEC=1
-  exec "$copy"
+  dir="$(mktemp -d)"; here="$(cd "$(dirname "$0")" && pwd)"
+  cp "$0" "$here/theme_sync_merge.py" "$here/theme_preflight.py" "$dir/"
+  export SYNC_REEXEC=1 SYNC_HELPERS="$dir"
+  exec bash "$dir/$(basename "$0")"
 fi
-
 
 SOURCE_BRANCH="${SOURCE_BRANCH:-template-shopify-mistercucina}"
 TARGET_BRANCH="${TARGET_BRANCH:-tema-mc-installabile}"
+SOURCE_SHA="${SOURCE_SHA:-${GITHUB_SHA:-}}"
 
-if [[ -z "${SOURCE_SHA:-}" ]]; then
-  if [[ -n "${GITHUB_SHA:-}" ]]; then
-    SOURCE_SHA="$GITHUB_SHA"
-  else
-    git fetch origin "$SOURCE_BRANCH"
-    SOURCE_SHA="$(git rev-parse "origin/${SOURCE_BRANCH}")"
+git fetch -q origin "$SOURCE_BRANCH"
+[[ -z "$SOURCE_SHA" ]] && SOURCE_SHA="$(git rev-parse "origin/${SOURCE_BRANCH}")"
+if ! git merge-base --is-ancestor "$SOURCE_SHA" "origin/${SOURCE_BRANCH}"; then
+  echo "::error::${SOURCE_SHA} is not on ${SOURCE_BRANCH}; refusing to publish it to ${TARGET_BRANCH}."; exit 4
+fi
+git rev-parse -q --verify "${SOURCE_SHA}:hyper" >/dev/null || { echo "::error::no hyper/ in ${SOURCE_SHA}"; exit 4; }
+
+attempt() {
+  git fetch -q origin "$TARGET_BRANCH"
+  git checkout -q -B "$TARGET_BRANCH" "origin/${TARGET_BRANCH}"
+  local last prev
+  last="$(git log -1 --format=%H --grep='^Sync the H\(orizon\|yper\) theme' "origin/${TARGET_BRANCH}" || true)"
+  prev="$(git log -1 --format=%B "$last" 2>/dev/null | sed -n 's/^Source-Sha: //p' | tail -1)"
+  if [[ -z "$prev" && -n "$last" ]]; then
+    # Bootstrap for syncs made by the old script: the last source commit before that sync.
+    prev="$(git rev-list -1 --before="$(git log -1 --format=%cI "$last")" "origin/${SOURCE_BRANCH}" -- hyper)"
   fi
+  local prev_tree
+  prev_tree="$(git rev-parse -q --verify "${prev}:hyper" 2>/dev/null || git rev-parse "origin/${TARGET_BRANCH}^{tree}")"
+  python3 "$SYNC_HELPERS/theme_sync_merge.py" --prev "$prev_tree" --new "${SOURCE_SHA}:hyper" \
+    --target "origin/${TARGET_BRANCH}" --apply ${ALLOW_CODE_DRIFT:+--allow-code-drift}
+  python3 "$SYNC_HELPERS/theme_preflight.py" .
+  git add -A
+  if git diff --cached --quiet; then
+    echo "${TARGET_BRANCH} already matches hyper at ${SOURCE_SHA}."; exit 0
+  fi
+  git -c user.name="${GIT_AUTHOR_NAME:-github-actions[bot]}" \
+    -c user.email="${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}" \
+    commit -q -m "Sync the Hyper theme from ${SOURCE_BRANCH}." -m "Source-Sha: ${SOURCE_SHA}"
+  [[ "${SYNC_PUSH:-1}" == "1" ]] || exit 0
+  git push origin "HEAD:${TARGET_BRANCH}" || exit 10
+}
+
+# Each attempt runs in a subshell so that `set -e` stays active inside it.
+set +e; ( set -e; attempt ); rc=$?; set -e
+if [[ $rc -eq 10 ]]; then
+  echo "Push rejected (the target moved); retrying once on the new target tip."
+  set +e; ( set -e; attempt ); rc=$?; set -e
 fi
-
-git fetch origin "$TARGET_BRANCH"
-git checkout -B "$TARGET_BRANCH" "origin/${TARGET_BRANCH}"
-
-TREE="$(git rev-parse "${SOURCE_SHA}:hyper")"
-git read-tree --reset -u "$TREE"
-
-# Keep the changes made in the Shopify theme editor. Shopify commits them to the target branch
-# (settings_data.json, templates/*.json, section groups). Since the last sync, if such a file changed
-# on the target but not in hyper/, the target's version stays. If both changed, hyper/ wins and
-# the job prints a warning: copy the editor change into hyper/ by hand.
-BASE="$(git log -1 --format=%H --grep='^Sync the H\(orizon\|yper\) theme' "origin/${TARGET_BRANCH}" || true)"
-if [[ -n "$BASE" ]]; then
-  while IFS= read -r f; do
-    case "$f" in
-      config/settings_data.json|templates/*.json|templates/customers/*.json|sections/*.json) ;;
-      *) continue ;;
-    esac
-    target_blob="$(git rev-parse -q --verify "origin/${TARGET_BRANCH}:${f}" || true)"
-    [[ -z "$target_blob" ]] && continue
-    base_blob="$(git rev-parse -q --verify "${BASE}:${f}" || true)"
-    source_blob="$(git rev-parse -q --verify "${SOURCE_SHA}:hyper/${f}" || true)"
-    if [[ "$source_blob" == "$base_blob" ]]; then
-      echo "Keeping the theme-editor version of ${f}."
-      git checkout "origin/${TARGET_BRANCH}" -- "$f"
-    elif [[ "$source_blob" != "$target_blob" ]]; then
-      echo "::warning file=${f}::${f} changed both in the theme editor and in hyper/; hyper/ wins."
-    fi
-  done < <(git diff --name-only "$BASE" "origin/${TARGET_BRANCH}")
-fi
-
-if git diff --cached --quiet && git diff --quiet; then
-  echo "tema-mc-installabile already matches hyper at ${SOURCE_SHA}."
-  exit 0
-fi
-
-git -c user.name="${GIT_AUTHOR_NAME:-github-actions[bot]}" \
-  -c user.email="${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}" \
-  commit -m "Sync the Hyper theme from ${SOURCE_BRANCH}."
-
-if [[ "${SYNC_PUSH:-1}" == "1" ]]; then
-  git push origin "HEAD:${TARGET_BRANCH}"
-fi
+exit $rc

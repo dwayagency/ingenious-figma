@@ -1,0 +1,36 @@
+# Checks for the MisterCucina theme source; never pushes anything.
+name: Theme CI (hyper)
+
+on:
+  pull_request:
+    branches: [template-shopify-mistercucina]
+    paths: ["hyper/**", "scripts/sync-hyper-installable.sh", "scripts/**", ".github/workflows/*.yml"]
+  push:
+    branches-ignore: [tema-mc-installabile]
+    paths: ["hyper/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: theme-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Structure, JSON, schema, template and render references
+        run: python3 scripts/theme_preflight.py hyper
+      - name: Theme Check (errors fail the job)
+        run: |
+          npm i --no-save --no-audit --no-fund @shopify/theme-check-node@4.2.0
+          node scripts/run-theme-check.cjs hyper --fail-level=error
+      - name: Editor changes on tema-mc-installabile not yet in hyper/
+        run: ./scripts/check-editor-drift.sh "${{ github.event.pull_request.head.sha || github.sha }}"

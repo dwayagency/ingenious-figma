@@ -1,3 +1,4 @@
+# Sync with a validation gate, a branch guard and a 3-way merge that keeps Theme Editor changes.
 name: Sync installable theme
 
 on:
@@ -17,10 +18,25 @@ concurrency:
 
 jobs:
   sync:
+    # workflow_dispatch from any other branch would publish that branch's hyper/ to the live theme.
+    if: github.ref == 'refs/heads/template-shopify-mistercucina'
     runs-on: ubuntu-latest
+    environment: shopify-live   # optional: required reviewers / wait timer in Settings > Environments
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Publish hyper into tema-mc-installabile
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate hyper/
+        run: |
+          python3 scripts/theme_preflight.py hyper
+          npm i --no-save --no-audit --no-fund @shopify/theme-check-node@4.2.0
+          node scripts/run-theme-check.cjs hyper --fail-level=error
+      - name: Publish hyper into tema-mc-installabile (3-way, stops on conflicts)
         run: ./scripts/sync-hyper-installable.sh
+      - name: Summary
+        if: always()
+        run: |
+          git log -1 --format='%h %s%n%b' origin/tema-mc-installabile >> "$GITHUB_STEP_SUMMARY" || true
