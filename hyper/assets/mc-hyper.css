@@ -654,9 +654,12 @@
   background: transparent;
 }
 
-.product-card-style-card .product-card__image-wrapper,
-.product-card-style-card .product-card__image-wrapper .media-wrapper {
+.product-card-style-card .product-card__image-wrapper {
   background: transparent !important;
+}
+
+.product-card-style-card .product-card__image-wrapper .media-wrapper {
+  background: var(--mc-surface) !important;
 }
 
 .product-card-style-card .product-card__info {
@@ -1649,4 +1652,13 @@
     opacity: 1 !important;
     white-space: nowrap;
   }
+}
+
+/* Figma card media: grey #f3f3f5 area; white product photos blend into it */
+.product-card-style-card .product-card__image-wrapper > a {
+  background: var(--mc-surface) !important;
+}
+
+.product-card-style-card .product-card__image img {
+  mix-blend-mode: multiply;
 }
