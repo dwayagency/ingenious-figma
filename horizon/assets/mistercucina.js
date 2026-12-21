@@ -609,33 +609,28 @@ document.addEventListener('click', async (event) => {
 /* "_mc_parent" (variant id), so cart and order show the link.          */
 /* ------------------------------------------------------------------ */
 
-document.addEventListener('shopify:cart:lines-update', (event) => {
-  const form = event.target instanceof Element ? event.target.closest('product-form-component') : null;
-  if (!form) return;
-  const section = form.closest('.shopify-section');
+// Hyper's product form fires "product-ajax:added" (assets/theme.js, ProductForm) after the add.
+document.addEventListener('product-ajax:added', (event) => {
+  const added = /** @type {any} */ (event).detail?.product;
+  const variantId = String(added?.variant_id || added?.id || '');
+  if (!variantId) return;
+  // The section whose product form holds this variant, with ticked add-ons
+  const section = Array.from(document.querySelectorAll('.shopify-section')).find((el) =>
+    Array.from(el.querySelectorAll('form[is="product-form"] [name="id"]')).some(
+      (input) => input instanceof HTMLInputElement || input instanceof HTMLSelectElement ? input.value === variantId : false
+    )
+  );
   if (!section) return;
   const ticked = Array.from(section.querySelectorAll('[data-mc-addons] input[data-mc-addon]:checked'));
   if (!ticked.length) return;
-
-  const anyEvent = /** @type {any} */ (event);
-  const promise = anyEvent.promise || anyEvent.detail?.promise;
-  const line = anyEvent.lines?.[0] || anyEvent.detail?.lines?.[0];
-  const parentId = String(line?.merchandiseId || '').split('/').pop();
-  const title = section.querySelector('.mc-pdp__title')?.textContent?.trim() || document.title;
-
+  const title = added?.product_title || document.title;
   const items = ticked
     .map((input) => Number(input instanceof HTMLElement ? input.dataset.variantId : 0))
     .filter(Boolean)
-    .map((id) => ({ id, quantity: 1, properties: { 'Abbinato a': title, _mc_parent: parentId } }));
-  if (!items.length || !promise?.then) return;
-
-  promise
-    .then((/** @type {any} */ result) => {
-      if (result?.detail?.didError) return;
-      const host = ticked[0].closest('[data-mc-addons]');
-      if (host instanceof HTMLElement) addToCart(host, items);
-    })
-    .catch(() => {});
+    .map((id) => ({ id, quantity: 1, properties: { 'Abbinato a': title, _mc_parent: variantId } }));
+  if (!items.length) return;
+  const host = ticked[0].closest('[data-mc-addons]');
+  if (host instanceof HTMLElement) addToCart(host, items);
 });
 
 /* ------------------------------------------------------------------ */
@@ -651,7 +646,7 @@ async function removeOrphanAddons() {
   if (mcOrphanCheck) return;
   mcOrphanCheck = true;
   try {
-    const cart = await (await fetch('/cart.js', { headers: { Accept: 'application/json' } })).json();
+    const cart = await (await fetch(`${root()}cart.js`, { headers: { Accept: 'application/json' } })).json();
     /** @type {Array<{key: string, variant_id: number, properties?: Record<string, string>}>} */
     const items = cart.items || [];
     const parents = new Set(items.filter((i) => !i.properties?._mc_parent).map((i) => String(i.variant_id)));
@@ -669,11 +664,14 @@ async function removeOrphanAddons() {
     const updates = Object.fromEntries(
       items.filter((i) => i.properties?._mc_parent && !parents.has(String(i.properties._mc_parent))).map((i) => [i.key, 0])
     );
-    await fetch('/cart/update.js', {
+    await fetch(`${root()}cart/update.js`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ updates }),
     });
+    // Hyper: re-render cart drawer, cart page and count
+    const anyWindow = /** @type {any} */ (window);
+    if (anyWindow.FoxTheme?.storefrontActions?.refreshCart) await anyWindow.FoxTheme.storefrontActions.refreshCart();
   } catch (error) {
     /* network error: the next cart change tries again */
   } finally {
@@ -691,7 +689,7 @@ document.addEventListener('shopify:cart:lines-update', (event) => {
   }
 });
 
-if (document.querySelector('cart-items-component')) {
+if (document.querySelector('cart-items-component') || /\/cart\/?$/.test(window.location.pathname)) {
   window.setTimeout(removeOrphanAddons, 800);
 }
 
