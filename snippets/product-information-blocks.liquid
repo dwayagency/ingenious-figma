@@ -73,6 +73,49 @@
               </product-promotion-alert>
             {%- endif -%}
           </div>
+        {%- when 'mc_services' -%}
+          <div class="{{ block_classes }}" {{ additional_attributes }}>{% render 'mc-pdp-services-block', product: product, block: block %}</div>
+        {%- when 'mc_garanzia' -%}
+          <div class="{{ block_classes }}" {{ additional_attributes }}>{% render 'mc-garanzia-block', product: product, block: block %}</div>
+        {%- when 'mc_alternatives' -%}
+          <div class="{{ block_classes }}" {{ additional_attributes }}>{% render 'mc-pdp-alternatives-block', product: product, block: block %}</div>
+        {%- when 'mc_highlights' -%}
+          <div class="{{ block_classes }}" {{ additional_attributes }}>{% render 'mc-pdp-highlights-block', product: product, block: block %}</div>
+        {%- when 'mc_instalments' -%}
+          {%- liquid
+            assign mc_variant = product.selected_or_first_available_variant
+            assign mc_rate = block.settings.instalments | at_least: 2
+            assign mc_amount = mc_variant.price | divided_by: mc_rate
+          -%}
+          <div class="{{ block_classes }}" {{ additional_attributes }} {{ block.shopify_attributes }}>
+            <p class="mc-pdp__instalments m-0">
+              Oppure <strong>{{ mc_rate }} rate da {{ mc_amount | money }}</strong> senza interessi con
+              <span class="mc-pay-mark mc-pay-mark--klarna">Klarna.</span>
+            </p>
+          </div>
+        {%- when 'mc_availability' -%}
+          <div class="{{ block_classes }} mc-pdp-status flex items-center flex-wrap gap-4" {{ additional_attributes }} {{ block.shopify_attributes }}>
+            {% render 'mc-availability', product: product, size: 'm' %}
+            {%- if block.settings.show_energy -%}{% render 'mc-energy-class', product: product %}{%- endif -%}
+          </div>
+        {%- when 'mc_compare' -%}
+          <div class="{{ block_classes }} mc-pdp-compare" {{ additional_attributes }} {{ block.shopify_attributes }}>
+            {%- comment -%} Hyper's own comparison (assets/compare.js, section product-compare in the overlay group) {%- endcomment -%}
+            <compare-checkbox>
+              <label class="mc-compare-toggle" for="CompareCheckbox-{{ section.id }}-{{ product.id }}">
+                <input
+                  id="CompareCheckbox-{{ section.id }}-{{ product.id }}"
+                  class="js-compare-checkbox mc-compare-toggle__input"
+                  type="checkbox"
+                  name="product-compare"
+                  data-product-id="{{ product.id }}"
+                  data-product-url="{{ product.url }}"
+                >
+                <span class="mc-compare-toggle__box" aria-hidden="true">{% render 'mc-icon', name: 'check', size: 12 %}</span>
+                <span class="mc-compare-toggle__label">{{ 'products.product.compare' | t }}</span>
+              </label>
+            </compare-checkbox>
+          </div>
         {%- when 'payment_info' -%}
           <div class="{{ block_classes }}" {{ additional_attributes }} {{ block.shopify_attributes }}>
             {%- render 'product-payment-info', block: block -%}

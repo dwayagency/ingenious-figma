@@ -3606,6 +3606,223 @@
           "visible_if": "{{ block.settings.property_type == 'checkbox' }}"
         }
       ]
+    },
+    {
+      "type": "mc_services",
+      "name": "MC · Servizi",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Titolo",
+          "default": "Servizi MisterCucina"
+        },
+        {
+          "type": "paragraph",
+          "content": "Ogni servizio è un prodotto Shopify (senza spedizione, es. \"Consegna al piano\"). Il prezzo mostrato è quello del prodotto; a 0 € compare \"Gratuito\"."
+        },
+        {
+          "type": "product",
+          "id": "service_1",
+          "label": "Servizio 1"
+        },
+        {
+          "type": "product",
+          "id": "service_2",
+          "label": "Servizio 2"
+        },
+        {
+          "type": "product",
+          "id": "service_3",
+          "label": "Servizio 3"
+        },
+        {
+          "type": "product",
+          "id": "service_4",
+          "label": "Servizio 4"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Nota sotto i servizi"
+        },
+        {
+          "type": "text",
+          "id": "hide_on_tag",
+          "label": "Nascondi sui prodotti con il tag",
+          "default": "no-servizi",
+          "info": "Es. accessori e piccoli elettrodomestici."
+        }
+      ]
+    },
+    {
+      "type": "mc_garanzia",
+      "name": "MC · Garanzia+",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "product",
+          "id": "warranty_product",
+          "label": "Prodotto Garanzia+",
+          "info": "Vuoto = il prodotto di Impostazioni tema › MisterCucina › Garanzia+ e servizi."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_per_month",
+          "label": "Mostra il costo al mese (prezzo / 36)",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Nota sotto le opzioni",
+          "default": "Garanzia+ viene aggiunta al carrello insieme al prodotto."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titolo",
+          "default": "Proteggi il tuo elettrodomestico per 3 anni in più"
+        },
+        {
+          "type": "textarea",
+          "id": "benefits",
+          "label": "Vantaggi (uno per riga)",
+          "default": "Riparazione o sostituzione\nTecnico a domicilio\nZero franchigia"
+        },
+        {
+          "type": "text",
+          "id": "hide_on_tag",
+          "label": "Nascondi sui prodotti con il tag",
+          "default": "no-garanzia",
+          "info": "Es. accessori e ricambi."
+        }
+      ]
+    },
+    {
+      "type": "mc_alternatives",
+      "name": "MC · Altre misure",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Titolo",
+          "default": "Altre misure e colori"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Testo",
+          "default": "Ogni modello è un prodotto a sé: per un'altra misura o finitura scegli un altro modello."
+        },
+        {
+          "type": "text",
+          "id": "metafield",
+          "label": "Metafield dei modelli alternativi",
+          "default": "custom.altri_modelli",
+          "info": "Metafield prodotto di tipo \"lista di prodotti\" (namespace.chiave)."
+        },
+        {
+          "type": "checkbox",
+          "id": "use_related",
+          "label": "Usa i prodotti correlati di Search & Discovery se il metafield è vuoto",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "limit",
+          "label": "Numero massimo di modelli",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "default": 6
+        }
+      ]
+    },
+    {
+      "type": "mc_highlights",
+      "name": "MC · In evidenza",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_below_product_media",
+          "label": "Mostra sotto la galleria (desktop)",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Titolo",
+          "default": "In evidenza"
+        },
+        {
+          "type": "textarea",
+          "id": "fields",
+          "label": "Specifiche in evidenza",
+          "info": "Una riga per metafield: namespace.chiave: Etichetta | icona (ruler, flame, box, leaf, check). Vengono mostrate le prime righe con un valore.",
+          "default": "icecat.filter_width: Larghezza | ruler\nicecat.filter_place_settings: Numero coperti | box\nicecat.filter_load_capacity: Capacità di carico | box\nicecat.filter_spin_speed: Centrifuga | check\nicecat.filter_cooking_zones: Zone cottura / fuochi | flame\nicecat.filter_net_capacity: Capacità netta | box\nicecat.filter_cooling_system: Raffreddamento | check\nicecat.filter_extraction_type: Aspirazione | check\nicecat.filter_coffee_type: Tipologia | check\nicecat.filter_sink_bowls: Vasche | check\nicecat.filter_sink_material: Materiale | check\nicecat.filter_placement: Installazione | check"
+        },
+        {
+          "type": "range",
+          "id": "max_tiles",
+          "label": "Specifiche mostrate (oltre alla classe energetica)",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "checkbox",
+          "id": "show_energy",
+          "label": "Mostra la classe energetica",
+          "default": true
+        },
+        {
+          "type": "textarea",
+          "id": "documents",
+          "label": "Documenti",
+          "info": "Una riga per metafield (file o URL): namespace.chiave: Etichetta. Un documento senza valore non viene mostrato.",
+          "default": "custom.etichetta_energetica: Etichetta energetica\ncustom.scheda_eprel: Scheda informativa EPREL\ncustom.manuale: Manuale d'uso (PDF)"
+        }
+      ]
+    },
+    {
+      "type": "mc_instalments",
+      "name": "MC · Rate Klarna",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "instalments",
+          "label": "Numero di rate",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "default": 3
+        }
+      ]
+    },
+    {
+      "type": "mc_availability",
+      "name": "MC · Disponibilità",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_energy",
+          "label": "Mostra la classe energetica",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "mc_compare",
+      "name": "MC · Confronta",
+      "limit": 1,
+      "settings": []
     }
   ],
   "settings": [

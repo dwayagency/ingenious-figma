@@ -1,5 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "container": "fixed",
+        "text_alignment": "start",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -20,10 +38,10 @@
         "meta": {
           "type": "meta",
           "settings": {
-            "link_color": "#1d349a",
+            "link_color": "#1b2140",
             "show_vendor": true,
-            "show_product_type": true,
-            "show_sku": false,
+            "show_product_type": false,
+            "show_sku": true,
             "show_barcode": false
           }
         },
@@ -51,7 +69,8 @@
             "text_style": "body",
             "inventory_threshold": 10,
             "show_inventory_quantity": true
-          }
+          },
+          "disabled": true
         },
         "description": {
           "type": "description",
@@ -74,7 +93,7 @@
           "settings": {
             "show_quantity_selector": true,
             "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_gift_card_recipient": false
           }
         },
         "icon_with_text_UAYgQU": {
@@ -191,6 +210,56 @@
             "show_dynamic_checkout_buttons": false,
             "show_quantity": true
           }
+        },
+        "mc_instalments": {
+          "type": "mc_instalments",
+          "settings": {
+            "instalments": 3
+          }
+        },
+        "mc_availability": {
+          "type": "mc_availability",
+          "settings": {
+            "show_energy": true
+          }
+        },
+        "mc_alternatives": {
+          "type": "mc_alternatives",
+          "settings": {
+            "heading": "Altre misure e colori",
+            "text": "Ogni modello è un prodotto a sé: per un'altra misura o finitura scegli un altro modello.",
+            "metafield": "custom.altri_modelli",
+            "use_related": true,
+            "limit": 6
+          }
+        },
+        "mc_services": {
+          "type": "mc_services",
+          "settings": {
+            "heading": "Servizi MisterCucina",
+            "note": "",
+            "hide_on_tag": "no-servizi"
+          }
+        },
+        "mc_garanzia": {
+          "type": "mc_garanzia",
+          "settings": {
+            "title": "Proteggi il tuo elettrodomestico per 3 anni in più",
+            "benefits": "Riparazione o sostituzione\nTecnico a domicilio\nZero franchigia",
+            "hide_on_tag": "no-garanzia",
+            "show_per_month": true,
+            "note": "Garanzia+ viene aggiunta al carrello insieme al prodotto."
+          }
+        },
+        "mc_compare": {
+          "type": "mc_compare",
+          "settings": {}
+        },
+        "mc_highlights": {
+          "type": "mc_highlights",
+          "settings": {
+            "show_below_product_media": true
+          }
         }
       },
       "block_order": [
@@ -198,10 +267,17 @@
         "title",
         "meta",
         "price",
+        "mc_instalments",
+        "mc_availability",
         "inventory",
         "description",
+        "mc_alternatives",
+        "mc_services",
+        "mc_garanzia",
         "buy_buttons",
+        "mc_compare",
         "pickup_availability",
+        "mc_highlights",
         "sticky_atc_bar_7HgNgP"
       ],
       "custom_css": [
@@ -219,6 +295,53 @@
         "enable_video_looping": true,
         "padding_top": 0,
         "padding_bottom": 60
+      }
+    },
+    "tabs": {
+      "type": "tabs-content",
+      "blocks": {
+        "descrizione": {
+          "type": "tab",
+          "settings": {
+            "navigation_title": "Descrizione",
+            "custom_liquid": "<div class=\"rte\">{{ product.description }}</div>"
+          }
+        },
+        "specifiche": {
+          "type": "tab",
+          "settings": {
+            "navigation_title": "Specifiche tecniche",
+            "custom_liquid": "{% render 'mc-spec-table', product: product %}"
+          }
+        },
+        "spedizione": {
+          "type": "tab",
+          "settings": {
+            "navigation_title": "Spedizione e resi",
+            "content": "<p>Consegna stimata in 3/5 giorni lavorativi per i prodotti disponibili, circa 30 giorni per quelli su ordinazione.</p><p>Puoi restituire il prodotto entro 14 giorni dalla consegna. Pagamenti sicuri e assistenza post-vendita dedicata.</p>"
+          }
+        },
+        "garanzia": {
+          "type": "tab",
+          "settings": {
+            "navigation_title": "Garanzia",
+            "content": "<p>Tutti i prodotti hanno la garanzia legale di conformità di 2 anni. Con Garanzia+ puoi estendere la copertura di altri 3 anni: la scegli in questa pagina o nel carrello.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "descrizione",
+        "specifiche",
+        "spedizione",
+        "garanzia"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "navigation_style": "headings",
+        "navigation_alignment": "start",
+        "padding_top": 24,
+        "padding_bottom": 40
       }
     },
     "related-products": {
@@ -251,27 +374,12 @@
         "show_section_divider": false,
         "divider_width": "fixed"
       }
-    },
-    "mc_breadcrumb": {
-      "type": "mc-product-breadcrumb",
-      "settings": {}
-    },
-    "mc_tabs": {
-      "type": "mc-product-info-tabs",
-      "settings": {}
-    },
-    "mc_reviews": {
-      "type": "mc-product-reviews",
-      "settings": {
-        "heading": "Recensioni dei clienti"
-      }
     }
   },
   "order": [
-    "mc_breadcrumb",
+    "breadcrumbs",
     "main",
-    "mc_tabs",
-    "mc_reviews",
+    "tabs",
     "related-products"
   ]
 }
