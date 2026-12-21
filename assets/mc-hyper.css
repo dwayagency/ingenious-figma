@@ -1662,3 +1662,23 @@
 .product-card-style-card .product-card__image img {
   mix-blend-mode: multiply;
 }
+
+/* Fascia fiducia: free HTML widget box (setting "MC · Widget HTML") */
+[id$='__categorie'] .mc-widget-box {
+  display: flex;
+  align-items: center;
+  min-height: 70px;
+  overflow: hidden;
+}
+
+[id$='__categorie'] .mc-widget-box > * {
+  max-width: 100%;
+}
+
+[id$='__categorie'] .mc-widget-box--empty {
+  justify-content: center;
+  border: 1px dashed var(--mc-border);
+  color: var(--mc-text-2);
+  font-size: 13px;
+  text-align: center;
+}
