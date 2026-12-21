@@ -170,6 +170,18 @@
   --slide-height: 554px;
 }
 
+.mc-hero.section--slideshow {
+  height: auto !important;
+  min-height: 0 !important;
+  grid-template-rows: auto;
+}
+
+.mc-hero slideshow-component,
+.mc-hero .swiper-wrapper,
+.mc-hero .swiper-slide {
+  height: var(--slide-height) !important;
+}
+
 /* Figma gradient: navy from the left and from the bottom */
 .mc-hero .slideshow__bg::after {
   content: '';
