@@ -51,7 +51,14 @@ La simulazione degli scenari 7, 7b, 7c, 8, 8c, 9a, 9b, 10c, 10d, 10e e 11c con l
 - nessun commit dell'editor dopo l'ultimo sync `335282c`;
 - il merge si applicherebbe pulito.
 
-**Stato: IMPLEMENTATO DA VERIFICARE.** Non è mai girato su GitHub: le regole di GitHub (coda di concorrenza, push con `GITHUB_TOKEN` che non avviano workflow) sono lette dalla documentazione, non eseguite.
+**Stato: IMPLEMENTATO DA VERIFICARE.**
+
+- **Verificato su GitHub:** il workflow di sola lettura `theme-ci.yml`. Il push del branch `mc-release-candidate`
+  (2026-12-21, commit `6ea1597`) ha avviato solo "Theme CI (hyper)", run `50864297391`, esito **success**. Il sync verso il
+  MAIN **non** è partito, come previsto.
+- **Non ancora girato su GitHub:** il sync a 3 vie verso `tema-mc-installabile`, che parte solo da
+  `template-shopify-mistercucina`. Le regole di GitHub su coda di concorrenza e push con `GITHUB_TOKEN` (che non avviano
+  workflow) sono lette dalla documentazione, non eseguite.
 
 ## 4. Procedura di rilascio
 
