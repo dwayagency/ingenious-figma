@@ -16,6 +16,30 @@
     assign featured_media = product.featured_media.preview_image
   endif
 -%}
+{%- liquid
+  # MisterCucina: product groups (block setting "MC · Gruppo") shown as pills; first group visible
+  assign mc_groups = ''
+  for block in content_block
+    assign g = block.settings.mc_group | strip
+    if g != blank
+      assign g_check = '|' | append: g | append: '|'
+      assign groups_check = '|' | append: mc_groups | append: '|'
+      unless groups_check contains g_check
+        if mc_groups == blank
+          assign mc_groups = g
+        else
+          assign mc_groups = mc_groups | append: '|' | append: g
+        endif
+      endunless
+    endif
+  endfor
+  assign mc_group_list = mc_groups | split: '|'
+  assign mc_native_button = true
+  if section.settings.mc_add_to_cart
+    assign mc_native_button = false
+  endif
+  assign mc_first_group = mc_group_list | first
+-%}
 {%- render 'divider',
   show_divider: section.settings.show_section_divider,
   divider_width: section.settings.divider_width
@@ -33,20 +57,81 @@
         button_link: section.settings.button_link,
         button_style: section.settings.button_style,
         button_icon: section.settings.button_icon,
-        button_visible: true,
+        button_visible: mc_native_button,
         side_button: side_button,
         custom_css_class: 'sticky-element'
       -%}
+      {%- if mc_group_list.size > 1 -%}
+        <div class="mc-cmp-pills" role="tablist" aria-label="{{ section.settings.heading | strip_html | escape }}">
+          {%- for g in mc_group_list -%}
+            <button
+              type="button"
+              class="mc-cmp-pill{% if forloop.first %} is-active{% endif %}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              data-mc-cmp-group="{{ g | handle }}"
+            >
+              {{ g | escape }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.mc_add_to_cart and section.settings.button_label != blank -%}
+        <div class="mc-cmp-more">
+          {% render 'button',
+            button_style: section.settings.button_style,
+            button_link: section.settings.button_link,
+            button_label: section.settings.button_label,
+            button_icon: section.settings.button_icon
+          %}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.mc_help_text != blank -%}
+        <a class="mc-cmp-help"{% if section.settings.mc_help_link != blank %} href="{{ section.settings.mc_help_link }}"{% endif %}>
+          <span class="mc-cmp-help__icon" aria-hidden="true">?</span>
+          <span>{{ section.settings.mc_help_text }}</span>
+        </a>
+      {%- endif -%}
     </div>
     <div class="comparison-table__content h-scrollable relative z-0">
       <table class="quick-comparison-table text-subtext">
         {% comment %} Row with Product Images {% endcomment %}
         <tr>
-          <td class="td-label background-1 text-body"></td>
+          <td class="td-label background-1 text-body">
+            {%- if mc_groups != blank -%}
+              <p class="mc-cmp-count m-0">
+                <strong data-mc-cmp-count></strong>
+                <span>{{ section.settings.mc_vat_note | default: 'Prezzi IVA inclusa' | escape }}</span>
+              </p>
+            {%- endif -%}
+          </td>
           {% for block in content_block %}
-            {% assign product = block.settings.product %}
-            {% assign featured_media = product.featured_media %}
-            <td class="comparison-table__product">
+            {%- liquid
+              assign product = block.settings.product
+              assign featured_media = product.featured_media
+              assign mc_g = block.settings.mc_group | strip
+              assign mc_g_handle = mc_g | handle
+              assign mc_hidden = false
+              if mc_groups != blank and mc_g != mc_first_group
+                assign mc_hidden = true
+              endif
+              # lowest price in the same group (computed, not a claim)
+              assign mc_is_lowest = false
+              if product != blank and mc_g != blank and section.settings.mc_lowest_label != blank
+                assign mc_price = product.selected_or_first_available_variant.price
+                assign mc_is_lowest = true
+                for other in content_block
+                  assign og = other.settings.mc_group | strip
+                  if og == mc_g and other.settings.product != blank
+                    assign op = other.settings.product.selected_or_first_available_variant.price
+                    if op < mc_price
+                      assign mc_is_lowest = false
+                    endif
+                  endif
+                endfor
+              endif
+            -%}
+            <td class="comparison-table__product{% if mc_hidden %} mc-cmp-hidden{% endif %}" data-mc-group="{{ mc_g_handle }}" data-mc-group-name="{{ mc_g | escape }}">
               <div class="product-featured-image relative">
                 <div class="media-wrapper hover-wrapper blocks-radius" style="--aspect-ratio: 1;">
                   {% if featured_media %}
@@ -66,7 +151,13 @@
                   {% endif %}
                 </div>
               </div>
+              {%- if mc_is_lowest -%}
+                <span class="mc-cmp-badge">{{ section.settings.mc_lowest_label | escape }}</span>
+              {%- endif -%}
               <div class="comparison-table__col-info text-center">
+                {%- if product.vendor != blank and section.settings.mc_add_to_cart -%}
+                  <p class="mc-cmp-vendor m-0">{{ product.vendor | escape }}</p>
+                {%- endif -%}
                 <h3 class="text-pcard-title">
                   <a class="reversed-link block" href="{{ product.url }}">
                     {% if product != blank %}
@@ -76,9 +167,23 @@
                     {% endif %}
                   </a>
                 </h3>
-                <a href="{{ product.url }}" class="btn btn--primary btn--small">
-                  <span class="btn__text flex gap-1 items-center">{{- 'products.product.shop' | t -}}</span>
-                </a>
+                {%- if product != blank and section.settings.mc_add_to_cart -%}
+                  {%- assign mc_variant = product.selected_or_first_available_variant -%}
+                  <p class="mc-cmp-price m-0">{{ mc_variant.price | money_without_currency }} €</p>
+                  {%- form 'product', product, class: 'mc-cmp-form', novalidate: 'novalidate', data-type: 'add-to-cart-form', is: 'product-form' -%}
+                    <input type="hidden" name="id" value="{{ mc_variant.id }}" class="product-variant-id"{% unless mc_variant.available %} disabled{% endunless %}>
+                    <button type="submit" name="add" class="btn btn--primary btn--small w-full"{% unless mc_variant.available %} disabled{% endunless %}>
+                      <span class="btn__text">
+                        {%- if mc_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+                      </span>
+                      {% render 'loading-spinner' %}
+                    </button>
+                  {%- endform -%}
+                {%- else -%}
+                  <a href="{{ product.url }}" class="btn btn--primary btn--small">
+                    <span class="btn__text flex gap-1 items-center">{{- 'products.product.shop' | t -}}</span>
+                  </a>
+                {%- endif -%}
               </div>
             </td>
           {% endfor %}
@@ -95,7 +200,7 @@
             endif
           -%}
           {% if has_content %}
-            <tr>
+            <tr data-mc-row>
               {% comment %} Heading Column {% endcomment %}
               {% assign title = heading_block.settings[title_key] %}
               {% assign icon_key = 'icon-' | append: i %}
@@ -147,9 +252,27 @@
               </td>
 
               {% comment %} Content Columns  {% endcomment %}
+              {%- assign mc_field_key = 'mc_field-' | append: i -%}
+              {%- assign mc_field = heading_block.settings[mc_field_key] | strip -%}
               {% for block in content_block %}
-                {% assign text = block.settings[text_key] %}
-                <td>
+                {%- liquid
+                  assign text = block.settings[text_key]
+                  if text == blank and mc_field != blank and block.settings.product != blank
+                    assign mc_parts = mc_field | split: '.'
+                    assign mc_ns = mc_parts | first
+                    assign mc_key = mc_parts | last
+                    assign mc_val = block.settings.product.metafields[mc_ns][mc_key].value
+                    if mc_val != blank
+                      assign text = mc_val | escape
+                    endif
+                  endif
+                  assign mc_g = block.settings.mc_group | strip
+                  assign mc_hidden = false
+                  if mc_groups != blank and mc_g != mc_first_group
+                    assign mc_hidden = true
+                  endif
+                -%}
+                <td class="{% if mc_hidden %}mc-cmp-hidden{% endif %}" data-mc-group="{{ mc_g | handle }}"{% if text == blank %} data-mc-empty{% endif %}>
                   {% comment %} <div class="rte text-limit-{{ section.settings.text_line_limit }}">{{ text }}</div> {% endcomment %}
                   {%- if text != blank -%}
                     {%- if section.settings.show_view_more_button and section.settings.text_line_limit != 'none' -%}
@@ -186,7 +309,11 @@
 {
   "name": "t:sections.comparison-table.name",
   "disabled_on": {
-    "groups": ["header", "footer", "custom.overlay"]
+    "groups": [
+      "header",
+      "footer",
+      "custom.overlay"
+    ]
   },
   "settings": [
     {
@@ -584,6 +711,39 @@
     },
     {
       "type": "header",
+      "content": "MisterCucina"
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_add_to_cart",
+      "label": "MC · Marca, prezzo e Aggiungi al carrello",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "mc_lowest_label",
+      "label": "MC · Etichetta prezzo più basso",
+      "info": "Mostrata sul prodotto meno caro del gruppo (calcolata). Vuoto: nessuna etichetta.",
+      "default": "Prezzo più basso"
+    },
+    {
+      "type": "text",
+      "id": "mc_vat_note",
+      "label": "MC · Nota prezzi",
+      "default": "Prezzi IVA inclusa"
+    },
+    {
+      "type": "richtext",
+      "id": "mc_help_text",
+      "label": "MC · Box aiuto"
+    },
+    {
+      "type": "url",
+      "id": "mc_help_link",
+      "label": "MC · Link del box aiuto"
+    },
+    {
+      "type": "header",
       "content": "t:sections.comparison-table.setting.table-content.content"
     },
     {
@@ -844,6 +1004,12 @@
           "default": "Description"
         },
         {
+          "type": "text",
+          "id": "mc_field-1",
+          "label": "MC · Dato prodotto riga 1",
+          "info": "Metafield letto dal prodotto se il testo della colonna è vuoto, es. icecat.filter_width"
+        },
+        {
           "type": "header",
           "content": "t:sections.comparison-table.blocks.heading.rows.2"
         },
@@ -993,6 +1159,12 @@
           "id": "title-2",
           "label": "t:general.collection.title.label",
           "default": "Aluminium Case"
+        },
+        {
+          "type": "text",
+          "id": "mc_field-2",
+          "label": "MC · Dato prodotto riga 2",
+          "info": "Metafield letto dal prodotto se il testo della colonna è vuoto, es. icecat.filter_width"
         },
         {
           "type": "header",
@@ -1146,6 +1318,12 @@
           "default": "Battery"
         },
         {
+          "type": "text",
+          "id": "mc_field-3",
+          "label": "MC · Dato prodotto riga 3",
+          "info": "Metafield letto dal prodotto se il testo della colonna è vuoto, es. icecat.filter_width"
+        },
+        {
           "type": "header",
           "content": "t:sections.comparison-table.blocks.heading.rows.4"
         },
@@ -1295,6 +1473,12 @@
           "id": "title-4",
           "label": "t:general.collection.title.label",
           "default": "Screen"
+        },
+        {
+          "type": "text",
+          "id": "mc_field-4",
+          "label": "MC · Dato prodotto riga 4",
+          "info": "Metafield letto dal prodotto se il testo della colonna è vuoto, es. icecat.filter_width"
         },
         {
           "type": "header",
@@ -1448,6 +1632,12 @@
           "default": "Display"
         },
         {
+          "type": "text",
+          "id": "mc_field-5",
+          "label": "MC · Dato prodotto riga 5",
+          "info": "Metafield letto dal prodotto se il testo della colonna è vuoto, es. icecat.filter_width"
+        },
+        {
           "type": "header",
           "content": "t:sections.comparison-table.blocks.heading.rows.6"
         },
@@ -1596,6 +1786,12 @@
           "type": "text",
           "id": "title-6",
           "label": "t:general.collection.title.label"
+        },
+        {
+          "type": "text",
+          "id": "mc_field-6",
+          "label": "MC · Dato prodotto riga 6",
+          "info": "Metafield letto dal prodotto se il testo della colonna è vuoto, es. icecat.filter_width"
         },
         {
           "type": "header",
@@ -1748,6 +1944,12 @@
           "label": "t:general.collection.title.label"
         },
         {
+          "type": "text",
+          "id": "mc_field-7",
+          "label": "MC · Dato prodotto riga 7",
+          "info": "Metafield letto dal prodotto se il testo della colonna è vuoto, es. icecat.filter_width"
+        },
+        {
           "type": "header",
           "content": "t:sections.comparison-table.blocks.heading.rows.8"
         },
@@ -1896,6 +2098,12 @@
           "type": "text",
           "id": "title-8",
           "label": "t:general.collection.title.label"
+        },
+        {
+          "type": "text",
+          "id": "mc_field-8",
+          "label": "MC · Dato prodotto riga 8",
+          "info": "Metafield letto dal prodotto se il testo della colonna è vuoto, es. icecat.filter_width"
         },
         {
           "type": "header",
@@ -2048,6 +2256,12 @@
           "label": "t:general.collection.title.label"
         },
         {
+          "type": "text",
+          "id": "mc_field-9",
+          "label": "MC · Dato prodotto riga 9",
+          "info": "Metafield letto dal prodotto se il testo della colonna è vuoto, es. icecat.filter_width"
+        },
+        {
           "type": "header",
           "content": "t:sections.comparison-table.blocks.heading.rows.10"
         },
@@ -2196,6 +2410,12 @@
           "type": "text",
           "id": "title-10",
           "label": "t:general.collection.title.label"
+        },
+        {
+          "type": "text",
+          "id": "mc_field-10",
+          "label": "MC · Dato prodotto riga 10",
+          "info": "Metafield letto dal prodotto se il testo della colonna è vuoto, es. icecat.filter_width"
         }
       ]
     },
@@ -2207,6 +2427,12 @@
           "type": "product",
           "id": "product",
           "label": "t:general.product.label"
+        },
+        {
+          "type": "text",
+          "id": "mc_group",
+          "label": "MC · Gruppo (pillola)",
+          "info": "Es. Forni, Piani cottura. I prodotti con lo stesso gruppo si confrontano insieme."
         },
         {
           "type": "richtext",

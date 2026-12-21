@@ -67,6 +67,46 @@ calc(100vw / {{ columns_desktop }})
   data-id="{{ section.id }}"
 >
   <div class="section__container page-width page-width--{{ section.settings.container }}">
+    {%- liquid
+      # MisterCucina: banner beside the carousel (Figma "Forni multifunzione / Il meglio della cottura")
+      assign mc_aside = false
+      if section.settings.mc_banner_aside and has_block.settings.show_banner
+        assign mc_aside = true
+      endif
+    -%}
+    {%- if mc_aside -%}
+      <div class="mc-fc-split">
+        <div class="mc-fc-split__banner">
+          {% render 'card-image',
+            color_scheme: has_block.settings.color_scheme,
+            content_spacing: 'extra-small',
+            link: has_block.settings.card_link,
+            image: has_block.settings.banner_image,
+            image_overlay_opacity: has_block.settings.image_overlay_opacity,
+            heading: has_block.settings.heading,
+            highlight_style: has_block.settings.highlight_style,
+            highlight_font_style: has_block.settings.highlight_font_style,
+            highlight_style_color: has_block.settings.highlight_style_color,
+            highlight_text_color: has_block.settings.highlight_text_color,
+            heading_size: has_block.settings.heading_size,
+            heading_tag: has_block.settings.heading_tag,
+            subheading: has_block.settings.subheading,
+            subheading_style: has_block.settings.subheading_style,
+            description: has_block.settings.description,
+            text_size: has_block.settings.text_size,
+            button_label: has_block.settings.button_label,
+            button_style: has_block.settings.button_style,
+            button_icon: has_block.settings.button_icon,
+            content_position: has_block.settings.content_position,
+            content_alignment: has_block.settings.content_alignment,
+            section_index: section.index,
+            forloop_index: 1,
+            heading_size_custom: has_block.settings.heading_size_custom,
+            heading_size_mobile: has_block.settings.heading_size_mobile
+          %}
+        </div>
+        <div class="mc-fc-split__main">
+    {%- endif -%}
     <div
       class="section__wrapper"
       {% if block_size > 1 %}
@@ -194,6 +234,9 @@ calc(100vw / {{ columns_desktop }})
 
             assign total_items = products_to_display
             assign show_banner = block.settings.show_banner
+            if mc_aside
+              assign show_banner = false
+            endif
             if show_banner
               assign total_items = total_items | plus: 1
             endif
@@ -322,6 +365,10 @@ calc(100vw / {{ columns_desktop }})
         {% endfor %}
       </div>
     </div>
+    {%- if mc_aside -%}
+        </div>
+      </div>
+    {%- endif -%}
   </div>
 </div>
 <script src="{{ 'featured-collection.js' | asset_url }}" defer="defer"></script>
@@ -330,7 +377,11 @@ calc(100vw / {{ columns_desktop }})
 {
   "name": "t:sections.featured-collection.name",
   "disabled_on": {
-    "groups": ["header", "footer", "custom.overlay"]
+    "groups": [
+      "header",
+      "footer",
+      "custom.overlay"
+    ]
   },
   "settings": [
     {
@@ -803,6 +854,13 @@ calc(100vw / {{ columns_desktop }})
     },
     {
       "type": "checkbox",
+      "id": "mc_banner_aside",
+      "label": "MC · Banner accanto al carosello",
+      "info": "Il banner della prima collezione resta fisso a sinistra; titolo, frecce e prodotti a destra.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
       "id": "enable_slider",
       "label": "t:general.carousel.enable_carousel.label",
       "default": true
@@ -1249,7 +1307,6 @@ calc(100vw / {{ columns_desktop }})
             }
           ]
         },
-
         {
           "type": "select",
           "id": "heading_size_mobile",

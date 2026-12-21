@@ -830,16 +830,18 @@
         "button_label": "",
         "button_link": "/collections/b2c-forni-multifunzione",
         "button_style": "btn--underline",
-        "limit": 6,
-        "columns": 4,
+        "limit": 9,
+        "columns": 3,
         "column_gap": "small",
-        "enable_slider": false,
+        "enable_slider": true,
         "pcard_image_ratio": "1/1",
         "columns_mobile": "1",
         "swipe_on_mobile": true,
         "padding_top": 40,
         "padding_bottom": 40,
-        "show_progress_bar": false
+        "show_progress_bar": false,
+        "mc_banner_aside": true,
+        "navigation_position": "bottom"
       },
       "blocks": {
         "cottura": {
@@ -875,52 +877,118 @@
           "settings": {
             "icon-1": "none",
             "title-1": "Classe energetica",
+            "mc_field-1": "icecat.filter_energy_class",
             "icon-2": "none",
             "title-2": "Larghezza",
+            "mc_field-2": "icecat.filter_width",
             "icon-3": "none",
             "title-3": "Profondità",
+            "mc_field-3": "icecat.filter_depth",
             "icon-4": "none",
             "title-4": "Installazione",
+            "mc_field-4": "icecat.filter_placement",
             "icon-5": "none",
             "title-5": "Colore",
+            "mc_field-5": "icecat.filter_color",
             "icon-6": "none",
-            "title-6": "Potenza"
+            "title-6": "Potenza",
+            "mc_field-6": "icecat.filter_power",
+            "icon-7": "none",
+            "title-7": "Zone cottura",
+            "mc_field-7": "icecat.filter_cooking_zones",
+            "icon-8": "none",
+            "title-8": "Coperti",
+            "mc_field-8": "icecat.filter_place_settings",
+            "icon-9": "none",
+            "title-9": "Aspirazione",
+            "mc_field-9": "icecat.filter_extraction_type",
+            "icon-10": "none",
+            "title-10": "Wi-Fi",
+            "mc_field-10": "icecat.filter_wifi"
           }
         },
         "p0": {
           "type": "content",
           "settings": {
             "product": "bosch-serie-8-hbg7721b2-forno-multifunzione-pirolitico-air-fry-nero-classe-a",
-            "text-1": "<p>A+</p>",
-            "text-2": "<p>60 cm</p>",
-            "text-3": "<p>51-60 cm</p>",
-            "text-4": "<p>Da incasso</p>",
-            "text-5": "<p>Nero</p>",
-            "text-6": "<p>1500-2200 W</p>"
+            "mc_group": "Forni"
           }
         },
         "p1": {
           "type": "content",
           "settings": {
             "product": "lofra-frnm99ee-forno-101-l-nero",
-            "text-1": "<p>A</p>",
-            "text-2": "<p>90 cm</p>",
-            "text-3": "<p>51-60 cm</p>",
-            "text-4": "<p>Da incasso</p>",
-            "text-5": "<p>Nero</p>",
-            "text-6": "<p>> 2200 W</p>"
+            "mc_group": "Forni"
           }
         },
         "p2": {
           "type": "content",
           "settings": {
             "product": "smeg-classic-classica-forno-sf6301tn-nero",
-            "text-1": "<p>A+</p>",
-            "text-2": "<p>60 cm</p>",
-            "text-3": "<p>51-60 cm</p>",
-            "text-4": "<p>Da incasso</p>",
-            "text-5": "<p>Nero</p>",
-            "text-6": "<p>1500-2200 W</p>"
+            "mc_group": "Forni"
+          }
+        },
+        "p3": {
+          "type": "content",
+          "settings": {
+            "product": "elica-nikolatesla-prime-s-nero-da-incasso-83-cm-piano-cottura-a-induzione-4-fornelloi-cappa-da-incasso",
+            "mc_group": "Piani cottura"
+          }
+        },
+        "p4": {
+          "type": "content",
+          "settings": {
+            "product": "indesit-piano-cottura-a-induzione-is-83q60-ne-is-83q60-ne-made-in-italy",
+            "mc_group": "Piani cottura"
+          }
+        },
+        "p5": {
+          "type": "content",
+          "settings": {
+            "product": "bosch-serie-6-pvs645hb1e-piano-cottura-a-induzione-60-cm-combinduction-nero",
+            "mc_group": "Piani cottura"
+          }
+        },
+        "p6": {
+          "type": "content",
+          "settings": {
+            "product": "franke-inca-smart-fbi-525-bk-integrato-nero-335-m-h",
+            "mc_group": "Cappe"
+          }
+        },
+        "p7": {
+          "type": "content",
+          "settings": {
+            "product": "elica-stripe-bl-a-80-cappa-aspirante-a-parete-nero-757-m-h",
+            "mc_group": "Cappe"
+          }
+        },
+        "p8": {
+          "type": "content",
+          "settings": {
+            "product": "smeg-victoria-cappa-kt90pe-panna-made-in-italy",
+            "mc_group": "Cappe"
+          }
+        },
+        "p9": {
+          "type": "content",
+          "settings": {
+            "product": "bosch-serie-2-sps2hkw59e-lavastoviglie-libera-installazione-9-coperti",
+            "mc_group": "Lavastoviglie"
+          }
+        },
+        "p10": {
+          "type": "content",
+          "settings": {
+            "product": "lg-df365fps-lavastoviglie-libera-installazione-14-coperti",
+            "mc_group": "Lavastoviglie"
+          }
+        },
+        "p11": {
+          "type": "content",
+          "settings": {
+            "product": "whirlpool-lavastoviglie-da-incasso-wio-3o41-pl",
+            "mc_group": "Lavastoviglie"
           }
         }
       },
@@ -928,7 +996,16 @@
         "head",
         "p0",
         "p1",
-        "p2"
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11"
       ],
       "settings": {
         "container": "fixed",
@@ -936,15 +1013,20 @@
         "header_layout": "standing-column",
         "section_header_alignment": "left",
         "subheading": "CONFRONTA",
-        "heading": "Quale forno fa per te?",
+        "heading": "Quale elettrodomestico fa per te?",
         "heading_size": "h2",
-        "description": "<p>Tre forni da incasso a confronto: classe energetica, misure, installazione e potenza, per scegliere senza dubbi.</p>",
-        "button_label": "Confronta altri forni",
-        "button_link": "/collections/b2c-forni",
+        "description": "<p>Elettrodomestici a confronto con i dati tecnici del catalogo: classe energetica, misure, installazione e caratteristiche principali.</p>",
+        "button_label": "Vedi tutto il catalogo",
+        "button_link": "/collections/all",
         "button_style": "btn--secondary",
         "text_line_limit": "none",
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "mc_add_to_cart": true,
+        "mc_lowest_label": "Prezzo più basso",
+        "mc_vat_note": "Prezzi IVA inclusa",
+        "mc_help_text": "<p>Dubbi? Scrivici: i nostri esperti ti aiutano a scegliere.</p>",
+        "mc_help_link": "/pages/contact"
       }
     },
     "ricerche_popolari": {
@@ -1159,7 +1241,7 @@
             "image": "shopify://shop_images/mc-icon-consegna.png",
             "max_width": 44,
             "max_width_mb": 40,
-            "title": "Consegna al piano +24 €",
+            "title": "Consegna al piano",
             "heading_size": "h5",
             "text": "<p>Su richiesta, in tutta Italia, nei tempi concordati.</p>",
             "text_size": "text-base",
@@ -1180,9 +1262,11 @@
             "heading_size": "h5",
             "text": "<p>Hai cambiato idea? Puoi restituire il prodotto entro 14 giorni.</p>",
             "text_size": "text-base",
-            "button_label": "",
+            "button_label": "Diritto di recesso",
             "button_link": "",
-            "button_style": "btn--underline"
+            "button_style": "btn--underline",
+            "button_icon": "caret-right",
+            "mc_policy": "refund_policy"
           }
         },
         "s2": {
@@ -1231,7 +1315,7 @@
     "instagram": {
       "type": "shop-the-feed",
       "settings": {
-        "container": "fixed",
+        "container": "full",
         "color_scheme": "scheme-info",
         "section_header_alignment": "left",
         "heading": "Seguici su Instagram",
@@ -1254,8 +1338,8 @@
           "settings": {
             "image": "shopify://shop_images/mc-instagram-1.jpg",
             "link": "https://www.instagram.com/mistercucina/",
-            "author": "MisterCucina",
-            "account": "@mistercucina",
+            "author": "mistercucina",
+            "account": "",
             "icon": "instagram"
           }
         },
@@ -1264,8 +1348,8 @@
           "settings": {
             "image": "shopify://shop_images/mc-instagram-2.jpg",
             "link": "https://www.instagram.com/mistercucina/",
-            "author": "MisterCucina",
-            "account": "@mistercucina",
+            "author": "mistercucina",
+            "account": "",
             "icon": "instagram"
           }
         },
@@ -1274,8 +1358,8 @@
           "settings": {
             "image": "shopify://shop_images/mc-instagram-3.jpg",
             "link": "https://www.instagram.com/mistercucina/",
-            "author": "MisterCucina",
-            "account": "@mistercucina",
+            "author": "mistercucina",
+            "account": "",
             "icon": "instagram"
           }
         },
@@ -1284,8 +1368,8 @@
           "settings": {
             "image": "shopify://shop_images/mc-instagram-4.jpg",
             "link": "https://www.instagram.com/mistercucina/",
-            "author": "MisterCucina",
-            "account": "@mistercucina",
+            "author": "mistercucina",
+            "account": "",
             "icon": "instagram"
           }
         },
@@ -1294,8 +1378,8 @@
           "settings": {
             "image": "shopify://shop_images/mc-instagram-5.jpg",
             "link": "https://www.instagram.com/mistercucina/",
-            "author": "MisterCucina",
-            "account": "@mistercucina",
+            "author": "mistercucina",
+            "account": "",
             "icon": "instagram"
           }
         }

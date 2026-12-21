@@ -1432,3 +1432,41 @@ function initMcExpiry() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMcExpiry);
 else initMcExpiry();
 document.addEventListener('shopify:section:load', initMcExpiry);
+
+/* Comparison table (section "Quale forno fa per te?"): pills switch the product group, rows without data for the
+   visible products are hidden, the counter shows "N <gruppo> a confronto". */
+function initMcComparison(root = document) {
+  root.querySelectorAll('comparison-table').forEach((table) => {
+    const pills = table.querySelectorAll('[data-mc-cmp-group]');
+    const show = (group) => {
+      let count = 0;
+      let name = '';
+      table.querySelectorAll('td[data-mc-group]').forEach((cell) => {
+        const visible = !group || cell.getAttribute('data-mc-group') === group;
+        cell.classList.toggle('mc-cmp-hidden', !visible);
+        if (visible && cell.classList.contains('comparison-table__product')) {
+          count += 1;
+          name = cell.getAttribute('data-mc-group-name') || name;
+        }
+      });
+      table.querySelectorAll('tr[data-mc-row]').forEach((row) => {
+        const cells = row.querySelectorAll('td[data-mc-group]:not(.mc-cmp-hidden)');
+        const empty = cells.length > 0 && [...cells].every((cell) => cell.hasAttribute('data-mc-empty'));
+        row.hidden = empty;
+      });
+      const counter = table.querySelector('[data-mc-cmp-count]');
+      if (counter && count) counter.textContent = `${count} ${name.toLowerCase()} a confronto`;
+      pills.forEach((pill) => {
+        const active = pill.getAttribute('data-mc-cmp-group') === group;
+        pill.classList.toggle('is-active', active);
+        pill.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    };
+    pills.forEach((pill) => pill.addEventListener('click', () => show(pill.getAttribute('data-mc-cmp-group'))));
+    const first = table.querySelector('.comparison-table__product[data-mc-group]:not(.mc-cmp-hidden)');
+    if (table.querySelector('[data-mc-cmp-count]') || pills.length) show(first ? first.getAttribute('data-mc-group') : '');
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initMcComparison());
+else initMcComparison();
+document.addEventListener('shopify:section:load', (event) => initMcComparison(event.target));
