@@ -1,36 +1,268 @@
 {
+  "name": "t:sections.header.name",
   "type": "header",
-  "name": "Header",
   "sections": {
-    "mc_promo_marquee": {
-      "type": "mc-promo-marquee",
+    "promo": {
+      "type": "scrolling-promotion",
       "blocks": {
-        "msg_1": { "type": "message", "settings": { "text": "Promo Bosch -50%" } },
-        "msg_2": { "type": "message", "settings": { "text": "Black Week: fino al -30% sul lavaggio" } },
-        "msg_3": { "type": "message", "settings": { "text": "Estensione garanzia 1 anno gratuita" } }
+        "text_sep0": {
+          "type": "text",
+          "settings": {
+            "text": "✦",
+            "text_size": "text-base",
+            "text_opacity": 100
+          }
+        },
+        "text_msg0": {
+          "type": "text",
+          "settings": {
+            "text": "Promo Bosch -50%",
+            "text_size": "text-base",
+            "text_opacity": 100
+          }
+        },
+        "text_sep1": {
+          "type": "text",
+          "settings": {
+            "text": "✦",
+            "text_size": "text-base",
+            "text_opacity": 100
+          }
+        },
+        "text_msg1": {
+          "type": "text",
+          "settings": {
+            "text": "Black Week: fino al -30% sul lavaggio",
+            "text_size": "text-base",
+            "text_opacity": 100
+          }
+        },
+        "text_sep2": {
+          "type": "text",
+          "settings": {
+            "text": "✦",
+            "text_size": "text-base",
+            "text_opacity": 100
+          }
+        },
+        "text_msg2": {
+          "type": "text",
+          "settings": {
+            "text": "Estensione garanzia 1 anno gratuita",
+            "text_size": "text-base",
+            "text_opacity": 100
+          }
+        }
       },
-      "block_order": ["msg_1", "msg_2", "msg_3"],
-      "settings": {}
-    },
-    "mc_pre_header": {
-      "type": "mc-pre-header",
-      "blocks": {
-        "link_1": { "type": "link", "settings": { "label": "Assistenza", "link": "/pages/contact" } },
-        "link_2": { "type": "link", "settings": { "label": "Spedizioni", "link": "/pages/spedizioni" } },
-        "link_3": { "type": "link", "settings": { "label": "Contattaci", "link": "/pages/contact" } }
-      },
-      "block_order": ["link_1", "link_2", "link_3"],
+      "block_order": [
+        "text_sep0",
+        "text_msg0",
+        "text_sep1",
+        "text_msg1",
+        "text_sep2",
+        "text_msg2"
+      ],
       "settings": {
-        "show_reviews": true,
-        "show_socials": true
+        "color_scheme": "scheme-8",
+        "direction": "left",
+        "pause_on_hover": true,
+        "speed": 0.5,
+        "h_spacing": 28,
+        "show_section_divider": false,
+        "padding_top": 8,
+        "padding_bottom": 8
       }
     },
-    "mc_header": {
-      "type": "mc-header",
+    "topbar": {
+      "type": "topbar",
+      "blocks": {
+        "feedaty": {
+          "type": "text",
+          "settings": {
+            "text": "★★★★★ 4,8/5 · 1.250 recensioni",
+            "position": "left",
+            "highlight_text": "Feedaty",
+            "highlight_text_style": "text-color",
+            "highlight_text_color": "#ffffff"
+          }
+        },
+        "links": {
+          "type": "link_list",
+          "settings": {
+            "menu": "mc-topbar",
+            "position": "right"
+          }
+        },
+        "social": {
+          "type": "social_links",
+          "settings": {
+            "show_facebook": true,
+            "show_instagram": true,
+            "show_twitter": false,
+            "show_tiktok": false,
+            "position": "right"
+          }
+        }
+      },
+      "block_order": [
+        "feedaty",
+        "links",
+        "social"
+      ],
       "settings": {
-        "menu": "main-menu"
+        "container": "fixed",
+        "color_scheme": "scheme-inverse",
+        "show_separator_line": true,
+        "padding_top": 10,
+        "padding_bottom": 10
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "contact": {
+          "type": "custom_link",
+          "settings": {
+            "label": "Contattaci",
+            "link": "/pages/contact",
+            "icon": "chat",
+            "icon_size": "medium"
+          }
+        },
+        "all": {
+          "type": "sidebar",
+          "settings": {
+            "menu_title": "Tutte le categorie",
+            "menu_columns": 4,
+            "show_collection_image": false,
+            "show_image_of_first_product": false,
+            "image_ratio": "1/1"
+          }
+        },
+        "cottura": {
+          "type": "promotion_banner",
+          "settings": {
+            "menu_title": "Cottura",
+            "menu_columns": 3,
+            "promotions_width": 30,
+            "promotion_columns": 1,
+            "promotion_position": "right",
+            "color_scheme_1": "scheme-inverse",
+            "promo_image_1": "shopify://shop_images/mc-slide-forni.jpg",
+            "content_position_1": "bottom-left",
+            "content_alignment_1": "left",
+            "image_overlay_opacity_1": 30,
+            "promotion_link_1": "/collections/b2c-forni",
+            "heading_1": "Forni multifunzione",
+            "heading_size_1": "h4",
+            "button_label_1": "Scopri",
+            "button_style_1": "btn--secondary"
+          }
+        },
+        "cappe": {
+          "type": "promotion_banner",
+          "settings": {
+            "menu_title": "Cappe",
+            "menu_columns": 3,
+            "promotions_width": 30,
+            "promotion_columns": 1,
+            "promotion_position": "right",
+            "color_scheme_1": "scheme-inverse",
+            "promo_image_1": "shopify://shop_images/mc-slide-cappe.jpg",
+            "content_position_1": "bottom-left",
+            "content_alignment_1": "left",
+            "image_overlay_opacity_1": 30,
+            "promotion_link_1": "/collections/b2c-cappe",
+            "heading_1": "Cappe design",
+            "heading_size_1": "h4",
+            "button_label_1": "Scopri",
+            "button_style_1": "btn--secondary"
+          }
+        },
+        "freddo": {
+          "type": "promotion_banner",
+          "settings": {
+            "menu_title": "Freddo",
+            "menu_columns": 3,
+            "promotions_width": 30,
+            "promotion_columns": 1,
+            "promotion_position": "right",
+            "color_scheme_1": "scheme-inverse",
+            "promo_image_1": "shopify://shop_images/mc-slide-freddo.jpg",
+            "content_position_1": "bottom-left",
+            "content_alignment_1": "left",
+            "image_overlay_opacity_1": 30,
+            "promotion_link_1": "/collections/b2c-frigoriferi",
+            "heading_1": "Frigoriferi",
+            "heading_size_1": "h4",
+            "button_label_1": "Scopri",
+            "button_style_1": "btn--secondary"
+          }
+        },
+        "lavaggio": {
+          "type": "promotion_banner",
+          "settings": {
+            "menu_title": "Lavaggio",
+            "menu_columns": 3,
+            "promotions_width": 30,
+            "promotion_columns": 1,
+            "promotion_position": "right",
+            "color_scheme_1": "scheme-inverse",
+            "promo_image_1": "shopify://shop_images/mc-slide-lavastoviglie.jpg",
+            "content_position_1": "bottom-left",
+            "content_alignment_1": "left",
+            "image_overlay_opacity_1": 30,
+            "promotion_link_1": "/collections/b2c-lavastoviglie",
+            "heading_1": "Lavastoviglie",
+            "heading_size_1": "h4",
+            "button_label_1": "Scopri",
+            "button_style_1": "btn--secondary"
+          }
+        },
+        "offerte": {
+          "type": "hightlight_link",
+          "settings": {
+            "hl_link_title": "Offerte",
+            "hl_link_style": "text_color",
+            "hl_link_color": "#ca442e"
+          }
+        }
+      },
+      "block_order": [
+        "contact",
+        "all",
+        "cottura",
+        "cappe",
+        "freddo",
+        "lavaggio",
+        "offerte"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-inverse",
+        "menu": "mc-header",
+        "menu_mobile": "mc-header",
+        "header_layout": "logo-left-search-center",
+        "menu_trigger": "hover",
+        "sticky_header": "always",
+        "enable_collapse_on_scroll": false,
+        "show_sperator_line": false,
+        "customer_account_style": "icon-with-text",
+        "show_social_media_icons": false,
+        "enable_language_selector": false,
+        "enable_country_selector": false,
+        "header_top_padding_top": 20,
+        "header_top_padding_bottom": 16,
+        "navigation_color_scheme": "scheme-inverse",
+        "navigation_content_alignment": "start",
+        "navigation_padding_top": 4,
+        "navigation_padding_bottom": 16
       }
     }
   },
-  "order": ["mc_promo_marquee", "mc_pre_header", "mc_header"]
+  "order": [
+    "promo",
+    "topbar",
+    "header"
+  ]
 }
