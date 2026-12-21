@@ -154,8 +154,15 @@
   padding-top: 40px;
 }
 
+.mc-hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .mc-hero slideshow-component {
   position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
   --mc-hero-delay: var(--swiper-autoplay-delay, 6000ms);
 }
 
