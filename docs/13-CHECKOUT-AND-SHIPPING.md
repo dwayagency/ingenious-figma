@@ -33,8 +33,8 @@ Il dump completo è in `docs/rc/data/delivery-profiles.json` (rigenerabile con `
 
 | Passo | Stato | Note |
 |---|---|---|
-| Carrello → "Procedi al checkout" | Verificato con test automatico (17) | Apre il checkout Shopify; righe, quantità e prezzi uguali al carrello |
-| Righe servizio nel checkout | Verificato (17) | Proprietà "Abbinato a" visibile; `_mc_*` nascoste, come da regola Shopify per le proprietà con `_` |
+| Carrello → "Procedi al checkout" | **IMPLEMENTATO DA VERIFICARE**: test automatico F1 pronto (`tests/e2e/checkout.test.mjs`), esito dell'esecuzione in 24 | Atteso: apre il checkout Shopify con righe, quantità e prezzi uguali al carrello |
+| Righe servizio nel checkout | IMPLEMENTATO DA VERIFICARE (F1, vedi 24) | Proprietà "Abbinato a" visibile; `_mc_*` nascoste, come da regola Shopify per le proprietà con `_` |
 | Inserimento indirizzo, tariffe | **Non eseguito** | Creerebbe checkout abbandonati con dati in uno store condiviso: le tariffe sono state verificate dalla configurazione (sopra) |
 | Codice sconto al checkout | **Non eseguito** | Richiede un'email per l'uso "una volta per cliente"; da fare con un ordine di prova autorizzato |
 | Pagamento di test, conferma ordine | **BLOCCATO**: nessun gateway di test autorizzato; i gateway attivi non sono leggibili con questi permessi | Serve il Bogus Gateway (store di sviluppo) o Shopify Payments in modalità test, con autorizzazione |
