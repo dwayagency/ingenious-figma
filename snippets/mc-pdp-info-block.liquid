@@ -1,0 +1,90 @@
+{%- doc -%}
+  MisterCucina product-page blocks (Figma 43:1421), rendered from product-information-blocks.
+
+  @param {object} block - The section block (mc_rating_sku, mc_savings or mc_low_stock)
+  @param {object} product - Product Liquid object
+  @param {string} block_classes - Classes of the block wrapper
+  @param {string} [additional_attributes] - Data attributes of the block wrapper
+{%- enddoc -%}
+{%- case block.type -%}
+  {%- when 'mc_rating_sku' -%}
+          {%- comment -%}
+            MisterCucina (Figma 43:1421): row under the title. Stars and count only from the reviews.rating /
+            reviews.rating_count metafields (filled by a reviews app); SKU from the variant.
+          {%- endcomment -%}
+          {%- liquid
+            assign mc_rating = product.metafields.reviews.rating.value
+            assign mc_rating_count = product.metafields.reviews.rating_count.value | default: 0
+            assign mc_sku = product.selected_or_first_available_variant.sku
+          -%}
+          {%- if mc_rating != blank or mc_sku != blank -%}
+            <div class="{{ block_classes }} mc-pdp-rating flex items-center flex-wrap" {{ additional_attributes }} {{ block.shopify_attributes }}>
+              {%- if mc_rating != blank -%}
+                {%- assign mc_rating_pct = mc_rating.rating | divided_by: mc_rating.scale_max | times: 100.0 -%}
+                <span class="mc-pdp-rating__score" aria-label="{{ mc_rating.rating | round: 1 }} su {{ mc_rating.scale_max }}">
+                  <span class="mc-pcard-stars" style="--mc-rating: {{ mc_rating_pct }}%;" aria-hidden="true"></span>
+                  <strong>{{ mc_rating.rating | round: 1 | replace: '.', ',' }}</strong>
+                </span>
+                {%- if mc_rating_count > 0 -%}
+                  <span class="mc-pdp-rating__count">{{ mc_rating_count }} {% if mc_rating_count == 1 %}recensione{% else %}recensioni{% endif %}</span>
+                {%- endif -%}
+              {%- endif -%}
+              {%- if block.settings.show_sku and mc_sku != blank -%}
+                <span class="mc-pdp-rating__sku">Cod. {{ mc_sku | escape }}</span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+  {%- when 'mc_savings' -%}
+          {%- comment -%}
+            MisterCucina (Figma 43:1421): "Risparmi X €" only when compare_at_price > price. The Omnibus line
+            ("prezzo più basso degli ultimi 30 giorni") is shown only when the metafield set in the block
+            holds the real value (money or decimal in EUR); no metafield, no line.
+          {%- endcomment -%}
+          {%- liquid
+            assign mc_v = product.selected_or_first_available_variant
+            assign mc_omnibus = blank
+            if block.settings.omnibus_metafield contains '.'
+              assign mc_mf_parts = block.settings.omnibus_metafield | split: '.'
+              assign mc_mf = product.metafields[mc_mf_parts[0]][mc_mf_parts[1]]
+              if mc_mf.value.amount != blank
+                assign mc_omnibus = mc_mf.value.amount | times: 100 | money_without_currency | append: ' €'
+              elsif mc_mf.value != blank
+                assign mc_omnibus = mc_mf.value | times: 100 | money_without_currency | append: ' €'
+              endif
+            endif
+          -%}
+          {%- if mc_v.compare_at_price > mc_v.price -%}
+            {%- assign mc_save = mc_v.compare_at_price | minus: mc_v.price -%}
+            <div class="{{ block_classes }} mc-pdp-savings flex items-center flex-wrap" {{ additional_attributes }} {{ block.shopify_attributes }}>
+              <span class="mc-pdp-savings__amount">{{ block.settings.label | default: 'Risparmi' | escape }} {{ mc_save | money_without_currency }} €</span>
+              {%- if mc_omnibus != blank -%}
+                <span class="mc-pdp-savings__omnibus">{{ block.settings.omnibus_label | escape }} {{ mc_omnibus }}</span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+  {%- when 'mc_low_stock' -%}
+          {%- comment -%}
+            MisterCucina (Figma 43:1421): "Solo N pezzi rimasti" with a bar, only when Shopify tracks the
+            inventory and 0 < quantity <= threshold. By default also only when overselling is off
+            (policy "deny"): with "continue" the quantity is not a real limit.
+          {%- endcomment -%}
+          {%- liquid
+            assign mc_v = product.selected_or_first_available_variant
+            assign mc_qty = mc_v.inventory_quantity | default: 0
+            assign mc_show_low = false
+            if mc_v.inventory_management == 'shopify' and mc_qty > 0 and mc_qty <= block.settings.threshold
+              assign mc_show_low = true
+              if block.settings.require_deny and mc_v.inventory_policy == 'continue'
+                assign mc_show_low = false
+              endif
+            endif
+          -%}
+          {%- if mc_show_low -%}
+            {%- assign mc_low_pct = mc_qty | times: 100.0 | divided_by: block.settings.threshold -%}
+            <div class="{{ block_classes }} mc-pdp-lowstock" {{ additional_attributes }} {{ block.shopify_attributes }}>
+              {%- if mc_qty == 1 -%}{%- assign mc_low_text = block.settings.text_one -%}{%- else -%}{%- assign mc_low_text = block.settings.text -%}{%- endif -%}
+              <p class="mc-pdp-lowstock__text m-0">{{ mc_low_text | replace: '[n]', mc_qty | escape }}</p>
+              <div class="mc-pdp-lowstock__bar" aria-hidden="true"><span style="width: {{ mc_low_pct }}%;"></span></div>
+            </div>
+          {%- endif -%}
+{%- endcase -%}

@@ -163,10 +163,14 @@
         </motion-element>
         {%- if enable_image_zoom -%}
           <div
-            class="product__media-icon btn btn--white btn--small btn--icon btn--icon-circle"
+            class="product__media-icon{% if section.settings.mc_zoom_label != blank %} mc-zoom-pill{% endif %} btn btn--white btn--small btn--icon btn--icon-circle"
             aria-hidden="true"
           >
             <span class="btn__text flex items-center">{%- render 'icon-zoom' -%}</span>
+            {%- comment -%}MisterCucina: visible "⤢ Zoom" pill (Figma 43:1421), label from the section settings{%- endcomment -%}
+            {%- if section.settings.mc_zoom_label != blank -%}
+              <span class="mc-zoom-label">{{ section.settings.mc_zoom_label | escape }}</span>
+            {%- endif -%}
           </div>
           <button
             class="product__media-zoom btn--inherit js-photoswipe--zoom"

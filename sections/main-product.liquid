@@ -3826,9 +3826,99 @@
     },
     {
       "type": "mc_brand",
-      "name": "MC · Marca e codice",
+      "name": "MC · Marca e categoria",
       "limit": 1,
-      "settings": []
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_sku",
+          "label": "Mostra il codice (SKU)",
+          "info": "Il codice è già nella riga \"MC · Recensioni e codice\" sotto il titolo.",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "mc_rating_sku",
+      "name": "MC · Recensioni e codice",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Stelle e numero di recensioni dai metafield reviews.rating e reviews.rating_count (app recensioni). Se mancano, la riga mostra solo il codice."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_sku",
+          "label": "Mostra il codice (SKU)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "mc_savings",
+      "name": "MC · Risparmio",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Visibile solo se il prodotto ha un prezzo di confronto maggiore del prezzo."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Etichetta",
+          "default": "Risparmi"
+        },
+        {
+          "type": "text",
+          "id": "omnibus_metafield",
+          "label": "Metafield prezzo più basso 30 giorni",
+          "info": "Formato namespace.chiave (tipo money o decimale in euro). Vuoto o senza valore: la riga non compare."
+        },
+        {
+          "type": "text",
+          "id": "omnibus_label",
+          "label": "Testo prezzo più basso",
+          "default": "Prezzo più basso degli ultimi 30 giorni:"
+        }
+      ]
+    },
+    {
+      "type": "mc_low_stock",
+      "name": "MC · Scorte basse",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "threshold",
+          "label": "Soglia pezzi",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "checkbox",
+          "id": "require_deny",
+          "label": "Solo se la vendita senza scorte è disattivata",
+          "info": "Con \"Continua a vendere quando esaurito\" la quantità non è un limite reale.",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Testo",
+          "info": "[n] = pezzi rimasti",
+          "default": "Solo [n] pezzi rimasti"
+        },
+        {
+          "type": "text",
+          "id": "text_one",
+          "label": "Testo (1 pezzo)",
+          "default": "Solo [n] pezzo rimasto"
+        }
+      ]
     }
   ],
   "settings": [
@@ -3935,6 +4025,20 @@
       "id": "enable_image_zoom",
       "default": true,
       "label": "t:sections.main-product.settings.enable_image_zoom.label"
+    },
+    {
+      "type": "text",
+      "id": "mc_zoom_label",
+      "label": "MC · Etichetta tasto zoom",
+      "info": "Vuoto: solo l'icona, visibile al passaggio del mouse.",
+      "default": "Zoom"
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_media_sale_badge",
+      "label": "MC · Badge -X% sulla foto",
+      "info": "Solo se il prodotto ha un prezzo di confronto reale.",
+      "default": true
     },
     {
       "type": "checkbox",

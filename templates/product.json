@@ -16,7 +16,7 @@
           "type": "badges",
           "settings": {
             "show_soldout_badge": true,
-            "show_sale_badge": true,
+            "show_sale_badge": false,
             "sale_badge_type": "percentage"
           }
         },
@@ -261,16 +261,42 @@
         "mc_brand": {
           "type": "mc_brand",
           "settings": {}
+        },
+        "mc_rating_sku": {
+          "type": "mc_rating_sku",
+          "settings": {
+            "show_sku": true
+          }
+        },
+        "mc_savings": {
+          "type": "mc_savings",
+          "settings": {
+            "label": "Risparmi",
+            "omnibus_metafield": "",
+            "omnibus_label": "Prezzo più basso degli ultimi 30 giorni:"
+          }
+        },
+        "mc_low_stock": {
+          "type": "mc_low_stock",
+          "settings": {
+            "threshold": 5,
+            "require_deny": true,
+            "text": "Solo [n] pezzi rimasti",
+            "text_one": "Solo [n] pezzo rimasto"
+          }
         }
       },
       "block_order": [
         "badges",
         "mc_brand",
         "title",
+        "mc_rating_sku",
         "meta",
         "price",
+        "mc_savings",
         "mc_instalments",
         "mc_availability",
+        "mc_low_stock",
         "inventory",
         "description",
         "mc_alternatives",

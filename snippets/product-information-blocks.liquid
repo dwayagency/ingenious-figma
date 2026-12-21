@@ -83,8 +83,15 @@
               {%- render 'mc-brand-logo', vendor: product.vendor, size: 'm' -%}
             </a>
             {%- if mc_cat != blank -%}<span class="mc-pdp-brand__cat">{{ mc_cat | escape }}</span>{%- endif -%}
-            {%- if mc_sku != blank -%}<span class="mc-pdp-brand__sku">Cod. {{ mc_sku | escape }}</span>{%- endif -%}
+            {%- if block.settings.show_sku and mc_sku != blank -%}<span class="mc-pdp-brand__sku">Cod. {{ mc_sku | escape }}</span>{%- endif -%}
           </div>
+        {%- when 'mc_rating_sku', 'mc_savings', 'mc_low_stock' -%}
+          {%- render 'mc-pdp-info-block',
+            block: block,
+            product: product,
+            block_classes: block_classes,
+            additional_attributes: additional_attributes
+          -%}
         {%- when 'mc_services' -%}
           <div class="{{ block_classes }}" {{ additional_attributes }}>{% render 'mc-pdp-services-block', product: product, block: block %}</div>
         {%- when 'mc_garanzia' -%}
@@ -160,6 +167,7 @@
                 use_variant: true,
                 price_class: 'f-price--large'
               -%}
+              {%- render 'mc-pdp-off', product: product -%}
             </div>
             {%- if product.quantity_price_breaks_configured? -%}
               <div class="volume-pricing-note text-subtext" id="VolumeNote-{{ section.id }}">
