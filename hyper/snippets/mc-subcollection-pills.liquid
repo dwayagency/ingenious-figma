@@ -120,12 +120,14 @@
         {%- endfor -%}
       {%- elsif menu_links > 0 -%}
         {%- for link in menu.links limit: 12 -%}
-          {%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+          {%- capture mc_empty -%}{%- render 'mc-link-empty', url: link.url -%}{%- endcapture -%}
+{%- if mc_empty == 'true' -%}{%- continue -%}{%- endif -%}
           <li><a class="mc-plp-pill" href="{{ link.url }}">{{ link.title | escape }}</a></li>
         {%- endfor -%}
       {%- elsif node_links != nil -%}
         {%- for link in node_links limit: 12 -%}
-          {%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+          {%- capture mc_empty -%}{%- render 'mc-link-empty', url: link.url -%}{%- endcapture -%}
+{%- if mc_empty == 'true' -%}{%- continue -%}{%- endif -%}
           <li><a class="mc-plp-pill" href="{{ link.url }}">{{ link.title | escape }}</a></li>
         {%- endfor -%}
       {%- else -%}

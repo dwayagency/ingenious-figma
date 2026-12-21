@@ -15,8 +15,8 @@
           <ul class="flex-grow">
             {%- for link in menu_mobile.links -%}
 {%- comment -%} MisterCucina: a menu item pointing to an empty collection or a blog without articles is left out {%- endcomment -%}
-{%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
-{%- if link.type == 'blog_link' and link.object.articles_count == 0 -%}{%- continue -%}{%- endif -%}
+{%- capture mc_empty -%}{%- render 'mc-link-empty', url: link.url -%}{%- endcapture -%}
+{%- if mc_empty == 'true' -%}{%- continue -%}{%- endif -%}
               <li class="menu-drawer__item">
                 {%- liquid
                   assign enable_mega_menu = false

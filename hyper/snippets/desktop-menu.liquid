@@ -2,8 +2,8 @@
   <ul class="flex flex-wrap">
     {%- for link in menu.links -%}
 {%- comment -%} MisterCucina: a menu item pointing to an empty collection or a blog without articles is left out {%- endcomment -%}
-{%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
-{%- if link.type == 'blog_link' and link.object.articles_count == 0 -%}{%- continue -%}{%- endif -%}
+{%- capture mc_empty -%}{%- render 'mc-link-empty', url: link.url -%}{%- endcapture -%}
+{%- if mc_empty == 'true' -%}{%- continue -%}{%- endif -%}
       {%- liquid
         assign enable_mega_menu = false
         assign is_hl_item = false
@@ -102,8 +102,8 @@
                   <ul class="dropdown__nav" role="list">
                     {%- for childlink in link.links -%}
 {%- comment -%} MisterCucina: a menu item pointing to an empty collection or a blog without articles is left out {%- endcomment -%}
-{%- if childlink.type == 'collection_link' and childlink.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
-{%- if childlink.type == 'blog_link' and childlink.object.articles_count == 0 -%}{%- continue -%}{%- endif -%}
+{%- capture mc_empty -%}{%- render 'mc-link-empty', url: childlink.url -%}{%- endcapture -%}
+{%- if mc_empty == 'true' -%}{%- continue -%}{%- endif -%}
                       {%- if childlink.links != blank -%}
                         <li class="relative text-subtext">
                           <details level="child" trigger="hover" is="details-dropdown">

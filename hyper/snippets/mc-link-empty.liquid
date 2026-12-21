@@ -1,0 +1,21 @@
+{%- doc -%}
+  Prints "true" when a storefront URL points to a collection with no products or to a blog without
+  articles (whatever the link type: collection/blog link or plain URL). Used to leave such links out of
+  menus and link lists, so a shopper never lands on an empty page.
+
+  @param {string} url - The link URL (e.g. link.url, block.settings.link)
+{%- enddoc -%}
+{%- liquid
+  assign u = url | append: '' | split: '?' | first
+  if u contains '/collections/'
+    assign h = u | split: '/collections/' | last | split: '/' | first
+    if h != blank and h != 'all' and collections[h].products_count == 0
+      echo 'true'
+    endif
+  elsif u contains '/blogs/'
+    assign h = u | split: '/blogs/' | last | split: '/' | first
+    if h != blank and blogs[h].articles_count == 0
+      echo 'true'
+    endif
+  endif
+-%}
