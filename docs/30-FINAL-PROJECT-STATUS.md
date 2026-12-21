@@ -22,17 +22,17 @@ Nessuna percentuale di avanzamento: lo stato di ogni area dice che cosa è stato
 | 3 | Conformità Figma mobile | CV | sweep a 18 larghezze, fase 01 | 02, 04 |
 | 4 | Header e mega menu | CV, con riserva | tastiera e link vuoti verificati in fase 01. Il peso dell'HTML del mega menu resta aperto (BUG-016) | 04, 19 |
 | 5 | Footer | CV | fase 01: email reale, social solo con URL. Gli orari tornano quando il cliente li conferma | 05 |
-| 6 | Home | IDV | contenuti demo rimossi (A5 verificato), poi correzioni dall'audit (h1, alt) non rimisurate | 11, 23 |
-| 7 | Collezione, filtri, ordinamento | CV (fase 01) / IDV (E2E B1) | | 17, 24 |
-| 8 | Pagina prodotto | CV (fase 01) / IDV (E2E C1–C3) | | 17, 24 |
+| 6 | Home | CV (funzionale) / IDV (accessibilità) | E2E A1–A7 superati; correzioni h1 e alt presenti ma axe non rieseguito | 11, 23, 24 |
+| 7 | Collezione, filtri, ordinamento | CV | E2E B1, B2 superati | 17, 24 |
+| 8 | Pagina prodotto | CV | E2E C1–C3 superati (desktop e mobile) | 17, 24 |
 | 9 | Carrello e drawer | CV (fase 01) | | 03 |
 | 10 | Richiesta fattura | CV (unit 18/18) / IDV (checkout reale) | | 17 |
-| 11 | Ricerca | IDV | i servizi esclusi; E2E E1–E3 | 24 |
+| 11 | Ricerca | CV | E2E E1–E3 superati, servizi esclusi dai risultati e dai suggerimenti | 24 |
 | 12 | Pagine e policy | B-DATI | solo Informativa privacy (BUG-003) | 16 |
 | 13 | Navigazione e menu | CV | link vuoti nascosti, menu per id | 05 |
-| 14 | Servizi | IDV | chiave unica, scenari automatici in 10 / 24; regola sulle quantità aperta (BUG-030) | 10 |
-| 15 | Garanzia+ | IDV / B-DATI | collegamento come i servizi; condizioni contrattuali non fornite | 10 |
-| 16 | Promozioni e sconti | IDV | finestra di validità di CUCINA30 nel tema; sconto sui servizi da decidere (BUG-031) | 11 |
+| 14 | Servizi | CV (collegamento) / B-DATI (regole) | E2E 13/13: chiave unica, rimozioni, orfani, errore, doppio clic. Regola sulle quantità aperta (BUG-030) | 10, 24 |
+| 15 | Garanzia+ | CV (collegamento) / B-DATI (condizioni) | E2E 2–3 e 13/20 superati; condizioni contrattuali non fornite | 10, 24 |
+| 16 | Promozioni e sconti | CV (in finestra) / IDV (dopo la scadenza) | E2E A5, A6 superati; sconto sui servizi da decidere (BUG-031) | 11, 24 |
 | 17 | Newsletter | IDV | testi neutri; invio reale non eseguito (nessun contatto registrato) | 11, 17 |
 | 18 | Recensioni / Feedaty | B-EXT | widget vuoto, recensioni demo nascoste | 12 |
 | 19 | Contatti | B-DATI | orari e telefono non confermati | 16 |
@@ -51,7 +51,7 @@ Nessuna percentuale di avanzamento: lo stato di ogni area dice che cosa è stato
 | 32 | Sicurezza | CV | nessun segreto, nessun `eval`/`innerHTML` nel JS MC, VIES via `textContent`, CI senza segreti, push live limitato a un branch | 20 |
 | 33 | Cross-browser | B-ACC | solo Chromium disponibile; Firefox/WebKit/Safari iOS da testare a mano | 19 |
 | 34 | Responsive | CV | 18 larghezze, fase 01 | 04 |
-| 35 | Test automatici | IDV | unit 18/18, contratto 6/6; E2E: vedi 24 per l'esecuzione effettiva | 17, 24 |
+| 35 | Test automatici | CV (con riserva su F1) | unit 18/18, contratto 6/6, storefront 18/18, servizi 13/13; F1 vedi 24 | 17, 24 |
 | 36 | Deploy, sync e CI | IDV | simulazione locale; CI di sola lettura verde su GitHub; sync a 3 vie mai eseguito su GitHub | 26 |
 | 37 | Rollback, go-live, documentazione | CV (documenti) / IDV (procedura) | 27, 28, master, manuale cliente | 27, 28 |
 
@@ -62,7 +62,7 @@ Nessuna percentuale di avanzamento: lo stato di ogni area dice che cosa è stato
 Il tema è completo rispetto al Figma e senza errori noti nel codice MisterCucina.
 
 Condizioni per passare a GO:
-1. una corsa completa della suite E2E (24) verde sul tema di anteprima, da un IP non limitato da Cloudflare;
+1. l'esito del test di checkout F1 (24): storefront 18/18 e servizi 13/13 sono già superati;
 2. una nuova misura Lighthouse della home dopo le correzioni (21);
 3. una prova manuale su Safari iOS e Firefox.
 

@@ -47,26 +47,26 @@ valori fissi nel codice. Il tag `no-servizi` / `no-garanzia` su un prodotto nasc
 
 | # | Scenario | Atteso | Verifica | Esito |
 |---|---|---|---|---|
-| 1 | Prodotto senza servizi | una riga, senza `_mc_key` | E2E | vedi 24 |
-| 2 | Prodotto + un servizio | 2 righe; il servizio ha `_mc_parent` = `_mc_key` dell'elettrodomestico | E2E | vedi 24 |
-| 3 | Prodotto + Garanzia+ | come 2 | E2E (stesso test) | vedi 24 |
-| 4 | Due prodotti diversi con lo stesso servizio | due righe servizio separate | E2E | vedi 24 |
-| 5 | Stesso prodotto due volte con servizi diversi | due righe elettrodomestico, ognuna con i suoi servizi | E2E | vedi 24 |
-| 6 | Aumento della quantità dell'elettrodomestico | **regola da decidere** (vedi §5). Oggi la quantità del servizio non cambia | E2E (documenta il comportamento attuale) | vedi 24 |
-| 7 | Diminuzione della quantità | come 6 | E2E (stesso test) | vedi 24 |
-| 8 | Rimozione dell'elettrodomestico | i suoi servizi vengono rimossi all'apertura o al refresh del carrello | E2E | vedi 24 |
-| 9 | Rimozione di un solo servizio | l'elettrodomestico e gli altri servizi restano | E2E | vedi 24 |
+| 1 | Prodotto senza servizi | una riga, senza `_mc_key` | E2E | COMPLETATO E VERIFICATO (E2E, 24) |
+| 2 | Prodotto + un servizio | 2 righe; il servizio ha `_mc_parent` = `_mc_key` dell'elettrodomestico | E2E | COMPLETATO E VERIFICATO (E2E, 24) |
+| 3 | Prodotto + Garanzia+ | come 2 | E2E (stesso test) | COMPLETATO E VERIFICATO (E2E, 24) |
+| 4 | Due prodotti diversi con lo stesso servizio | due righe servizio separate | E2E | COMPLETATO E VERIFICATO (E2E, 24) |
+| 5 | Stesso prodotto due volte con servizi diversi | due righe elettrodomestico, ognuna con i suoi servizi | E2E | COMPLETATO E VERIFICATO (E2E, 24) |
+| 6 | Aumento della quantità dell'elettrodomestico | **regola da decidere** (vedi §5). Oggi la quantità del servizio non cambia | E2E (documenta il comportamento attuale) | COMPLETATO E VERIFICATO (E2E, 24) |
+| 7 | Diminuzione della quantità | come 6 | E2E (stesso test) | COMPLETATO E VERIFICATO (E2E, 24) |
+| 8 | Rimozione dell'elettrodomestico | i suoi servizi vengono rimossi all'apertura o al refresh del carrello | E2E | COMPLETATO E VERIFICATO (E2E, 24) |
+| 9 | Rimozione di un solo servizio | l'elettrodomestico e gli altri servizi restano | E2E | COMPLETATO E VERIFICATO (E2E, 24) |
 | 10 | Quantità del servizio cambiata a mano nel carrello | permesso. Il servizio può superare il numero di elettrodomestici: da limitare con la regola di §5 | revisione del codice | APERTO (BUG-030) |
 | 11 | Codice CUCINA30 | il 30% si applica anche a servizi e Garanzia+ (lo sconto vale per "tutti gli articoli") | configurazione (11) | BLOCCATO DA CONFIGURAZIONE SHOPIFY (BUG-031) |
-| 12 | Errore nell'aggiunta dei servizi | l'elettrodomestico resta; messaggio visibile con `role="alert"` | E2E (errore simulato) | vedi 24 |
-| 13 | Ricarica del carrello | righe e collegamenti invariati | E2E | vedi 24 |
-| 14 | Doppio clic su "Aggiungi al carrello" | mai più servizi che elettrodomestici per chiave | E2E | vedi 24 |
+| 12 | Errore nell'aggiunta dei servizi | l'elettrodomestico resta; messaggio visibile con `role="alert"` | E2E (errore simulato) | COMPLETATO E VERIFICATO (E2E, 24) |
+| 13 | Ricarica del carrello | righe e collegamenti invariati | E2E | COMPLETATO E VERIFICATO (E2E, 24) |
+| 14 | Doppio clic su "Aggiungi al carrello" | mai più servizi che elettrodomestici per chiave | E2E | COMPLETATO E VERIFICATO (E2E, 24) |
 | 15 | Carrello → checkout | righe, quantità e "Abbinato a" uguali | E2E `checkout.test.mjs` (F1) | vedi 24 |
 | 16 | Aggiunta da mobile | stesso codice e stesso form del desktop | sweep mobile (04) | IMPLEMENTATO DA VERIFICARE |
 | 17 | Ordine verso il middleware | le righe servizio si ricollegano all'elettrodomestico tramite `_mc_parent` | Contratto (fixture anonimizzata) | COMPLETATO E VERIFICATO (6/6, solo fixture) |
-| 18 | Pagina di un servizio | nessun pulsante di acquisto, nota visibile | E2E | vedi 24 |
-| 19 | Servizio orfano nel carrello | rimosso all'apertura del carrello | E2E | vedi 24 |
-| 20 | Nuova pagina nella stessa sessione | stesso carrello | E2E (con 13) | vedi 24 |
+| 18 | Pagina di un servizio | nessun pulsante di acquisto, nota visibile | E2E | COMPLETATO E VERIFICATO (E2E, 24) |
+| 19 | Servizio orfano nel carrello | rimosso all'apertura del carrello | E2E | COMPLETATO E VERIFICATO (E2E, 24) |
+| 20 | Nuova pagina nella stessa sessione | stesso carrello | E2E (con 13) | COMPLETATO E VERIFICATO (E2E, 24) |
 
 ## 4. Limiti della piattaforma
 

@@ -47,7 +47,7 @@ Aggiornato al 2026-12-21, branch `mc-release-candidate`.
 | BUG-020 | Catalogo | Tutti i prodotti fisici hanno la policy "continua a vendere"; 3.117 hanno quantità ≤ 0 | Regola di disponibilità da confermare: gestita dal middleware o dalla policy di inventario | BLOCCATO DA DATI CLIENTE |
 | BUG-021 | Spedizioni | Spedizione gratuita sopra i 55 € anche per prodotti fino a 204 kg (2.202 prodotti oltre i 30 kg) | Tariffe a peso o profili dedicati: decisione commerciale | BLOCCATO DA DATI CLIENTE |
 | BUG-022 | Contenuti | Le promozioni demo promettevano offerte non verificabili ("da 299 €", -30%, macchine da caffè da incasso inesistenti) e mostravano recensioni demo | Testi neutri; recensioni demo nascoste (`6c21b63`) | COMPLETATO E VERIFICATO (A5) |
-| BUG-023 | Servizi | I servizi (consegna, installazione, ritiro, Garanzia+) comparivano nella ricerca e si potevano comprare da soli | Esclusi dalla ricerca; la pagina prodotto del servizio non ha il pulsante di acquisto (`ca64651`) | IMPLEMENTATO DA VERIFICARE |
+| BUG-023 | Servizi | I servizi (consegna, installazione, ritiro, Garanzia+) comparivano nella ricerca e si potevano comprare da soli | Esclusi dalla ricerca; la pagina prodotto del servizio non ha il pulsante di acquisto (`ca64651`) | COMPLETATO E VERIFICATO (E2E E1, E3, servizi 18) |
 | BUG-024 | Tracciamento | Nessun GA4, GTM o Meta Pixel; nessun web pixel; elenco app non leggibile | Proprietà, ID e consenso dal cliente (15). Nessun ID inventato | BLOCCATO DA ACCESSI |
 
 ## P2
@@ -56,7 +56,7 @@ Aggiornato al 2026-12-21, branch `mc-release-candidate`.
 |---|---|---|---|---|
 | BUG-030 | Servizi | Cambiare la quantità dell'elettrodomestico non aggiorna le righe dei servizi collegati | Regola da decidere (per pezzo o per ordine, 10 §5). Sincronizzazione in JS o Cart Transform | BLOCCATO DA DATI CLIENTE |
 | BUG-031 | Promozioni | CUCINA30 (30% su tutti gli articoli) sconta anche servizi e Garanzia+ | Escludere i prodotti `mc-addon` dallo sconto in Admin, se il cliente lo vuole | BLOCCATO DA CONFIGURAZIONE SHOPIFY |
-| BUG-032 | Promozioni | Il codice nella linguetta "Offerte per te" poteva restare visibile dopo la scadenza dello sconto | finestra `mc_starts_at` / `mc_expires_at` sul blocco (`6c21b63`) | IMPLEMENTATO DA VERIFICARE (A6 non eseguito: rate limit) |
+| BUG-032 | Promozioni | Il codice nella linguetta "Offerte per te" poteva restare visibile dopo la scadenza dello sconto | finestra `mc_starts_at` / `mc_expires_at` sul blocco (`6c21b63`) | COMPLETATO E VERIFICATO nella finestra (E2E A6); comportamento dopo la scadenza IMPLEMENTATO DA VERIFICARE |
 | BUG-033 | Accessibilità | Due h1 sulla home (logo + hero) | il logo non è più un h1 | IMPLEMENTATO DA VERIFICARE |
 | BUG-034 | Accessibilità | id duplicati: `clipPath` dei loghi brand ripetuti per ogni card | `clipPath` rimossi (il rettangolo coincideva con il viewBox) | IMPLEMENTATO DA VERIFICARE |
 | BUG-035 | Accessibilità | Bersagli sotto i 24 px: "Vedi tutti" (collection tabs), pillole del confronto | `min-height: 32px` | IMPLEMENTATO DA VERIFICARE |
