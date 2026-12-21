@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "breadcrumbs": {
@@ -231,7 +240,10 @@
           "settings": {
             "heading": "Servizi MisterCucina",
             "note": "",
-            "hide_on_tag": "no-servizi"
+            "hide_on_tag": "no-servizi",
+            "service_1": "servizio-consegna-al-piano",
+            "service_2": "servizio-installazione",
+            "service_3": "servizio-ritiro-usato"
           }
         },
         "mc_garanzia": {
@@ -241,7 +253,8 @@
             "benefits": "Riparazione o sostituzione\nTecnico a domicilio\nZero franchigia",
             "hide_on_tag": "no-garanzia",
             "show_per_month": true,
-            "note": "Garanzia+ viene aggiunta al carrello insieme al prodotto."
+            "note": "Garanzia+ viene aggiunta al carrello insieme al prodotto.",
+            "warranty_product": "garanzia-plus-3-anni"
           }
         },
         "mc_compare": {
