@@ -3697,6 +3697,18 @@
           "label": "Nascondi sui prodotti con il tag",
           "default": "no-garanzia",
           "info": "Es. accessori e ricambi."
+        },
+        {
+          "type": "text",
+          "id": "legal_title",
+          "label": "Card garanzia di legge: titolo",
+          "default": "Garanzia di legge"
+        },
+        {
+          "type": "text",
+          "id": "legal_text",
+          "label": "Card garanzia di legge: testo",
+          "default": "2 anni · inclusa"
         }
       ]
     },
@@ -3917,6 +3929,29 @@
           "id": "text_one",
           "label": "Testo (1 pezzo)",
           "default": "Solo [n] pezzo rimasto"
+        }
+      ]
+    },
+    {
+      "type": "mc_help_links",
+      "name": "MC · Link sotto carrello",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "\"Aggiungi ai preferiti\" non c'è: il tema non ha una wishlist. Si aggiunge quando esiste un'app wishlist (blocco app)."
+        },
+        {
+          "type": "text",
+          "id": "advice_label",
+          "label": "Testo link consiglio",
+          "default": "Chiedi consiglio a un esperto"
+        },
+        {
+          "type": "url",
+          "id": "advice_link",
+          "label": "Link consiglio",
+          "info": "Vuoto: il link non compare."
         }
       ]
     }

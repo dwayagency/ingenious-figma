@@ -1,7 +1,7 @@
 {%- doc -%}
   MisterCucina product-page blocks (Figma 43:1421), rendered from product-information-blocks.
 
-  @param {object} block - The section block (mc_rating_sku, mc_savings or mc_low_stock)
+  @param {object} block - The section block (mc_rating_sku, mc_savings, mc_low_stock or mc_help_links)
   @param {object} product - Product Liquid object
   @param {string} block_classes - Classes of the block wrapper
   @param {string} [additional_attributes] - Data attributes of the block wrapper
@@ -87,4 +87,17 @@
               <div class="mc-pdp-lowstock__bar" aria-hidden="true"><span style="width: {{ mc_low_pct }}%;"></span></div>
             </div>
           {%- endif -%}
+  {%- when 'mc_help_links' -%}
+    {%- comment -%}
+      MisterCucina (Figma 43:1421): links under "Aggiungi al carrello". Only real destinations: the advice
+      link goes to the page chosen in the block (the contact page); no wishlist link without a wishlist.
+    {%- endcomment -%}
+    {%- if block.settings.advice_link != blank and block.settings.advice_label != blank -%}
+      <div class="{{ block_classes }} mc-pdp-links flex flex-wrap items-center" {{ additional_attributes }} {{ block.shopify_attributes }}>
+        <a class="mc-pdp-links__item" href="{{ block.settings.advice_link }}">
+          {%- render 'mc-icon', name: 'chat', size: 16 -%}
+          {{- block.settings.advice_label | escape -}}
+        </a>
+      </div>
+    {%- endif -%}
 {%- endcase -%}

@@ -49,18 +49,20 @@
       <label class="mc-warranty__option">
         <input type="radio" name="mc-warranty-{{ block.id }}" value="legal" checked>
         <span class="mc-warranty__radio" aria-hidden="true"></span>
-        <span class="mc-warranty__option-text">Garanzia di legge · 2 anni</span>
-        <span class="mc-warranty__option-price">inclusa</span>
+        <span class="mc-warranty__option-text">
+          <strong>{{ block.settings.legal_title | default: 'Garanzia di legge' | escape }}</strong>
+          <small>{{ block.settings.legal_text | default: '2 anni · inclusa' | escape }}</small>
+        </span>
       </label>
-      <label class="mc-warranty__option">
+      <label class="mc-warranty__option mc-warranty__option--plus">
         <input type="radio" name="mc-warranty-{{ block.id }}" value="plus" data-mc-addon data-variant-id="{{ warranty_variant.id }}">
         <span class="mc-warranty__radio" aria-hidden="true"></span>
-        <span class="mc-warranty__option-text">{{ warranty.title | escape }}</span>
-        <span class="mc-warranty__option-price">
-          + {{ warranty_variant.price | money_without_currency }} €
-          {%- if block.settings.show_per_month -%}
-            <small>{{ warranty_variant.price | divided_by: 36 | money_without_currency }} €/mese</small>
-          {%- endif -%}
+        <span class="mc-warranty__option-text">
+          <strong>{{ warranty.title | escape }}</strong>
+          <small class="mc-warranty__option-price">
+            +{{ warranty_variant.price | money_without_currency }} €
+            {%- if block.settings.show_per_month %} · {{ warranty_variant.price | divided_by: 36 | money_without_currency }} €/mese{%- endif -%}
+          </small>
         </span>
       </label>
     </div>

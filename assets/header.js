@@ -284,6 +284,13 @@ class DetailsDropdown extends HTMLDetailsElement {
     // Event listeners for summary element
     this.summaryElement.addEventListener('click', this.handleSummaryClick.bind(this));
 
+    // MisterCucina (a11y): the summary is a disclosure button. Enter / Space toggle the panel and
+    // aria-expanded follows its state; a mouse click still goes to the collection (data-link).
+    if (this.contentElement !== this.summaryElement) {
+      this.summaryElement.setAttribute('aria-expanded', this._open ? 'true' : 'false');
+      this.summaryElement.addEventListener('keydown', this.handleSummaryKeydown.bind(this));
+    }
+
     if (FoxTheme.config.isTouch) {
       this.summaryElement.addEventListener(
         'touchstart',
@@ -296,12 +303,8 @@ class DetailsDropdown extends HTMLDetailsElement {
     }
 
     if (this.trigger === 'hover') {
-      this.summaryElement.addEventListener('focusin', (event) => {
-        // Escape returns focus to the summary of the menu it just closed: don't re-open it.
-        if (event.target === this.summaryElement && !this.isReturningFocus) {
-          this.open = true;
-        }
-      });
+      // MisterCucina (a11y): focus alone no longer opens the panel (Tab would open every menu it
+      // crosses); Enter / Space open it, see handleSummaryKeydown.
       this.summaryElement.addEventListener('focusout', (event) => {
         if (!this.contentElement.contains(event.relatedTarget)) {
           this.open = false;
@@ -381,9 +384,25 @@ class DetailsDropdown extends HTMLDetailsElement {
     }
   }
 
+  handleSummaryKeydown(event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    // Handle the key here so the browser does not turn it into a click (which navigates)
+    event.preventDefault();
+    this.cancelHoverTimers();
+    this.keyToggledAt = Date.now();
+    this.open = !this.open;
+  }
+
   handleSummaryClick(event) {
     // Prevent the default action of the event
     event.preventDefault();
+
+    // MisterCucina (a11y): a click synthesised by the keyboard (detail 0) toggles, it never navigates
+    if (event.detail === 0 && event.pointerType !== 'mouse') {
+      // Already toggled by the keydown of the same key press
+      if (!this.keyToggledAt || Date.now() - this.keyToggledAt > 500) this.open = !this.open;
+      return;
+    }
 
     // Check if the device is not touch-enabled and the trigger type is 'hover'
     if (!FoxTheme.config.isTouch && this.trigger === 'hover' && this.summaryElement.hasAttribute('data-link')) {
@@ -404,6 +423,7 @@ class DetailsDropdown extends HTMLDetailsElement {
       document.body.classList.add(this.classes.bodyClass);
       this.setAttribute('open', '');
       this.summaryElement.setAttribute('open', '');
+      this.summaryElement.setAttribute('aria-expanded', 'true');
       setTimeout(() => {
         this.contentElement.setAttribute('open', '');
       }, 100);
@@ -435,6 +455,7 @@ class DetailsDropdown extends HTMLDetailsElement {
 
       // Remove attributes and event listeners
       this.summaryElement.removeAttribute('open');
+      this.summaryElement.setAttribute('aria-expanded', 'false');
       this.contentElement.removeAttribute('open');
       document.removeEventListener('click', this.handleOutsideClick);
       document.removeEventListener('keydown', this.handleEscKeyPress);
