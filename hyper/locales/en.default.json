@@ -335,7 +335,8 @@
       "collections": "Collections",
       "clear": "Clear",
       "most_searched_keywords": "Most searched keywords",
-      "most_searched_products": "Most searched products"
+      "most_searched_products": "Most searched products",
+      "mc_title_with_terms": "Results for \"{{ terms }}\""
     },
     "cart": {
       "cart": "Cart"

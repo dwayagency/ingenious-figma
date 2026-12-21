@@ -3982,3 +3982,36 @@ sticky-atc-bar-minimalist .f-price-item {
 .mc-cline-meta .mc-availability {
   font-size: 12px;
 }
+
+/* Search results header (Figma 09 · 153:6093): title left, count under it */
+.mc-search-head {
+  justify-items: start;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.mc-search-head .template-search__heading {
+  text-align: start;
+}
+
+.mc-search-head__count {
+  color: var(--mc-text-2);
+  font-size: 14px;
+}
+
+/* Product card price: scales with the card width so "IVA inclusa" stays on the price line in narrow
+   grids (search with filters, 4 columns) as in the Figma card 213:12401 */
+.mc-pcard-prices {
+  container-type: inline-size;
+}
+
+.mc-pcard-price {
+  font-size: clamp(21px, 12cqi, 32px);
+}
+
+@media (max-width: 767.98px) {
+  /* 2-column mobile grid: "IVA inclusa" always on its own line, so every card looks the same */
+  .product-card-style-card .mc-pcard-vat {
+    flex-basis: 100%;
+  }
+}

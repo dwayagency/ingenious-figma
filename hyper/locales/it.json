@@ -335,7 +335,8 @@
       "collections": "Collezioni",
       "clear": "Cancella",
       "most_searched_keywords": "Parole chiave più cercate",
-      "most_searched_products": "Prodotti più cercati"
+      "most_searched_products": "Prodotti più cercati",
+      "mc_title_with_terms": "Risultati per \"{{ terms }}\""
     },
     "cart": {
       "cart": "Carrello"

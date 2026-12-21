@@ -80,6 +80,9 @@
         {%- else -%}
           <span class="breadcrumbs--last text-subtext">{{ collection.title }}</span>
         {%- endif -%}
+      {%- elsif template == 'search' -%}
+        <span aria-hidden="true" class="breadcrumbs--sep"></span>
+        <span class="breadcrumbs--last text-subtext">{{ 'general.search.search' | t }}</span>
       {%- elsif template == 'list-collections' -%}
         <span aria-hidden="true" class="breadcrumbs--sep"></span>
         <span class="breadcrumbs--last text-subtext">{{ 'templates.collections.title' | t }}</span>
