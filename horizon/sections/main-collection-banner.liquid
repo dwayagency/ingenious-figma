@@ -128,6 +128,23 @@
               {{ block.shopify_attributes }}
               style="--section-padding-top: {{ block.settings.padding_top }}px; --section-padding-bottom: {{ block.settings.padding_bottom }}px;"
             >
+              {%- if block.settings.mc_show_parent -%}
+                {%- liquid
+                  # MisterCucina: parent category (hierarchy metafields) and product count above the title
+                  assign mc_parent = collection.metafields.plc.categoria.value | first
+                  if mc_parent == blank
+                    assign mc_parent = collection.metafields.custom.famiglia.value
+                  endif
+                  if mc_parent == blank and collection.metafields.custom.e_una_famiglia.value == true
+                    assign mc_parent = collection.metafields.custom.reparto.value
+                  endif
+                  assign mc_count = collection.all_products_count | default: collection.products_count
+                -%}
+                <p class="collection-hero__eyebrow mc-collection-eyebrow">
+                  {%- if mc_parent != blank -%}{{ mc_parent.title | escape }} · {% endif -%}
+                  {{ mc_count }} prodotti
+                </p>
+              {%- endif -%}
               <{{ block.settings.heading_tag }} class="collection-hero__title overflow-hidden {{ block.settings.heading_size }}">
                 <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
                 <motion-element data-motion="fade-up" class="inline-block">
@@ -145,6 +162,14 @@
                   </motion-element>
                 </div>
               {%- endif -%}
+            </div>
+          {%- when 'mc_subcollections' -%}
+            <div class="mc-collection-pills" {{ block.shopify_attributes }}>
+              {% render 'mc-subcollection-pills',
+                collection: collection,
+                tree_menu: block.settings.tree_menu,
+                fallback_menu: block.settings.fallback_menu
+              %}
             </div>
         {%- endcase -%}
       {% endfor %}
@@ -378,6 +403,12 @@
       "limit": 1,
       "settings": [
         {
+          "type": "checkbox",
+          "id": "mc_show_parent",
+          "label": "MisterCucina: mostra categoria padre e numero prodotti",
+          "default": false
+        },
+        {
           "type": "select",
           "id": "heading_size",
           "label": "t:general.text_size.heading.label",
@@ -471,6 +502,27 @@
           "unit": "px",
           "label": "t:general.padding.bottom.label",
           "default": 50
+        }
+      ]
+    },
+    {
+      "type": "mc_subcollections",
+      "name": "MC · Sottocategorie",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Pillole delle sottocategorie: metafield custom.sottocategorie, gerarchia delle collezioni, menu con lo stesso handle, menu di riserva, voci figlie del menu ad albero."
+        },
+        {
+          "type": "link_list",
+          "id": "tree_menu",
+          "label": "Menu ad albero (vuoto = main-menu)"
+        },
+        {
+          "type": "link_list",
+          "id": "fallback_menu",
+          "label": "Menu sottocategorie di riserva"
         }
       ]
     }

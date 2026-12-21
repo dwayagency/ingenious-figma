@@ -306,15 +306,20 @@
     </div>
     <div class="product-card__info text-{{ settings.pcard_content_alignment }}">
       {%- if show_vendor and product.vendor != blank -%}
-        <p class="product-card__vendor text-sm-extra m-0">
+        {%- comment -%} MisterCucina: brand logo (snippet mc-brand-logo, name when no logo) and SKU on one row {%- endcomment -%}
+        {%- assign mc_sku = product.selected_or_first_available_variant.sku -%}
+        <div class="product-card__vendor mc-pcard-meta flex items-center justify-between gap-2">
           <a
             href="{{ product.vendor | url_for_vendor }}"
             class="reversed-link"
             aria-label="{{ 'accessibility.vendor' | t }}{{ product.vendor }}"
           >
-            {{- product.vendor -}}
+            {%- render 'mc-brand-logo', vendor: product.vendor, size: 's' -%}
           </a>
-        </p>
+          {%- if mc_sku != blank -%}
+            <span class="mc-pcard-sku text-sm-extra">Cod. {{ mc_sku | escape }}</span>
+          {%- endif -%}
+        </div>
       {%- endif -%}
       {%- if show_type and product.type != blank -%}
         <p class="product-card__type text-sm-extra m-0">
@@ -338,7 +343,13 @@
       </h3>
       {%- if show_price -%}
         {% render 'price', product: product, alignment: settings.pcard_content_alignment %}
+        {%- comment -%} MisterCucina: prices include VAT; availability (3 states) and EU energy class {%- endcomment -%}
+        <p class="mc-pcard-vat text-sm-extra m-0">IVA inclusa</p>
       {%- endif -%}
+      <div class="mc-pcard-status flex items-center justify-between gap-2">
+        {% render 'mc-availability', product: product, size: 's' %}
+        {% render 'mc-energy-class', product: product, badge_only: true %}
+      </div>
       {%- if show_color_swatches -%}
         {%- render 'pcard-color-swatch',
           product: product,
