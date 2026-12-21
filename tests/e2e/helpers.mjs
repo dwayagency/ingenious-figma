@@ -83,9 +83,9 @@ export async function themeId(page) {
 }
 
 /** GET a storefront JSON endpoint; on a rate-limit / challenge page (HTML) wait and retry. */
-export async function getJson(page, path) {
+export async function getJson(page, path, attempts = 6) {
   let status = 0;
-  for (let attempt = 0; attempt < 6; attempt++) {
+  for (let attempt = 0; attempt < attempts; attempt++) {
     await pace();
     const res = await page.evaluate(async (p) => {
       const r = await fetch(p, { headers: { Accept: 'application/json' } });
@@ -111,7 +111,23 @@ export async function clearCart(page) {
 
 /** First active, available, published appliance with an image from a collection (not a service). */
 export async function pickProducts(page, collection = 'b2c-forni', count = 2) {
-  const data = await getJson(page, `/collections/${collection}/products.json?limit=50`);
+  let data;
+  try {
+    data = await getJson(page, `/collections/${collection}/products.json?limit=50`, 2);
+  } catch {
+    // The JSON endpoint is rate limited more aggressively than pages: read the product links of the collection page
+    // and each product's .js (same data, other endpoint).
+    await go(page, `/collections/${collection}`);
+    const handles = await page.evaluate(() => [...new Set([...document.querySelectorAll('main a[href*="/products/"]')]
+      .map((a) => new URL(a.href).pathname.split('/products/')[1]).filter(Boolean))].slice(0, 12));
+    const products = [];
+    for (const h of handles) {
+      const p = await getJson(page, `/products/${h}.js`);
+      products.push({ ...p, images: p.images || [], tags: p.tags || [] });
+      if (products.filter((x) => x.images.length && !x.tags.includes('mc-addon') && x.variants.some((v) => v.available)).length >= count) break;
+    }
+    data = { products };
+  }
   return data.products
     .filter((p) => p.images.length && p.variants.some((v) => v.available) && !p.tags.includes('mc-addon'))
     .slice(0, count)

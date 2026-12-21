@@ -1,0 +1,19 @@
+TAP version 13
+# 20:32:27 login 200
+# 20:32:46 login 200
+# 20:33:09 go / 200
+# Subtest: A6 · "Offerte per te" lists CUCINA30 only inside its validity window
+ok 1 - A6 · "Offerte per te" lists CUCINA30 only inside its validity window
+  ---
+  duration_ms: 44460.128172
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44845.009286

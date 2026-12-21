@@ -20,9 +20,14 @@ test('F1 · cart → checkout keeps lines, quantities, totals and the service li
   await go(s.page, `/products/${p.handle}`);
   await s.page.click('.mc-services__item >> nth=0');
   await s.page.locator('form[is="product-form"] .product-form__submit[name="add"]').first().click();
-  await s.page.waitForTimeout(4500);
-  const c = await cart(s.page);
-  assert.equal(c.items.length, 2);
+  let c;
+  for (let i = 0; i < 5; i++) {
+    await s.page.waitForTimeout(3000);
+    c = await cart(s.page);
+    if (c.items.length === 2) break;
+  }
+  const addonError = await s.page.locator('.mc-addons-error').first().textContent().catch(() => null);
+  assert.equal(c.items.length, 2, `appliance + service in the cart${addonError ? ` (theme message: "${addonError.trim()}")` : ''}`);
   await go(s.page, '/cart', 2000);
   await Promise.all([s.page.waitForURL(/checkout|checkouts/, { timeout: 30000 }), s.page.locator('button[name="checkout"], [name="checkout"]').first().click()]);
   await s.page.waitForTimeout(5000);

@@ -1,0 +1,164 @@
+TAP version 13
+# 20:17:32 login 200
+# 20:17:51 login 200
+# 20:18:14 go / 200
+# Subtest: A1 · home renders the theme under test, no Liquid error, no horizontal scroll
+ok 1 - A1 · home renders the theme under test, no Liquid error, no horizontal scroll
+  ---
+  duration_ms: 44456.910318
+  type: 'test'
+  ...
+# 20:18:34 go / 200
+# 20:18:54 go /collections/all 200
+# Subtest: A2 · navigation keeps the theme under test (follow a menu link)
+ok 2 - A2 · navigation keeps the theme under test (follow a menu link)
+  ---
+  duration_ms: 39918.317034
+  type: 'test'
+  ...
+# 20:19:13 go / 200
+# Subtest: A3 · header: search placeholder, cart icon, menu items without empty collections
+ok 3 - A3 · header: search placeholder, cart icon, menu items without empty collections
+  ---
+  duration_ms: 19783.036848
+  type: 'test'
+  ...
+# 20:19:33 go / 200
+# Subtest: A4 · footer: real email, social only with URL, Italian copyright, no blog link while empty
+ok 4 - A4 · footer: real email, social only with URL, Italian copyright, no blog link while empty
+  ---
+  duration_ms: 19963.364481
+  type: 'test'
+  ...
+# 20:19:53 go / 200
+# Subtest: A5 · no demo promotions or demo reviews on the home
+ok 5 - A5 · no demo promotions or demo reviews on the home
+  ---
+  duration_ms: 20248.35362
+  type: 'test'
+  ...
+# 20:20:14 go / 200
+# Subtest: A6 · "Offerte per te" lists CUCINA30 only inside its validity window
+not ok 6 - A6 · "Offerte per te" lists CUCINA30 only inside its validity window
+  ---
+  duration_ms: 20400.784551
+  type: 'test'
+  location: '/home/user/ingenious-figma/tests/e2e/storefront.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/ingenious-figma/tests/e2e/storefront.test.mjs:58:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# 20:20:34 go / 200
+# Subtest: A7 · mobile header: search pill, menu drawer opens and closes with Escape
+ok 7 - A7 · mobile header: search pill, menu drawer opens and closes with Escape
+  ---
+  duration_ms: 22378.719392
+  type: 'test'
+  ...
+# 20:20:53 go /collections/b2c-forni 200
+# 20:21:13 go /collections/b2c-forni?filter.p.vendor=AEG 200
+# 20:21:33 go /collections/b2c-forni?sort_by=price-ascending 200
+# Subtest: B1 · collection: products, filters applied to data, sort, load more
+ok 8 - B1 · collection: products, filters applied to data, sort, load more
+  ---
+  duration_ms: 56725.191804
+  type: 'test'
+  ...
+# 20:21:54 go /collections/b2c-accessori 200
+# Subtest: B2 · empty collection shows an Italian empty state, still 200
+ok 9 - B2 · empty collection shows an Italian empty state, still 200
+  ---
+  duration_ms: 20499.354073
+  type: 'test'
+  ...
+# 20:22:11 json /collections/b2c-lavatrici/products.json?limit=50 200
+# 20:22:35 go /products/samsung-lavatrice-crystal-clean-8-kg-ww80cgc04daeet 200
+# Subtest: C1 · product page: title, price "x,xx €", SKU, gallery, specs tab, add to cart enabled
+ok 10 - C1 · product page: title, price "x,xx €", SKU, gallery, specs tab, add to cart enabled
+  ---
+  duration_ms: 41605.074389
+  type: 'test'
+  ...
+# 20:22:51 json /collections/b2c-forni/products.json?limit=50 200
+# 20:23:14 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# Subtest: C2 · product without documents hides the document links; without reviews no stars
+ok 11 - C2 · product without documents hides the document links; without reviews no stars
+  ---
+  duration_ms: 38771.495262
+  type: 'test'
+  ...
+# 20:23:31 json /collections/b2c-forni/products.json?limit=50 200
+# 20:23:54 go /products/de-longhi-slm-7-ppp-ed-forno-59-l-acciaio-inox 200
+# Subtest: C3 · mobile product: accordion instead of tabs, no horizontal scroll
+ok 12 - C3 · mobile product: accordion instead of tabs, no horizontal scroll
+  ---
+  duration_ms: 39629.619103
+  type: 'test'
+  ...
+# 20:24:13 go /search?q=forno 200
+# 20:24:33 go /search?q=installazione 200
+# 20:24:53 go /search?q=zzqxwvt 200
+# Subtest: E1 · search: real query, no results, services not listed
+ok 13 - E1 · search: real query, no results, services not listed
+  ---
+  duration_ms: 59489.088014
+  type: 'test'
+  ...
+# 20:25:11 json /collections/b2c-frigoriferi/products.json?limit=50 200
+# 20:25:31 json /products/candy-cmdds-5142xn-libera-installazione-204-l-acciaio-inox.js 200
+# 20:25:53 go /search?q=P107265 200
+# Subtest: E2 · search by SKU and by brand returns that product
+ok 14 - E2 · search by SKU and by brand returns that product
+  ---
+  duration_ms: 59915.225851
+  type: 'test'
+  ...
+# 20:26:14 go / 200
+# Subtest: E3 · predictive search: suggestions, keyboard, no services
+ok 15 - E3 · predictive search: suggestions, keyboard, no services
+  ---
+  duration_ms: 26157.02338
+  type: 'test'
+  ...
+# 20:26:34 go /pagina-inesistente-e2e 404
+# Subtest: G1 · 404 page is Italian and returns 404
+ok 16 - G1 · 404 page is Italian and returns 404
+  ---
+  duration_ms: 14860.239648
+  type: 'test'
+  ...
+# 20:26:53 go /collections/b2c-forni 200
+# 20:27:13 go /collections/b2c-cottura 200
+# Subtest: G2 · back navigation after a collection keeps the page usable
+ok 17 - G2 · back navigation after a collection keeps the page usable
+  ---
+  duration_ms: 42394.201567
+  type: 'test'
+  ...
+# Subtest: G3 · no JS errors on the pages visited
+ok 18 - G3 · no JS errors on the pages visited
+  ---
+  duration_ms: 752.526973
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 17
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 588535.493524

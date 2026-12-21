@@ -54,13 +54,43 @@ blocco finisce.
 - **Test 18:** contava 2 note perché anche il quick view nascosto renderizza lo stesso prodotto. Ora conta solo la nota visibile.
 - **Helper `cart()`:** scartava `/cart.js` perché Shopify lo serve come `text/javascript`. Ora fa il parse del corpo.
 
-### Checkout (`checkout.test.mjs`) e storefront (`storefront.test.mjs`)
+### Storefront (`storefront.test.mjs`): **18/18 superati**
+
+Run 2 (20:17–20:30, una navigazione ogni 20 s): 17/18. Il test A6 è stato corretto e rieseguito da solo (20:33): superato.
+
+| Test | Esito |
+|---|---|
+| A1 home: tema corretto, nessun errore Liquid, nessuno scroll orizzontale | superato |
+| A2 navigazione dal menu mantiene il tema | superato |
+| A3 header: segnaposto ricerca, carrello, nessuna voce verso collezioni vuote | superato |
+| A4 footer: email reale, social solo con URL, copyright italiano, nessun link al blog vuoto | superato |
+| A5 nessuna promozione o recensione demo | superato |
+| A6 "Offerte per te" mostra CUCINA30 solo nella finestra di validità | superato (rerun) |
+| A7 header mobile: ricerca, drawer che si chiude con Esc | superato |
+| B1 collezione: prodotti, filtri, ordinamento, "mostra altri" | superato |
+| B2 collezione vuota: stato vuoto in italiano, HTTP 200 | superato |
+| C1 PDP: titolo, prezzo "x,xx €", SKU, galleria, tab specifiche, pulsante attivo | superato |
+| C2 PDP senza documenti / recensioni: link e stelle nascosti | superato |
+| C3 PDP mobile: accordion, nessuno scroll orizzontale | superato |
+| E1 ricerca: risultati, nessun risultato, servizi esclusi | superato |
+| E2 ricerca per SKU e per marca | superato |
+| E3 ricerca predittiva da tastiera, senza servizi | superato |
+| G1 404 in italiano con stato 404 | superato |
+| G2 navigazione indietro | superato |
+| G3 nessun errore JS | superato |
+
+**Difetto del test A6 (non del tema):** cercava "CUCINA30" nel testo della linguetta, ma il blocco sconto di Hyper mostra
+titolo e pulsante "Copia" e tiene il codice nell'attributo `data-copy-value`. Ora il test verifica l'attributo. Nella
+finestra di validità il blocco c'è. Il comportamento fuori finestra è implementato in `spotlight-picks.liquid`, ma dal vivo
+si potrà osservare solo dopo il 14/01/2027 (IMPLEMENTATO DA VERIFICARE).
+
+### Checkout (`checkout.test.mjs`)
 
 Vedi §3.
 
-## 3. Checkout e storefront
+## 3. Checkout
 
-_In esecuzione al momento della stesura: questa sezione viene aggiornata con l'esito reale._
+_Aggiornato con l'esito reale in fondo alla sessione._
 
 ## 4. Come rieseguire
 

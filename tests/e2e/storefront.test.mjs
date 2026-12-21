@@ -52,10 +52,11 @@ test('A5 · no demo promotions or demo reviews on the home', async () => {
 
 test('A6 · "Offerte per te" lists CUCINA30 only inside its validity window', async () => {
   await go(d.page, '/');
-  const txt = await d.page.locator('[id*="__offerte"]').first().innerText().catch(() => '');
+  // the discount block shows its heading and a "copy" button; the code itself is in data-copy-value
+  const shown = await d.page.locator('[id*="__offerte"] [data-copy-value="CUCINA30"]').count();
   const now = Date.now();
   const inWindow = now >= Date.parse('2026-12-20T23:00:00Z') && now <= Date.parse('2027-01-14T22:59:59Z');
-  assert.equal(txt.includes('CUCINA30'), inWindow);
+  assert.equal(shown > 0, inWindow);
 });
 
 test('A7 · mobile header: search pill, menu drawer opens and closes with Escape', async () => {
