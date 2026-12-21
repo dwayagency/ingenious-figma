@@ -41,7 +41,8 @@
     },
     "breadcrumbs": {
       "home": "Trang chủ",
-      "collections": "Bộ sưu tập"
+      "collections": "Bộ sưu tập",
+      "label": "Đường dẫn"
     },
     "search": {
       "search": "Tìm kiếm",
@@ -104,6 +105,9 @@
     },
     "discount_code": {
       "label": "Mã giảm giá"
+    },
+    "navigation": {
+      "primary": "Menu chính"
     }
   },
   "newsletter": {
@@ -335,7 +339,8 @@
       "collections": "Bộ sưu tập",
       "clear": "Xóa",
       "most_searched_keywords": "Từ khóa tìm kiếm nhiều",
-      "most_searched_products": "Sản phẩm tìm kiếm nhiều"
+      "most_searched_products": "Sản phẩm tìm kiếm nhiều",
+      "mc_title_with_terms": "Kết quả cho \"{{ terms }}\""
     },
     "cart": {
       "cart": "Giỏ hàng"
@@ -491,7 +496,8 @@
       "title": "Đăng nhập",
       "sign_in": "Đăng nhập",
       "submit": "Đăng nhập",
-      "alternate_provider_separator": "hoặc"
+      "alternate_provider_separator": "hoặc",
+      "intro": "Nếu bạn đã có tài khoản, vui lòng đăng nhập."
     },
     "order": {
       "title": "Đơn hàng {{ name }}",

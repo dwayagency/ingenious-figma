@@ -41,7 +41,8 @@
     },
     "breadcrumbs": {
       "home": "Inicio",
-      "collections": "Colección"
+      "collections": "Colección",
+      "label": "Ruta de navegación"
     },
     "search": {
       "search": "Buscar",
@@ -104,6 +105,9 @@
     },
     "discount_code": {
       "label": "Código de descuento"
+    },
+    "navigation": {
+      "primary": "Menú principal"
     }
   },
   "newsletter": {
@@ -335,7 +339,8 @@
       "collections": "Colecciones",
       "clear": "Borrar",
       "most_searched_keywords": "Palabras clave más buscadas",
-      "most_searched_products": "Productos más buscados"
+      "most_searched_products": "Productos más buscados",
+      "mc_title_with_terms": "Resultados para \"{{ terms }}\""
     },
     "cart": {
       "cart": "Carrito"
@@ -491,7 +496,8 @@
       "title": "Iniciar sesión",
       "sign_in": "Iniciar sesión",
       "submit": "Enviar",
-      "alternate_provider_separator": "o"
+      "alternate_provider_separator": "o",
+      "intro": "Si ya tienes una cuenta, inicia sesión."
     },
     "order": {
       "title": "Pedido {{ name }}",

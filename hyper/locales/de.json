@@ -41,7 +41,8 @@
     },
     "breadcrumbs": {
       "home": "Startseite",
-      "collections": "Kollektion"
+      "collections": "Kollektion",
+      "label": "Brotkrümelnavigation"
     },
     "search": {
       "search": "Suchen",
@@ -104,6 +105,9 @@
     },
     "discount_code": {
       "label": "Rabattcode"
+    },
+    "navigation": {
+      "primary": "Hauptmenü"
     }
   },
   "newsletter": {
@@ -331,7 +335,8 @@
       "collections": "Kollektionen",
       "clear": "Löschen",
       "most_searched_keywords": "Meistgesuchte Suchbegriffe",
-      "most_searched_products": "Meistgesuchte Produkte"
+      "most_searched_products": "Meistgesuchte Produkte",
+      "mc_title_with_terms": "Ergebnisse für „{{ terms }}“"
     },
     "cart": {
       "cart": "Warenkorb"
@@ -491,7 +496,8 @@
       "title": "Anmelden",
       "sign_in": "Einloggen",
       "submit": "Absenden",
-      "alternate_provider_separator": "oder"
+      "alternate_provider_separator": "oder",
+      "intro": "Wenn Sie bereits ein Konto haben, melden Sie sich an."
     },
     "order": {
       "title": "Bestellung {{ name }}",
