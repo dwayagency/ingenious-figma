@@ -160,6 +160,13 @@
                   data-copy-value="{{ block.settings.discount_code }}"
                 >
                   <span class="tooltip pointer-events-none">{{- 'general.share.copied' | t -}}</span>
+                  {%- comment -%} MisterCucina (Figma coupon): the code itself, in a dashed box {%- endcomment -%}
+                  {%- if block.settings.show_code_value -%}
+                    <span class="mc-coupon">
+                      {%- if block.settings.code_label != blank -%}<span class="mc-coupon__label">{{ block.settings.code_label | escape }}</span>{%- endif -%}
+                      <span class="mc-coupon__code">{{ block.settings.discount_code | escape }}</span>
+                    </span>
+                  {%- endif -%}
                   {% render 'button',
                     button_tag: 'button',
                     button_style: block.settings.button_style,
@@ -254,7 +261,11 @@
 {
   "name": "t:sections.promotion-banner.name",
   "disabled_on": {
-    "groups": ["header", "footer", "custom.overlay"]
+    "groups": [
+      "header",
+      "footer",
+      "custom.overlay"
+    ]
   },
   "settings": [
     {
@@ -975,6 +986,18 @@
             }
           ],
           "default": "none"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_code_value",
+          "label": "MisterCucina: mostra il codice",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "code_label",
+          "label": "MisterCucina: testo sopra il codice",
+          "default": "Usa il codice nel carrello"
         }
       ]
     },

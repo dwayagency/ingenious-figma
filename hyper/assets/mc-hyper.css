@@ -446,3 +446,497 @@
     display: none;
   }
 }
+
+/* ================================================================== */
+/* Homepage as in the Figma (1:1443), section by section              */
+/* ================================================================== */
+
+/* --- Fascia fiducia: Feedaty box + compact category chips (70 px) --- */
+[id$='__categorie'] .section__container > :has(> .section__header),
+[id$='__categorie'] :has(> .section__header):not(.section) {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+[id$='__categorie'] .section__header {
+  flex: 0 0 319px;
+  margin: 0;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: var(--mc-surface);
+}
+
+[id$='__categorie'] .section__header .section__subheading {
+  margin: 0;
+  color: var(--mc-text-2);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[id$='__categorie'] .section__header .section__subheading strong {
+  float: left;
+  margin-right: 14px;
+  color: var(--mc-navy);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+[id$='__categorie'] .section__content,
+[id$='__categorie'] .section__header ~ * {
+  flex: 1;
+  min-width: 0;
+}
+
+[id$='__categorie'] .collection-card__wrapper {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 11px;
+  height: 70px;
+  padding: 11px;
+  border-radius: 12px;
+  background: var(--mc-surface);
+}
+
+[id$='__categorie'] .collection-card__image {
+  flex: 0 0 48px;
+  width: 48px !important;
+  height: 48px;
+  margin: 0;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--mc-page);
+}
+
+[id$='__categorie'] .collection-card__inner {
+  padding: 0;
+}
+
+[id$='__categorie'] .collection-card__title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+[id$='__categorie'] .collection-card__btn,
+[id$='__categorie'] .swiper-controls {
+  display: none !important;
+}
+
+/* --- Promo "Ultima occasione": navy frame with a white coupon ticket --- */
+[id$='__promo'] .promotion-banner {
+  padding: 16px 24px;
+}
+
+[id$='__promo'] .promotion-banner__inner {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-auto-flow: dense;
+  align-items: center;
+  column-gap: 48px;
+  row-gap: 4px;
+  width: 100%;
+  max-width: none;
+  padding: 18px 28px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--mc-navy);
+  text-align: left;
+}
+
+[id$='__promo'] .promotion-banner__inner > * {
+  grid-column: 1;
+  margin: 0 !important;
+}
+
+[id$='__promo'] .promotion-banner__inner .rich-text__subheading .text-subheading {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mc-orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+[id$='__promo'] .promotion-banner__inner .rich-text__subheading .text-subheading::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--mc-orange);
+}
+
+[id$='__promo'] .promotion-banner__inner .rich-text__heading {
+  color: var(--mc-navy);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+[id$='__promo'] .promotion-banner__inner .rich-text__text {
+  color: var(--mc-text-2);
+  font-size: 13px;
+}
+
+[id$='__promo'] .promotion-banner__code {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: stretch;
+  display: flex !important;
+  align-items: center;
+  padding-left: 32px;
+  border-left: 2px dashed var(--mc-border);
+}
+
+[id$='__promo'] .promotion-banner__code .tooltip--manual {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.mc-coupon {
+  display: grid;
+  gap: 6px;
+}
+
+.mc-coupon__label {
+  color: var(--mc-text-2);
+  font-size: 12px;
+}
+
+.mc-coupon__code {
+  padding: 8px 14px;
+  border: 2px dashed var(--mc-orange);
+  border-radius: 8px;
+  background: var(--mc-save-bg);
+  color: var(--mc-navy);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+[id$='__promo'] .promotion-banner__code .btn {
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--mc-navy);
+  color: #fff;
+  font-size: 14px;
+}
+
+/* --- Product cards: Figma "Card prodotto · griglia" --- */
+.product-card.product-card-style-card {
+  border: 1px solid var(--mc-border);
+  border-radius: 10px;
+  background: var(--mc-page);
+  overflow: hidden;
+}
+
+.product-card-style-card .product-card__wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card-style-card .product-card__image-wrapper {
+  display: contents;
+}
+
+.product-card-style-card .product-card__image-wrapper > a {
+  order: 1;
+  display: block;
+  padding: 20px 40px;
+  background: var(--mc-surface);
+}
+
+.product-card-style-card .product-card__info {
+  order: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 16px 8px;
+}
+
+.product-card-style-card .product-card__main-actions {
+  position: static !important;
+  order: 3;
+  width: auto;
+  margin: 0 16px 16px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  pointer-events: auto;
+}
+
+.product-card-style-card .product-card__atc {
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mc-orange) !important;
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.product-card-style-card .product-card__atc:hover {
+  background: var(--mc-orange-dark) !important;
+}
+
+.product-card-style-card .product-card__atc-icon {
+  display: none !important;
+}
+
+.product-card-style-card .product-card__title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.product-card-style-card .f-price-item {
+  color: var(--mc-navy);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.product-card-style-card .f-price__sale .f-price-item--sale {
+  color: var(--mc-orange);
+}
+
+.product-card-style-card .mc-pcard-status {
+  margin-top: auto;
+}
+
+/* --- Cucinare con stile: centred header, highlighted words, tag pill top-left --- */
+[id$='__cucinare_con_stile'] .section__subheading {
+  color: var(--mc-orange);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+[id$='__cucinare_con_stile'] .section__heading {
+  font-size: 40px;
+  line-height: 1.3;
+}
+
+[id$='__cucinare_con_stile'] .section__heading em {
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--mc-soft);
+  font-style: normal;
+}
+
+[id$='__cucinare_con_stile'] .card-media__content-wrapper {
+  position: static;
+  text-align: left !important;
+}
+
+[id$='__cucinare_con_stile'] .card-media__content-wrapper .rich-text__subheading {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 4px 12px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12px;
+}
+
+[id$='__cucinare_con_stile'] .card-media__content-wrapper .btn {
+  min-height: 36px;
+  padding: 0 22px;
+  font-size: 13px;
+}
+
+/* --- Vantaggi (navy band): centred columns --- */
+[id$='__vantaggi'] .multicolumn-card,
+[id$='__vantaggi'] .multicolumn-icon__item {
+  text-align: center;
+  align-items: center;
+}
+
+/* --- Il meglio della cottura: big banner on the left, 3 x 2 product grid --- */
+[id$='__forni_multifunzione'] .featured-collection__items {
+  display: grid !important;
+  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 16px;
+  transform: none !important;
+}
+
+[id$='__forni_multifunzione'] .featured-collection__items > * {
+  width: auto !important;
+  margin: 0 !important;
+}
+
+[id$='__forni_multifunzione'] .featured-collection__items > :first-child {
+  grid-row: span 2;
+}
+
+[id$='__forni_multifunzione'] .swiper-controls,
+[id$='__forni_multifunzione'] .tabs-nav {
+  display: none !important;
+}
+
+/* --- Ricerche popolari: outlined pills on one row --- */
+[id$='__ricerche_popolari'] .section__header {
+  justify-content: center;
+  text-align: center;
+}
+
+[id$='__ricerche_popolari'] .button-list__items {
+  flex-wrap: nowrap !important;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+[id$='__ricerche_popolari'] .button-item .btn {
+  height: 66px;
+  padding: 0 28px 0 12px;
+  border: 1px solid var(--mc-border);
+  border-radius: 999px;
+  background: #fff;
+  white-space: nowrap;
+}
+
+/* --- Newsletter: pink button --- */
+[id$='__newsletter'] .newsletter__button,
+[id$='__newsletter'] button[type='submit'] {
+  background: var(--mc-soft) !important;
+  color: var(--mc-navy) !important;
+}
+
+[id$='__newsletter'] h2 em {
+  color: var(--mc-orange);
+  font-style: normal;
+}
+
+.product-card-style-card .product-card__main-actions,
+.product-card-style-card .product-card__main-actions .product-card__atc,
+.product-card-style-card .product-card__atc .btn__text {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+[id$='__cucinare_con_stile'] .section__heading {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+[id$='__newsletter'] h2 {
+  max-width: 340px;
+}
+
+/* --- La cucina su misura: vertical tab list with a left rule, no product thumbnails --- */
+[id$='__su_misura'] .tabs__nav-js {
+  gap: 0;
+  border-left: 1px solid var(--mc-border);
+}
+
+[id$='__su_misura'] .tabs__tab {
+  padding: 8px 16px;
+  font-size: 16px !important;
+  font-weight: 500;
+}
+
+[id$='__su_misura'] .tabs__tab[aria-selected='true'],
+[id$='__su_misura'] .tabs__tab.active {
+  margin-left: -1px;
+  border-left: 2px solid var(--mc-navy);
+  color: var(--mc-navy);
+}
+
+[id$='__su_misura'] .tabs__tab::after {
+  display: none !important;
+}
+
+[id$='__su_misura'] .collection-tab__products {
+  display: none !important;
+}
+
+[id$='__su_misura'] .section__heading {
+  font-size: 40px;
+}
+
+/* --- Quale forno fa per te?: orange bullets, products left-aligned, full-width button --- */
+[id$='__confronto'] .td-label {
+  color: var(--mc-navy);
+  font-weight: 600;
+}
+
+[id$='__confronto'] .td-label img,
+[id$='__confronto'] .td-label svg,
+[id$='__confronto'] .td-label .comparison-table__icon {
+  display: none !important;
+}
+
+[id$='__confronto'] .td-label::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--mc-orange);
+  vertical-align: middle;
+}
+
+[id$='__confronto'] .quick-comparison-table td {
+  border-color: transparent;
+}
+
+[id$='__confronto'] .quick-comparison-table tr:nth-child(even) td {
+  background: var(--mc-surface);
+}
+
+[id$='__confronto'] .comparison-table__product {
+  text-align: left;
+  vertical-align: bottom;
+}
+
+[id$='__confronto'] .comparison-table__product .btn {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 999px;
+  background: var(--mc-navy);
+  color: #fff;
+}
+
+[id$='__su_misura'] .tabs__tab,
+[id$='__su_misura'] .tabs__tab * {
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+}
+
+[id$='__su_misura'] .tabs__tab *::after,
+[id$='__su_misura'] .tabs__tab *::before {
+  display: none !important;
+}
+
+[id$='__confronto'] .td-label {
+  position: relative;
+  padding-left: 34px !important;
+}
+
+[id$='__confronto'] .td-label::before {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  margin: -3px 0 0;
+}
+
+[id$='__confronto'] .comparison-table__product,
+[id$='__confronto'] .comparison-table__product * {
+  text-align: left !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+}

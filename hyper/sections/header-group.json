@@ -125,7 +125,7 @@
           "settings": {
             "label": "Contattaci",
             "link": "/pages/contact",
-            "icon": "chat",
+            "icon": "map-pin",
             "icon_size": "medium"
           }
         },

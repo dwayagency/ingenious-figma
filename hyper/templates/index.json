@@ -137,7 +137,7 @@
         "container": "fixed",
         "color_scheme": "scheme-1",
         "section_header_alignment": "left",
-        "subheading": "Feedaty ★★★★★ 4,8/5 · 1.250 recensioni verificate",
+        "subheading": "<strong>4,8</strong> ★★★★★ Feedaty 1.250 recensioni verificate",
         "heading": "",
         "card_color_scheme": "scheme-info",
         "card_style": "card",
@@ -150,7 +150,7 @@
         "carousel_item_size": "fixed",
         "columns_desktop": 7,
         "padding_top": 8,
-        "padding_bottom": 24
+        "padding_bottom": 8
       },
       "blocks": {
         "c0": {
@@ -241,7 +241,7 @@
         "t": {
           "type": "text",
           "settings": {
-            "text": "<p>Usa il codice <strong>CUCINA30</strong> nel carrello · valido fino al 14 gennaio 2027, una volta per cliente.</p>",
+            "text": "<p>Valido fino al 14 gennaio 2027 · una volta per cliente</p>",
             "text_color": "subtext"
           }
         },
@@ -250,8 +250,10 @@
           "settings": {
             "discount_code": "CUCINA30",
             "button_label": "Copia codice",
-            "button_style": "btn--secondary",
-            "button_icon": "none"
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "show_code_value": true,
+            "code_label": "Usa il codice nel carrello"
           }
         }
       },
@@ -267,8 +269,8 @@
         "layout": "horizontal",
         "content_alignment": "left",
         "content_alignment_mobile": "left",
-        "padding_top": 24,
-        "padding_bottom": 24
+        "padding_top": 40,
+        "padding_bottom": 0
       }
     },
     "protagonisti": {
@@ -279,7 +281,7 @@
         "section_header_alignment": "left",
         "heading": "I protagonisti della cucina",
         "heading_size": "h2",
-        "button_label": "Vedi tutti",
+        "button_label": "",
         "button_link": "/collections/b2c-cottura",
         "button_style": "btn--underline",
         "limit": 10,
@@ -297,8 +299,8 @@
         "forni": {
           "type": "collection",
           "settings": {
-            "collection": "b2c-forni",
-            "title": "Forni",
+            "collection": "b2c-cottura",
+            "title": "Novità",
             "show_banner": false,
             "color_scheme": "scheme-inverse"
           }
@@ -306,8 +308,8 @@
         "piani": {
           "type": "collection",
           "settings": {
-            "collection": "b2c-piani-cottura",
-            "title": "Piani cottura",
+            "collection": "b2c-forni",
+            "title": "In evidenza",
             "show_banner": false,
             "color_scheme": "scheme-inverse"
           }
@@ -315,17 +317,8 @@
         "cappe": {
           "type": "collection",
           "settings": {
-            "collection": "b2c-cappe",
-            "title": "Cappe",
-            "show_banner": false,
-            "color_scheme": "scheme-inverse"
-          }
-        },
-        "freddo": {
-          "type": "collection",
-          "settings": {
-            "collection": "b2c-frigoriferi",
-            "title": "Frigoriferi",
+            "collection": "b2c-piani-cottura",
+            "title": "Più venduti",
             "show_banner": false,
             "color_scheme": "scheme-inverse"
           }
@@ -334,8 +327,7 @@
       "block_order": [
         "forni",
         "piani",
-        "cappe",
-        "freddo"
+        "cappe"
       ]
     },
     "cucinare_con_stile": {
@@ -343,9 +335,9 @@
       "settings": {
         "container": "fixed",
         "color_scheme": "scheme-1",
-        "section_header_alignment": "left",
+        "section_header_alignment": "center",
         "subheading": "CUCINARE CON STILE",
-        "heading": "Scopri la nostra selezione di <em>forni & piani</em>, dalle <em>cucine</em> alle cappe",
+        "heading": "Scopri la nostra selezione di <em>forni & piani</em> dalle <em>cucine</em> alle cappe",
         "heading_size": "h2",
         "columns_desktop": 4,
         "column_gap": "small",
@@ -479,7 +471,7 @@
         "heading": "Qualità, assistenza e grandi marche",
         "heading_size": "h2",
         "card_color_scheme": "scheme-inverse",
-        "content_alignment": "left",
+        "content_alignment": "center",
         "image_position": "top",
         "icon_color": "#ffffff",
         "columns_desktop": 3,
@@ -554,8 +546,8 @@
             "color_scheme": "scheme-info",
             "product": "bosch-serie-8-hbg7721b2-forno-multifunzione-pirolitico-air-fry-nero-classe-a",
             "image": "shopify://shop_images/mc-preferiti-clienti.jpg",
-            "text": "<p>Forno arrivato in due giorni e installato alla perfezione. Servizio impeccabile, lo consiglio a tutti.</p>",
-            "text_size": "h4",
+            "text": "<p>“Forno arrivato in due giorni e installato alla perfezione. Servizio impeccabile, lo consiglio a tutti.”</p>",
+            "text_size": "h3",
             "author": "Giulia R.",
             "author_html_tag": "p",
             "bio": "Teramo"
@@ -567,8 +559,8 @@
             "color_scheme": "scheme-info",
             "product": "bosch-serie-2-sps2hkw59e-lavastoviglie-libera-installazione-9-coperti",
             "image": "shopify://shop_images/mc-reparto-lavaggio.jpg",
-            "text": "<p>Lavastoviglie a un prezzo imbattibile e un'assistenza che mi ha seguito passo dopo passo.</p>",
-            "text_size": "h4",
+            "text": "<p>“Lavastoviglie a un prezzo imbattibile e un'assistenza che mi ha seguito passo dopo passo.”</p>",
+            "text_size": "h3",
             "author": "Marco D.",
             "author_html_tag": "p",
             "bio": "Pescara"
@@ -590,7 +582,7 @@
         "heading_size": "h2",
         "columns_desktop": 4,
         "column_gap": "small",
-        "enable_slider": false,
+        "enable_slider": true,
         "columns_mobile": "1",
         "swipe_on_mobile": true,
         "card_color_scheme": "scheme-info",
@@ -710,7 +702,7 @@
         "card_heading_size": "h6",
         "card_text_size": "text-base",
         "author_info_layout": "horizontal",
-        "show_image": false,
+        "show_image": true,
         "show_author_image": false,
         "columns_desktop": 4,
         "column_gap": "small",
@@ -788,20 +780,21 @@
         "color_scheme": "scheme-1",
         "section_header_alignment": "left",
         "subheading": "",
-        "heading": "Il meglio della cucina",
+        "heading": "Il meglio della cottura",
         "heading_size": "h2",
         "button_label": "",
         "button_link": "/collections/b2c-forni-multifunzione",
         "button_style": "btn--underline",
-        "limit": 8,
+        "limit": 6,
         "columns": 4,
         "column_gap": "small",
-        "enable_slider": true,
+        "enable_slider": false,
         "pcard_image_ratio": "1/1",
         "columns_mobile": "1",
         "swipe_on_mobile": true,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "show_progress_bar": false
       },
       "blocks": {
         "cottura": {
@@ -814,40 +807,19 @@
             "card_link": "/collections/b2c-forni-multifunzione",
             "banner_image": "shopify://shop_images/mc-forni-multifunzione.jpg",
             "image_overlay_opacity": 20,
-            "content_position": "bottom-left",
-            "content_alignment": "left",
+            "content_position": "middle-center",
+            "content_alignment": "center",
             "subheading": "DI TENDENZA",
             "heading": "Forni multifunzione",
-            "heading_size": "h3",
-            "description": "<p>Cottura uniforme, pirolisi e funzioni vapore dei migliori brand.</p>",
+            "heading_size": "h1",
+            "description": "",
             "button_label": "Scopri la collezione",
-            "button_style": "btn--secondary"
-          }
-        },
-        "freddo": {
-          "type": "collection",
-          "settings": {
-            "collection": "b2c-freddo",
-            "title": "Freddo",
-            "show_banner": true,
-            "color_scheme": "scheme-inverse",
-            "card_link": "/collections/b2c-freddo",
-            "banner_image": "shopify://shop_images/mc-slide-freddo.jpg",
-            "image_overlay_opacity": 20,
-            "content_position": "bottom-left",
-            "content_alignment": "left",
-            "subheading": "IL MEGLIO DEL FREDDO",
-            "heading": "Frigoriferi",
-            "heading_size": "h3",
-            "description": "<p>Combinati, side by side e da incasso.</p>",
-            "button_label": "Scopri",
             "button_style": "btn--secondary"
           }
         }
       },
       "block_order": [
-        "cottura",
-        "freddo"
+        "cottura"
       ]
     },
     "confronto": {
@@ -937,12 +909,12 @@
         "color_scheme": "scheme-1",
         "section_header_alignment": "center",
         "heading": "Ricerche popolari",
-        "heading_size": "h3",
+        "heading_size": "h2",
         "heading_tag": "h2",
         "item_alignment": "left",
         "item_button_style": "btn--secondary",
         "item_button_font": "body-bolder",
-        "enable_slider": false,
+        "enable_slider": true,
         "swipe_on_mobile": true,
         "padding_top": 24,
         "padding_bottom": 24
@@ -1050,18 +1022,18 @@
         "section_header_alignment": "center",
         "subheading": "I NOSTRI BRAND",
         "heading": "",
-        "button_label": "Tutte le marche",
+        "button_label": "",
         "button_link": "/pages/marche",
         "button_style": "btn--underline",
-        "image_padding": "medium",
-        "image_width": "medium",
+        "image_padding": "none",
+        "image_width": "large",
         "columns_desktop": 6,
         "column_gap": "small",
-        "grid_bordered": true,
+        "grid_bordered": false,
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 48
       },
       "blocks": {
         "l0": {
@@ -1123,15 +1095,16 @@
         "color_scheme": "scheme-1",
         "header_layout": "vertical",
         "heading": "",
-        "card_color_scheme": "scheme-info",
-        "content_alignment": "left",
-        "image_position": "left",
+        "card_color_scheme": "scheme-1",
+        "content_alignment": "center",
+        "image_position": "top",
         "columns_desktop": 3,
         "column_gap": "medium",
-        "show_divider_col": true,
+        "show_divider_col": false,
         "columns_mobile": "1",
-        "padding_top": 24,
-        "padding_bottom": 40
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "show_section_divider": true
       },
       "blocks": {
         "s0": {
@@ -1142,12 +1115,13 @@
             "max_width": 44,
             "max_width_mb": 40,
             "title": "Consegna al piano +24 €",
-            "heading_size": "h6",
+            "heading_size": "h5",
             "text": "<p>Su richiesta, in tutta Italia, nei tempi concordati.</p>",
-            "text_size": "text-sm",
-            "button_label": "",
-            "button_link": "",
-            "button_style": "btn--underline"
+            "text_size": "text-base",
+            "button_label": "Scopri",
+            "button_link": "/pages/contact",
+            "button_style": "btn--underline",
+            "button_icon": "caret-right"
           }
         },
         "s1": {
@@ -1158,9 +1132,9 @@
             "max_width": 44,
             "max_width_mb": 40,
             "title": "Reso entro 14 giorni",
-            "heading_size": "h6",
+            "heading_size": "h5",
             "text": "<p>Hai cambiato idea? Puoi restituire il prodotto entro 14 giorni.</p>",
-            "text_size": "text-sm",
+            "text_size": "text-base",
             "button_label": "",
             "button_link": "",
             "button_style": "btn--underline"
@@ -1174,12 +1148,13 @@
             "max_width": 44,
             "max_width_mb": 40,
             "title": "Pagamenti sicuri",
-            "heading_size": "h6",
+            "heading_size": "h5",
             "text": "<p>Paga con carta o a rate, in totale sicurezza.</p>",
-            "text_size": "text-sm",
-            "button_label": "",
-            "button_link": "",
-            "button_style": "btn--underline"
+            "text_size": "text-base",
+            "button_label": "Metodi di pagamento",
+            "button_link": "/pages/contact",
+            "button_style": "btn--underline",
+            "button_icon": "caret-right"
           }
         }
       },
@@ -1197,23 +1172,23 @@
         "layout": "horizontal",
         "heading": "Promo e offerte, fino al <em>-10%</em>",
         "heading_size": "h2",
-        "description": "<p>Iscriviti alla newsletter MisterCucina: novità, promozioni e consigli per la tua cucina.</p>",
+        "description": "",
         "alignment": "left",
         "width_settings": "custom",
         "form_width": 500,
         "newsletter_term": "<p>Iscrivendoti accetti i <a href=\"/policies/terms-of-service\">Termini d'uso</a> e la <a href=\"/policies/privacy-policy\">Privacy Policy</a>.</p>",
         "newsletter_term_size": "text-sm",
         "button_style": "btn--primary",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "instagram": {
       "type": "shop-the-feed",
       "settings": {
         "container": "fixed",
-        "color_scheme": "scheme-1",
-        "section_header_alignment": "center",
+        "color_scheme": "scheme-info",
+        "section_header_alignment": "left",
         "heading": "Seguici su Instagram",
         "heading_size": "h2",
         "button_label": "@mistercucina",
@@ -1222,11 +1197,11 @@
         "columns_desktop": 5,
         "column_gap": "small",
         "enable_slider": true,
-        "card_color_scheme": "scheme-info",
+        "card_color_scheme": "scheme-1",
         "card_image_ratio": "1/1",
         "swipe_on_mobile": true,
-        "padding_top": 40,
-        "padding_bottom": 56
+        "padding_top": 48,
+        "padding_bottom": 48
       },
       "blocks": {
         "ig1": {
