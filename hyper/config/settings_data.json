@@ -39,7 +39,7 @@
       "pcard_show_type": false,
       "pcard_show_quickview_button": false,
       "pcard_show_sale_badge": true,
-      "pcard_sale_badge_type": "show_text",
+      "pcard_sale_badge_type": "show_percentage",
       "pcard_enable_color_swatches": true,
       "pcard_maximum_swatches_to_show": 4,
       "quick_view_type": "modal",

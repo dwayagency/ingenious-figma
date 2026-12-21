@@ -341,14 +341,53 @@
           <span class="reversed-link__text">{{ product_title_escape }}</span>
         </a>
       </h3>
-      {%- if show_price -%}
-        {% render 'price', product: product, alignment: settings.pcard_content_alignment %}
-        {%- comment -%} MisterCucina: prices include VAT; availability (3 states) and EU energy class {%- endcomment -%}
-        <p class="mc-pcard-vat text-sm-extra m-0">IVA inclusa</p>
+      {%- comment -%}
+        MisterCucina (Figma "Card prodotto · griglia", 213:12401): stars only when a reviews app fills
+        reviews.rating, availability, prices in Italian format with discount and savings, energy class row.
+      {%- endcomment -%}
+      {%- assign mc_rating = product.metafields.reviews.rating.value -%}
+      {%- if mc_rating != blank -%}
+        {%- assign mc_rating_count = product.metafields.reviews.rating_count.value | default: 0 -%}
+        {%- assign mc_rating_pct = mc_rating.rating | divided_by: mc_rating.scale_max | times: 100.0 -%}
+        <div class="mc-pcard-reviews" aria-label="{{ mc_rating.rating | round: 1 }} su {{ mc_rating.scale_max }}">
+          <span class="mc-pcard-stars" style="--mc-rating: {{ mc_rating_pct }}%;" aria-hidden="true"></span>
+          <span class="mc-pcard-score">{{ mc_rating.rating | round: 1 | replace: '.', ',' }}</span>
+          <span class="mc-pcard-count">({{ mc_rating_count }} recensioni)</span>
+        </div>
       {%- endif -%}
-      <div class="mc-pcard-status flex items-center justify-between gap-2">
-        {% render 'mc-availability', product: product, size: 's' %}
-        {% render 'mc-energy-class', product: product, badge_only: true %}
+      {% render 'mc-availability', product: product, size: 's' %}
+      {%- if show_price -%}
+        {%- liquid
+          assign mc_variant = product.selected_or_first_available_variant
+          assign mc_price = mc_variant.price
+          assign mc_compare = mc_variant.compare_at_price
+          assign mc_on_sale = false
+          if mc_compare > mc_price
+            assign mc_on_sale = true
+            assign mc_save = mc_compare | minus: mc_price
+            assign mc_pct = mc_save | times: 100.0 | divided_by: mc_compare | round
+          endif
+        -%}
+        <div class="mc-pcard-prices{% if mc_on_sale %} is-sale{% endif %}">
+          {%- if mc_on_sale -%}
+            <div class="mc-pcard-was">
+              <s>{{ mc_compare | money_without_currency }} €</s>
+              <span class="mc-pcard-off">-{{ mc_pct }}%</span>
+            </div>
+          {%- endif -%}
+          <div class="mc-pcard-price-row">
+            <span class="mc-pcard-price">
+              {%- if product.price_varies -%}da {% endif -%}
+              {{- mc_price | money_without_currency }} €</span>
+            <span class="mc-pcard-vat">IVA inclusa</span>
+          </div>
+          {%- if mc_on_sale -%}
+            <span class="mc-pcard-save">Risparmi {{ mc_save | money_without_currency }} €</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="mc-pcard-energy">
+        {% render 'mc-energy-class', product: product %}
       </div>
       {%- if show_color_swatches -%}
         {%- render 'pcard-color-swatch',
