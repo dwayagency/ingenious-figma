@@ -7,7 +7,9 @@
     assign banner_mobile = section.settings.image_mobile
   endif
 
-  if collection.featured_image != blank
+  # MisterCucina: collection images are product shots on white, so the section photo comes first
+  # (a banner per collection goes in the metafield foxtheme.collection_banner, which still wins)
+  if collection.featured_image != blank and section.settings.image == blank
     assign banner = collection.featured_image
     assign banner_mobile = collection.featured_image
   endif

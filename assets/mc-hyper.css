@@ -1044,3 +1044,14 @@
     overflow-x: auto;
   }
 }
+
+.collection-hero--image-as-bg .hero__media,
+.collection-hero--image-as-bg .hero__media img,
+.collection-hero--image-as-bg .media-wrapper {
+  height: 320px !important;
+  min-height: 0;
+}
+
+.collection-hero--image-as-bg .media-wrapper img {
+  object-fit: cover;
+}
