@@ -1650,3 +1650,12 @@
     white-space: nowrap;
   }
 }
+
+/* Figma card media: grey #f3f3f5 area; white product photos blend into it */
+.product-card-style-card .product-card__image-wrapper > a {
+  background: var(--mc-surface) !important;
+}
+
+.product-card-style-card .product-card__image img {
+  mix-blend-mode: multiply;
+}
