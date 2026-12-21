@@ -1,5 +1,5 @@
 /*
- * invoice-request.js — cart "Richiedi fattura" block for the Horizon theme.
+ * invoice-request.js — cart "Richiedi fattura" block for the Hyper theme.
  * Needs invoice-core.js loaded first (window.InvoiceCore).
  *
  * What it does:
@@ -183,7 +183,7 @@
     instances = instances.filter(function (i) { return document.contains(i.el); });
   }
 
-  // Horizon re-renders the cart section and would otherwise show Shop Pay again.
+  // The cart re-renders its section and would otherwise show Shop Pay again.
   function syncExpress() {
     var hide = anyRequested();
     document.querySelectorAll(EXPRESS_SELECTOR).forEach(function (b) {
