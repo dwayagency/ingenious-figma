@@ -264,7 +264,7 @@
       "compare": "Confronta",
       "xr_button": "Visualizza nel tuo spazio",
       "xr_button_label": "Visualizza nel tuo spazio, apre l'articolo in una finestra di realtà aumentata",
-      "include_taxes": "Imposte incluse.",
+      "include_taxes": "IVA inclusa",
       "shipping_policy_html": "<a href=\"{{ link }}\">Spedizione</a> calcolata al checkout."
     },
     "compare": {

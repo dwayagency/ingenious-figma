@@ -34,7 +34,8 @@
             "show_product_type": false,
             "show_sku": true,
             "show_barcode": false
-          }
+          },
+          "disabled": true
         },
         "price": {
           "type": "price",
@@ -252,10 +253,15 @@
           "settings": {
             "show_below_product_media": true
           }
+        },
+        "mc_brand": {
+          "type": "mc_brand",
+          "settings": {}
         }
       },
       "block_order": [
         "badges",
+        "mc_brand",
         "title",
         "meta",
         "price",
