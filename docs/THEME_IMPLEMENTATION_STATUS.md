@@ -152,3 +152,36 @@ switch groups and rows; "Aggiungi al carrello" in the comparison adds the produc
 
 Tests (preview theme): Cottura at 1920 / 1440 / 1024 / 390 px without JS errors, Liquid errors or horizontal scroll;
 load more 23 → 46 products with the status updated; vendor filter shows "71 di 569 prodotti · filtri attivi: Smeg".
+
+## Product page (2026-12-21, Figma 43:1421)
+
+Files: `sections/main-product.liquid` (schema), `snippets/product-information-blocks.liquid`,
+`snippets/mc-pdp-info-block.liquid` (new), `snippets/mc-pdp-off.liquid` (new), `snippets/product-media-gallery.liquid`,
+`snippets/product-thumbnail.liquid`, `templates/product.json`, `assets/mc-hyper.css`.
+
+- **Gallery:** native Hyper `vertical-carousel` (thumbnails on the left when there are 2+ images). Main image and
+  thumbnails on `#f3f3f5` with `mix-blend-mode: multiply`. The grey sits on the animated media wrapper: on the outer
+  viewer it was lost because the wrapper's transform isolates the blend. Active thumbnail has a navy border.
+- **Zoom:** the native Hyper zoom (PhotoSwipe). Its icon is now an always-visible "Zoom" pill. Label in
+  *Pagina prodotto > MC · Etichetta tasto zoom*; empty = native icon on hover only.
+- **"-X%" on the photo:** only when `compare_at_price > price` (section setting *MC · Badge -X% sulla foto*). The
+  native sale badge of the "Badge" block is turned off to avoid showing it twice (sold-out badge kept).
+- **Block "MC · Recensioni e codice"** under the title: stars, score and "N recensioni" only from
+  `reviews.rating` / `reviews.rating_count` (none are filled today, so only "Cod. SKU" shows). "MC · Marca e
+  categoria" no longer repeats the code (setting `show_sku`, off).
+- **Sale price:** orange price, struck-through compare price 15 px, "-X%" chip; block "MC · Risparmio" shows
+  "Risparmi X €". All of it only when `compare_at_price > price`.
+- **Omnibus "Prezzo più basso degli ultimi 30 giorni":** shown only when the metafield named in "MC · Risparmio"
+  (`namespace.chiave`, money or decimal in EUR) has a value. **Missing data:** no such metafield exists in the store,
+  so the field is empty and the line never shows. Create it (e.g. `custom.prezzo_minimo_30_giorni`) and fill it from
+  the price history, then enter the key in the block.
+- **Block "MC · Scorte basse":** "Solo N pezzi rimasti" + bar, only when Shopify tracks the inventory and
+  0 < quantity ≤ threshold (default 5). With *Solo se la vendita senza scorte è disattivata* on (default), also
+  only when the policy is "deny". **Today it never shows:** every product uses "Continua a vendere quando esaurito".
+- **"In evidenza":** values shrink (14–24 px) instead of breaking mid-word ("Libera installazione").
+
+Tests on the preview theme, Haier HW90-B14939-IT (6 images), at 1920 / 1440 / 1024 / 390: no JS errors, no Liquid
+errors, no horizontal scroll. No product is on sale and none has low stock. To check the sale and low-stock look, a
+forced compare price (+15 %) and quantity (3) were uploaded **to the preview theme only**. The screenshots were
+correct (badge -13 %, orange price, chip, "Risparmi 68,82 €", red bar). The real files were then uploaded again,
+and the preview theme was checked to hold no forced code. No store data was changed.

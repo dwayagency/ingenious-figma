@@ -80,6 +80,22 @@
 >
   <div id="GalleryStatus-{{ section.id }}" class="visually-hidden" role="status"></div>
   <div class="product__media-gallery-viewer-wrap relative{{ slider_css_class }}">
+    {%- comment -%}
+      MisterCucina (Figma 43:1421): "-X%" on the photo only when the variant has a real compare-at price.
+    {%- endcomment -%}
+    {%- if section.settings.mc_media_sale_badge -%}
+      {%- liquid
+        assign mc_v = product.selected_or_first_available_variant
+        if mc_v.compare_at_price > mc_v.price
+          assign mc_off = mc_v.compare_at_price | minus: mc_v.price | times: 100.0 | divided_by: mc_v.compare_at_price | round
+        else
+          assign mc_off = 0
+        endif
+      -%}
+      {%- if mc_off > 0 -%}
+        <span class="mc-pdp-media-badge">-{{ mc_off }}%</span>
+      {%- endif -%}
+    {%- endif -%}
     <div
       id="GalleryViewer-{{ section.id }}"
       class="product__media-gallery-viewer blocks-radius swiper"

@@ -3216,3 +3216,179 @@
   color: var(--mc-navy) !important;
   border: 1px solid var(--mc-navy) !important;
 }
+
+/* =====================================================================
+   PDP round 2 (Figma 43:1421): gallery, rating + SKU row, sale price, savings, low stock
+   ===================================================================== */
+.product__media-gallery-viewer {
+  border-radius: 10px;
+}
+
+.product__thumbs-container {
+  background: var(--mc-surface);
+  border-radius: 10px;
+}
+
+.product__thumbs-container img {
+  mix-blend-mode: multiply;
+}
+
+/* The media wrappers are animated (transform = own stacking context): the grey must sit inside
+   them or multiply blends against transparent and the photos stay white */
+.product__media-item .product__media,
+.product__thumbs-inner {
+  background: var(--mc-surface);
+}
+
+.product__media-gallery-thumbails .swiper-slide.swiper-slide-thumb-active .product__thumbs-container::after {
+  border: 2px solid var(--mc-navy);
+  border-radius: 10px;
+}
+
+.mc-pdp-media-badge {
+  position: absolute;
+  z-index: 3;
+  top: 20px;
+  left: 20px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: var(--mc-orange);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.product__media-icon.mc-zoom-pill {
+  top: auto;
+  bottom: 20px;
+  width: auto;
+  height: 36px;
+  padding: 0 14px;
+  gap: 6px;
+  border: 1px solid var(--mc-border);
+  border-radius: 100px;
+  background: #fff;
+  color: var(--mc-navy);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mc-zoom-pill .btn__text svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mc-zoom-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mc-pdp-rating {
+  gap: 6px 14px;
+  margin-top: -14px;
+  color: var(--mc-text-2);
+  font-size: 13px;
+}
+
+.mc-pdp-rating__score {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mc-pdp-rating__score strong {
+  color: var(--mc-navy);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mc-pdp-rating__count + .mc-pdp-rating__sku::before {
+  content: '·';
+  margin-right: 14px;
+}
+
+.product__block--price #price-main,
+.product__block--price [id^='price-'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.product__block--price .f-price__sale .f-price-item--regular {
+  color: var(--mc-text-2);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.product__block--price .f-price--on-sale .f-price__sale {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.mc-pdp-off {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--mc-orange);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mc-pdp-savings {
+  gap: 8px 14px;
+  margin-top: -6px;
+}
+
+.mc-pdp-savings__amount {
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: var(--mc-save-bg);
+  color: var(--mc-orange);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mc-pdp-savings__omnibus {
+  color: var(--mc-text-2);
+  font-size: 13px;
+}
+
+.mc-pdp-lowstock {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.mc-pdp-lowstock__text {
+  color: var(--mc-orange);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mc-pdp-lowstock__bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--mc-border);
+  overflow: hidden;
+}
+
+.mc-pdp-lowstock__bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--mc-orange);
+}
+
+/* "In evidenza": long values (e.g. "Libera installazione") shrink instead of breaking mid-word */
+.mc-hl__value {
+  font-size: clamp(14px, 1.3vw, 24px) !important;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}

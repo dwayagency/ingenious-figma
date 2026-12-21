@@ -1,0 +1,12 @@
+{%- doc -%}
+  MisterCucina (Figma 43:1421): "-X%" chip next to the price, only when compare_at_price > price.
+
+  @param {object} product - Product Liquid object
+{%- enddoc -%}
+{%- liquid
+  assign mc_v = product.selected_or_first_available_variant
+  if mc_v.compare_at_price > mc_v.price
+    assign mc_off = mc_v.compare_at_price | minus: mc_v.price | times: 100.0 | divided_by: mc_v.compare_at_price | round
+    echo '<span class="mc-pdp-off">-' | append: mc_off | append: '%</span>'
+  endif
+-%}
