@@ -65,3 +65,81 @@
 .mc-pcard-status:empty {
   display: none;
 }
+
+/* Collection banner (navy): sub-category pills (block "MC · Sottocategorie") */
+.mc-collection-pills {
+  padding-bottom: 32px;
+}
+
+.mc-collection-pills .mc-plp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-collection-pills .mc-plp-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mc-collection-pills .mc-plp-pill:hover,
+.mc-collection-pills .mc-plp-pill.is-active {
+  border-color: #fff;
+  background: #fff;
+  color: var(--mc-navy);
+}
+
+.mc-collection-eyebrow {
+  margin: 0 0 8px;
+  color: var(--mc-orange);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Product page: spec table in the "Specifiche tecniche" tab */
+.mc-spec-table {
+  width: 100%;
+  border: 1px solid var(--mc-border);
+  border-radius: 12px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.mc-spec-table th,
+.mc-spec-table td {
+  padding: 16px 24px;
+  text-align: left;
+  font-size: 15px;
+}
+
+.mc-spec-table th {
+  width: 40%;
+  font-weight: 600;
+}
+
+.mc-spec-table tr:nth-child(odd) {
+  background: var(--mc-surface);
+}
+
+@media screen and (max-width: 749px) {
+  .mc-spec-table th,
+  .mc-spec-table td {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+}

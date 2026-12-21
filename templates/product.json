@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "breadcrumbs": {
@@ -65,7 +74,8 @@
         },
         "description": {
           "type": "description",
-          "settings": {}
+          "settings": {},
+          "disabled": true
         },
         "variant_picker": {
           "type": "variant_picker",
@@ -295,14 +305,16 @@
           "type": "tab",
           "settings": {
             "navigation_title": "Descrizione",
-            "custom_liquid": "<div class=\"rte\">{{ product.description }}</div>"
+            "custom_liquid": "<div class=\"rte\">{{ product.description }}</div>",
+            "content": ""
           }
         },
         "specifiche": {
           "type": "tab",
           "settings": {
             "navigation_title": "Specifiche tecniche",
-            "custom_liquid": "{% render 'mc-spec-table', product: product %}"
+            "custom_liquid": "{% render 'mc-spec-table', product: product %}",
+            "content": ""
           }
         },
         "spedizione": {

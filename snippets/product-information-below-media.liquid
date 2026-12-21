@@ -20,6 +20,8 @@
           class="{{ block_classes }} product__block--{{ block.type }}-{% if block.settings.make_collapsible_row %}collapsible{% else %}inline{% endif %}{% if block.settings.block_heading != blank %} has-heading{% endif %}"
           {{ block.shopify_attributes }}
         ></div>
+      {%- when 'mc_highlights' -%}
+        <div data-block-id="{{ block.id }}" class="{{ block_classes }}" {{ block.shopify_attributes }}></div>
       {%- when 'grid-icon-box' -%}
         <div data-block-id="{{ block.id }}" class="{{ block_classes }}" {{ block.shopify_attributes }}></div>
     {%- endcase -%}
