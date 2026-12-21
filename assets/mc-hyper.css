@@ -1633,8 +1633,14 @@
   .product-card-style-card .product-card__atc {
     width: 100% !important;
     min-height: 38px;
-    padding: 0 10px !important;
-    font-size: 13px;
+    padding: 0 8px !important;
+    font-size: 12px;
+  }
+
+  .product-card-style-card .product-card__atc .btn__text {
+    width: 100%;
+    justify-content: center;
+    overflow: hidden;
   }
 
   .product-card-style-card .product-card__atc .product-card__atc-text {
