@@ -1,0 +1,139 @@
+{%- doc -%}
+  Sub-category pills of a collection (Figma board 02 PLP), used by the "MC · Sottocategorie" block of the
+  Hyper collection banner. Order of sources: metafield custom.sottocategorie, the collections whose
+  hierarchy metafields point to this one (on a sottocategoria: its siblings), the menu whose handle equals
+  the collection handle, the fallback menu, the children of the collection's item in the tree menu
+  (main-menu by default), the built-in B2C tree (mc-menu-tree).
+
+  @param {object} collection - The collection
+  @param {string} [tree_menu] - Menu handle for the tree fallback
+  @param {string} [fallback_menu] - Menu handle used when the collection has no pills of its own
+{%- enddoc -%}
+
+{%- capture mc_map -%}{% render 'mc-hierarchy-map' %}{%- endcapture -%}
+{%- liquid
+  assign c = collection
+  assign count = c.all_products_count | default: c.products_count
+  assign subs = c.metafields.custom.sottocategorie.value
+  assign hier = nil
+  # Hierarchy (metafields): parent shown in the eyebrow; pills = children, or siblings for a sottocategoria
+  assign parent = c.metafields.plc.categoria.value | first
+  if parent == blank
+    assign parent = c.metafields.custom.famiglia.value
+  endif
+  if parent == blank and c.metafields.custom.e_una_famiglia.value == true
+    assign parent = c.metafields.custom.reparto.value
+  endif
+  assign eyebrow = ''
+  if parent != blank
+    assign eyebrow = parent.title
+  endif
+  assign siblings_of = nil
+  if subs == blank
+    assign prefix = c.handle | append: '>'
+    assign hier_list = ''
+    assign pairs = mc_map | split: ','
+    for pair in pairs
+      assign head = pair | slice: 0, prefix.size
+      if head == prefix
+        assign child = pair | remove_first: prefix
+        assign hier_list = hier_list | append: ',' | append: child
+      endif
+    endfor
+    if hier_list != blank
+      assign hier = hier_list | remove_first: ',' | split: ','
+    elsif c.metafields.custom.e_una_sottocategoria.value == true and parent != blank
+      assign prefix = parent.handle | append: '>'
+      for pair in pairs
+        assign head = pair | slice: 0, prefix.size
+        if head == prefix
+          assign child = pair | remove_first: prefix
+          assign hier_list = hier_list | append: ',' | append: child
+        endif
+      endfor
+      if hier_list != blank
+        assign hier = hier_list | remove_first: ',' | split: ','
+        assign siblings_of = parent
+      endif
+    endif
+  endif
+  assign menu = linklists[c.handle]
+  assign menu_links = menu.links.size | default: 0
+  if menu_links == 0 and fallback_menu != blank
+    assign menu = linklists[fallback_menu]
+    assign menu_links = menu.links.size | default: 0
+  endif
+-%}
+
+
+  {%- liquid
+    # Fallbacks when the collection has no pills of its own: the children of the menu item that links to
+    # this collection in the tree menu (main-menu by default), then the built-in B2C tree (mc-menu-tree).
+    assign node_links = nil
+    assign tree_handles = nil
+    if subs == blank and hier == nil and menu_links == 0
+      assign main = linklists[tree_menu] | default: linklists['main-menu']
+      for l1 in main.links
+        if l1.url == c.url and l1.links.size > 0
+          assign node_links = l1.links
+        endif
+        for l2 in l1.links
+          if l2.url == c.url and l2.links.size > 0
+            assign node_links = l2.links
+          endif
+          for l3 in l2.links
+            if l3.url == c.url and l3.links.size > 0
+              assign node_links = l3.links
+            endif
+          endfor
+        endfor
+      endfor
+      if node_links == nil
+        capture tree_list
+          render 'mc-menu-tree', handle: c.handle
+        endcapture
+        assign tree_list = tree_list | strip
+        if tree_list != blank
+          assign tree_handles = tree_list | split: ','
+        endif
+      endif
+    endif
+  -%}
+  {%- if subs != blank or hier != nil or menu_links > 0 or node_links != nil or tree_handles != nil -%}
+    <ul class="mc-plp-pills mc-scroll-row" role="list">
+      {%- if siblings_of != nil -%}
+        <li><a class="mc-plp-pill" href="{{ siblings_of.url }}">Tutti</a></li>
+      {%- else -%}
+        <li><a class="mc-plp-pill is-active" href="{{ c.url }}">Tutti</a></li>
+      {%- endif -%}
+      {%- if subs != blank -%}
+        {%- for sub in subs limit: 12 -%}
+          <li><a class="mc-plp-pill" href="{{ sub.url }}">{{ sub.title | escape }}</a></li>
+        {%- endfor -%}
+      {%- elsif hier != nil -%}
+        {%- for h in hier limit: 16 -%}
+          {%- assign t = collections[h] -%}
+          {%- if t != blank -%}
+            <li><a class="mc-plp-pill{% if t.handle == c.handle %} is-active{% endif %}" href="{{ t.url }}"{% if t.handle == c.handle %} aria-current="page"{% endif %}>{{ t.title | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- elsif menu_links > 0 -%}
+        {%- for link in menu.links limit: 12 -%}
+          <li><a class="mc-plp-pill" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {%- endfor -%}
+      {%- elsif node_links != nil -%}
+        {%- for link in node_links limit: 12 -%}
+          <li><a class="mc-plp-pill" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for h in tree_handles -%}
+          {%- assign t = collections[h] -%}
+          {%- if t != blank -%}
+            {%- if t.products_count > 0 or settings.mc_mega_show_empty_types -%}
+              <li><a class="mc-plp-pill" href="{{ t.url }}">{{ t.title | escape }}</a></li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  {%- endif -%}

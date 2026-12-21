@@ -38,12 +38,39 @@
         <span aria-hidden="true" class="breadcrumbs--sep breadcrumbs--sep-last"></span>
         <span class="breadcrumbs--last text-subtext">{{ product.title }}</span>
       {%- elsif template contains 'collection' and collection.handle -%}
-        {%- if collection.handle != 'all' -%}
+        {%- liquid
+          # MisterCucina: the path follows the hierarchy metafields (reparto / famiglia / categoria)
+          assign mc_rep = collection.metafields.custom.reparto.value
+          assign mc_fam = collection.metafields.custom.famiglia.value
+          assign mc_cat = collection.metafields.plc.categoria.value | first
+          assign mc_trail = false
+          if mc_rep != blank or mc_fam != blank or mc_cat != blank
+            assign mc_trail = true
+          endif
+        -%}
+        {%- if mc_trail -%}
+          {%- for mc_item in (1..3) -%}
+            {%- liquid
+              case mc_item
+                when 1
+                  assign mc_node = mc_rep
+                when 2
+                  assign mc_node = mc_fam
+                else
+                  assign mc_node = mc_cat
+              endcase
+            -%}
+            {%- if mc_node != blank and mc_node.handle != collection.handle -%}
+              <span aria-hidden="true" class="breadcrumbs--sep"></span>
+              <a href="{{ mc_node.url }}" class="reversed-link">{{ mc_node.title | escape }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- elsif collection.handle != 'all' -%}
           <span aria-hidden="true" class="breadcrumbs--sep"></span>
           <a href="{{ routes.all_products_collection_url }}" class="reversed-link">
             {{- 'general.breadcrumbs.collections' | t -}}
           </a>
-        {% endif %}
+        {%- endif -%}
         <span aria-hidden="true" class="breadcrumbs--sep"></span>
         {%- if current_tags -%}
           {% capture url %}{{ routes.collections_url }}/{{ collection.handle }}{% endcapture %}
