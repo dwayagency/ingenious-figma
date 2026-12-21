@@ -224,16 +224,17 @@
         "t": {
           "type": "text",
           "settings": {
-            "text": "<p>Fino a esaurimento scorte.</p>",
+            "text": "<p>Usa il codice <strong>CUCINA30</strong> nel carrello · valido fino al 14 gennaio 2027, una volta per cliente.</p>",
             "text_color": "subtext"
           }
         },
-        "b": {
-          "type": "button",
+        "code": {
+          "type": "code",
           "settings": {
-            "button_label": "Vedi le offerte",
-            "button_link": "/collections/all",
-            "button_style": "btn--primary"
+            "discount_code": "CUCINA30",
+            "button_label": "Copia codice",
+            "button_style": "btn--secondary",
+            "button_icon": "none"
           }
         }
       },
@@ -241,7 +242,7 @@
         "sub",
         "h",
         "t",
-        "b"
+        "code"
       ],
       "settings": {
         "container": "fixed",
