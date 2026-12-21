@@ -57,9 +57,9 @@
         <span class="mc-warranty__radio" aria-hidden="true"></span>
         <span class="mc-warranty__option-text">{{ warranty.title | escape }}</span>
         <span class="mc-warranty__option-price">
-          + {{ warranty_variant.price | money }}
+          + {{ warranty_variant.price | money_without_currency }} €
           {%- if block.settings.show_per_month -%}
-            <small>{{ warranty_variant.price | divided_by: 36 | money }}/mese</small>
+            <small>{{ warranty_variant.price | divided_by: 36 | money_without_currency }} €/mese</small>
           {%- endif -%}
         </span>
       </label>

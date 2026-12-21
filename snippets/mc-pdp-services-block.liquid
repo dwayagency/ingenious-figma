@@ -53,7 +53,7 @@
               {%- if sv.price == 0 -%}
                 Gratuito
               {%- else -%}
-                + {{ sv.price | money }}
+                + {{ sv.price | money_without_currency }} €
               {%- endif -%}
             </span>
           </label>
