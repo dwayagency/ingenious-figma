@@ -231,7 +231,10 @@
           "settings": {
             "heading": "Servizi MisterCucina",
             "note": "",
-            "hide_on_tag": "no-servizi"
+            "hide_on_tag": "no-servizi",
+            "service_1": "servizio-consegna-al-piano",
+            "service_2": "servizio-installazione",
+            "service_3": "servizio-ritiro-usato"
           }
         },
         "mc_garanzia": {
@@ -241,7 +244,8 @@
             "benefits": "Riparazione o sostituzione\nTecnico a domicilio\nZero franchigia",
             "hide_on_tag": "no-garanzia",
             "show_per_month": true,
-            "note": "Garanzia+ viene aggiunta al carrello insieme al prodotto."
+            "note": "Garanzia+ viene aggiunta al carrello insieme al prodotto.",
+            "warranty_product": "garanzia-plus-3-anni"
           }
         },
         "mc_compare": {
