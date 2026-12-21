@@ -1,3 +1,7 @@
+{%- comment -%}
+  MisterCucina: prices in the Italian EUR format "493,80 €" as in the Figma and snippets/price.liquid
+  (the store has one market, EUR); lines ordered by snippets/mc-cart-order.liquid.
+{%- endcomment -%}
 {%- if request.page_type != 'cart' and settings.cart_type == 'drawer' -%}
   {%- if request.page_type == 'cart' -%}
     {{ 'cart.css' | asset_url | stylesheet_tag }}
@@ -143,7 +147,15 @@
             -%}
             <cart-items class="flex-grow">
               <ul role="list" class="flex flex-col gap-6">
-                {%- for item in cart.items -%}
+                {%- comment -%} MisterCucina: each product followed by its linked services / Garanzia+ (snippet mc-cart-order) {%- endcomment -%}
+                {%- capture mc_cart_order -%}{%- render 'mc-cart-order' -%}{%- endcapture -%}
+                {%- assign mc_cart_order = mc_cart_order | strip | split: ',' -%}
+                {%- for mc_pos_text in mc_cart_order -%}
+                  {%- assign mc_pos = mc_pos_text | plus: 0 -%}
+                  {%- for mc_line in cart.items -%}
+                    {%- if forloop.index0 == mc_pos -%}{%- assign item = mc_line -%}{%- break -%}{%- endif -%}
+                  {%- endfor -%}
+                  {%- assign mc_child_parent = item.properties['_mc_parent'] | append: '' -%}
                   {%- liquid
                     comment
                     if item.variant.inventory_management != blank and item.variant.inventory_policy == 'deny'
@@ -157,7 +169,7 @@
                     endif
                   -%}
                   {%- capture cart_item -%}
-                  <li id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item flex flex-col" data-line-key="{{ item.key }}" data-line-quantity="{{ item.quantity }}" data-variant-id="{{ item.variant_id }}" data-handle="{{ item.product.handle }}" data-quantity="{{ item.quantity }}" data-price="{{ item.original_price }}">
+                  <li id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item flex flex-col{% if mc_child_parent != blank %} mc-cart-child{% endif %}" data-line-key="{{ item.key }}" data-line-quantity="{{ item.quantity }}" data-variant-id="{{ item.variant_id }}" data-handle="{{ item.product.handle }}" data-quantity="{{ item.quantity }}" data-price="{{ item.original_price }}">
                     <div class="cart-item__product flex items-start gap-3">
                       {%- if item.image -%}
                         <a class="cart-item__media blocks-radius media-wrapper" href="{{ item.url }}" tabindex="-1" aria-label="{{ item.title }}">
@@ -174,7 +186,11 @@
                       <div class="cart-item__details flex-grow flex flex-col gap-3">
                         <div class="flex justify-between gap-3">
                           <div class="grid flex-1">
-                            <div class="block"><a href="{{ item.url }}" class="cart-item__title text-pcard-title reversed-link">{{- item.product.title | escape -}}</a></div>
+                            <div class="block">
+                              {%- render 'mc-cart-line-meta', item: item, position: 'before' -%}
+                              <a href="{{ item.url }}" class="cart-item__title text-pcard-title reversed-link">{{- item.product.title | escape -}}</a>
+                              {%- render 'mc-cart-line-meta', item: item, position: 'after' -%}
+                            </div>
                             {%- if item.product.has_only_default_variant == false or item.properties.size != 0 or item.selling_plan_allocation != null -%}
                               <div class="cart-item__options">
                                 {%- if item.product.has_only_default_variant == false -%}
@@ -282,9 +298,9 @@
                                       <span>{{ item.variant.quantity_rule.min }}+</span>
                                       {%- liquid 
                                         if settings.currency_code_enabled
-                                          assign price = item.variant.price | money_with_currency
+                                          assign price = item.variant.price | money_without_currency | append: ' €'
                                         else
-                                          assign price = item.variant.price | money
+                                          assign price = item.variant.price | money_without_currency | append: ' €'
                                         endif
                                       -%}
                                       <span> {{ 'sections.quick_order_list.each' | t: money: price }}</span>
@@ -297,9 +313,9 @@
                                         </span>
                                         {%- liquid 
                                           if settings.currency_code_enabled
-                                            assign price_break_price = price_break.price | money_with_currency
+                                            assign price_break_price = price_break.price | money_without_currency | append: ' €'
                                           else
-                                            assign price_break_price = price_break.price | money
+                                            assign price_break_price = price_break.price | money_without_currency | append: ' €'
                                           endif
                                         -%}
                                         <span>{{ 'sections.quick_order_list.each' | t: money: price_break_price }}</span>
@@ -428,9 +444,9 @@
                             <div>
                               <div class="price font-body-bolder{% if item.original_price != item.final_price %} price--on-sale{% endif %}">
                                 {%- liquid
-                                  assign money_price = item.original_price | money
+                                  assign money_price = item.original_price | money_without_currency | append: ' €'
                                   if settings.currency_code_enabled
-                                    assign money_price = item.original_price | money_with_currency
+                                    assign money_price = item.original_price | money_without_currency | append: ' €'
                                   endif
                                 -%}
                                 {%- if item.original_price != item.final_price -%}
@@ -440,9 +456,9 @@
                                   <span class="price__regular">
                                     {%- liquid 
                                       if settings.currency_code_enabled
-                                        echo item.final_price | money_with_currency
+                                        echo item.final_price | money_without_currency | append: ' €'
                                       else
-                                        echo item.final_price | money
+                                        echo item.final_price | money_without_currency | append: ' €'
                                       endif  
                                     -%}
                                   </span>
@@ -464,7 +480,7 @@
                                       endif
                                     endcapture
                                   -%}
-                                  ({{ item.variant.unit_price | money }}
+                                  ({{ item.variant.unit_price | money_without_currency | append: ' €' }}
                                   <span aria-hidden="true">/</span>
                                   <span class="visually-hidden">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
                                   {{ unit_price_base_unit }})
@@ -800,7 +816,7 @@
                       >
                         {% render 'icon-discount' %}
                         <span>{{- discount.title -}}</span>
-                        <span class="font-body-bold">(-{{ discount.total_allocated_amount | money }})</span>
+                        <span class="font-body-bold">(-{{ discount.total_allocated_amount | money_without_currency | append: ' €' }})</span>
                         <button
                           is="cart-discount-remove"
                           type="button"
@@ -835,7 +851,7 @@
                           >
                             {% render 'icon-discount' %}
                             <span>{{- discount.title -}}</span>
-                            <span class="font-body-bold">(-{{ discount.total_allocated_amount | money }})</span>
+                            <span class="font-body-bold">(-{{ discount.total_allocated_amount | money_without_currency | append: ' €' }})</span>
                             <button
                               is="cart-discount-remove"
                               type="button"
@@ -856,7 +872,7 @@
                     {{- 'sections.cart.estimated_total' | t -}}
                   </span>
                   <span class="totals__subtotal-value">
-                    {{- cart.total_price | money_with_currency -}}
+                    {{- cart.total_price | money_without_currency | append: ' €' -}}
                   </span>
                 </div>
                 <div class="tax-note text-sm-extra">

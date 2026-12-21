@@ -1,0 +1,39 @@
+{%- doc -%}
+  Display order of the cart lines (main cart and cart drawer): every product followed by the services and the
+  Garanzia+ linked to it (line property "_mc_parent" = the product's variant id, set by assets/mistercucina.js).
+  Prints the 0-based line positions separated by commas; the loops pick the line at that position, so quantity
+  and remove buttons keep using `item.index`, the real cart line.
+{%- enddoc -%}
+{%- liquid
+  assign out = ''
+  assign used = ','
+  for item in cart.items
+    assign parent_id = item.properties['_mc_parent'] | append: ''
+    if parent_id != blank
+      continue
+    endif
+    assign out = out | append: forloop.index0 | append: ','
+    assign used = used | append: forloop.index0 | append: ','
+    assign vid = item.variant_id | append: ''
+    for child in cart.items
+      assign child_parent = child.properties['_mc_parent'] | append: ''
+      if child_parent == vid
+        assign key = ',' | append: forloop.index0 | append: ','
+        unless used contains key
+          assign out = out | append: forloop.index0 | append: ','
+          assign used = used | append: forloop.index0 | append: ','
+        endunless
+      endif
+    endfor
+  endfor
+  comment
+    Lines whose product is no longer in the cart: last (assets/mistercucina.js removes them)
+  endcomment
+  for item in cart.items
+    assign key = ',' | append: forloop.index0 | append: ','
+    unless used contains key
+      assign out = out | append: forloop.index0 | append: ','
+    endunless
+  endfor
+  echo out
+-%}
