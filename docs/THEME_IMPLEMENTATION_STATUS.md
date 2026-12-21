@@ -83,3 +83,14 @@ no "Completa la cucina"; no variants; B2B out of scope.
    Same behaviour as before this phase (native Hyper), to review in an accessibility pass.
 3. Mobile footer: the contacts strip sits above the newsletter box (separate section), Figma shows it below the accordions.
 4. Mobile footer payment marks use the native icons instead of the Figma text pills.
+
+## Deploy note (sync order)
+
+The first sync of this phase imported the section-group JSON files before the updated section schemas, so Shopify
+dropped the new `mc_*` settings on the store theme (for a few minutes "Chiamaci" showed empty). A second commit touching
+only those JSON files re-imported them; the store theme now matches the repo (settings_data, header/footer/overlay
+groups and index verified identical). **When a commit adds a setting to a section schema and also sets it in a JSON
+file, check the store theme after the sync and, if the value is missing, push the JSON file again.**
+
+Verified on the published theme after the sync: header (search text and width, white cart, no carets), footer
+(contacts with store email, "Italia (EUR €)", copyright), side tab (opens, Esc closes, below the cart drawer).
