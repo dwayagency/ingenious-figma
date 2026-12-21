@@ -756,29 +756,6 @@
   align-items: center;
 }
 
-/* --- Il meglio della cottura: big banner on the left, 3 x 2 product grid --- */
-[id$='__forni_multifunzione'] .featured-collection__items {
-  display: grid !important;
-  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
-  grid-auto-rows: auto;
-  gap: 16px;
-  transform: none !important;
-}
-
-[id$='__forni_multifunzione'] .featured-collection__items > * {
-  width: auto !important;
-  margin: 0 !important;
-}
-
-[id$='__forni_multifunzione'] .featured-collection__items > :first-child {
-  grid-row: span 2;
-}
-
-[id$='__forni_multifunzione'] .swiper-controls,
-[id$='__forni_multifunzione'] .tabs-nav {
-  display: none !important;
-}
-
 /* --- Ricerche popolari: outlined pills on one row --- */
 [id$='__ricerche_popolari'] .section__header {
   justify-content: center;
@@ -810,7 +787,7 @@
 
 [id$='__newsletter'] h2 em {
   color: var(--mc-orange);
-  font-style: normal;
+  font-style: normal !important;
 }
 
 .product-card-style-card .product-card__main-actions,
@@ -827,7 +804,7 @@
 }
 
 [id$='__newsletter'] h2 {
-  max-width: 340px;
+  max-width: 300px;
 }
 
 /* --- La cucina su misura: vertical tab list with a left rule, no product thumbnails --- */
@@ -2808,4 +2785,254 @@
 [id$='__su_misura'] .collection-tabs__images::after {
   display: none !important;
   content: none !important;
+}
+
+/* =====================================================================
+   Home, round 5: "Il meglio della cottura" (banner aside + 3-card carousel)
+   ===================================================================== */
+@media (min-width: 768px) {
+  .mc-fc-split {
+    display: grid;
+    grid-template-columns: minmax(0, 600fr) minmax(0, 1010fr);
+    gap: 40px;
+    align-items: stretch;
+  }
+
+  .mc-fc-split__main {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .mc-fc-split__main .tabs__panel {
+    position: static;
+  }
+
+  /* arrows on the title row, right (Figma) */
+  .mc-fc-split__main .swiper-controls {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0 !important;
+  }
+
+  .mc-fc-split__main .swiper-pagination {
+    display: none;
+  }
+
+  .mc-fc-split__main .section__header {
+    min-height: 48px;
+    padding-right: 120px;
+  }
+}
+
+.mc-fc-split__banner,
+.mc-fc-split__banner > * {
+  height: 100%;
+}
+
+.mc-fc-split__banner .card-image,
+.mc-fc-split__banner .card-media {
+  height: 100%;
+  min-height: 480px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .mc-fc-split__banner {
+    margin-bottom: 24px;
+  }
+
+  .mc-fc-split__banner .card-image,
+  .mc-fc-split__banner .card-media {
+    min-height: 420px;
+  }
+}
+
+/* =====================================================================
+   Home, round 5: comparison table, brand eyebrow
+   ===================================================================== */
+[id$='__confronto'] .text-subheading,
+[id$='__confronto'] .section__subheading,
+[id$='__brand'] .text-subheading,
+[id$='__brand'] .section__subheading {
+  color: var(--mc-orange) !important;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.mc-cmp-hidden {
+  display: none !important;
+}
+
+.mc-cmp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 20px 0 24px;
+}
+
+.mc-cmp-pill {
+  padding: 6px 13px;
+  border: 1px solid var(--mc-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mc-navy);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mc-cmp-pill.is-active,
+.mc-cmp-pill:hover {
+  border-color: var(--mc-navy);
+  background: var(--mc-navy);
+  color: #fff;
+}
+
+.mc-cmp-pill:focus-visible {
+  outline: 2px solid var(--mc-orange);
+  outline-offset: 2px;
+}
+
+.mc-cmp-help {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 360px;
+  margin-top: 24px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--mc-surface);
+  color: var(--mc-navy);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.mc-cmp-help p {
+  margin: 0;
+}
+
+.mc-cmp-help__icon {
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--mc-navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+
+.mc-cmp-count {
+  display: grid;
+  gap: 2px;
+  color: var(--mc-navy);
+  font-size: 15px;
+}
+
+.mc-cmp-count span {
+  color: var(--mc-text-2);
+  font-size: 13px;
+}
+
+[id$='__confronto'] .comparison-table__product {
+  position: relative;
+}
+
+.mc-cmp-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mc-navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mc-cmp-vendor {
+  color: var(--mc-text-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mc-cmp-price {
+  margin: 4px 0 10px;
+  color: var(--mc-navy);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+[id$='__confronto'] .comparison-table__col-info {
+  text-align: left;
+}
+
+[id$='__confronto'] .product-featured-image .media-wrapper {
+  background: var(--mc-surface);
+}
+
+[id$='__confronto'] .product-featured-image img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* Newsletter (desktop): centred composition, title on two lines (Figma 390–1530 px at 1920) */
+@media (min-width: 1024px) {
+  [id$='__newsletter'] .newsletter__form-wrapper {
+    max-width: 1140px;
+    margin-inline: auto;
+    column-gap: 120px;
+  }
+}
+
+/* Instagram: photo first, then avatar + name + Instagram icon, as in the Figma */
+[id$='__instagram'] .stf-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+[id$='__instagram'] .stf-card__media {
+  order: 1;
+  border-radius: 0;
+}
+
+[id$='__instagram'] .stf-card__info-link,
+[id$='__instagram'] .stf-card > .stf-card__info {
+  order: 2;
+  padding: 12px 16px;
+}
+
+[id$='__instagram'] .stf-card__info-author {
+  color: var(--mc-navy);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+[id$='__instagram'] .section__header {
+  padding-inline: max(0px, calc((100vw - 1650px) / 2 - var(--page-padding, 16px)));
+}
+
+[id$='__instagram'] .stf-card__footer:empty {
+  display: none;
+}
+
+[id$='__instagram'] .stf-card {
+  height: auto !important;
+}
+
+/* Comparison: the heading is not sticky, so it never slides over the pills and the help box */
+[id$='__confronto'] .comparison-table__header .sticky-element {
+  position: static !important;
+  top: auto !important;
 }

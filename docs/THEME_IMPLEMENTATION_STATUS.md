@@ -123,3 +123,17 @@ Content flagged, not changed: vantaggi column "Ritiro dell'usato — Gratuito…
 
 Tests (preview theme): home at 1920 / 1440 / 1024 / 390 px without JS errors or horizontal scroll; tab switch shows
 the right pair of cards.
+
+## Home round 5 (2026-12-21)
+
+| Section | Implementation | Theme Editor |
+|---|---|---|
+| Il meglio della cottura | `featured-collection` setting "MC · Banner accanto al carosello": banner of the first collection fixed on the left (600 / 1010 columns), title + arrows on the right above a 3-card carousel (9 products of Forni multifunzione). Old fixed 2 × 3 grid CSS removed | Section settings |
+| Quale … fa per te? (`comparison-table`) | Pills from the block setting "MC · Gruppo": Forni, Piani cottura, Cappe, Lavastoviglie (3 real published products each). Values read from the product metafields set per row ("MC · Dato prodotto riga N", e.g. `icecat.filter_width`) when the column text is empty; rows without data for the visible products are hidden. Columns: brand, real price, native "Aggiungi al carrello" (opens the cart drawer). Counter "3 forni a confronto · Prezzi IVA inclusa". Badge **"Prezzo più basso"**, computed on the cheapest product of the group. "Più venduto" and "Premium" are **not shown**: no sales data and no objective rule. Help box "Dubbi? Scrivici…" linked to the contact page (no chat or phone claimed). Title changed to "Quale elettrodomestico fa per te?" because the pills also show hobs, hoods and dishwashers. Heading no longer sticky (it slid over the pills) | Section "MisterCucina" settings, heading block rows, content block groups |
+| I nostri brand | Orange eyebrow | — |
+| Servizi | Column setting "MC · Collega a una policy del negozio": "Diritto di recesso" links to the refund policy and stays **hidden until the policy exists** in Shopify. Title "Consegna al piano +24 €" changed to "Consegna al piano": the service product costs 10 € | Column block setting |
+| Newsletter (desktop) | Centred composition (max 1140 px), title on two lines, "-10%" upright orange, light pink button. On mobile the footer newsletter box is used | Section |
+| Instagram | Full-width row, photo first then "mistercucina" + Instagram icon, title aligned to the page margin | Section / feed blocks |
+
+Tests (preview theme): home at 1920 / 1440 / 1024 / 390 px without JS errors or horizontal scroll; comparison pills
+switch groups and rows; "Aggiungi al carrello" in the comparison adds the product and opens the drawer.

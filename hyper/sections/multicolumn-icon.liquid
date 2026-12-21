@@ -167,12 +167,25 @@
                     {{ mc_text }}
                   </div>
                 {%- endif -%}
-                {%- if block.settings.button_label != blank -%}
+                {%- liquid
+                  # MisterCucina: button linked to a store policy, shown only when the policy exists
+                  assign mc_btn_label = block.settings.button_label
+                  assign mc_btn_link = block.settings.button_link
+                  if block.settings.mc_policy != blank and block.settings.mc_policy != 'none'
+                    assign mc_policy = shop[block.settings.mc_policy]
+                    if mc_policy == blank or mc_policy.body == blank
+                      assign mc_btn_label = blank
+                    else
+                      assign mc_btn_link = mc_policy.url
+                    endif
+                  endif
+                -%}
+                {%- if mc_btn_label != blank -%}
                   <div class="multicolumn-card__button{% unless color_scheme_inherit %} flex-1 flex items-end{% endunless %}">
                     {% render 'button',
                       button_style: block.settings.button_style,
-                      button_link: block.settings.button_link,
-                      button_label: block.settings.button_label,
+                      button_link: mc_btn_link,
+                      button_label: mc_btn_label,
                       button_icon: block.settings.button_icon
                     %}
                   </div>
@@ -214,7 +227,10 @@
   "class": "section",
   "tag": "section",
   "disabled_on": {
-    "groups": ["header", "custom.overlay"]
+    "groups": [
+      "header",
+      "custom.overlay"
+    ]
   },
   "settings": [
     {
@@ -1139,11 +1155,26 @@
           "label": "MC · Contenuto dinamico",
           "info": "Sostituisce il testo con il dato di Impostazioni tema > MisterCucina > Contatti. Se il dato è vuoto la colonna non compare.",
           "options": [
-            { "value": "none", "label": "Nessuno (usa il testo)" },
-            { "value": "hours", "label": "Orari servizio clienti" },
-            { "value": "phone", "label": "Telefono (link tel:)" },
-            { "value": "email", "label": "Email (link mailto:)" },
-            { "value": "address", "label": "Sede" }
+            {
+              "value": "none",
+              "label": "Nessuno (usa il testo)"
+            },
+            {
+              "value": "hours",
+              "label": "Orari servizio clienti"
+            },
+            {
+              "value": "phone",
+              "label": "Telefono (link tel:)"
+            },
+            {
+              "value": "email",
+              "label": "Email (link mailto:)"
+            },
+            {
+              "value": "address",
+              "label": "Sede"
+            }
           ],
           "default": "none"
         },
@@ -1180,6 +1211,35 @@
           "type": "url",
           "id": "button_link",
           "label": "t:general.button.button_link.label"
+        },
+        {
+          "type": "select",
+          "id": "mc_policy",
+          "label": "MC · Collega a una policy del negozio",
+          "info": "Il bottone appare solo quando la policy esiste in Shopify (Impostazioni > Policy).",
+          "options": [
+            {
+              "value": "none",
+              "label": "Nessuna (usa il link)"
+            },
+            {
+              "value": "refund_policy",
+              "label": "Rimborsi / diritto di recesso"
+            },
+            {
+              "value": "shipping_policy",
+              "label": "Spedizioni"
+            },
+            {
+              "value": "terms_of_service",
+              "label": "Termini di servizio"
+            },
+            {
+              "value": "privacy_policy",
+              "label": "Privacy"
+            }
+          ],
+          "default": "none"
         },
         {
           "type": "select",
