@@ -36,3 +36,32 @@
 .search__types select {
   min-width: 180px;
 }
+
+/* Product cards (snippets/card-product): brand logo + SKU, "IVA inclusa", availability and energy class */
+.mc-pcard-meta {
+  min-height: 20px;
+  margin-bottom: 4px;
+}
+
+.mc-pcard-meta .mc-brand-logo {
+  max-height: 16px;
+}
+
+.mc-pcard-sku {
+  color: rgb(var(--color-subtext));
+  white-space: nowrap;
+}
+
+.mc-pcard-vat {
+  margin-top: 2px;
+  color: rgb(var(--color-subtext));
+}
+
+.mc-pcard-status {
+  margin-top: 8px;
+  min-height: 22px;
+}
+
+.mc-pcard-status:empty {
+  display: none;
+}
