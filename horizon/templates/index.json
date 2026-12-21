@@ -1220,8 +1220,8 @@
             "heading_size": "h6",
             "text": "<p>Su richiesta, in tutta Italia, nei tempi concordati.</p>",
             "text_size": "text-sm",
-            "button_label": "Scopri",
-            "button_link": "/policies/shipping-policy",
+            "button_label": "",
+            "button_link": "",
             "button_style": "btn--underline"
           }
         },
@@ -1236,8 +1236,8 @@
             "heading_size": "h6",
             "text": "<p>Hai cambiato idea? Puoi restituire il prodotto entro 14 giorni.</p>",
             "text_size": "text-sm",
-            "button_label": "Diritto di recesso",
-            "button_link": "/policies/refund-policy",
+            "button_label": "",
+            "button_link": "",
             "button_style": "btn--underline"
           }
         },
@@ -1252,8 +1252,8 @@
             "heading_size": "h6",
             "text": "<p>Paga con carta o a rate, in totale sicurezza.</p>",
             "text_size": "text-sm",
-            "button_label": "Metodi di pagamento",
-            "button_link": "/pages/contact",
+            "button_label": "",
+            "button_link": "",
             "button_style": "btn--underline"
           }
         }
