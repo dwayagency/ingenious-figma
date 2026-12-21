@@ -1623,4 +1623,24 @@
   .product-card-style-card .mc-availability {
     font-size: 12px;
   }
+
+  .product-card-style-card .mc-pcard-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .product-card-style-card .product-card__atc {
+    width: 100% !important;
+    min-height: 38px;
+    padding: 0 10px !important;
+    font-size: 13px;
+  }
+
+  .product-card-style-card .product-card__atc .product-card__atc-text {
+    width: auto !important;
+    max-width: none !important;
+    opacity: 1 !important;
+    white-space: nowrap;
+  }
 }
