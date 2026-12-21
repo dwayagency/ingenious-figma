@@ -89,7 +89,29 @@
         </div>
         <div class="drawer__body flex-grow v-scrollable">
           <div class="spotlight__list flex flex-col">
+            {%- assign mc_now = 'now' | date: '%s' | plus: 0 -%}
             {%- for block in section.blocks -%}
+              {%- comment -%}
+                MisterCucina: an offer is shown only inside its real validity window ("MC · Valida dal / fino al"
+                in the block, e.g. the dates of the discount code in Shopify). Outside it, it is hidden to
+                shoppers; in the theme editor it stays visible so it can be edited.
+              {%- endcomment -%}
+              {%- liquid
+                assign mc_hidden = false
+                if block.settings.mc_starts_at != blank
+                  assign mc_start = block.settings.mc_starts_at | date: '%s' | plus: 0
+                  if mc_start > mc_now
+                    assign mc_hidden = true
+                  endif
+                endif
+                if block.settings.mc_expires_at != blank
+                  assign mc_end = block.settings.mc_expires_at | date: '%s' | plus: 0
+                  if mc_end > 0 and mc_end < mc_now
+                    assign mc_hidden = true
+                  endif
+                endif
+              -%}
+              {%- if mc_hidden and request.design_mode == false -%}{%- continue -%}{%- endif -%}
               <div
                 class="spotlight__item flex items-center gap-3 theme-radius color-{{ block.settings.color_scheme }}"
                 {{ block.shopify_attributes }}
@@ -205,7 +227,9 @@
 {
   "name": "t:sections.spotlight-picks.name",
   "enabled_on": {
-    "groups": ["custom.overlay"]
+    "groups": [
+      "custom.overlay"
+    ]
   },
   "settings": [
     {
@@ -778,6 +802,22 @@
             }
           ],
           "default": "none"
+        },
+        {
+          "type": "header",
+          "content": "MC · Validità dell'offerta"
+        },
+        {
+          "type": "text",
+          "id": "mc_starts_at",
+          "label": "Valida dal",
+          "info": "Data e ora ISO, es. 2026-12-21T00:00:00+01:00. Vuoto: subito."
+        },
+        {
+          "type": "text",
+          "id": "mc_expires_at",
+          "label": "Valida fino al",
+          "info": "Es. 2027-01-14T23:59:59+01:00 (come lo sconto in Shopify). Dopo questa data l'offerta sparisce. Vuoto: sempre visibile."
         }
       ]
     },
@@ -1139,6 +1179,22 @@
             }
           ],
           "default": "none"
+        },
+        {
+          "type": "header",
+          "content": "MC · Validità dell'offerta"
+        },
+        {
+          "type": "text",
+          "id": "mc_starts_at",
+          "label": "Valida dal",
+          "info": "Data e ora ISO, es. 2026-12-21T00:00:00+01:00. Vuoto: subito."
+        },
+        {
+          "type": "text",
+          "id": "mc_expires_at",
+          "label": "Valida fino al",
+          "info": "Es. 2027-01-14T23:59:59+01:00 (come lo sconto in Shopify). Dopo questa data l'offerta sparisce. Vuoto: sempre visibile."
         }
       ]
     }

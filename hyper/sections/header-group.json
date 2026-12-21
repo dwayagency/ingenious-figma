@@ -16,7 +16,7 @@
         "text_msg0": {
           "type": "text",
           "settings": {
-            "text": "Promo Bosch -50%",
+            "text": "Consegna al piano, installazione e ritiro dell'usato su richiesta",
             "text_size": "text-base",
             "text_opacity": 100
           }
@@ -32,7 +32,7 @@
         "text_msg1": {
           "type": "text",
           "settings": {
-            "text": "Black Week: fino al -30% sul lavaggio",
+            "text": "Garanzia+: 3 anni di protezione in più",
             "text_size": "text-base",
             "text_opacity": 100
           }
@@ -48,7 +48,7 @@
         "text_msg2": {
           "type": "text",
           "settings": {
-            "text": "Estensione garanzia 1 anno gratuita",
+            "text": "Oltre 3.000 elettrodomestici delle migliori marche",
             "text_size": "text-base",
             "text_opacity": 100
           }
@@ -268,4 +268,3 @@
     "header"
   ]
 }
-

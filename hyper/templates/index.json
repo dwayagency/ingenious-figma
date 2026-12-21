@@ -24,7 +24,7 @@
             "title": "La cucina dei tuoi sogni",
             "heading_size": "hd2",
             "heading_tag": "h1",
-            "description": "<p>Cucine a libera installazione, forni e piani cottura delle migliori marche. Consegna al piano e installazione su richiesta.</p>",
+            "description": "<p>Forni, piani cottura, cappe e frigoriferi delle migliori marche. Consegna al piano e installazione su richiesta.</p>",
             "description_size": "text-lg",
             "button_label": "Scopri la collezione",
             "button_link": "/collections/all",
@@ -33,7 +33,7 @@
             "enable_preload_image": true,
             "topic_title": "Collezione 2026",
             "topic_text": "La cucina dei tuoi sogni",
-            "button2_label": "Vedi le offerte",
+            "button2_label": "Tutti i prodotti",
             "button2_link": "/collections/all"
           }
         },
@@ -45,7 +45,7 @@
             "image_overlay_opacity": 0,
             "content_position": "top-left",
             "text_alignment": "left",
-            "subheading": "NOVITÀ",
+            "subheading": "COTTURA",
             "title": "Piani a induzione",
             "heading_size": "hd2",
             "heading_tag": "h2",
@@ -56,9 +56,9 @@
             "button_style": "btn--secondary",
             "button_icon": "none",
             "enable_preload_image": false,
-            "topic_title": "Novità",
+            "topic_title": "Cottura",
             "topic_text": "Piani a induzione",
-            "button2_label": "Vedi le offerte",
+            "button2_label": "Tutti i prodotti",
             "button2_link": "/collections/all"
           }
         },
@@ -70,20 +70,20 @@
             "image_overlay_opacity": 0,
             "content_position": "top-left",
             "text_alignment": "left",
-            "subheading": "FINO AL -30%",
-            "title": "Fino al -30% sui forni",
+            "subheading": "FORNI",
+            "title": "Forni da incasso",
             "heading_size": "hd2",
             "heading_tag": "h2",
-            "description": "<p>Forni da incasso, da 299 €.</p>",
+            "description": "<p>Multifunzione, a vapore e combinati microonde.</p>",
             "description_size": "text-lg",
             "button_label": "Scopri",
             "button_link": "/collections/b2c-forni",
             "button_style": "btn--secondary",
             "button_icon": "none",
             "enable_preload_image": false,
-            "topic_title": "Fino al -30%",
-            "topic_text": "Forni da incasso, da 299 €",
-            "button2_label": "Vedi le offerte",
+            "topic_title": "Forni",
+            "topic_text": "Forni da incasso",
+            "button2_label": "Tutti i prodotti",
             "button2_link": "/collections/all"
           }
         },
@@ -95,11 +95,11 @@
             "image_overlay_opacity": 0,
             "content_position": "top-left",
             "text_alignment": "left",
-            "subheading": "MACCHINE CAFFÈ",
-            "title": "Macchine caffè da incasso",
+            "subheading": "MACCHINE DA CAFFÈ",
+            "title": "Macchine da caffè",
             "heading_size": "hd2",
             "heading_tag": "h2",
-            "description": "<p>Da incasso, da 1.499 €.</p>",
+            "description": "<p>Espresso, automatiche, a capsule e cialde.</p>",
             "description_size": "text-lg",
             "button_label": "Scopri",
             "button_link": "/collections/b2c-macchine-da-caffe",
@@ -107,8 +107,8 @@
             "button_icon": "none",
             "enable_preload_image": false,
             "topic_title": "Macchine caffè",
-            "topic_text": "Da incasso, da 1.499 €",
-            "button2_label": "Vedi le offerte",
+            "topic_text": "Espresso, automatiche e a capsule",
+            "button2_label": "Tutti i prodotti",
             "button2_link": "/collections/all"
           }
         }
@@ -578,7 +578,8 @@
       "block_order": [
         "f0",
         "f1"
-      ]
+      ],
+      "disabled": true
     },
     "reparti": {
       "type": "collection-cards",
@@ -816,7 +817,8 @@
         "t1",
         "t2",
         "t3"
-      ]
+      ],
+      "disabled": true
     },
     "forni_multifunzione": {
       "type": "featured-collection",
@@ -1299,7 +1301,7 @@
         "container": "fixed",
         "color_scheme": "scheme-inverse",
         "layout": "horizontal",
-        "heading": "Promo e offerte, fino al <em>-10%</em>",
+        "heading": "Promo e novità per la tua cucina",
         "heading_size": "h2",
         "description": "",
         "alignment": "left",
