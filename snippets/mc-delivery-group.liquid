@@ -1,0 +1,49 @@
+{%- doc -%}
+  Delivery / installation group of an appliance (client table of 22/12/2026). Prints the handle of the service
+  product of the group (created by docs/mistercucina/scripts/servizi-consegna.py), or nothing.
+  Read from the catalog metafields written by Ingenious: catalog.categoria, catalog.sottocategoria and the Icecat
+  placement (icecat.filter_placement).
+    Forni + "Da incasso"                                   → servizio-consegna-forno-incasso
+    Lavastoviglie                                          → servizio-consegna-lavastoviglie
+    Piani cottura, except "Piani con cappa integrata"      → servizio-consegna-piano-cottura
+    Lavatrici / Asciugatrici / Lavasciuga + "Da incasso"   → servizio-consegna-lavatrice-asciugatrice-incasso
+    Frigoriferi, "Frigoriferi side by side"                → servizio-consegna-frigorifero-americano
+    Frigoriferi, any other                                 → servizio-consegna-frigorifero
+  Override per product: metafield mc.gruppo_consegna (the handle suffix, e.g. "frigorifero-americano"; "nessuno"
+  hides the choice).
+
+  @param {object} product - Product
+{%- enddoc -%}
+{%- liquid
+  assign cat = product.metafields.catalog.categoria.value
+  assign sub = product.metafields.catalog.sottocategoria.value
+  assign place = product.metafields.icecat.filter_placement.value
+  assign g = product.metafields.mc.gruppo_consegna.value | default: ''
+  if g == ''
+    case cat
+      when 'Forni'
+        if place == 'Da incasso'
+          assign g = 'forno-incasso'
+        endif
+      when 'Lavastoviglie'
+        assign g = 'lavastoviglie'
+      when 'Piani cottura'
+        unless sub == 'Piani con cappa integrata'
+          assign g = 'piano-cottura'
+        endunless
+      when 'Lavatrici', 'Asciugatrici', 'Lavasciuga'
+        if place == 'Da incasso'
+          assign g = 'lavatrice-asciugatrice-incasso'
+        endif
+      when 'Frigoriferi'
+        if sub == 'Frigoriferi side by side'
+          assign g = 'frigorifero-americano'
+        else
+          assign g = 'frigorifero'
+        endif
+    endcase
+  endif
+  if g != '' and g != 'nessuno'
+    echo 'servizio-consegna-' | append: g
+  endif
+-%}

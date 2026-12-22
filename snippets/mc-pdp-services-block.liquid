@@ -67,6 +67,61 @@
   assign shown = shown | split: ','
 -%}
 
+{%- liquid
+  # Delivery / installation by appliance group (client table 22/12/2026): when the product has a group and its
+  # service product exists, the 4 options of that product replace the single services Consegna al piano,
+  # Installazione and Ritiro dell'usato (they would be charged twice).
+  assign dg_handle = ''
+  if product
+    capture dg_handle
+      render 'mc-delivery-group', product: product
+    endcapture
+    assign dg_handle = dg_handle | strip
+  endif
+  assign dg = blank
+  if dg_handle != ''
+    assign dg = all_products[dg_handle]
+    if dg.available == false
+      assign dg = blank
+    endif
+  endif
+  if dg != blank
+    assign kept = ''
+    for key in shown
+      assign s = block.settings[key]
+      unless s.handle == 'servizio-consegna-al-piano' or s.handle == 'servizio-installazione' or s.handle == 'servizio-ritiro-usato'
+        assign kept = kept | append: key | append: ','
+      endunless
+    endfor
+    assign shown = kept | split: ','
+  endif
+-%}
+{%- if hide == false and dg != blank -%}
+  <fieldset class="mc-services mc-delivery" data-mc-addons data-mc-addon-error="{{ 'products.product.mc_addon_error' | t | escape }}" {{ block.shopify_attributes }}>
+    <legend class="mc-services__title">Consegna e installazione</legend>
+    <ul class="mc-services__list" role="list">
+      <li class="mc-services__card">
+        <label class="mc-services__item">
+          <input type="radio" class="mc-services__check" name="mc-delivery-{{ block.id }}" value="" checked>
+          <span class="mc-services__box mc-services__box--radio" aria-hidden="true"></span>
+          <span class="mc-services__text"><span class="mc-services__name">Nessun servizio aggiuntivo</span></span>
+        </label>
+      </li>
+      {%- for v in dg.variants -%}
+        {%- if v.available -%}
+          <li class="mc-services__card">
+            <label class="mc-services__item">
+              <input type="radio" class="mc-services__check" name="mc-delivery-{{ block.id }}" value="{{ v.id }}" data-mc-addon data-mc-mode="unit" data-variant-id="{{ v.id }}">
+              <span class="mc-services__box mc-services__box--radio" aria-hidden="true"></span>
+              <span class="mc-services__text"><span class="mc-services__name">{{ v.title | escape }}</span></span>
+              <span class="mc-services__price">{%- if v.price == 0 -%}Gratuito da selezionare{%- else -%}+ {{ v.price | money_without_currency }} €{%- endif -%}</span>
+            </label>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </fieldset>
+{%- endif -%}
 {%- if hide == false and shown.size > 0 -%}
   <fieldset class="mc-services" data-mc-addons data-mc-addon-error="{{ 'products.product.mc_addon_error' | t | escape }}" {{ block.shopify_attributes }}>
     <legend class="mc-services__title">{{ block.settings.heading | escape }}</legend>
