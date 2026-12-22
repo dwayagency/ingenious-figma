@@ -4875,3 +4875,42 @@ tr.cart-item > td.cart-item__total > * {
     height: 22px;
   }
 }
+
+/* "Zoom" pill: room on both sides (Hyper's round icon button resets the padding) */
+.product__media-icon.mc-zoom-pill {
+  min-width: 0 !important;
+  padding: 0 18px !important;
+  gap: 8px !important;
+}
+
+/* Gallery: the selected photo always fills a square box and sits in its centre, horizontally and vertically,
+   whatever its proportions (portrait fridges, wide hoods) */
+.product__media-gallery-viewer .product__media-item-container {
+  position: relative !important;
+  aspect-ratio: 1 / 1;
+  height: auto !important;
+}
+
+.product__media-gallery-viewer .product__media-item-container::before {
+  display: none !important;
+}
+
+.product__media-gallery-viewer .product__media-item-container > .product__media {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.product__media-gallery-viewer .product__media-item-container > .product__media img {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: 50% 50% !important;
+}
