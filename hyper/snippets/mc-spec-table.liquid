@@ -8,7 +8,8 @@
     3. the Icecat filter metafields (list below);
     4. the Icecat summary in the description ("Model. Attribute: value, Attribute: value, Feature, …"), without
        attributes already shown (same label, or same value except Sì/No).
-  The first `visible` rows (default 10) are shown; the others open with "Scopri di più" (native <details>).
+  The first `visible` rows (default 10) are shown; the others are rows of the same table, shown by the last row
+  "Scopri di più" (assets/mistercucina.js, data-mc-spec-toggle).
 
   @param {object} product - Product
   @param {string} [fields] - One "namespace.key: Etichetta" per line (default: the MisterCucina list)
@@ -211,20 +212,23 @@
       endif
     endfor
   -%}
-  <table class="mc-spec-table">
-    <tbody>{{ shown }}</tbody>
+  <table class="mc-spec-table" data-mc-spec>
+    <tbody>
+      {{- shown -}}
+      {%- if more != blank -%}
+        {{- more | replace: '<tr>', '<tr class="mc-spec-table__extra" hidden>' | replace: '<tr class="mc-spec-table__group">', '<tr class="mc-spec-table__group mc-spec-table__extra" hidden>' -}}
+        <tr class="mc-spec-table__toggle-row">
+          <td colspan="2">
+            <button type="button" class="mc-spec-table__toggle" aria-expanded="false" data-mc-spec-toggle>
+              <span class="mc-spec-table__toggle-open">Scopri di più ({{ more_count }} caratteristiche)</span>
+              <span class="mc-spec-table__toggle-close" hidden>Mostra meno</span>
+              {% render 'mc-icon', name: 'chevron-down', size: 16 %}
+            </button>
+          </td>
+        </tr>
+      {%- endif -%}
+    </tbody>
   </table>
-  {%- if more != blank -%}
-    <details class="mc-spec-more">
-      <summary class="mc-spec-more__toggle">
-        <span class="mc-spec-more__open">Scopri di più ({{ more_count }} caratteristiche)</span>
-        <span class="mc-spec-more__close">Mostra meno</span>
-      </summary>
-      <table class="mc-spec-table mc-spec-table--more">
-        <tbody>{{ more }}</tbody>
-      </table>
-    </details>
-  {%- endif -%}
 {%- else -%}
   <p class="text-subtext">Specifiche non disponibili per questo prodotto.</p>
 {%- endif -%}
