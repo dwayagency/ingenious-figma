@@ -226,8 +226,7 @@
             "navigation_title": "Specifiche tecniche",
             "custom_liquid": "{% render 'mc-spec-table', product: product %}",
             "content": ""
-          },
-          "disabled": true
+          }
         },
         "spedizione": {
           "type": "tab",
