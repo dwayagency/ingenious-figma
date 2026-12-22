@@ -4425,3 +4425,8 @@ scrolling-promotion[data-mc-paused] .promotion--animated {
 .mc-delivery + .mc-services {
   margin-top: 16px;
 }
+
+.mc-delivery__raee .mc-services__item:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

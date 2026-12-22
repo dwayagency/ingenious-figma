@@ -803,3 +803,26 @@ document.addEventListener('click', (event) => {
   button.querySelector('.mc-spec-table__toggle-open')?.toggleAttribute('hidden', open);
   button.querySelector('.mc-spec-table__toggle-close')?.toggleAttribute('hidden', !open);
 });
+
+/* Delivery / installation (snippets/mc-pdp-services-block.liquid, data-mc-delivery): a radio for the delivery
+   option, a checkbox for the pick-up of the old appliance (RAEE). The cart line is the matching variant of the
+   group service product (with or without pick-up), written on the hidden data-mc-addon input. */
+document.addEventListener('change', (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement) || target.hasAttribute('data-mc-addon')) return;
+  const box = target.closest('[data-mc-delivery]');
+  if (!box) return;
+  const radio = /** @type {HTMLInputElement|null} */ (box.querySelector('input[type="radio"]:checked'));
+  const raee = /** @type {HTMLInputElement|null} */ (box.querySelector('[data-mc-raee]'));
+  const line = /** @type {HTMLInputElement|null} */ (box.querySelector('input[data-mc-addon]'));
+  if (!line) return;
+  const base = radio?.value || '';
+  if (raee) {
+    raee.disabled = !base;
+    if (!base) raee.checked = false;
+  }
+  const variant = base && raee?.checked ? radio?.dataset.raeeVariant || base : base;
+  line.checked = !!variant;
+  line.dataset.variantId = variant;
+  line.dispatchEvent(new Event('change', { bubbles: true }));
+});
