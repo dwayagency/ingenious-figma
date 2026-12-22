@@ -5268,3 +5268,24 @@ tr.cart-item > td.cart-item__total > * {
 .mc-hl__tiles {
   align-items: stretch !important;
 }
+
+/* Wishlist popup button: the popup sits under <body>, outside the header colour scheme, so Hyper's hover turned the
+   button white with white text. Fixed colours: navy, orange on hover, white text in both states. */
+.mc-wishlist-dialog .mc-wishlist-dialog__all,
+.mc-wishlist-dialog .mc-wishlist-dialog__all .btn__text {
+  border-color: var(--mc-navy, #1b2140) !important;
+  background: var(--mc-navy, #1b2140) !important;
+  color: #fff !important;
+}
+
+.mc-wishlist-dialog .mc-wishlist-dialog__all:hover,
+.mc-wishlist-dialog .mc-wishlist-dialog__all:focus-visible {
+  border-color: var(--mc-orange, #ca442e) !important;
+  background: var(--mc-orange, #ca442e) !important;
+  color: #fff !important;
+}
+
+.mc-wishlist-dialog .mc-wishlist-dialog__all::before,
+.mc-wishlist-dialog .mc-wishlist-dialog__all::after {
+  display: none !important;
+}
