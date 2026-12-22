@@ -1,0 +1,33 @@
+{%- doc -%}
+  D24 · postcode (CAP) shipping estimate. Rates are Shopify's own (POST /cart/shipping_rates.json, the endpoint of
+  Hyper's calculator): nothing is computed or priced by the theme.
+  - mode "cart": estimate for the whole current cart; recomputed after every cart change.
+  - mode "product": a single product cannot be priced without changing the cart, so the CAP is only saved for the
+    session and the shopper is told that the cost is calculated in the cart and at checkout.
+  The CAP is kept for the session (sessionStorage), as a 5-digit string (leading zeros kept). The province is asked
+  only if Shopify answers that it is needed. Late answers of an older request are ignored.
+
+  @param {string} mode - 'cart' or 'product'
+{%- enddoc -%}
+<mc-cap-estimator class="mc-cap" data-mode="{{ mode }}" data-t-invalid="{{ 'sections.mc_cap.invalid' | t | escape }}" data-t-province-needed="{{ 'sections.mc_cap.province_needed' | t | escape }}" data-t-loading="{{ 'sections.mc_cap.loading' | t | escape }}" data-t-none="{{ 'sections.mc_cap.none' | t | escape }}" data-t-error="{{ 'sections.mc_cap.error' | t | escape }}" data-t-estimate="{{ 'sections.mc_cap.estimate' | t | escape }}" data-t-product="{{ 'sections.mc_cap.product' | t | escape }}" data-t-free="{{ 'sections.mc_cap.free' | t | escape }}">
+  <form class="mc-cap__form" novalidate>
+    <label class="mc-cap__label" for="McCap-{{ mode }}">{{ 'sections.mc_cap.label' | t }}</label>
+    <div class="mc-cap__row">
+      <input
+        id="McCap-{{ mode }}"
+        class="mc-cap__input"
+        type="text"
+        inputmode="numeric"
+        autocomplete="postal-code"
+        maxlength="5"
+        pattern="[0-9]{5}"
+        name="zip"
+        aria-describedby="McCapResult-{{ mode }}"
+      >
+      <select class="mc-cap__province" name="province" hidden aria-label="{{ 'sections.mc_cap.province' | t }}"></select>
+      <button type="submit" class="btn btn--secondary btn--small mc-cap__submit">{{ 'sections.mc_cap.submit' | t }}</button>
+    </div>
+    <div class="mc-cap__result" id="McCapResult-{{ mode }}" role="status" aria-live="polite"></div>
+  </form>
+  <template data-mc-countries>{{ all_country_option_tags }}</template>
+</mc-cap-estimator>

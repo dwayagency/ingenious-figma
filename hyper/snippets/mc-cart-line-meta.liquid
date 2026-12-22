@@ -19,7 +19,7 @@
   {%- else -%}
     <div class="mc-cline-meta">
       {%- if item.sku != blank -%}<span class="mc-cline-meta__sku">Cod. {{ item.sku | escape }}</span>{%- endif -%}
-      {%- render 'mc-availability', product: item.product, size: 's' -%}
+      {%- render 'mc-availability', product: item.product, variant: item.variant, size: 's' -%}
     </div>
   {%- endif -%}
 {%- endunless -%}

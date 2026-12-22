@@ -44,6 +44,10 @@
 
   if enable_quick_add == null
     assign enable_quick_add = settings.pcard_show_cart_button
+  # D34: no quick add for a discontinued product (e.g. in recently viewed)
+  if product.metafields.mc.fuori_produzione.value == true
+    assign enable_quick_add = false
+  endif
   endif
 
   if enable_quick_view == null

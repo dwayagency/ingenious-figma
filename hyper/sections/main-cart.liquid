@@ -838,6 +838,7 @@
                       {% render 'invoice-request', form_id: 'cart', id_prefix: section.id %}
                     </div>
 
+                    {%- if cart.requires_shipping -%}{% render 'mc-cap-estimator', mode: 'cart' %}{%- endif -%}
                     <button class="btn btn--primary w-full" type="submit" form="cart" name="checkout">
                       <span class="btn__text">Procedi al checkout</span>
                     </button>

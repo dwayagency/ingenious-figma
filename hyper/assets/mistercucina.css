@@ -40,27 +40,6 @@ body {
   scroll-snap-align: start;
 }
 
-/* Buttons ---------------------------------------------------------- */
-
-.mc-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 26px;
-  border: 1px solid transparent;
-  border-radius: var(--mc-radius-pill);
-  font-family: var(--mc-font);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
 .mc-btn--sm {
   min-height: 36px;
   padding: 0 18px;
@@ -92,15 +71,6 @@ body {
   cursor: not-allowed;
 }
 
-.mc-btn.is-loading {
-  opacity: 0.7;
-  pointer-events: none;
-}
-
-.mc-btn.is-added {
-  background: var(--mc-status-available);
-}
-
 
 /* Horizon header: navy rows, white text */
 #header-component {
@@ -113,31 +83,12 @@ body {
   align-items: center;
 }
 
-.mc-searchbar {
-  display: none;
-}
-
 @media screen and (min-width: 990px) {
   .mc-search {
     margin-inline-start: clamp(16px, 2vw, 48px);
   }
 
-  .mc-searchbar {
-    display: flex;
-    align-items: center;
-    width: clamp(360px, 26vw, 480px);
-    height: 48px;
-    overflow: hidden;
-    border-radius: var(--mc-radius-pill);
-    background: #fff;
-    color: var(--mc-navy);
-  }
-
   .mc-searchbar__cats[open] {
-    overflow: visible;
-  }
-
-  .mc-searchbar:has(.mc-searchbar__cats[open]) {
     overflow: visible;
   }
 
@@ -148,11 +99,6 @@ body {
   position: relative;
   flex: 0 0 auto;
   height: 100%;
-}
-
-.account-button:has(.mc-account-label) {
-  display: inline-flex;
-  align-items: center;
 }
 
 /* ------------------------------------------------------------------ */
@@ -619,11 +565,6 @@ body {
   color: #fff;
 }
 
-/* Horizon product cards hosting the MC details: bordered card, grey photo area, equal heights */
-product-card:has(.mc-card--in-horizon) {
-  height: 100%;
-}
-
 /* Availability dot stays on the first line when the label wraps */
 .mc-availability {
   align-items: flex-start;
@@ -633,13 +574,6 @@ product-card:has(.mc-card--in-horizon) {
   /* centre of the first text line: (line height - dot size) / 2 */
   margin-top: 0.34em;
   margin-top: calc((1lh - 12px) / 2);
-}
-
-/* Buttons (Bottone / Primario, Bottone / Secondario) */
-.mc-btn {
-  min-height: 43px;
-  padding: 0 28px;
-  font-weight: 600;
 }
 
 .mc-btn--sm {
@@ -669,24 +603,6 @@ product-card:has(.mc-card--in-horizon) {
 /* Energy class label is plain text */
 .mc-energy__link {
   text-decoration: none;
-}
-
-.mc-mega__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 43px;
-  padding: 0 14px;
-  border-radius: 8px;
-  color: var(--mc-text);
-  font-size: 15px;
-  text-decoration: none;
-}
-
-.mc-mega__row:hover,
-.mc-mega__row.is-active {
-  background: var(--mc-soft);
-  font-weight: 600;
 }
 
 .mc-mega__az-group {
@@ -727,59 +643,8 @@ product-card:has(.mc-card--in-horizon) {
 /* Search: full-width header bar + results panel anchored to the bar   */
 /* ------------------------------------------------------------------ */
 
-@media screen and (min-width: 990px) {
-  
-
-  
-
-  
-
-  .mc-searchbar {
-    width: 100%;
-    height: 52px;
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.12);
-    transition: box-shadow 0.2s ease;
-  }
-
-  .mc-searchbar:hover {
-    box-shadow: 0 0 0 3px rgb(var(--mc-orange-rgb, 202 68 46) / 0.35), 0 8px 24px rgb(0 0 0 / 0.16);
-  }
-
-  
-
-  
-
-  
-}
 
 /* Results panel (Horizon predictive search dialog), desktop */
-@media screen and (min-width: 990px) {
-  #search-modal .search-modal__content {
-    position: fixed;
-    inset: var(--mc-search-top, 96px) auto auto var(--mc-search-left, 50%);
-    width: var(--mc-search-width, min(960px, 90vw));
-    max-width: none;
-    max-height: calc(100dvh - var(--mc-search-top, 96px) - 24px);
-    margin: 0;
-    overflow: hidden;
-    border: 0;
-    border-radius: 26px;
-    background: #fff;
-    box-shadow: 0 24px 64px rgb(27 33 64 / 0.28);
-    transform: translateX(var(--mc-search-shift, -50%));
-  }
-
-  #search-modal .search-modal__content[open] {
-    animation: mc-search-in 220ms var(--ease-out-quad, ease-out) both;
-  }
-
-  
-
-  #search-modal .search-modal__content::backdrop {
-    background: rgb(var(--mc-navy-rgb) / 0.45);
-    backdrop-filter: blur(3px);
-  }
-}
 
 @keyframes mc-search-in {
   from {
@@ -798,10 +663,6 @@ product-card:has(.mc-card--in-horizon) {
     opacity: 0;
     translate: 0 -8px;
   }
-}
-
-product-card:has(.mc-card--in-horizon) .product-badges {
-  display: none;
 }
 
 /* ------------------------------------------------------------------ */

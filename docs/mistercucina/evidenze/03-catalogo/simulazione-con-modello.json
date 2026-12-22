@@ -1,0 +1,51 @@
+{
+ "source": "dump Admin API 21/12/2026 (products.json, sola lettura)",
+ "products": 3879,
+ "require_model": true,
+ "types": {
+  "physical": 3875,
+  "service": 4
+ },
+ "transitions": {
+  "ACTIVE->DRAFT": 3834,
+  "DRAFT->DRAFT": 45
+ },
+ "reasons": {
+  "modello": 3875,
+  "immagine": 66,
+  "prezzo": 45,
+  "categoria": 12,
+  "caratteristiche tecniche": 12,
+  "SKU": 4
+ },
+ "gtin_duplicate_groups": 0,
+ "gtin_conflicts_different_brand": 0,
+ "availability_inconsistent_with_stock": 109,
+ "examples_inconsistent": [
+  [
+   "lg-mh7032jas-nero-microonde-con-grill-superficie-piana-30-l-900-w",
+   "Pronta consegna",
+   0
+  ],
+  [
+   "philips-tah6000bk-00-cuffia-e-auricolare-con-cavo-e-senza-cavo-a-padiglione-musica-e-chiamate-bluetooth-nero",
+   "Pronta consegna",
+   0
+  ],
+  [
+   "candy-artico-cchh-200e-congelatore-a-pozzo-libera-installazione-196-l-bianco",
+   "Pronta consegna",
+   0
+  ],
+  [
+   "candy-brava-cdph-2l1049w-01-lavastoviglie-slim-libera-installazione-10-coperti",
+   "Pronta consegna",
+   0
+  ],
+  [
+   "haier-i-pro-series-7-plus-hw120-b14igiu1it-lavatrice-caricamento-frontale-12-kg-1330-giri-min-bianco",
+   "Su ordinazione",
+   62
+  ]
+ ]
+}

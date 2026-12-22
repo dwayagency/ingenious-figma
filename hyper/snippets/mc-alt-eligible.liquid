@@ -1,0 +1,23 @@
+{%- doc -%}
+  Helper of mc-discontinued-alternatives: prints "now" (eligible, stock now), "later" (eligible, sellable) or nothing.
+  @param {object} p - candidate product
+  @param {object} current - the discontinued product
+{%- enddoc -%}
+{%- liquid
+  assign ok = true
+  if p == blank or p == empty
+    assign ok = false
+  elsif p.id == current.id or p.available == false or p.price <= 0
+    assign ok = false
+  elsif p.tags contains 'mc-addon' or p.metafields.mc.fuori_produzione.value == true
+    assign ok = false
+  endif
+  if ok
+    assign pv = p.selected_or_first_available_variant
+    if pv.inventory_management != blank and pv.inventory_quantity > 0
+      echo 'now'
+    else
+      echo 'later'
+    endif
+  endif
+-%}

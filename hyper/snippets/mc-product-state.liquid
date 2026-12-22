@@ -1,0 +1,31 @@
+{%- doc -%}
+  Single source of the MisterCucina product state (D29, D34, D39–D40). Prints one word:
+    discontinued  product metafield mc.fuori_produzione = true (precedence over stock): not purchasable
+    available     inventory tracked and quantity > 0                → "Disponibile - consegna in 3/5 giorni lavorativi"
+    backorder     tracked, quantity <= 0, still sellable (continue) → "Su ordinazione - circa 30 giorni"
+    unsellable    tracked, quantity <= 0, not sellable (deny)       → no label, buy disabled by Shopify
+    unknown       inventory not tracked: stock unknown, never treated as zero → no label
+    addon         service / Garanzia+ (tag mc-addon): no availability label
+  Data read: Shopify inventory of the variant (filled by Ingenious), inventory policy, metafield mc.fuori_produzione.
+  The catalogue-sync metafield icecat.filter_pronta_consegna is NOT a display source (it disagrees with the stock on
+  ~109 products, see docs/mistercucina/03-catalogo.md); it is only compared in the operators' anomaly report.
+
+  @param {object} product - product
+  @param {object} [variant] - variant (default: selected or first available)
+{%- enddoc -%}
+{%- liquid
+  assign v = variant | default: product.selected_or_first_available_variant
+  if product.tags contains 'mc-addon'
+    echo 'addon'
+  elsif product.metafields.mc.fuori_produzione.value == true
+    echo 'discontinued'
+  elsif v.inventory_management == blank
+    echo 'unknown'
+  elsif v.inventory_quantity > 0
+    echo 'available'
+  elsif v.available
+    echo 'backorder'
+  else
+    echo 'unsellable'
+  endif
+-%}

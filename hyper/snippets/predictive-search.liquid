@@ -189,7 +189,7 @@
                           class="f-grid f-grid--gap-{{ settings.search_products_column_gap }} f-grid--row-gap-{{ settings.search_products_row_gap }} swipe-mobile__inner"
                         >
                           {%- for product in predictive_search.resources.products -%}
-                            {%- if product.tags contains 'mc-addon' -%}{%- continue -%}{%- endif -%}
+                            {%- if product.tags contains 'mc-addon' or product.metafields.mc.fuori_produzione.value == true -%}{%- continue -%}{%- endif -%}
                             {%- render 'card-product',
                               view_context: 'search',
                               product: product,

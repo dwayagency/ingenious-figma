@@ -55,7 +55,7 @@
         </span>
       </label>
       <label class="mc-warranty__option mc-warranty__option--plus">
-        <input type="radio" name="mc-warranty-{{ block.id }}" value="plus" data-mc-addon data-variant-id="{{ warranty_variant.id }}">
+        <input type="radio" name="mc-warranty-{{ block.id }}" value="plus" data-mc-addon data-mc-mode="unit" data-variant-id="{{ warranty_variant.id }}">
         <span class="mc-warranty__radio" aria-hidden="true"></span>
         <span class="mc-warranty__option-text">
           <strong>{{ warranty.title | escape }}</strong>

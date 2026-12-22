@@ -2029,32 +2029,21 @@
       {
         "type": "text",
         "id": "mc_availability_ready",
-        "label": "Disponibile (verde)",
-        "default": "Disponibile · consegna in 3/5 giorni"
+        "label": "Disponibile (stock > 0)",
+        "default": "Disponibile - consegna in 3/5 giorni lavorativi"
       },
       {
         "type": "text",
         "id": "mc_availability_backorder",
-        "label": "Su ordinazione (giallo)",
-        "default": "Su ordinazione · circa 30 giorni"
+        "label": "Su ordinazione (stock ≤ 0, ordinabile)",
+        "default": "Su ordinazione - circa 30 giorni"
       },
       {
         "type": "text",
-        "id": "mc_availability_unavailable",
-        "label": "Non disponibile (rosso)",
-        "default": "Non disponibile"
-      },
-      {
-        "type": "text",
-        "id": "mc_availability_ready_short",
-        "label": "Disponibile · testo breve (card mobile)",
-        "default": "Disponibile · 3/5 gg"
-      },
-      {
-        "type": "text",
-        "id": "mc_availability_backorder_short",
-        "label": "Su ordinazione · testo breve (card mobile)",
-        "default": "Su ordinazione · 30 gg"
+        "id": "mc_availability_discontinued",
+        "label": "Fuori produzione",
+        "default": "Prodotto fuori produzione",
+        "info": "Metafield prodotto mc.fuori_produzione = vero. Prevale sullo stock; acquisto disattivato."
       },
       {
         "type": "header",

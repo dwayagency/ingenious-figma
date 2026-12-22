@@ -272,7 +272,9 @@
       "include_taxes": "IVA inclusa",
       "shipping_policy_html": "<a href=\"{{ link }}\">Spedizione</a> calcolata al checkout.",
       "mc_addon_note": "Questo servizio si aggiunge dalla scheda dell'elettrodomestico a cui si riferisce, insieme al prodotto.",
-      "mc_addon_error": "Il prodotto è nel carrello, ma non è stato possibile aggiungere i servizi selezionati. Riprova o contattaci."
+      "mc_addon_error": "Il prodotto è nel carrello, ma non è stato possibile aggiungere i servizi selezionati. Riprova o contattaci.",
+      "mc_alternatives_title": "Alternative disponibili",
+      "mc_service_more": "Scopri di più"
     },
     "compare": {
       "alert_message": "Puoi aggiungere al confronto un massimo di {{ maximum }} prodotti.",
@@ -444,6 +446,19 @@
     "mc_promo": {
       "pause": "Metti in pausa i messaggi",
       "play": "Riprendi lo scorrimento dei messaggi"
+    },
+    "mc_cap": {
+      "label": "Calcola la spedizione per il tuo CAP",
+      "province": "Provincia",
+      "submit": "Calcola",
+      "invalid": "Inserisci un CAP di 5 cifre.",
+      "province_needed": "Per questo CAP serve anche la provincia.",
+      "loading": "Calcolo in corso…",
+      "none": "Non spediamo a questo CAP.",
+      "error": "Non è stato possibile calcolare la spedizione: riprova, oppure il costo sarà calcolato al checkout.",
+      "estimate": "Stima per il CAP [zip] (il costo definitivo è quello del checkout):",
+      "product": "CAP [zip] salvato: il costo di spedizione viene calcolato nel carrello e al checkout, in base a tutti i prodotti dell'ordine.",
+      "free": "Gratuita"
     }
   },
   "localization": {

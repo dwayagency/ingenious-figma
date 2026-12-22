@@ -71,21 +71,20 @@ async function addToCart(source, items) {
 
 
 /* ------------------------------------------------------------------ */
-/* PDP add-ons: services and Garanzia+ (blocks mc-pdp-services,        */
-/* mc-garanzia). Link between an appliance line and its add-ons:        */
-/* - while add-ons are ticked, the product form carries a hidden line   */
-/*   property "_mc_key" (a new random key for every add), so the        */
-/*   appliance gets its own cart line, even when the same product is    */
-/*   already in the cart with other services;                           */
-/* - after Hyper adds the product, the ticked add-ons (real products)   */
-/*   are added as separate lines with "Abbinato a" (product title),     */
-/*   "_mc_parent" (= that key) and "_mc_parent_variant" (variant id).   */
-/* Lines added before this scheme have "_mc_parent" = variant id: still */
-/* understood. Quantities are not synced (commercial rule pending).     */
+/* Appliances and their services / Garanzia+ in the cart (D13–D19).     */
+/* The rules are in assets/mc-cart-config.js (window.MCCart, tested in  */
+/* tests/contract/cart-config.test.mjs):                                */
+/* - the product form carries "_mc_key" (stable key of variant + ticked */
+/*   services) and "_mc_services": same configuration → same line;      */
+/* - after every add and every cart change the cart is reconciled:      */
+/*   service lines are added / resized / removed from the appliance     */
+/*   lines; the cart is read again after each mutation.                 */
+/* Theme-level only: it cannot stop someone editing the cart through    */
+/* the Ajax API — the server-side rule is in docs/mistercucina/04.      */
 /* ------------------------------------------------------------------ */
 
 const MC_KEY_FIELD = 'properties[_mc_key]';
-const mcNewKey = () => `mc${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+const MC_SERVICES_FIELD = 'properties[_mc_services]';
 
 /** The product form of the section that holds an add-on box (sticky bars submit the same form). */
 function mcAddonForm(/** @type {Element} */ host) {
@@ -93,36 +92,50 @@ function mcAddonForm(/** @type {Element} */ host) {
   return section.querySelector('form[is="product-form"]');
 }
 
-/** Adds / removes the hidden "_mc_key" on the product form, depending on the ticked add-ons. */
-function mcSyncParentKey(/** @type {Element} */ host, renew = false) {
-  const form = mcAddonForm(host);
-  if (!(form instanceof HTMLFormElement)) return;
-  const section = host.closest('.shopify-section') || document;
-  const ticked = section.querySelectorAll('[data-mc-addons] input[data-mc-addon]:checked').length > 0;
-  let input = form.querySelector(`input[name="${MC_KEY_FIELD}"]`);
-  if (!ticked) {
-    if (input) input.remove();
+function mcSetHidden(/** @type {HTMLFormElement} */ form, /** @type {string} */ name, /** @type {string} */ value) {
+  let input = form.querySelector(`input[name="${name}"]`);
+  if (!value) {
+    input?.remove();
     return;
   }
   if (!(input instanceof HTMLInputElement)) {
     input = document.createElement('input');
     input.type = 'hidden';
-    input.name = MC_KEY_FIELD;
+    input.name = name;
     form.appendChild(input);
   }
-  if (renew || !input.value) input.value = mcNewKey();
+  /** @type {HTMLInputElement} */ (input).value = value;
+}
+
+/** Writes the configuration of the ticked add-ons on the product form (no add-on → plain line). */
+function mcSyncConfiguration(/** @type {Element} */ host) {
+  const form = mcAddonForm(host);
+  const cfg = /** @type {any} */ (window).MCCart;
+  if (!(form instanceof HTMLFormElement) || !cfg) return;
+  const section = host.closest('.shopify-section') || document;
+  const variantId = /** @type {HTMLInputElement|null} */ (form.querySelector('[name="id"]'))?.value || '';
+  const services = Array.from(section.querySelectorAll('[data-mc-addons] input[data-mc-addon]:checked')).map((input) => ({
+    id: /** @type {HTMLElement} */ (input).dataset.variantId,
+    mode: /** @type {HTMLElement} */ (input).dataset.mcMode || 'unit',
+  }));
+  mcSetHidden(form, MC_KEY_FIELD, cfg.configKey(variantId, services));
+  mcSetHidden(form, MC_SERVICES_FIELD, cfg.servicesSpec(services));
 }
 
 document.addEventListener('change', (event) => {
   const target = event.target;
   if (!(target instanceof HTMLInputElement)) return;
   const host = target.closest('[data-mc-addons]');
-  if (host) mcSyncParentKey(host);
+  if (host) mcSyncConfiguration(host);
+  // the variant id is part of the key: refresh it when the variant changes
+  if (target.closest('variant-selects, variant-picker, [data-variant-picker]')) {
+    const box = target.closest('.shopify-section')?.querySelector('[data-mc-addons]');
+    if (box) window.setTimeout(() => mcSyncConfiguration(box), 0);
+  }
 });
 
 /** Shows the add-on error next to the box, with the text set in the theme (data-mc-addon-error). */
-document.addEventListener('mc:cart-error', (event) => {
-  const host = event.target instanceof Element ? event.target.closest('[data-mc-addons]') : null;
+function mcShowAddonError(/** @type {Element|null} */ host, /** @type {string} */ fallback) {
   if (!host) return;
   let box = host.querySelector('.mc-addons-error');
   if (!box) {
@@ -131,95 +144,114 @@ document.addEventListener('mc:cart-error', (event) => {
     box.setAttribute('role', 'alert');
     host.appendChild(box);
   }
+  box.textContent = host.getAttribute('data-mc-addon-error') || fallback || '';
+}
+
+document.addEventListener('mc:cart-error', (event) => {
+  const host = event.target instanceof Element ? event.target.closest('[data-mc-addons]') : null;
   const detail = /** @type {any} */ (event).detail || {};
-  box.textContent = host.getAttribute('data-mc-addon-error') || detail.description || detail.message || '';
+  mcShowAddonError(host, detail.description || detail.message);
 });
 
-// Hyper's product form fires "product-ajax:added" (assets/theme.js, ProductForm) after the add, with the
-// added line (cart/add.js response) in detail.product.
+/* Reconciliation: one run at a time; a request during a run schedules exactly one more run. */
+let mcReconciling = null;
+let mcReconcileAgain = false;
+
+async function mcCartJson() {
+  const response = await fetch(`${root()}cart.js`, { headers: { Accept: 'application/json' } });
+  if (!response.ok) throw new Error(`cart.js ${response.status}`);
+  return JSON.parse(await response.text());
+}
+
+async function mcPost(/** @type {string} */ path, /** @type {object} */ body) {
+  const response = await fetch(`${root()}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    const error = new Error(data.description || data.message || `${path} ${response.status}`);
+    /** @type {any} */ (error).status = response.status;
+    throw error;
+  }
+  return response.json();
+}
+
+async function mcReconcileOnce() {
+  const cfg = /** @type {any} */ (window).MCCart;
+  if (!cfg) return { changed: false };
+  let changed = false;
+  for (let round = 0; round < 3; round++) {
+    const cart = await mcCartJson(); // always the real cart: never the DOM, never a cached copy
+    const plan = cfg.plan(cart.items || []);
+    if (cfg.isEmpty(plan)) return { changed };
+    if (Object.keys(plan.updates).length) await mcPost('cart/update.js', { updates: plan.updates });
+    if (plan.adds.length) await mcPost('cart/add.js', { items: plan.adds });
+    changed = true;
+  }
+  throw new Error('cart not consistent after 3 rounds');
+}
+
+function mcReconcile(/** @type {Element|null} */ errorHost = null) {
+  if (mcReconciling) {
+    mcReconcileAgain = true;
+    return mcReconciling;
+  }
+  mcReconciling = (async () => {
+    try {
+      do {
+        mcReconcileAgain = false;
+        const { changed } = await mcReconcileOnce();
+        if (changed) {
+          // Hyper: re-render cart drawer, cart page and count from the real cart
+          const anyWindow = /** @type {any} */ (window);
+          if (anyWindow.FoxTheme?.storefrontActions?.refreshCart) await anyWindow.FoxTheme.storefrontActions.refreshCart();
+        }
+      } while (mcReconcileAgain);
+    } catch (error) {
+      // Nothing is assumed: the next cart change (or the next page view) reconciles again from the real cart.
+      mcShowAddonError(errorHost, /** @type {Error} */ (error).message);
+    } finally {
+      mcReconciling = null;
+    }
+  })();
+  return mcReconciling;
+}
+
+// Hyper's product form fires "product-ajax:added" (assets/theme.js, ProductForm) after the add.
 document.addEventListener('product-ajax:added', (event) => {
   const added = /** @type {any} */ (event).detail?.product;
-  const key = added?.properties?._mc_key;
-  if (!key) return; // added without add-ons
-  const variantId = String(added?.variant_id || added?.id || '');
-  const keyInput = Array.from(document.querySelectorAll(`form[is="product-form"] input[name="${MC_KEY_FIELD}"]`)).find(
-    (input) => input instanceof HTMLInputElement && input.value === key
-  );
-  const section = keyInput ? keyInput.closest('.shopify-section') : null;
-  if (!section) return;
-  const ticked = Array.from(section.querySelectorAll('[data-mc-addons] input[data-mc-addon]:checked'));
-  const title = added?.product_title || document.title;
-  const items = ticked
-    .map((input) => Number(input instanceof HTMLElement ? input.dataset.variantId : 0))
-    .filter(Boolean)
-    .map((id) => ({ id, quantity: 1, properties: { 'Abbinato a': title, _mc_parent: key, _mc_parent_variant: variantId } }));
-  const host = ticked[0] ? ticked[0].closest('[data-mc-addons]') : null;
-  section.querySelectorAll('.mc-addons-error').forEach((el) => el.remove());
-  // A new key for the next add: the same product added again becomes its own line
-  if (host) mcSyncParentKey(host, true);
-  if (items.length && host instanceof HTMLElement) addToCart(host, items);
+  if (!added?.properties?._mc_key) return; // added without add-ons
+  const section = document.querySelector(`form[is="product-form"] input[name="${MC_KEY_FIELD}"][value="${CSS.escape(added.properties._mc_key)}"]`)?.closest('.shopify-section');
+  const host = section?.querySelector('[data-mc-addons]') || null;
+  section?.querySelectorAll('.mc-addons-error').forEach((el) => el.remove());
+  mcReconcile(host);
 });
-
-/* ------------------------------------------------------------------ */
-/* Orphan add-ons: when an appliance leaves the cart, its services and  */
-/* Garanzia+ lines go too. Parent = a line without "_mc_parent"; it is  */
-/* identified by its "_mc_key" or, for older lines, by its variant id.  */
-/* Theme-level only: a shopper editing the cart through the Ajax API    */
-/* can bypass it (docs/10-SERVICES-AND-WARRANTY.md).                    */
-/* ------------------------------------------------------------------ */
-
-let mcOrphanCheck = false;
-
-/** @param {Array<{key: string, variant_id: number, properties?: Record<string, string>}>} items */
-function mcOrphanLines(items) {
-  const parents = new Set();
-  items.forEach((i) => {
-    if (i.properties?._mc_parent) return;
-    if (i.properties?._mc_key) parents.add(String(i.properties._mc_key));
-    else parents.add(String(i.variant_id));
-  });
-  return items.filter((i) => i.properties?._mc_parent && !parents.has(String(i.properties._mc_parent)));
-}
-
-async function removeOrphanAddons() {
-  if (mcOrphanCheck) return;
-  mcOrphanCheck = true;
-  try {
-    const response = await fetch(`${root()}cart.js`, { headers: { Accept: 'application/json' } });
-    if (!response.ok) return;
-    const cart = await response.json();
-    const orphans = mcOrphanLines(cart.items || []);
-    if (!orphans.length) return;
-    const updates = Object.fromEntries(orphans.map((i) => [i.key, 0]));
-    await fetch(`${root()}cart/update.js`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ updates }),
-    });
-    // Hyper: re-render cart drawer, cart page and count
-    const anyWindow = /** @type {any} */ (window);
-    if (anyWindow.FoxTheme?.storefrontActions?.refreshCart) await anyWindow.FoxTheme.storefrontActions.refreshCart();
-  } catch (error) {
-    /* network error: the next cart change tries again */
-  } finally {
-    mcOrphanCheck = false;
-  }
-}
 
 document.addEventListener('shopify:cart:lines-update', (event) => {
   const anyEvent = /** @type {any} */ (event);
   const promise = anyEvent.promise || anyEvent.detail?.promise;
-  if (promise?.then) {
-    promise.then(() => window.setTimeout(removeOrphanAddons, 50)).catch(() => {});
-  } else {
-    window.setTimeout(removeOrphanAddons, 400);
-  }
+  if (promise?.then) promise.then(() => mcReconcile()).catch(() => mcReconcile());
+  else window.setTimeout(() => mcReconcile(), 400);
 });
 
-// Also on every cart page view and on the first page view of a session with an older cart
-if (/\/cart\/?$/.test(window.location.pathname)) {
-  window.setTimeout(removeOrphanAddons, 800);
-}
+// Hyper's own cart updates (quantity inputs, remove buttons in drawer and cart page)
+(function mcReconcileOnCartUpdate() {
+  const subscribe = () => {
+    const pubsub = /** @type {any} */ (window).FoxTheme?.pubsub;
+    if (!pubsub?.subscribe || !pubsub.PUB_SUB_EVENTS?.cartUpdate) return false;
+    pubsub.subscribe(pubsub.PUB_SUB_EVENTS.cartUpdate, (/** @type {any} */ e) => {
+      if (e?.source === 'mc-reconcile') return;
+      window.setTimeout(() => mcReconcile(), 50);
+    });
+    return true;
+  };
+  if (!subscribe()) document.addEventListener('DOMContentLoaded', subscribe, { once: true });
+})();
+
+// Every cart page view and the first page view after a reload: older carts and Ajax edits are reconciled too
+if (/\/cart\/?$/.test(window.location.pathname)) window.setTimeout(() => mcReconcile(), 800);
 
 /* ------------------------------------------------------------------ */
 /* Pagina Marche: brand search, letter index                           */
@@ -610,3 +642,151 @@ function initMcWidgetSlots() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMcWidgetSlots);
 else initMcWidgetSlots();
 document.addEventListener('shopify:section:load', initMcWidgetSlots);
+
+/* ------------------------------------------------------------------ */
+/* Product page: availability follows the selected variant (D29)       */
+/* ------------------------------------------------------------------ */
+// Hyper publishes the re-rendered section HTML on every variant change: copy the availability row from it,
+// as Hyper itself does for price and badges.
+(function mcAvailabilityOnVariantChange() {
+  const subscribe = () => {
+    const pubsub = window.FoxTheme?.pubsub;
+    if (!pubsub?.subscribe) return false;
+    pubsub.subscribe(pubsub.PUB_SUB_EVENTS.variantChange, (/** @type {any} */ event) => {
+      const data = event?.data || event;
+      if (!data?.html || !data.sectionId) return;
+      const id = `McAvailability-${data.sectionId}`;
+      const fresh = data.html.getElementById ? data.html.getElementById(id) : data.html.querySelector?.(`#${id}`);
+      const current = document.getElementById(id);
+      if (fresh && current) current.innerHTML = fresh.innerHTML;
+    });
+    return true;
+  };
+  if (!subscribe()) document.addEventListener('DOMContentLoaded', subscribe, { once: true });
+})();
+
+/* Service "Scopri di più" dialogs (native <dialog>: focus trap, Escape and backdrop handled by the browser) */
+document.addEventListener('click', (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  const opener = target?.closest('[data-mc-dialog-open]');
+  if (opener) {
+    const dialog = document.getElementById(opener.getAttribute('data-mc-dialog-open') || '');
+    if (dialog instanceof HTMLDialogElement) {
+      event.preventDefault();
+      dialog.showModal();
+    }
+    return;
+  }
+  if (target?.closest('[data-mc-dialog-close]')) target.closest('dialog')?.close();
+  else if (target instanceof HTMLDialogElement && target.classList.contains('mc-service-dialog')) target.close(); // click on the backdrop
+});
+
+/* ------------------------------------------------------------------ */
+/* D24 · CAP shipping estimate (snippets/mc-cap-estimator.liquid)       */
+/* ------------------------------------------------------------------ */
+const MC_CAP_STORE = 'mc-cap';
+
+class McCapEstimator extends HTMLElement {
+  connectedCallback() {
+    if (this.dataset.ready) return;
+    this.dataset.ready = '1';
+    this.form = this.querySelector('form');
+    this.input = /** @type {HTMLInputElement} */ (this.querySelector('input[name="zip"]'));
+    this.province = /** @type {HTMLSelectElement} */ (this.querySelector('select[name="province"]'));
+    this.result = this.querySelector('.mc-cap__result');
+    this.seq = 0;
+    const saved = this.load();
+    if (saved.zip) this.input.value = saved.zip;
+    this.form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      this.run(true);
+    });
+    if (saved.zip) this.run(false);
+    if (this.dataset.mode === 'cart') {
+      const pubsub = /** @type {any} */ (window).FoxTheme?.pubsub;
+      pubsub?.subscribe?.(pubsub.PUB_SUB_EVENTS.cartUpdate, () => {
+        window.clearTimeout(this.timer);
+        this.timer = window.setTimeout(() => this.load().zip && this.run(false), 500);
+      });
+    }
+  }
+
+  t(key, zip = '') {
+    return (this.getAttribute(`data-t-${key}`) || '').replace('[zip]', zip);
+  }
+
+  load() {
+    try {
+      return JSON.parse(sessionStorage.getItem(MC_CAP_STORE) || '{}');
+    } catch (e) {
+      return {};
+    }
+  }
+
+  save(data) {
+    try {
+      sessionStorage.setItem(MC_CAP_STORE, JSON.stringify(data));
+    } catch (e) {
+      /* private mode: estimate still works for this page */
+    }
+  }
+
+  show(html, tone = '') {
+    if (!this.result) return;
+    this.result.className = `mc-cap__result${tone ? ` mc-cap__result--${tone}` : ''}`;
+    this.result.innerHTML = html;
+  }
+
+  fillProvinces() {
+    if (this.province.options.length) return;
+    const tpl = this.querySelector('template[data-mc-countries]');
+    const holder = document.createElement('select');
+    holder.innerHTML = tpl ? tpl.innerHTML : '';
+    const italy = Array.from(holder.options).find((o) => o.value === 'Italy');
+    const list = italy ? JSON.parse(italy.dataset.provinces || '[]') : [];
+    this.province.innerHTML = '<option value=""></option>' + list.map(([code, name]) => `<option value="${code}">${name}</option>`).join('');
+  }
+
+  async run(fromSubmit) {
+    const zip = (this.input.value || '').replace(/\s+/g, '');
+    if (!/^\d{5}$/.test(zip)) {
+      if (fromSubmit) this.show(this.t('invalid'), 'error');
+      return;
+    }
+    const province = this.province.hidden ? this.load().province || '' : this.province.value;
+    this.save({ zip, province });
+    if (this.dataset.mode !== 'cart') {
+      this.show(this.t('product', zip));
+      return;
+    }
+    const seq = ++this.seq;
+    this.show(this.t('loading'));
+    try {
+      const response = await fetch(`${root()}cart/shipping_rates.json`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ shipping_address: { zip, country: 'Italy', province } }),
+      });
+      const data = await response.json();
+      if (seq !== this.seq) return; // an older answer arriving late
+      if (Array.isArray(data.shipping_rates)) {
+        if (!data.shipping_rates.length) return this.show(this.t('none', zip), 'error');
+        const fmt = new Intl.NumberFormat('it-IT', { style: 'currency', currency: data.shipping_rates[0].currency || 'EUR' });
+        const items = data.shipping_rates
+          .map((r) => `<li>${r.presentment_name || r.name}: ${Number(r.price) === 0 ? this.t('free') : fmt.format(Number(r.price))}</li>`)
+          .join('');
+        return this.show(`<p>${this.t('estimate', zip)}</p><ul>${items}</ul>`, 'ok');
+      }
+      if (data.province || data.shipping_address?.province) {
+        this.fillProvinces();
+        this.province.hidden = false;
+        return this.show(this.t('province_needed'), 'error');
+      }
+      const messages = Object.values(data).flat().filter((m) => typeof m === 'string');
+      this.show(messages.length ? messages.join(' ') : this.t('error'), 'error');
+    } catch (error) {
+      if (seq === this.seq) this.show(this.t('error'), 'error');
+    }
+  }
+}
+if (!customElements.get('mc-cap-estimator')) customElements.define('mc-cap-estimator', McCapEstimator);

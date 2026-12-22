@@ -1,0 +1,14 @@
+PASS PDP stock 1 status 200
+PASS D29 stock > 0 → exact "Disponibile" text Disponibile - consegna in 3/5 giorni lavorativi
+PASS D29 no stock quantity shown, D04 no stars 
+PASS D13–D19 service cards: real products, prices read, unchecked, icon [{"name":"Consegna al piano","price":"+ 10,00 €","checked":false,"icon":true,"more":true},{"name":"Installazione e allacciamento","price":"+ 15,00 €","checked":false,"icon":true,"more":true},{"name":"Ritiro dell'usato","price":"+ 20,00 €","checked":false,"icon":true,"more":true}]
+PASS D19 "Scopri di più": dialog opens from keyboard, focus inside, Escape closes 
+PASS D33/D42 quantity 5 with stock 1: one line, quantity 5 accepted by Shopify [["hisense-gm773xf-pian",5]]
+PASS D29 label unchanged by the quantity 
+PASS PDP stock 0 status 
+PASS D29/D31 stock 0 → "Su ordinazione", same enabled "Aggiungi al carrello" button {"label":"Su ordinazione - circa 30 giorni","btn":"Aggiungi al carrello","disabled":false}
+PASS cart status 
+PASS cart line keeps the stock-based label ["Disponibile - consegna in 3/5 giorni lavorativi"]
+PASS collection status 
+PASS cards use only the D29 strings ["Su ordinazione - circa 30 giorni","Disponibile - consegna in 3/5 giorni lavorativi"]
+PASS PDP for services status 

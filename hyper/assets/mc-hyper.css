@@ -4203,3 +4203,132 @@ scrolling-promotion[data-mc-paused] .promotion--animated {
   margin: 0 0 0.8rem;
   font-weight: 600;
 }
+
+/* D29 / D34 availability states and discontinued product */
+.mc-availability--discontinued .mc-availability__dot {
+  background: #9a9cab;
+}
+
+.mc-discontinued__note {
+  padding: 1.2rem 1.6rem;
+  border-radius: 0.8rem;
+  background: #f3f3f5;
+  color: var(--mc-navy, #1b2140);
+  font-weight: 600;
+}
+
+.mc-discontinued-alternatives {
+  margin-top: 2rem;
+}
+
+.mc-discontinued-alternatives h2 {
+  margin-bottom: 1.2rem;
+}
+
+/* D13–D19 service cards and "Scopri di più" dialog */
+.mc-services__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mc-services__icon {
+  display: inline-flex;
+  color: var(--mc-navy, #1b2140);
+}
+
+.mc-services__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mc-services__desc {
+  font-size: 1.3rem;
+  color: #5f6275;
+}
+
+.mc-services__more {
+  align-self: flex-start;
+  min-height: 2.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mc-navy, #1b2140);
+  font-size: 1.3rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.mc-service-dialog {
+  width: min(52rem, 92vw);
+  padding: 2.4rem;
+  border: 0;
+  border-radius: 1.2rem;
+}
+
+.mc-service-dialog::backdrop {
+  background: rgb(27 33 64 / 0.5);
+}
+
+.mc-service-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.mc-service-dialog__close {
+  min-width: 4rem;
+  min-height: 4rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* D24 CAP estimate */
+.mc-cap {
+  display: block;
+  margin: 1.6rem 0;
+}
+
+.mc-cap__label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.mc-cap__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.mc-cap__input {
+  width: 12rem;
+  min-height: 4.4rem;
+  padding: 0 1.2rem;
+  border: 1px solid #ccc;
+  border-radius: 0.8rem;
+}
+
+.mc-cap__province {
+  min-height: 4.4rem;
+  border-radius: 0.8rem;
+}
+
+.mc-cap__result:not(:empty) {
+  margin-top: 0.8rem;
+  font-size: 1.4rem;
+}
+
+.mc-cap__result--error {
+  color: #b3261e;
+}
+
+.mc-cap__result ul {
+  margin: 0.4rem 0 0;
+  padding-inline-start: 1.8rem;
+}

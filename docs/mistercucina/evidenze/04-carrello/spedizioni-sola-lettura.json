@@ -1,0 +1,183 @@
+{
+ "letto_il": "2026-12-22",
+ "sola_lettura": true,
+ "piano": {
+  "displayName": "Development",
+  "partnerDevelopment": true,
+  "shopifyPlus": false
+ },
+ "unita_peso": "KILOGRAMS",
+ "valuta": "EUR",
+ "profili": [
+  {
+   "nome": "General profile",
+   "predefinito": true,
+   "varianti_conteggio_api": 500,
+   "zone": [
+    {
+     "zona": "Internazionale",
+     "paesi": [
+      "AE",
+      "AU",
+      "CA",
+      "CH",
+      "GB",
+      "HK",
+      "IL",
+      "JP",
+      "KR",
+      "MY",
+      "NO",
+      "NZ",
+      "SG",
+      "US"
+     ],
+     "province_IT": 0,
+     "tariffe": [
+      {
+       "nome": "Standard",
+       "attiva": true,
+       "prezzo": {
+        "amount": "19.99",
+        "currencyCode": "EUR"
+       },
+       "condizioni": []
+      }
+     ]
+    },
+    {
+     "zona": "Italia",
+     "paesi": [
+      "IT"
+     ],
+     "province_IT": 110,
+     "tariffe": [
+      {
+       "nome": "Standard",
+       "attiva": true,
+       "prezzo": {
+        "amount": "7.0",
+        "currencyCode": "EUR"
+       },
+       "condizioni": []
+      },
+      {
+       "nome": "Standard",
+       "attiva": true,
+       "prezzo": {
+        "amount": "0.0",
+        "currencyCode": "EUR"
+       },
+       "condizioni": [
+        {
+         "field": "TOTAL_PRICE",
+         "operator": "GREATER_THAN_OR_EQUAL_TO",
+         "conditionCriteria": {
+          "__typename": "MoneyV2",
+          "amount": "55.0"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "zona": "UE (Unione Europea)",
+     "paesi": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+     ],
+     "province_IT": 0,
+     "tariffe": [
+      {
+       "nome": "Standard Internazionale",
+       "attiva": true,
+       "prezzo": {
+        "amount": "14.99",
+        "currencyCode": "EUR"
+       },
+       "condizioni": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sconti": [
+  {
+   "__typename": "DiscountCodeBasic",
+   "title": "CUCINA30 · -30% (Ultima occasione)",
+   "status": "ACTIVE",
+   "codes": {
+    "nodes": [
+     {
+      "code": "CUCINA30"
+     }
+    ]
+   }
+  }
+ ],
+ "servizi": [
+  {
+   "handle": "servizio-consegna-al-piano",
+   "titolo": "Consegna al piano",
+   "prezzo": "10.00",
+   "sku": null,
+   "spedizione_richiesta": false
+  },
+  {
+   "handle": "servizio-installazione",
+   "titolo": "Installazione e allacciamento",
+   "prezzo": "15.00",
+   "sku": null,
+   "spedizione_richiesta": false
+  },
+  {
+   "handle": "servizio-ritiro-usato",
+   "titolo": "Ritiro dell'usato",
+   "prezzo": "20.00",
+   "sku": null,
+   "spedizione_richiesta": false
+  },
+  {
+   "handle": "garanzia-plus-3-anni",
+   "titolo": "Garanzia+ 3 anni",
+   "prezzo": "25.00",
+   "sku": null,
+   "spedizione_richiesta": false
+  }
+ ],
+ "pesi": {
+  "varianti_fisiche": 3875,
+  "peso_reale": 3844,
+  "peso_zero": 31,
+  "di_cui_grande_elettrodomestico": 29,
+  "di_cui_piccolo_elettrodomestico": 2,
+  "unita": "KILOGRAMS",
+  "fonte": "dump Admin API 21/12 (3.879 prodotti)"
+ }
+}

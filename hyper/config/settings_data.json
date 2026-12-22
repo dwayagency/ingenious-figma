@@ -378,7 +378,10 @@
       "mc_search_placeholder": "Cerca forni, frigoriferi, cappe…",
       "mc_copyright_text": "MisterCucina · Lo specialista degli elettrodomestici",
       "mc_hours": "",
-      "mc_address": "Mosciano Sant'Angelo (TE)"
+      "mc_address": "Mosciano Sant'Angelo (TE)",
+      "mc_availability_ready": "Disponibile - consegna in 3/5 giorni lavorativi",
+      "mc_availability_backorder": "Su ordinazione - circa 30 giorni",
+      "mc_availability_discontinued": "Prodotto fuori produzione"
     },
     "Ceramide": {
       "logo_width": 125,

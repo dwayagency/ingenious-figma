@@ -82,7 +82,8 @@
           "type": "mc_instalments",
           "settings": {
             "instalments": 3
-          }
+          },
+          "disabled": true
         },
         "mc_availability": {
           "type": "mc_availability",
@@ -157,7 +158,8 @@
             "require_deny": true,
             "text": "Solo [n] pezzi rimasti",
             "text_one": "Solo [n] pezzo rimasto"
-          }
+          },
+          "disabled": true
         },
         "mc_help_links": {
           "type": "mc_help_links",

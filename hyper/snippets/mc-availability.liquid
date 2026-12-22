@@ -1,61 +1,34 @@
 {%- doc -%}
-  Availability traffic light (Figma component `Disponibilità`).
-
-  Order of precedence:
-  1. `state` passed in (demo cards)
-  2. product metafield custom.disponibilita: disponibile | ordinazione | non_disponibile
-  3. product not available for sale → red
-  4. catalogue sync metafield icecat.filter_pronta_consegna: "Pronta consegna" → green, "Su ordinazione" → yellow
-  5. inventory: available with stock ≤ 0 (continue selling) → yellow, otherwise green
+  Availability label (Figma component `Disponibilità`), D29 / D39 / D40. State from snippets/mc-product-state.liquid,
+  texts from Theme settings › MisterCucina › Disponibilità (exact initial strings of the decisions, editable there).
+  No label when the stock is unknown or the variant cannot be sold. Stock quantities are never shown.
+  On the product page the label follows the selected variant (data-mc-availability, assets/mistercucina.js).
 
   @param {object} [product] - Product
-  @param {string} [state] - Forced state
+  @param {object} [variant] - Variant (default: selected or first available)
   @param {string} [size] - 's' or 'm'
 {%- enddoc -%}
 
 {%- liquid
-  assign current = state
-  if current == blank and product
-    assign current = product.metafields.custom.disponibilita.value | downcase | strip
-    if current == blank
-      assign variant = product.selected_or_first_available_variant
-      assign sync_state = product.metafields.icecat.filter_pronta_consegna.value | downcase | strip
-      if product.available == false
-        assign current = 'non_disponibile'
-      elsif sync_state == 'pronta consegna'
-        assign current = 'disponibile'
-      elsif sync_state == 'su ordinazione'
-        assign current = 'ordinazione'
-      elsif variant.inventory_management != blank and variant.inventory_quantity <= 0
-        assign current = 'ordinazione'
-      else
-        assign current = 'disponibile'
-      endif
-    endif
-  endif
-
-  assign short_label = blank
+  capture current
+    render 'mc-product-state', product: product, variant: variant
+  endcapture
+  assign label = blank
   case current
-    when 'ordinazione', 'su_ordinazione', 'backorder'
-      assign modifier = 'backorder'
-      assign label = settings.mc_availability_backorder | default: 'Su ordinazione · circa 30 giorni'
-      assign short_label = settings.mc_availability_backorder_short
-    when 'non_disponibile', 'unavailable', 'esaurito'
-      assign modifier = 'unavailable'
-      assign label = settings.mc_availability_unavailable | default: 'Non disponibile'
-    else
+    when 'available'
       assign modifier = 'available'
-      assign label = settings.mc_availability_ready | default: 'Disponibile · consegna in 3/5 giorni'
-      assign short_label = settings.mc_availability_ready_short
+      assign label = settings.mc_availability_ready | default: 'Disponibile - consegna in 3/5 giorni lavorativi'
+    when 'backorder'
+      assign modifier = 'backorder'
+      assign label = settings.mc_availability_backorder | default: 'Su ordinazione - circa 30 giorni'
+    when 'discontinued'
+      assign modifier = 'discontinued'
+      assign label = settings.mc_availability_discontinued | default: 'Prodotto fuori produzione'
   endcase
-
 -%}
-<span class="mc-availability mc-availability--{{ modifier }} mc-availability--{{ size | default: 'm' }}">
-  <span class="mc-availability__dot" aria-hidden="true"></span>
-  {%- if short_label != blank and short_label != label -%}
-    <span class="mc-availability__label mc-availability__label--long">{{ label }}</span>
-    <span class="mc-availability__label mc-availability__label--short" aria-hidden="true">{{ short_label }}</span>
-  {%- else -%}
+{%- if label != blank -%}
+  <span class="mc-availability mc-availability--{{ modifier }} mc-availability--{{ size | default: 'm' }}" data-mc-availability>
+    <span class="mc-availability__dot" aria-hidden="true"></span>
     <span class="mc-availability__label">{{ label }}</span>
-  {%- endif -%}
-</span>
+  </span>
+{%- endif -%}

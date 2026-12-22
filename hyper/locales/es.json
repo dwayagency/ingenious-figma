@@ -272,7 +272,9 @@
       "include_taxes": "Impuestos incluidos.",
       "shipping_policy_html": "<a href=\"{{ link }}\">Envío</a> calculado al finalizar la compra.",
       "mc_addon_note": "Este servicio se añade desde la ficha del electrodoméstico, junto con el producto.",
-      "mc_addon_error": "El producto está en el carrito, pero no se pudieron añadir los servicios seleccionados."
+      "mc_addon_error": "El producto está en el carrito, pero no se pudieron añadir los servicios seleccionados.",
+      "mc_alternatives_title": "Alternativas disponibles",
+      "mc_service_more": "Más información"
     },
     "compare": {
       "alert_message": "Solo puedes añadir un máximo de {{ maximum }} productos para comparar.",
@@ -444,6 +446,19 @@
     "mc_promo": {
       "pause": "Pausar los mensajes",
       "play": "Reanudar los mensajes"
+    },
+    "mc_cap": {
+      "label": "Estimate shipping for your postcode",
+      "province": "Province",
+      "submit": "Calculate",
+      "invalid": "Enter a 5-digit postcode.",
+      "province_needed": "For this postcode the province is needed too.",
+      "loading": "Calculating…",
+      "none": "We do not ship to this postcode.",
+      "error": "Shipping could not be calculated: try again, or it will be calculated at checkout.",
+      "estimate": "Estimate for postcode [zip] (the final cost is the one at checkout):",
+      "product": "Postcode [zip] saved: shipping is calculated in the cart and at checkout, for all the products of the order.",
+      "free": "Free"
     }
   },
   "localization": {

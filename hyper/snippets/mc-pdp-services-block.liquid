@@ -1,62 +1,137 @@
 {%- doc -%}
-  "Servizi MisterCucina" on the product page (Figma 03 / M03): delivery to the floor, installation, removal
-  of the old appliance... Each service is a real Shopify product chosen in the block settings (e.g. a
-  "Consegna al piano" product, not shipped). The shopper ticks the services and presses "Aggiungi al
-  carrello": the product is added first, then the ticked services as separate cart lines with the
-  property "Abbinato a" (assets/mistercucina.js, initAddons). Prices come from the service products.
+  "Servizi MisterCucina" on the product page (Figma 03 / M03), D13–D19.
+  Each service is a real Shopify product chosen in the block (Consegna al piano, Installazione, Ritiro dell'usato…):
+  title, price and description are read from it, never fixed in the code. Card: icon, title, short description,
+  price, empty checkbox (EU: no pre-ticked paid extras) and "Scopri di più" opening an accessible dialog with the
+  full description. Ticked services are added with the appliance (assets/mistercucina.js, data-mc-addons).
 
-  Nothing is ticked by default (EU consumer law: no pre-ticked paid extras). Services without a product,
-  unavailable or with a tag listed in "Nascondi sui prodotti con il tag" are not shown; the block is
-  hidden when no service is available.
-
-  Rendered by the "MC · Servizi" block of the Hyper product section (snippets/product-information-blocks).
+  Compatibility (first match wins):
+    1. product metafield mc.servizi_esclusi (list of product references) contains the service → hidden
+    2. product metafield mc.servizi_inclusi contains the service → shown
+    3. service metafield mc.categorie_compatibili (list of collection references) set → shown only when the product
+       belongs to one of those collections (its categories)
+    4. otherwise shown (behaviour before D19), unless the product has the tag in "Nascondi sui prodotti con il tag"
+  The block is hidden when no service qualifies.
 
   @param {object} product - Product
-  @param {object} block - The section block (same settings as blocks/mc-pdp-services.liquid)
+  @param {object} block - The section block
 {%- enddoc -%}
 
 {%- liquid
-  assign product = product
   assign hide = false
   if product and block.settings.hide_on_tag != blank and product.tags contains block.settings.hide_on_tag
     assign hide = true
   endif
   assign service_keys = 'service_1,service_2,service_3,service_4' | split: ','
-  assign has_service = false
+  assign incl = product.metafields.mc.servizi_inclusi.value
+  assign excl = product.metafields.mc.servizi_esclusi.value
+  assign my_cols = product.collections | map: 'handle' | join: ','
+  assign my_cols = ',' | append: my_cols | append: ','
+  assign shown = ''
   for key in service_keys
     assign s = block.settings[key]
-    if s != blank and s.available
-      assign has_service = true
+    if s == blank or s.available == false
+      continue
+    endif
+    assign ok = true
+    assign decided = false
+    for x in excl
+      if x.id == s.id
+        assign ok = false
+        assign decided = true
+      endif
+    endfor
+    if decided == false
+      for x in incl
+        if x.id == s.id
+          assign decided = true
+        endif
+      endfor
+    endif
+    if decided == false
+      assign cats = s.metafields.mc.categorie_compatibili.value
+      if cats != blank
+        assign ok = false
+        for c in cats
+          assign ck = ',' | append: c.handle | append: ','
+          if my_cols contains ck
+            assign ok = true
+          endif
+        endfor
+      endif
+    endif
+    if ok
+      assign shown = shown | append: key | append: ','
     endif
   endfor
+  assign shown = shown | split: ','
 -%}
 
-{%- if hide == false and has_service -%}
+{%- if hide == false and shown.size > 0 -%}
   <fieldset class="mc-services" data-mc-addons data-mc-addon-error="{{ 'products.product.mc_addon_error' | t | escape }}" {{ block.shopify_attributes }}>
     <legend class="mc-services__title">{{ block.settings.heading | escape }}</legend>
     <ul class="mc-services__list" role="list">
-      {%- for key in service_keys -%}
-        {%- assign s = block.settings[key] -%}
-        {%- if s == blank or s.available == false -%}{%- continue -%}{%- endif -%}
-        {%- assign sv = s.selected_or_first_available_variant -%}
-        <li>
+      {%- for key in shown -%}
+        {%- liquid
+          assign s = block.settings[key]
+          assign sv = s.selected_or_first_available_variant
+          assign desc = s.metafields.mc.descrizione_breve.value | default: s.description | strip_html | strip | truncate: 110
+          assign icon = s.metafields.mc.icona.value
+          if icon == blank
+            if s.handle contains 'consegna'
+              assign icon = 'truck'
+            elsif s.handle contains 'ritiro'
+              assign icon = 'box'
+            elsif s.handle contains 'garanzia'
+              assign icon = 'shield'
+            else
+              assign icon = 'check'
+            endif
+          endif
+          assign dialog_id = 'McService-' | append: block.id | append: '-' | append: s.id
+          # D16: quantity of the service — unit (per appliance), line (once per cart line) or order (once per order).
+          # Metafield mc.modalita_quantita of the service product; until it is set, the floor delivery product
+          # (handle "servizio-consegna-al-piano") is per order and the others per unit, as decided.
+          assign mode = s.metafields.mc.modalita_quantita.value | default: ''
+          if mode != 'unit' and mode != 'line' and mode != 'order'
+            if s.handle == 'servizio-consegna-al-piano'
+              assign mode = 'order'
+            else
+              assign mode = 'unit'
+            endif
+          endif
+        -%}
+        <li class="mc-services__card">
           <label class="mc-services__item">
             <input
               type="checkbox"
               class="mc-services__check"
               data-mc-addon
               data-variant-id="{{ sv.id }}"
+              data-mc-mode="{{ mode }}"
+              aria-describedby="{{ dialog_id }}-desc"
             >
             <span class="mc-services__box" aria-hidden="true">{% render 'mc-icon', name: 'check', size: 14 %}</span>
-            <span class="mc-services__name">{{ s.title | escape }}</span>
+            <span class="mc-services__icon" aria-hidden="true">{% render 'mc-icon', name: icon, size: 20 %}</span>
+            <span class="mc-services__text">
+              <span class="mc-services__name">{{ s.title | escape }}</span>
+              {%- if desc != blank -%}<span class="mc-services__desc" id="{{ dialog_id }}-desc">{{ desc | escape }}</span>{%- endif -%}
+            </span>
             <span class="mc-services__price">
-              {%- if sv.price == 0 -%}
-                Gratuito
-              {%- else -%}
-                + {{ sv.price | money_without_currency }} €
-              {%- endif -%}
+              {%- if sv.price == 0 -%}Gratuito{%- else -%}+ {{ sv.price | money_without_currency }} €{%- endif -%}
             </span>
           </label>
+          {%- if s.description != blank -%}
+            <button type="button" class="mc-services__more link" data-mc-dialog-open="{{ dialog_id }}">{{ 'products.product.mc_service_more' | t }}</button>
+            <dialog id="{{ dialog_id }}" class="mc-service-dialog" aria-labelledby="{{ dialog_id }}-title">
+              <div class="mc-service-dialog__head">
+                <h2 class="h5" id="{{ dialog_id }}-title">{{ s.title | escape }}</h2>
+                <button type="button" class="mc-service-dialog__close" data-mc-dialog-close aria-label="{{ 'accessibility.close' | t }}">{% render 'mc-icon', name: 'close', size: 18 %}</button>
+              </div>
+              <div class="rte">{{ s.description }}</div>
+              <p class="mc-service-dialog__price"><strong>{% if sv.price == 0 %}Gratuito{% else %}{{ sv.price | money_without_currency }} €{% endif %}</strong></p>
+            </dialog>
+          {%- endif -%}
         </li>
       {%- endfor -%}
     </ul>
@@ -66,7 +141,6 @@
   </fieldset>
 {%- elsif request.design_mode and hide == false -%}
   <p class="mc-services__editor-note" {{ block.shopify_attributes }}>
-    MC · Servizi: scegli nelle impostazioni del blocco i prodotti servizio (es. "Consegna al piano") per mostrarli.
+    MC · Servizi: nessun servizio compatibile con questo prodotto, oppure nessun prodotto servizio scelto nel blocco.
   </p>
 {%- endif -%}
-

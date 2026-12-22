@@ -1,0 +1,84 @@
+{%- doc -%}
+  D35 · alternatives on the page of a discontinued product. Steps, in this order:
+    1. manual selection: product metafield mc.alternative (list of product references)
+    2. successor indicated by the supplier: product metafield mc.successore (product reference)
+    3. same category (deepest b2c collection of the product) with similar specs (icecat width and placement)
+    4. same brand and similar price (±30%) in that category
+    5. other products of that category
+  Within each step, products with stock now come before the ones on order. Excluded: the product itself, duplicates,
+  discontinued, unpublished or unsellable products, price <= 0, services (snippets/mc-alt-eligible.liquid).
+  At most 4 cards; nothing is rendered when none qualifies. Steps 3–5 read at most 50 products of the category.
+
+  @param {object} product - the discontinued product
+{%- enddoc -%}
+{%- liquid
+  assign limit = 4
+  assign picked = ','
+  assign count = 0
+  assign manual = product.metafields.mc.alternative.value
+  assign succ = product.metafields.mc.successore.value
+  assign cat = blank
+  assign cat_len = 0
+  for c in product.collections
+    if c.handle contains 'b2c-' and c.handle.size > cat_len
+      assign cat = c
+      assign cat_len = c.handle.size
+    endif
+  endfor
+  assign my_w = product.metafields.icecat.filter_width.value
+  assign my_pl = product.metafields.icecat.filter_placement.value
+  assign lo = product.price | times: 0.7
+  assign hi = product.price | times: 1.3
+  assign modes = 'now,later' | split: ','
+-%}
+{%- capture cards -%}
+  {%- for step in (1..5) -%}
+    {%- for mode in modes -%}
+      {%- if step == 1 -%}{%- assign list = manual -%}{%- elsif step == 2 -%}{%- assign list = blank -%}{%- else -%}{%- assign list = cat.products -%}{%- endif -%}
+      {%- if step == 2 and succ != blank and count < limit -%}
+        {%- capture st -%}{% render 'mc-alt-eligible', p: succ, current: product %}{%- endcapture -%}
+        {%- assign key = ',' | append: succ.handle | append: ',' -%}
+        {%- unless picked contains key -%}
+          {%- if st == mode -%}
+            {%- assign picked = picked | append: succ.handle | append: ',' -%}{%- assign count = count | plus: 1 -%}
+            <div class="f-column">{% render 'card-product', product: succ, card_id_suffix: 'mc-alt' %}</div>
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
+      {%- for p in list limit: 50 -%}
+        {%- if count >= limit -%}{%- break -%}{%- endif -%}
+        {%- liquid
+          assign key = ',' | append: p.handle | append: ','
+          if picked contains key
+            continue
+          endif
+          assign same_specs = false
+          if my_w != blank and p.metafields.icecat.filter_width.value == my_w and p.metafields.icecat.filter_placement.value == my_pl
+            assign same_specs = true
+          endif
+          assign same_band = false
+          if p.vendor == product.vendor and p.price >= lo and p.price <= hi
+            assign same_band = true
+          endif
+          if step == 3 and same_specs == false
+            continue
+          endif
+          if step == 4 and same_band == false
+            continue
+          endif
+        -%}
+        {%- capture st -%}{% render 'mc-alt-eligible', p: p, current: product %}{%- endcapture -%}
+        {%- if st == mode -%}
+          {%- assign picked = picked | append: p.handle | append: ',' -%}{%- assign count = count | plus: 1 -%}
+          <div class="f-column">{% render 'card-product', product: p, card_id_suffix: 'mc-alt' %}</div>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if count > 0 -%}
+  <div class="mc-discontinued-alternatives">
+    <h2 class="h5">{{ 'products.product.mc_alternatives_title' | t }}</h2>
+    <div class="f-grid f-grid-2-cols f-grid--gap-small">{{ cards }}</div>
+  </div>
+{%- endif -%}

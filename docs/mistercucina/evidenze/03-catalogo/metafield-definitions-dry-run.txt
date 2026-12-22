@@ -1,0 +1,14 @@
+PRODUCT | mc.fuori_produzione | boolean | da creare
+PRODUCT | mc.alternative | list.product_reference | da creare
+PRODUCT | mc.successore | product_reference | da creare
+PRODUCT | mc.servizi_inclusi | list.product_reference | da creare
+PRODUCT | mc.servizi_esclusi | list.product_reference | da creare
+PRODUCT | mc.categorie_compatibili | list.collection_reference | da creare
+PRODUCT | mc.modalita_quantita | single_line_text_field | da creare
+PRODUCT | mc.descrizione_breve | single_line_text_field | da creare
+PRODUCT | mc.icona | single_line_text_field | da creare
+PRODUCT | mc.durata_mesi | number_integer | da creare
+COLLECTION | mc.prezzo_min_disponibile | money | da creare
+COLLECTION | mc.prezzo_min_aggiornato | date_time | da creare
+ARTICLE | custom.prodotti | list.product_reference | da creare
+DRY RUN
