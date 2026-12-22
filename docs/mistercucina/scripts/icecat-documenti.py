@@ -101,7 +101,13 @@ def icecat(gtin, cache):
 def gql(q, v):
     req = urllib.request.Request(f"https://{os.environ['SHOP']}/admin/api/2025-10/graphql.json", data=json.dumps({"query": q, "variables": v}).encode(),
                                  headers={"Content-Type": "application/json", "X-Shopify-Access-Token": os.environ.get("TOKEN", "proxy-injected")})
-    return json.load(urllib.request.urlopen(req, timeout=60))
+    for attempt in range(5):  # network errors and throttling: retry with a pause
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=60))
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt == 4:
+                raise
+            time.sleep(10 * (attempt + 1))
 
 
 def main():
