@@ -4549,3 +4549,10 @@ tr.cart-item > td.cart-item__quantity .cart-item__action,
 tr.cart-item > td.cart-item__total > * {
   align-items: flex-start !important;
 }
+
+/* Cart page, desktop: the product price is in the "Totale" column at the top; no second price in the product column */
+@media screen and (min-width: 1024px) {
+  tr.cart-item > td.cart-item__product .cart-item__prices {
+    display: none !important;
+  }
+}
