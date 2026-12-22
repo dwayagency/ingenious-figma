@@ -5157,3 +5157,114 @@ tr.cart-item > td.cart-item__total > * {
   object-fit: contain !important;
   object-position: 50% 50% !important;
 }
+
+/* PDP "In evidenza": 3 tiles per row, the text always fits inside the tile (sizes scale with the column) */
+.mc-hl__tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.mc-hl__tile:nth-child(n + 4) {
+  display: none !important;
+}
+
+.mc-hl__tile {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.mc-hl__value {
+  min-width: 0;
+  font-size: clamp(16px, 11cqi, 24px) !important;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.mc-hl__value > span,
+.mc-hl__label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media screen and (max-width: 749px) {
+  .mc-hl__tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .mc-hl__tile {
+    padding: 12px !important;
+  }
+
+  .mc-hl__value {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    font-size: clamp(14px, 13cqi, 18px) !important;
+  }
+
+  .mc-hl__label {
+    font-size: 12px !important;
+  }
+}
+
+/* "Confronta" and "Apri il confronto (N)" on one line, vertically centred */
+.mc-pdp-links .mc-pdp-compare,
+.mc-pdp-links .mc-pdp-compare compare-checkbox {
+  display: inline-flex;
+  align-items: center;
+}
+
+.mc-pdp-links .mc-compare-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mc-navy, #1b2140);
+  font-size: 13px;
+  line-height: 19px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.mc-pdp-links .mc-compare-open[hidden] {
+  display: none;
+}
+
+.mc-pdp-links .mc-compare-toggle--icon {
+  line-height: 19px;
+}
+
+/* Brand logo and category on the same centre line */
+.mc-pdp-brand {
+  align-items: center !important;
+}
+
+.mc-pdp-brand__logo {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  line-height: 0;
+}
+
+.mc-pdp-brand__logo img,
+.mc-pdp-brand__logo svg {
+  display: block;
+  max-height: 24px;
+  width: auto;
+}
+
+.mc-pdp-brand__cat,
+.mc-pdp-brand__sku {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  line-height: 1;
+}
+
+.mc-hl__tiles {
+  align-items: stretch !important;
+}
