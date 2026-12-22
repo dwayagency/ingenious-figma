@@ -532,10 +532,7 @@
               product_id: product.id
             -%}
           </div>
-          {%- comment -%} D24: reserved place of the postcode estimate (physical products only) {%- endcomment -%}
-          {%- if product.selected_or_first_available_variant.requires_shipping -%}
-            <div class="{{ block_classes }} mc-cap-slot">{% render 'mc-cap-estimator', mode: 'product' %}</div>
-          {%- endif -%}
+          {%- comment -%} D24: the postcode estimate is shown in the cart only (removed from the product page on request, 22/12/2026) {%- endcomment -%}
         {%- when 'pickup_availability' -%}
           <div class="{{ block_classes }}" {{ additional_attributes }} {{ block.shopify_attributes }}>
             {%- render 'product-pickup-availability', product: product -%}
