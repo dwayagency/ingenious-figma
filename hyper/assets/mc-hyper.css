@@ -3954,26 +3954,59 @@ sticky-atc-bar-minimalist .f-price-item {
   display: none !important;
 }
 
-.mc-cart-child__title {
+.mc-cart-child__box {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f3f6f4;
+}
+
+.mc-cart-child__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #1f8a4c;
+  color: #fff;
+}
+
+.mc-cart-child__body p {
   margin: 0;
 }
 
-.mc-cart-child__label {
-  color: var(--mc-text-2);
-  font-size: 12px;
-  font-weight: 600;
+.mc-cart-child__kicker {
+  color: #1f8a4c;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.mc-cart-child__choice {
+.mc-cart-child__name {
+  color: var(--mc-navy, #1b2140);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mc-cart-child__extra {
   color: var(--mc-navy, #1b2140);
   font-size: 14px;
-  font-weight: 500;
-  line-height: 1.35;
+}
+
+.mc-cart-child__note {
+  color: var(--mc-text-2);
+  font-size: 13px;
+}
+
+/* no empty photo slot on service lines */
+.mc-cart-child .cart-item__media {
+  display: none !important;
 }
 
 .mc-cart-child .cart-item__name,
