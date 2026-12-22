@@ -1,0 +1,21 @@
+{%- comment -%}
+  MisterCucina wishlist: one product card, the same card as the collection grid. Not placed in any template: the
+  wishlist page asks Shopify for it with the Section Rendering API (/products/<handle>?section_id=mc-wishlist-card),
+  so prices, availability and badges are always the live ones.
+{%- endcomment -%}
+{%- if product -%}
+  <div class="f-column product-column mc-wishlist-page__item" data-handle="{{ product.handle }}">
+    {%- render 'card-product', product: product, section_id: 'mc-wishlist', enable_compare_checkbox: true -%}
+    <button type="button" class="mc-wishlist-page__remove" data-mc-wishlist-remove="{{ product.handle }}" aria-label="Rimuovi {{ product.title | escape }} dai preferiti">
+      {%- render 'mc-icon', name: 'heart', size: 20 -%}
+    </button>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Card preferiti",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}
