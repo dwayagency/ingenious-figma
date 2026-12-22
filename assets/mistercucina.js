@@ -678,7 +678,7 @@ document.addEventListener('click', (event) => {
     return;
   }
   if (target?.closest('[data-mc-dialog-close]')) target.closest('dialog')?.close();
-  else if (target instanceof HTMLDialogElement && (target.classList.contains('mc-service-dialog') || target.classList.contains('mc-wishlist-dialog'))) target.close(); // click on the backdrop
+  else if (target instanceof HTMLDialogElement && target.classList.contains('mc-service-dialog')) target.close(); // click on the backdrop
 });
 
 
@@ -870,6 +870,20 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else mcWishlistPaint();
 
 /* Wishlist dialog from the header heart (sections/header.liquid, #McWishlist) */
+function mcWishlistCountText() {
+  const count = mcWishlistRead().length;
+  document.querySelectorAll('[data-mc-wishlist-count-text]').forEach((el) => {
+    el.textContent = count ? `(${count})` : '';
+  });
+  document.querySelectorAll('[data-mc-wishlist-count]').forEach((el) => {
+    el.textContent = String(count);
+    /** @type {HTMLElement} */ (el).hidden = count === 0;
+  });
+  document.querySelectorAll('[data-mc-wishlist-all]').forEach((el) => {
+    /** @type {HTMLElement} */ (el).hidden = count === 0;
+  });
+}
+
 function mcWishlistRender() {
   const dialog = document.getElementById('McWishlist');
   if (!dialog) return;
@@ -877,22 +891,25 @@ function mcWishlistRender() {
   const ul = dialog.querySelector('[data-mc-wishlist-list]');
   const empty = dialog.querySelector('[data-mc-wishlist-empty]');
   if (empty) /** @type {HTMLElement} */ (empty).hidden = list.length > 0;
+  mcWishlistCountText();
   if (!ul) return;
   ul.textContent = '';
-  list.forEach((p) => {
+  list.slice(0, 6).forEach((p) => {
     const li = document.createElement('li');
     li.className = 'mc-wishlist-item';
     const link = document.createElement('a');
     link.href = p.url || '#';
     link.className = 'mc-wishlist-item__link';
+    const media = document.createElement('span');
+    media.className = 'mc-wishlist-item__media';
     if (p.image) {
       const img = document.createElement('img');
       img.src = p.image;
       img.alt = '';
-      img.width = 72;
-      img.height = 72;
+      img.width = 80;
+      img.height = 80;
       img.loading = 'lazy';
-      link.appendChild(img);
+      media.appendChild(img);
     }
     const text = document.createElement('span');
     text.className = 'mc-wishlist-item__text';
@@ -903,12 +920,12 @@ function mcWishlistRender() {
     price.className = 'mc-wishlist-item__price';
     price.textContent = p.price || '';
     text.append(title, price);
-    link.appendChild(text);
+    link.append(media, text);
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.className = 'mc-wishlist-item__remove';
     remove.setAttribute('aria-label', `Rimuovi ${p.title || ''} dai preferiti`);
-    remove.textContent = 'Rimuovi';
+    remove.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
     remove.addEventListener('click', () => {
       mcWishlistWrite(mcWishlistRead().filter((x) => x.handle !== p.handle));
       mcWishlistPaint();
@@ -917,22 +934,111 @@ function mcWishlistRender() {
     li.append(link, remove);
     ul.appendChild(li);
   });
+  if (list.length > 6) {
+    const more = document.createElement('li');
+    more.className = 'mc-wishlist-item mc-wishlist-item--more';
+    more.textContent = `e altri ${list.length - 6} prodotti`;
+    ul.appendChild(more);
+  }
+}
+
+function mcWishlistClose() {
+  const dialog = document.getElementById('McWishlist');
+  if (dialog instanceof HTMLDialogElement && dialog.open) dialog.close();
 }
 
 document.addEventListener('click', (event) => {
-  const opener = event.target instanceof Element ? event.target.closest('[data-mc-wishlist-open]') : null;
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) return;
+  if (target.closest('[data-mc-wishlist-close]')) {
+    event.preventDefault();
+    event.stopPropagation();
+    mcWishlistClose();
+    return;
+  }
+  // click on the backdrop (outside the dialog box)
+  if (target instanceof HTMLDialogElement && target.id === 'McWishlist') {
+    const r = target.getBoundingClientRect();
+    const e = /** @type {MouseEvent} */ (event);
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) mcWishlistClose();
+    return;
+  }
+  const opener = target.closest('[data-mc-wishlist-open]');
   if (!opener) return;
   const dialog = document.getElementById('McWishlist');
   if (!(dialog instanceof HTMLDialogElement)) return;
+  // the header section disables pointer events on its children: the popup lives under <body> instead
+  if (dialog.parentElement !== document.body) document.body.appendChild(dialog);
   mcWishlistRender();
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
+}, true);
+
+/* "I tuoi preferiti" page (sections/mc-wishlist.liquid): one live product card per saved product */
+async function mcWishlistPage() {
+  const page = document.querySelector('[data-mc-wishlist-page]');
+  if (!page) return;
+  const grid = page.querySelector('[data-mc-wishlist-grid]');
+  const empty = /** @type {HTMLElement|null} */ (page.querySelector('[data-mc-wishlist-page-empty]'));
+  const loading = /** @type {HTMLElement|null} */ (page.querySelector('[data-mc-wishlist-loading]'));
+  const clear = /** @type {HTMLElement|null} */ (page.querySelector('[data-mc-wishlist-clear]'));
+  if (!grid) return;
+  const list = mcWishlistRead();
+  mcWishlistCountText();
+  grid.textContent = '';
+  if (empty) empty.hidden = list.length > 0;
+  if (clear) clear.hidden = list.length === 0;
+  if (!list.length) return;
+  if (loading) loading.hidden = false;
+  const htmls = await Promise.all(
+    list.map(async (p) => {
+      try {
+        const url = (p.url || `/products/${p.handle}`).split('?')[0];
+        const response = await fetch(`${url}?section_id=mc-wishlist-card`);
+        if (response.status === 404) return { gone: p.handle };
+        if (!response.ok) return null;
+        return { html: await response.text() };
+      } catch (e) {
+        return null;
+      }
+    })
+  );
+  if (loading) loading.hidden = true;
+  const gone = htmls.filter((h) => h && h.gone).map((h) => h && h.gone);
+  if (gone.length) mcWishlistWrite(mcWishlistRead().filter((p) => !gone.includes(p.handle))); // products no longer on sale
+  htmls.forEach((h) => {
+    if (!h || !h.html) return;
+    const holder = document.createElement('div');
+    holder.innerHTML = h.html;
+    const item = holder.querySelector('.mc-wishlist-page__item');
+    if (item) grid.appendChild(item);
+  });
+  if (empty) empty.hidden = grid.children.length > 0;
+  if (clear) clear.hidden = grid.children.length === 0;
+  mcWishlistCountText();
+}
+
+document.addEventListener('click', (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  const remove = target?.closest('[data-mc-wishlist-remove]');
+  if (remove) {
+    const handle = remove.getAttribute('data-mc-wishlist-remove');
+    mcWishlistWrite(mcWishlistRead().filter((p) => p.handle !== handle));
+    remove.closest('.mc-wishlist-page__item')?.remove();
+    const grid = document.querySelector('[data-mc-wishlist-grid]');
+    const empty = /** @type {HTMLElement|null} */ (document.querySelector('[data-mc-wishlist-page-empty]'));
+    if (empty && grid) empty.hidden = grid.children.length > 0;
+    mcWishlistPaint();
+    mcWishlistCountText();
+    return;
+  }
+  if (target?.closest('[data-mc-wishlist-clear]')) {
+    mcWishlistWrite([]);
+    mcWishlistPaint();
+    mcWishlistPage();
+  }
 });
 
-document.addEventListener('mc:wishlist-change', () => {
-  const count = mcWishlistRead().length;
-  document.querySelectorAll('[data-mc-wishlist-count]').forEach((el) => {
-    el.textContent = String(count);
-    /** @type {HTMLElement} */ (el).hidden = count === 0;
-  });
-});
-document.dispatchEvent(new CustomEvent('mc:wishlist-change'));
+document.addEventListener('mc:wishlist-change', mcWishlistCountText);
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { mcWishlistCountText(); mcWishlistPage(); });
+else { mcWishlistCountText(); mcWishlistPage(); }
+document.addEventListener('shopify:section:load', () => mcWishlistPage());

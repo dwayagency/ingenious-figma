@@ -286,12 +286,22 @@
 </header>
 <dialog id="McWishlist" class="mc-wishlist-dialog" aria-labelledby="McWishlistTitle">
   <div class="mc-wishlist-dialog__head">
-    <h2 id="McWishlistTitle" class="h5">I tuoi preferiti</h2>
-    <button type="button" class="mc-wishlist-dialog__close" data-mc-dialog-close aria-label="Chiudi">{% render 'mc-icon', name: 'close', size: 20 %}</button>
+    <span class="mc-wishlist-dialog__icon" aria-hidden="true">{% render 'mc-icon', name: 'heart', size: 20 %}</span>
+    <h2 id="McWishlistTitle" class="mc-wishlist-dialog__title">I tuoi preferiti <span class="mc-wishlist-dialog__count" data-mc-wishlist-count-text></span></h2>
+    <button type="button" class="mc-wishlist-dialog__close" data-mc-wishlist-close aria-label="Chiudi">{% render 'mc-icon', name: 'close', size: 20 %}</button>
   </div>
-  <ul class="mc-wishlist-dialog__list" role="list" data-mc-wishlist-list></ul>
-  <p class="mc-wishlist-dialog__empty" data-mc-wishlist-empty>Non hai ancora prodotti nei preferiti. Usa «Aggiungi ai preferiti» nella pagina di un prodotto.</p>
-  <p class="mc-wishlist-dialog__note">I preferiti sono salvati in questo browser.</p>
+  <div class="mc-wishlist-dialog__body">
+    <ul class="mc-wishlist-dialog__list" role="list" data-mc-wishlist-list></ul>
+    <div class="mc-wishlist-dialog__empty" data-mc-wishlist-empty>
+      <span class="mc-wishlist-dialog__empty-icon" aria-hidden="true">{% render 'mc-icon', name: 'heart', size: 32 %}</span>
+      <p><strong>Non hai ancora prodotti nei preferiti</strong></p>
+      <p>Tocca «Aggiungi ai preferiti» nella pagina di un prodotto per ritrovarlo qui.</p>
+    </div>
+  </div>
+  <div class="mc-wishlist-dialog__foot">
+    <a class="btn btn--primary w-full mc-wishlist-dialog__all" href="/pages/preferiti" data-mc-wishlist-all>Scopri tutti i prodotti nella wishlist</a>
+    <p class="mc-wishlist-dialog__note">I preferiti sono salvati in questo browser.</p>
+  </div>
 </dialog>
 <div class="fixed-overlay fixed-overlay--header-section z-10"></div>
 
