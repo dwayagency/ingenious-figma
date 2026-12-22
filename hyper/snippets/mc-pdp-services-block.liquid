@@ -145,23 +145,16 @@
       <ul class="mc-services__list" role="list">
         <li class="mc-services__card">
           <label class="mc-services__item">
-            <input type="radio" class="mc-services__check" name="mc-delivery-{{ block.id }}" value="" checked>
-            <span class="mc-services__box mc-services__box--radio" aria-hidden="true"></span>
-            <span class="mc-services__text"><span class="mc-services__name">Nessun servizio aggiuntivo</span></span>
-          </label>
-        </li>
-        <li class="mc-services__card">
-          <label class="mc-services__item">
-            <input type="radio" class="mc-services__check" name="mc-delivery-{{ block.id }}" value="{{ v_cp.id }}" data-raee-variant="{{ v_cpr.id }}">
-            <span class="mc-services__box mc-services__box--radio" aria-hidden="true"></span>
+            <input type="checkbox" class="mc-services__check" data-mc-delivery-opt value="{{ v_cp.id }}" data-raee-variant="{{ v_cpr.id }}">
+            <span class="mc-services__box" aria-hidden="true">{% render 'mc-icon', name: 'check', size: 14 %}</span>
             <span class="mc-services__text"><span class="mc-services__name">Consegna al piano</span></span>
             <span class="mc-services__price">+ {{ v_cp.price | money_without_currency }} €</span>
           </label>
         </li>
         <li class="mc-services__card">
           <label class="mc-services__item">
-            <input type="radio" class="mc-services__check" name="mc-delivery-{{ block.id }}" value="{{ v_cpi.id }}" data-raee-variant="{{ v_cpir.id }}">
-            <span class="mc-services__box mc-services__box--radio" aria-hidden="true"></span>
+            <input type="checkbox" class="mc-services__check" data-mc-delivery-opt value="{{ v_cpi.id }}" data-raee-variant="{{ v_cpir.id }}">
+            <span class="mc-services__box" aria-hidden="true">{% render 'mc-icon', name: 'check', size: 14 %}</span>
             <span class="mc-services__text">
               <span class="mc-services__name">Consegna al piano e installazione</span>
               {%- if inst_label != blank -%}<span class="mc-services__desc">{{ inst_label | remove: '(' | remove: ')' | capitalize | escape }}</span>{%- endif -%}
