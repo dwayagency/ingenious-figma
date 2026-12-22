@@ -1,0 +1,1065 @@
+{
+ "generated_at": "2026-12-22T08:56:57.658672+00:00",
+ "collections": [
+  {
+   "handle": "brand-ariete",
+   "products": 97,
+   "eligible_variants": 18,
+   "min": 12.8,
+   "min_product": "ariete-881-pimmy-200-frullatore-a-immersione-gambo-rimovibile-e-lame-in-acciaio-inox-2-velocita-200-watt-bianco-e-arancio",
+   "min_variant_position": 1,
+   "first_page_min": 64.6,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-forni",
+   "products": 379,
+   "eligible_variants": 59,
+   "min": 73.8,
+   "min_product": "beko-mgf23300b2-nero-microonde-con-grill-superficie-piana-23-l-800-w",
+   "min_variant_position": 1,
+   "first_page_min": 220.1,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-piani-cottura",
+   "products": 362,
+   "eligible_variants": 52,
+   "min": 38.6,
+   "min_product": "ariete-1997-piastra-a-induzione-singola-portatile-vetroceramica-2000w-10-livelli-di-potenza-timer-fino-a-4-ore-sicurezza-bambini-5-programmi-nero",
+   "min_variant_position": 1,
+   "first_page_min": 246.3,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-cucine-a-libera-installazione",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cottura",
+   "products": 741,
+   "eligible_variants": 111,
+   "min": 38.6,
+   "min_product": "ariete-1997-piastra-a-induzione-singola-portatile-vetroceramica-2000w-10-livelli-di-potenza-timer-fino-a-4-ore-sicurezza-bambini-5-programmi-nero",
+   "min_variant_position": 1,
+   "first_page_min": 220.1,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-cappe-aspiranti-e-filtranti",
+   "products": 169,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-frigoriferi",
+   "products": 761,
+   "eligible_variants": 158,
+   "min": 125.5,
+   "min_product": "beko-ls9052wn-frigorifero-libera-installazione-88-l-bianco",
+   "min_variant_position": 1,
+   "first_page_min": 220.8,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-congelatori",
+   "products": 154,
+   "eligible_variants": 23,
+   "min": 131.3,
+   "min_product": "candy-chae-1002e-congelatore-a-pozzo-libera-installazione-97-l-bianco",
+   "min_variant_position": 1,
+   "first_page_min": 363.0,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-cantine-vino",
+   "products": 40,
+   "eligible_variants": 5,
+   "min": 230.2,
+   "min_product": "hisense-20010936-cantina-vino-cantinetta-vino-con-compressore-libera-installazione-nero-30-bottiglia-bottiglie",
+   "min_variant_position": 1,
+   "first_page_min": 583.1,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-abbattitori-e-ice-maker",
+   "products": 1,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-freddo",
+   "products": 956,
+   "eligible_variants": 186,
+   "min": 125.5,
+   "min_product": "beko-ls9052wn-frigorifero-libera-installazione-88-l-bianco",
+   "min_variant_position": 1,
+   "first_page_min": 220.8,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-lavastoviglie",
+   "products": 285,
+   "eligible_variants": 49,
+   "min": 231.2,
+   "min_product": "candy-rapido-cp-6e51lw-libera-installazione-6-coperti",
+   "min_variant_position": 1,
+   "first_page_min": 271.8,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-lavatrici",
+   "products": 500,
+   "eligible_variants": 115,
+   "min": 218.0,
+   "min_product": "candy-smart-lavatrice-slim-6-kg-classe-d-1000-giri-bianco-wi-fi-cs4-1061de-1-s",
+   "min_variant_position": 1,
+   "first_page_min": 335.4,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-asciugatrici",
+   "products": 214,
+   "eligible_variants": 57,
+   "min": 312.4,
+   "min_product": "candy-smart-asciugatrice-8-kg-classe-e-bianco-wi-fi-cs-eh8n1lbe-s",
+   "min_variant_position": 1,
+   "first_page_min": 452.9,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-lavasciuga",
+   "products": 97,
+   "eligible_variants": 21,
+   "min": 322.3,
+   "min_product": "candy-prowash-300-lavasciuga-9-6-kg-20-piu-efficente-della-classe-a-1400-giri-bianco-inverter-fresh-vapor-gwd-4968-s",
+   "min_variant_position": 1,
+   "first_page_min": 356.3,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-lavaggio",
+   "products": 1096,
+   "eligible_variants": 242,
+   "min": 218.0,
+   "min_product": "candy-smart-lavatrice-slim-6-kg-classe-d-1000-giri-bianco-wi-fi-cs4-1061de-1-s",
+   "min_variant_position": 1,
+   "first_page_min": 335.4,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-lavelli",
+   "products": 160,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-miscelatori",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-lavelli-e-miscelatori",
+   "products": 160,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-grande-elettrodomestico",
+   "products": 3122,
+   "eligible_variants": 539,
+   "min": 38.6,
+   "min_product": "ariete-1997-piastra-a-induzione-singola-portatile-vetroceramica-2000w-10-livelli-di-potenza-timer-fino-a-4-ore-sicurezza-bambini-5-programmi-nero",
+   "min_variant_position": 1,
+   "first_page_min": 335.4,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-planetarie-e-robot-da-cucina",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-frullatori-e-mixer",
+   "products": 134,
+   "eligible_variants": 29,
+   "min": 12.8,
+   "min_product": "ariete-881-pimmy-200-frullatore-a-immersione-gambo-rimovibile-e-lame-in-acciaio-inox-2-velocita-200-watt-bianco-e-arancio",
+   "min_variant_position": 1,
+   "first_page_min": 19.9,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-preparazione-cibi",
+   "products": 134,
+   "eligible_variants": 29,
+   "min": 12.8,
+   "min_product": "ariete-881-pimmy-200-frullatore-a-immersione-gambo-rimovibile-e-lame-in-acciaio-inox-2-velocita-200-watt-bianco-e-arancio",
+   "min_variant_position": 1,
+   "first_page_min": 19.9,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-macchine-da-caffe",
+   "products": 415,
+   "eligible_variants": 101,
+   "min": 3.4,
+   "min_product": "caffe-borbone-capsule-compatibili-dolce-gusto-miscela-dek-16-caps",
+   "min_variant_position": 1,
+   "first_page_min": 69.4,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-colazione",
+   "products": 43,
+   "eligible_variants": 8,
+   "min": 16.6,
+   "min_product": "innoliving-inn-742-tostapane-6-2-fetta-e-750-w-bianco",
+   "min_variant_position": 1,
+   "first_page_min": 45.0,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-colazione-e-caffe",
+   "products": 607,
+   "eligible_variants": 135,
+   "min": 3.4,
+   "min_product": "caffe-borbone-capsule-compatibili-dolce-gusto-miscela-dek-16-caps",
+   "min_variant_position": 1,
+   "first_page_min": 52.8,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-cottura-da-banco",
+   "products": 149,
+   "eligible_variants": 26,
+   "min": 36.6,
+   "min_product": "macom-enjoy-relax-vac-1015-macchina-per-sottovuoto-bianco",
+   "min_variant_position": 1,
+   "first_page_min": 36.6,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-piccolo-elettrodomestico",
+   "products": 741,
+   "eligible_variants": 164,
+   "min": 3.4,
+   "min_product": "caffe-borbone-capsule-compatibili-dolce-gusto-miscela-dek-16-caps",
+   "min_variant_position": 1,
+   "first_page_min": 52.8,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-accessori-forni",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-accessori-piani-cottura",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-accessori-cappe",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-accessori-per-elettrodomestici",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-accessori-lavelli",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-accessori-miscelatori",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-accessori-per-lavelli-e-miscelatori",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-organizzazione",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-componenti-cucina",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-accessori",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-forni-multifunzione",
+   "products": 236,
+   "eligible_variants": 33,
+   "min": 128.0,
+   "min_product": "de-longhi-eo40112-bk-40-l-2000-w-nero",
+   "min_variant_position": 1,
+   "first_page_min": 220.1,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-forni-a-vapore",
+   "products": 8,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-forni-combinati-microonde",
+   "products": 6,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-forni-a-microonde",
+   "products": 129,
+   "eligible_variants": 26,
+   "min": 73.8,
+   "min_product": "beko-mgf23300b2-nero-microonde-con-grill-superficie-piana-23-l-800-w",
+   "min_variant_position": 1,
+   "first_page_min": 73.8,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-piani-a-gas",
+   "products": 240,
+   "eligible_variants": 34,
+   "min": 122.0,
+   "min_product": "hisense-gm643xhfci-piano-cottura-acciaio-inox-da-incasso-60-cm-gas-4-fornelloi",
+   "min_variant_position": 1,
+   "first_page_min": 246.3,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-piani-a-induzione",
+   "products": 100,
+   "eligible_variants": 17,
+   "min": 38.6,
+   "min_product": "ariete-1997-piastra-a-induzione-singola-portatile-vetroceramica-2000w-10-livelli-di-potenza-timer-fino-a-4-ore-sicurezza-bambini-5-programmi-nero",
+   "min_variant_position": 1,
+   "first_page_min": 212.7,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-piani-elettrici",
+   "products": 6,
+   "eligible_variants": 1,
+   "min": 260.3,
+   "min_product": "de-longhi-pvc-61-n-piano-cottura-nero-da-incasso-60-cm-ceramica-4-fornelloi",
+   "min_variant_position": 1,
+   "first_page_min": 260.3,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-piani-misti",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-piani-con-cappa-integrata",
+   "products": 2,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cucine-con-piano-a-gas",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cucine-con-piano-a-induzione",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cucine-con-piano-misto",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-macchine-caffe-e-cassetti-da-incasso",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cassetti-scaldavivande",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cassetti-statici",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cappe",
+   "products": 169,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cappe-a-parete",
+   "products": 69,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cappe-a-isola",
+   "products": 10,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cappe-a-inserimento",
+   "products": 86,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cappe-a-soffitto",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-gruppi-incasso",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cappe-da-piano-downdraft",
+   "products": 2,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cappe-sospese",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-frigoriferi-monoporta",
+   "products": 106,
+   "eligible_variants": 18,
+   "min": 125.5,
+   "min_product": "beko-ls9052wn-frigorifero-libera-installazione-88-l-bianco",
+   "min_variant_position": 1,
+   "first_page_min": 220.8,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-frigoriferi-combinati",
+   "products": 512,
+   "eligible_variants": 116,
+   "min": 186.5,
+   "min_product": "candy-cdg1s514ew-libera-installazione-211-l-bianco",
+   "min_variant_position": 1,
+   "first_page_min": null,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-frigoriferi-side-by-side",
+   "products": 77,
+   "eligible_variants": 8,
+   "min": 475.4,
+   "min_product": "tcl-rp505sse2-frigorifero-side-by-side-92-cm-con-total-no-frost-e-water-dispenser",
+   "min_variant_position": 1,
+   "first_page_min": 1367.5,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-congelatori-verticali",
+   "products": 57,
+   "eligible_variants": 9,
+   "min": 375.1,
+   "min_product": "hisense-fv191n4aw2-congelatore-verticale-libera-installazione-155-l-bianco",
+   "min_variant_position": 1,
+   "first_page_min": 581.8,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-cantine-da-incasso-a-colonna",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cantine-sottotop",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-cantine-a-libera-installazione",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-abbattitori-di-temperatura",
+   "products": 1,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-ice-maker",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-lavastoviglie-a-scomparsa-totale",
+   "products": 157,
+   "eligible_variants": 26,
+   "min": 262.4,
+   "min_product": "indesit-lavastoviglie-bi-60-cm-classe-e-14-coperti-push-go",
+   "min_variant_position": 1,
+   "first_page_min": 279.1,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-lavastoviglie-a-scomparsa-parziale",
+   "products": 24,
+   "eligible_variants": 3,
+   "min": 361.0,
+   "min_product": "indesit-i3b-l634-x-a-scomparsa-parziale-14-coperti",
+   "min_variant_position": 1,
+   "first_page_min": 361.0,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-lavastoviglie-a-libera-installazione",
+   "products": 94,
+   "eligible_variants": 17,
+   "min": 231.2,
+   "min_product": "candy-rapido-cp-6e51lw-libera-installazione-6-coperti",
+   "min_variant_position": 1,
+   "first_page_min": 271.8,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-lavatrici-a-carica-frontale",
+   "products": 448,
+   "eligible_variants": 102,
+   "min": 218.0,
+   "min_product": "candy-smart-lavatrice-slim-6-kg-classe-d-1000-giri-bianco-wi-fi-cs4-1061de-1-s",
+   "min_variant_position": 1,
+   "first_page_min": 335.4,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-lavatrici-a-carica-dallalto",
+   "products": 52,
+   "eligible_variants": 13,
+   "min": 245.6,
+   "min_product": "candy-prowash-300-lavatrice-carica-dallalto-6-kg-classe-c-1000-giri-bianco-wi-fi-8-cicli-rapidi-tca063d3-s",
+   "min_variant_position": 1,
+   "first_page_min": 293.2,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-asciugatrici-a-pompa-di-calore",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-asciugatrici-a-condensazione",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-lavelli-in-acciaio-inox",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-lavelli-in-sintetico-composito",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-lavelli-in-ceramica",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-miscelatori-monocomando",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-sistemi-filtranti",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-robot-da-cucina-e-cook-processor",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-frullatori",
+   "products": 134,
+   "eligible_variants": 29,
+   "min": 12.8,
+   "min_product": "ariete-881-pimmy-200-frullatore-a-immersione-gambo-rimovibile-e-lame-in-acciaio-inox-2-velocita-200-watt-bianco-e-arancio",
+   "min_variant_position": 1,
+   "first_page_min": 19.9,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-chopper-e-tritatutto",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-macchine-caffe-automatiche",
+   "products": 45,
+   "eligible_variants": 8,
+   "min": 128.6,
+   "min_product": "ariete-1318-macchina-da-caffe-con-macinacaffe-1-filtro-montalatte-15-bar-1080-watt-0-8-litri-linea-moderna-rosso",
+   "min_variant_position": 1,
+   "first_page_min": 244.8,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-macchine-espresso",
+   "products": 166,
+   "eligible_variants": 48,
+   "min": 49.7,
+   "min_product": "de-longhi-minime-edg335-w-automatica-manuale-macchina-per-caffe-a-capsule-0-8-l",
+   "min_variant_position": 1,
+   "first_page_min": 71.5,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-macinacaffe",
+   "products": 10,
+   "eligible_variants": 3,
+   "min": 22.8,
+   "min_product": "bosch-tsm6a011w-macina-caffe-e-spezie-bianco",
+   "min_variant_position": 1,
+   "first_page_min": 22.8,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-tostapane",
+   "products": 43,
+   "eligible_variants": 8,
+   "min": 16.6,
+   "min_product": "innoliving-inn-742-tostapane-6-2-fetta-e-750-w-bianco",
+   "min_variant_position": 1,
+   "first_page_min": 45.0,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-bollitori",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-friggitrici-ad-aria",
+   "products": 98,
+   "eligible_variants": 19,
+   "min": 51.6,
+   "min_product": "ariete-4626-friggitrice-ad-aria-6l-1300-w-capacita-6l-capacita-di-cottura-2-5kg-8-programmi-preimpostati-temperatura-fino-a-200-cestello-trasparente-per-controllo-cottura-bianco",
+   "min_variant_position": 1,
+   "first_page_min": 64.6,
+   "min_beyond_first_page": true
+  },
+  {
+   "handle": "b2c-macchine-per-sottovuoto",
+   "products": 38,
+   "eligible_variants": 7,
+   "min": 36.6,
+   "min_product": "macom-enjoy-relax-vac-1015-macchina-per-sottovuoto-bianco",
+   "min_variant_position": 1,
+   "first_page_min": 36.6,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-teglie-e-griglie",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-guide-telescopiche",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-pietre-per-pizza",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-set-cottura-a-vapore",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-pentole-e-padelle",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-wok-e-griglie",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-kit-di-installazione",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-filtri-a-carbone",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-kit-ricircolo",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-canali-e-raccordi",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-vaschette-e-cestelli",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-taglieri",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-piletta-e-scarichi",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  },
+  {
+   "handle": "b2c-ricambi",
+   "products": 0,
+   "eligible_variants": 0,
+   "min": null,
+   "min_product": null,
+   "min_variant_position": null,
+   "first_page_min": null,
+   "min_beyond_first_page": false
+  }
+ ]
+}

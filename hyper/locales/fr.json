@@ -162,7 +162,8 @@
       "tags": "Étiquettes:",
       "previous_post": "Article précédent",
       "next_post": "Article suivant",
-      "related_posts_title": "Articles similaires"
+      "related_posts_title": "Articles similaires",
+      "mc_products_title": "Produits de l'article"
     }
   },
   "onboarding": {

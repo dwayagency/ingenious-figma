@@ -142,6 +142,8 @@
           <p class="text-base text-subtext m-0">
             {{ collection.all_products_count | default: 0 }}
             {{ 'collections.general.items' | t }}
+            {%- capture mc_from -%}{% render 'mc-collection-from-price', collection: collection %}{%- endcapture -%}
+            {%- if mc_from != blank -%}<span class="mc-from-price"> · {{ mc_from }}</span>{%- endif -%}
           </p>
         {% endif %}
       </div>

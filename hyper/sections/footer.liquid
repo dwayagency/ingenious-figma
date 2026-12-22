@@ -216,6 +216,11 @@
                           {{ block.settings.newsletter_description }}
                         </div>
                       {%- endif -%}
+                      {% render 'mc-newsletter-promo',
+                        enabled: block.settings.mc_promo_enabled,
+                        text: block.settings.mc_promo_text,
+                        percent: block.settings.mc_promo_percent
+                      %}
                       <div class="footer-newsletter__form">
                         {% render 'newsletter-form',
                           custom_id: block.id,
@@ -1052,6 +1057,32 @@
           "id": "newsletter_term",
           "label": "t:sections.footer.blocks.newsletter.settings.newsletter_term.label",
           "default": "<p>By subscribing you agree to the <a href='#'>Terms of Use</a> & <a href='#'>Privacy Policy.</a></p>"
+        },
+        {
+          "type": "header",
+          "content": "MC · Promozione newsletter"
+        },
+        {
+          "type": "paragraph",
+          "content": "Testo editoriale: non crea sconti. Prima crea lo sconto in Shopify, poi attiva qui la promozione con la stessa percentuale."
+        },
+        {
+          "type": "checkbox",
+          "id": "mc_promo_enabled",
+          "label": "Promozione attiva",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "mc_promo_text",
+          "label": "Testo promozionale",
+          "info": "[percentuale] viene sostituito dal valore qui sotto, es. «Iscriviti e ricevi il [percentuale] di sconto»."
+        },
+        {
+          "type": "number",
+          "id": "mc_promo_percent",
+          "label": "Percentuale",
+          "info": "0 = la promozione non compare."
         },
         {
           "type": "select",

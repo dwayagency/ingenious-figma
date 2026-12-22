@@ -4197,3 +4197,9 @@ scrolling-promotion[data-mc-paused] .promotion--animated {
     justify-content: flex-end;
   }
 }
+
+/* D06–D07 newsletter promotional line (off by default) */
+.mc-newsletter-promo {
+  margin: 0 0 0.8rem;
+  font-weight: 600;
+}

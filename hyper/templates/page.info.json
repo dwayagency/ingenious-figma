@@ -1,0 +1,69 @@
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "container": "fixed",
+        "text_alignment": "start",
+        "padding_top": 16,
+        "padding_bottom": 8
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "container": "fixed",
+        "text_alignment": "left",
+        "heading_size": "h1",
+        "heading_tag": "h1",
+        "padding_top": 8,
+        "padding_bottom": 24
+      }
+    },
+    "cta": {
+      "type": "promotion-banner",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Hai altre domande?",
+            "heading_size": "h3",
+            "heading_tag": "h2"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Il nostro servizio clienti è a tua disposizione.</p>"
+          }
+        },
+        "b": {
+          "type": "button",
+          "settings": {
+            "button_label": "Contattaci",
+            "button_link": "/pages/contact",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t",
+        "b"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-4",
+        "layout": "horizontal",
+        "content_alignment": "left",
+        "padding_top": 24,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "cta"
+  ]
+}

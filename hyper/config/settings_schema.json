@@ -2080,6 +2080,39 @@
         "id": "mc_warranty_product",
         "label": "Prodotto Garanzia+",
         "info": "Prodotto Shopify \"Garanzia+ 3 anni\" (senza spedizione). Usato nella scheda prodotto (se il blocco non ne indica un altro), nel carrello e nel carrello laterale. Senza prodotto Garanzia+ non viene proposta."
+      },
+      {
+        "type": "header",
+        "content": "Recensioni (Feedaty)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Valutazione del negozio: widget Feedaty nella topbar e nella fascia categorie della home (blocchi \"MC · Widget HTML\"). Recensioni del prodotto: metafield reviews.rating e reviews.rating_count della scheda."
+      },
+      {
+        "type": "checkbox",
+        "id": "mc_reviews_confirmed",
+        "label": "Mostra le recensioni dei prodotti",
+        "info": "Attiva solo dopo aver confermato che reviews.rating arriva da Feedaty e con quale scala. Finché è spento non compaiono stelle né conteggi su card e schede.",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Prezzo minimo «da X €» (collezioni)"
+      },
+      {
+        "type": "paragraph",
+        "content": "Valore calcolato fuori dal browser (docs/mistercucina/scripts/collection-min-price.py) nei metafield di collezione mc.prezzo_min_disponibile e mc.prezzo_min_aggiornato. Senza valore o con valore troppo vecchio la dicitura non compare."
+      },
+      {
+        "type": "range",
+        "id": "mc_min_price_max_age",
+        "label": "Validità del prezzo minimo",
+        "min": 6,
+        "max": 168,
+        "step": 6,
+        "unit": "h",
+        "default": 48
       }
     ]
   }

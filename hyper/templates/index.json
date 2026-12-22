@@ -555,11 +555,11 @@
             "color_scheme": "scheme-info",
             "product": "bosch-serie-8-hbg7721b2-forno-multifunzione-pirolitico-air-fry-nero-classe-a",
             "image": "shopify://shop_images/mc-preferiti-clienti.jpg",
-            "text": "<p>“Forno arrivato in due giorni e installato alla perfezione. Servizio impeccabile, lo consiglio a tutti.”</p>",
+            "text": "",
             "text_size": "h3",
-            "author": "Giulia R.",
+            "author": "",
             "author_html_tag": "p",
-            "bio": "Teramo"
+            "bio": ""
           }
         },
         "f1": {
@@ -568,11 +568,11 @@
             "color_scheme": "scheme-info",
             "product": "bosch-serie-2-sps2hkw59e-lavastoviglie-libera-installazione-9-coperti",
             "image": "shopify://shop_images/mc-reparto-lavaggio.jpg",
-            "text": "<p>“Lavastoviglie a un prezzo imbattibile e un'assistenza che mi ha seguito passo dopo passo.”</p>",
+            "text": "",
             "text_size": "h3",
-            "author": "Marco D.",
+            "author": "",
             "author_html_tag": "p",
-            "bio": "Pescara"
+            "bio": ""
           }
         }
       },
@@ -757,68 +757,8 @@
         "padding_top": 40,
         "padding_bottom": 40
       },
-      "blocks": {
-        "t0": {
-          "type": "testimonial",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/mc-prod-forno-electrolux-fr53x.jpg",
-            "heading": "Forno Electrolux FR53X",
-            "heading_tag": "h3",
-            "text": "<p>Consegna veloce e prodotto perfetto. Il prezzo migliore che ho trovato online: consigliato!</p>",
-            "author": "Laura M.",
-            "author_html_tag": "p",
-            "bio": "Acquisto verificato"
-          }
-        },
-        "t1": {
-          "type": "testimonial",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/mc-prod-lavastoviglie-candy.jpg",
-            "heading": "Lavastoviglie Candy",
-            "heading_tag": "h3",
-            "text": "<p>Installazione impeccabile, tecnici precisi e gentilissimi.</p>",
-            "author": "Paolo S.",
-            "author_html_tag": "p",
-            "bio": "Acquisto verificato"
-          }
-        },
-        "t2": {
-          "type": "testimonial",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/mc-prod-cappa-elica-cruise.jpg",
-            "heading": "Cappa Elica Cruise",
-            "heading_tag": "h3",
-            "text": "<p>Consegna veloce e prodotto perfetto. Il prezzo migliore che ho trovato online: consigliato!</p>",
-            "author": "Anna B.",
-            "author_html_tag": "p",
-            "bio": "Acquisto verificato",
-            "product": "elica-cruise-ix-a-60-cappa-aspirante-a-parete-acciaio-inox-900-m-h"
-          }
-        },
-        "t3": {
-          "type": "testimonial",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/mc-prod-frigo-bosch-kbn96.jpg",
-            "heading": "Frigo Bosch Serie 4",
-            "heading_tag": "h3",
-            "text": "<p>Ottima assistenza post-vendita: mi hanno richiamato in giornata.</p>",
-            "author": "Luca F.",
-            "author_html_tag": "p",
-            "bio": "Acquisto verificato",
-            "product": "bosch-serie-4-kbn96vse0-frigorifero-con-congelatore-da-incasso-383-l"
-          }
-        }
-      },
-      "block_order": [
-        "t0",
-        "t1",
-        "t2",
-        "t3"
-      ],
+      "blocks": {},
+      "block_order": [],
       "disabled": true
     },
     "forni_multifunzione": {
@@ -1394,6 +1334,20 @@
         "ig4",
         "ig5"
       ]
+    },
+    "blog": {
+      "type": "featured-blog",
+      "settings": {
+        "blog": "news",
+        "heading": "Dal blog",
+        "post_limit": 3,
+        "columns_desktop": 3,
+        "show_tags": false,
+        "show_excerpt": true,
+        "show_date": true,
+        "show_author": false,
+        "show_button": false
+      }
     }
   },
   "order": [
@@ -1412,6 +1366,7 @@
     "ricerche_popolari",
     "brand",
     "servizi",
+    "blog",
     "newsletter",
     "instagram"
   ]

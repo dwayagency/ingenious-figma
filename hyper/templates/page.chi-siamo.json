@@ -119,7 +119,8 @@
         "swipe_on_mobile": false,
         "padding_top": 40,
         "padding_bottom": 40
-      }
+      },
+      "disabled": true
     },
     "come": {
       "type": "multicolumn",
@@ -180,7 +181,8 @@
         "swipe_on_mobile": false,
         "padding_top": 40,
         "padding_bottom": 40
-      }
+      },
+      "disabled": true
     },
     "categorie": {
       "type": "collection-list-slider",

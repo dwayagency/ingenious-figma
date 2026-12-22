@@ -26,25 +26,25 @@
         "d0": {
           "type": "column",
           "settings": {
-            "title": "🟢 Disponibile",
+            "title": "🟢 Disponibile - consegna in 3/5 giorni lavorativi",
             "heading_size": "h5",
-            "text": "<p>Il prodotto è in magazzino: spedizione e consegna in 3/5 giorni lavorativi.</p>"
+            "text": "<p>Il prodotto è disponibile in magazzino.</p>"
           }
         },
         "d1": {
           "type": "column",
           "settings": {
-            "title": "🟡 Su ordinazione",
+            "title": "🟡 Su ordinazione - circa 30 giorni",
             "heading_size": "h5",
-            "text": "<p>Puoi acquistarlo anche se è esaurito: lo ordiniamo al fornitore e la consegna avviene in circa 30 giorni. La data indicata nella pagina prodotto può cambiare.</p>"
+            "text": "<p>Il prodotto si può acquistare anche se non è in magazzino: la consegna avviene in circa 30 giorni di calendario.</p>"
           }
         },
         "d2": {
           "type": "column",
           "settings": {
-            "title": "🔴 Non disponibile",
+            "title": "🔴 Prodotto fuori produzione",
             "heading_size": "h5",
-            "text": "<p>Non acquistabile al momento.</p>"
+            "text": "<p>Non è più acquistabile: nella scheda del prodotto trovi le alternative disponibili.</p>"
           }
         }
       },
@@ -80,7 +80,7 @@
         "t": {
           "type": "text",
           "settings": {
-            "text": "<p>Il costo di spedizione dipende dalla categoria del prodotto ed è calcolato al checkout.</p>"
+            "text": "<p>Il costo di spedizione viene calcolato nel carrello e al checkout in base all'indirizzo di consegna.</p>"
           }
         }
       },
@@ -104,15 +104,7 @@
           "settings": {
             "title": "Estensione di garanzia 3 anni",
             "heading_size": "h5",
-            "text": "<p>Puoi aggiungere Garanzia+ dal carrello o dalla pagina prodotto.</p>"
-          }
-        },
-        "i1": {
-          "type": "column",
-          "settings": {
-            "title": "Resi entro 14 giorni",
-            "heading_size": "h5",
-            "text": "<p>Hai diritto di recesso entro 14 giorni dalla consegna.</p>"
+            "text": "<p>Puoi aggiungere Garanzia+ dalla pagina del prodotto.</p>"
           }
         },
         "i2": {
@@ -126,7 +118,6 @@
       },
       "block_order": [
         "i0",
-        "i1",
         "i2"
       ],
       "settings": {
@@ -152,26 +143,17 @@
             "open": true
           }
         },
-        "q1": {
-          "type": "collapsible_item",
-          "settings": {
-            "heading": "Quanto tempo ho per restituire un prodotto?",
-            "content": "<p>Hai 14 giorni dalla consegna per esercitare il diritto di recesso.</p>",
-            "open": false
-          }
-        },
         "q2": {
           "type": "collapsible_item",
           "settings": {
             "heading": "Cosa vuol dire «Su ordinazione»?",
-            "content": "<p>Il prodotto non è in magazzino ma puoi acquistarlo: lo ordiniamo al fornitore e la consegna avviene in circa 30 giorni.</p>",
+            "content": "<p>Il prodotto non è in magazzino ma puoi acquistarlo: la consegna avviene in circa 30 giorni di calendario.</p>",
             "open": false
           }
         }
       },
       "block_order": [
         "q0",
-        "q1",
         "q2"
       ],
       "settings": {

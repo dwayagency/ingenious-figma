@@ -1,0 +1,122 @@
+[
+ {
+  "name": "D10 links: published privacy kept, missing policies and draft pages hidden",
+  "pass": true,
+  "info": "{\"/policies/privacy-policy\":\"\",\"/policies/terms-of-service\":\"true\",\"/policies/refund-policy\":\"true\",\"/policies/shipping-policy\":\"true\",\"/pages/faq\":\"true\",\"/pages/chi-siamo\":\"true\",\"/blogs/news\":\"true\",\"from-price-cottura\":\"[]\",\"blog-count\":\"0\"}"
+ },
+ {
+  "name": "D11 blog with zero articles: link hidden",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D12 no metafield → no \"da X €\"",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "name": "test template status",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D06 newsletter promo on (10%)",
+  "pass": true,
+  "info": "Iscriviti e ricevi il 10% di sconto"
+ },
+ {
+  "name": "D06 promo on with 0% / promo off → nothing",
+  "pass": true,
+  "info": "{\"on\":\"Iscriviti e ricevi il 10% di sconto\",\"zero\":null,\"off\":null,\"blog\":false,\"blogText\":\"\"}"
+ },
+ {
+  "name": "D11 featured blog with zero articles → not rendered",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D07 newsletter: email field validated before sending, privacy link valid",
+  "pass": true,
+  "info": "{\"form\":{\"type\":\"email\",\"required\":true,\"privacy\":[\"/policies/privacy-policy\"]},\"invalid\":{\"valid\":false,\"msg\":\"Please include an '@' in the email address. 'non-una-email' is missing an '@'.\"}}"
+ },
+ {
+  "name": "home status",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D04 no demo reviews (6 names), no \"Acquisto verificato\", no static score",
+  "pass": false,
+  "info": ""
+ },
+ {
+  "name": "D04 no reviews in JSON-LD",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D07 no \"-10%\"/\"fino al\" newsletter promo and no CUCINA30",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D11 home: no blog section, footer without Blog link",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D12 reparti: count only, no \"da X €\" without a fresh value",
+  "pass": true,
+  "info": "[\"569 prodotti\",\"741 prodotti\",\"130 prodotti\",\"856 prodotti\",\"117 prodotti\",\"611 prodotti\"]"
+ },
+ {
+  "name": "page.spedizioni status",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D10 page.spedizioni: one H1, breadcrumb, no unverified claims",
+  "pass": true,
+  "info": "{\"h1\":1,\"crumbs\":true}"
+ },
+ {
+  "name": "D29 strings on the shipping page",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "page.chi-siamo status",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D10 page.chi-siamo: one H1, breadcrumb, no unverified claims",
+  "pass": true,
+  "info": "{\"h1\":1,\"crumbs\":true}"
+ },
+ {
+  "name": "page.faq status",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D10 page.faq: one H1, breadcrumb, no unverified claims",
+  "pass": true,
+  "info": "{\"h1\":1,\"crumbs\":true}"
+ },
+ {
+  "name": "page.info status",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D10 page.info: one H1, breadcrumb, no unverified claims",
+  "pass": true,
+  "info": "{\"h1\":1,\"crumbs\":true}"
+ },
+ {
+  "name": "no JS errors",
+  "pass": true,
+  "info": "[]"
+ }
+]

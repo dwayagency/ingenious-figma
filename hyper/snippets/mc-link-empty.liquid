@@ -1,6 +1,6 @@
 {%- doc -%}
   Prints "true" when a storefront URL points to a collection with no products, to a blog without
-  articles or to a page that does not exist or is hidden (whatever the link type: resource link or plain URL). Used to leave such links out of
+  articles, to a page that does not exist or is hidden, or to a store policy that is not published (whatever the link type: resource link or plain URL). Used to leave such links out of
   menus and link lists, so a shopper never lands on an empty page.
 
   @param {string} url - The link URL (e.g. link.url, block.settings.link)
@@ -15,6 +15,23 @@
   elsif u contains '/pages/'
     assign h = u | split: '/pages/' | last | split: '/' | first
     if h != blank and pages[h] == empty
+      echo 'true'
+    endif
+  elsif u contains '/policies/'
+    assign h = u | split: '/policies/' | last | split: '/' | first
+    case h
+      when 'privacy-policy'
+        assign pol = shop.privacy_policy
+      when 'refund-policy'
+        assign pol = shop.refund_policy
+      when 'shipping-policy'
+        assign pol = shop.shipping_policy
+      when 'terms-of-service'
+        assign pol = shop.terms_of_service
+      else
+        assign pol = 'unknown'
+    endcase
+    if pol != 'unknown' and pol.body == blank
       echo 'true'
     endif
   elsif u contains '/blogs/'
