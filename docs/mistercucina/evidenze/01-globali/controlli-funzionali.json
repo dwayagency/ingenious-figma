@@ -1,0 +1,142 @@
+[
+ {
+  "name": "home 1920 status",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D05 promo bar: 3 messages, separator after each, pause button",
+  "pass": true,
+  "info": "[\"Consegna al piano, installazione e ritiro dell'usato su richiesta ✦\",\"Garanzia+: 3 anni di protezione in più ✦\",\"Oltre 3.000 elettrodomestici delle migliori marche ✦\"]"
+ },
+ {
+  "name": "D05 no demo promos (Bosch -50%, Black Week, free extension)",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D08 no CUCINA30 anywhere on the home",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D02 topbar links (shared menu not changed yet)",
+  "pass": true,
+  "info": "[\"Assistenza→/pages/contact\",\"I nostri brand→/pages/marche\",\"Contattaci→/pages/contact\"]"
+ },
+ {
+  "name": "D03 header socials only with a valid URL (Facebook, Instagram)",
+  "pass": true,
+  "info": "[\"Facebook|https://www.facebook.com/Mistercucina/\",\"Instagram|https://www.instagram.com/mistercucina/\"]"
+ },
+ {
+  "name": "D03 footer socials: valid URLs only, no empty href",
+  "pass": true,
+  "info": "[\"https://www.facebook.com/Mistercucina/\",\"https://www.instagram.com/mistercucina/\"]"
+ },
+ {
+  "name": "D04 empty Feedaty block: no slot, no placeholder, no space",
+  "pass": true,
+  "info": "{\"slots\":0,\"empty\":0}"
+ },
+ {
+  "name": "D07 offers: 2 manual offers, counts match, tab shown",
+  "pass": true,
+  "info": "{\"items\":[\"Garanzia+ 3 anni a 25 €\",\"Consegna al piano, installazione e ritiro dell'usato\"],\"counts\":[\"2\"],\"badge\":\"2\",\"teaserShown\":true}"
+ },
+ {
+  "name": "D07 drawer opens with Enter and closes with Escape; close button labelled",
+  "pass": true,
+  "info": "true/true/Chiudi"
+ },
+ {
+  "name": "D07 at zero visible offers the tab disappears",
+  "pass": true,
+  "info": "{\"badge\":\"0\",\"display\":\"none\"}"
+ },
+ {
+  "name": "D09 contacts: only verified data, adaptive grid",
+  "pass": true,
+  "info": "{\"cols\":[\"Scrivici clienti@mistercucina.it mailto:clienti@mistercucina.it\",\"Sede Mosciano Sant'Angelo (TE) https://www.google.com/maps/search/?api=1&query=Mosciano+Sant%27Angelo+%28TE%29\"],\"xl\":\"2\"}"
+ },
+ {
+  "name": "D09 no info@mistercucina.com, no demo hours",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D02 \"I nostri brand\" in the footer, orange",
+  "pass": true,
+  "info": "rgb(202, 68, 46)"
+ },
+ {
+  "name": "kept: cart circle 48 px",
+  "pass": true,
+  "info": "{\"w\":48,\"h\":48,\"bg\":\"rgb(255, 255, 255)\"}"
+ },
+ {
+  "name": "kept: single market \"Italia (EUR €)\"",
+  "pass": true,
+  "info": "Italia (EUR €)"
+ },
+ {
+  "name": "kept: copyright with the current year",
+  "pass": true,
+  "info": "© 2026 MisterCucina · Lo specialista degli elettrodomestici"
+ },
+ {
+  "name": "D01 desktop search: exact text, ~700 px, category picker",
+  "pass": true,
+  "info": "{\"ph\":\"Cerca forni, frigoriferi, cappe…\",\"w\":700,\"cat\":true}"
+ },
+ {
+  "name": "D01 predictive search: results, arrow key, Escape closes",
+  "pass": true,
+  "info": "{\"pred\":{\"open\":true,\"items\":30},\"focusInList\":true,\"closedPred\":true}"
+ },
+ {
+  "name": "D01 predictive search: empty results message",
+  "pass": true,
+  "info": "Categorie Congelatori Cuffie e auricolari Forni Forni a microonde Friggitrici Frigoriferi Lavastoviglie Lavatrici Piani "
+ },
+ {
+  "name": "D01 viewport change 1920 → 390 without horizontal scroll",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "no JS errors (desktop)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "name": "home 390 status",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D01 mobile: logo centred, menu + search icon on the left, pill without category",
+  "pass": true,
+  "info": "{\"logoCenter\":195,\"ph\":\"Cerca forni, frigoriferi, cappe…\",\"radius\":\"0px\",\"select\":false,\"menuLeft\":16,\"searchLeft\":52}"
+ },
+ {
+  "name": "kept: mobile footer navy with accordions, orange newsletter box",
+  "pass": true,
+  "info": "{\"bg\":\"rgb(27, 33, 64)\",\"acc\":3,\"nlBg\":\"rgb(202, 68, 46)\"}"
+ },
+ {
+  "name": "no JS errors (mobile)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "name": "contact page status",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "D09 contact page: clienti@mistercucina.it, no info@, no demo hours",
+  "pass": true,
+  "info": ""
+ }
+]

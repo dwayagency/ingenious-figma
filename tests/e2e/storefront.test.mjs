@@ -56,7 +56,8 @@ test('A6 · "Offerte per te": counts only the visible offers, no CUCINA30 in the
     const drawer = document.querySelector('[data-mc-offers]');
     const teaser = document.querySelector('[data-toggle-spotlight]');
     const visible = drawer ? [...drawer.querySelectorAll('.spotlight__item')].filter((i) => !i.hidden).length : 0;
-    return { visible, badge: teaser?.querySelector('[data-mc-offer-count]')?.textContent, teaserShown: teaser ? getComputedStyle(teaser).display !== 'none' : false, code: document.documentElement.outerHTML.includes('CUCINA30') };
+    return { visible, badge: teaser?.querySelector('[data-mc-offer-count]')?.textContent, // go() hides the tab with CSS to keep it off other elements: read the theme's own state instead
+    teaserShown: teaser ? !teaser.hasAttribute('data-mc-empty') : false, code: document.documentElement.outerHTML.includes('CUCINA30') };
   });
   assert.equal(o.code, false, 'CUCINA30 is not promoted by the theme content');
   assert.equal(o.badge, String(o.visible));

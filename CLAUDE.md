@@ -99,6 +99,10 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
   - The sync to `tema-mc-installabile` is a 3-way merge that keeps Theme Editor changes (`scripts/sync-hyper-installable.sh`).
   - E2E: `tests/e2e/`. The dev store rate-limits bursts (HTTP 429), so use `MC_MIN_GAP_MS=20000`.
   - Verdicts (doc 30): theme development CONDITIONAL GO; commercial publication NO GO (client data and legal blockers).
+- **Phase 1/5 · globals (2026-12-22):** local branch `mc-fase1-globali` (not pushed). Report `docs/mistercucina/01-globali.md`.
+  - New: scheduled blocks via `snippets/mc-schedule.liquid` + `mistercucina.js` (promo bar, "Offerte per te");
+    widget slots `[data-mc-widget]`; footer contacts with Maps/WhatsApp.
+  - The shared menu `mc-topbar` is changed only with `docs/mistercucina/menus/mc-topbar.py`, after this theme is live.
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is

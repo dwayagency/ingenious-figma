@@ -1,0 +1,9 @@
+status 200
+LOAD 2026-12-22T08:15:41.230Z {"promo":{"hostHidden":false,"items":["?:shown","?:shown","?:shown:last"],"clones":10},"many":{"hostHidden":false,"items":["T-LIVE:shown","T-UP:hidden","T-ENDING:shown:last"],"clones":10},"uponly":{"hostHidden":true,"items":["U-UP:hidden"],"clones":0},"one":{"hostHidden":false,"items":["O-LIVE:shown:last"],"clones":10},"zeroRendered":false,"text":false}
+PAUSE false -> true playState paused label Riprendi lo scorrimento dei messaggi
+PLAY false Metti in pausa i messaggi
+waiting 277 s
+AFTER-START 2026-12-22T08:20:20.150Z {"promo":{"hostHidden":false,"items":["?:shown","?:shown","?:shown:last"],"clones":10},"many":{"hostHidden":false,"items":["T-LIVE:shown","T-UP:shown","T-ENDING:shown:last"],"clones":10},"uponly":{"hostHidden":false,"items":["U-UP:shown:last"],"clones":10},"one":{"hostHidden":false,"items":["O-LIVE:shown:last"],"clones":10},"zeroRendered":false,"text":false}
+waiting 119 s
+AFTER-END 2026-12-22T08:22:20.177Z {"promo":{"hostHidden":false,"items":["?:shown","?:shown","?:shown:last"],"clones":10},"many":{"hostHidden":false,"items":["T-LIVE:shown","T-UP:shown:last","T-ENDING:hidden"],"clones":10},"uponly":{"hostHidden":false,"items":["U-UP:shown:last"],"clones":10},"one":{"hostHidden":false,"items":["O-LIVE:shown:last"],"clones":10},"zeroRendered":false,"text":false}
+JS errors []
