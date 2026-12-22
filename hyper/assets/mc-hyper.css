@@ -4332,3 +4332,51 @@ scrolling-promotion[data-mc-paused] .promotion--animated {
   margin: 0.4rem 0 0;
   padding-inline-start: 1.8rem;
 }
+
+/* Technical sheet: 10 rows, then "Scopri di più" (snippets/mc-spec-table.liquid) */
+.mc-spec-table__group th {
+  background: var(--mc-navy, #1b2140);
+  color: #fff;
+  font-weight: 600;
+}
+
+.mc-spec-more {
+  margin-top: 0;
+}
+
+.mc-spec-more > summary {
+  list-style: none;
+}
+
+.mc-spec-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mc-spec-more__toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  margin-top: 1.2rem;
+  color: var(--mc-navy, #1b2140);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.mc-spec-more__close,
+.mc-spec-more[open] .mc-spec-more__open {
+  display: none;
+}
+
+.mc-spec-more[open] .mc-spec-more__close {
+  display: inline;
+}
+
+.mc-spec-more[open] {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.mc-spec-table--more {
+  margin-top: 0;
+}
