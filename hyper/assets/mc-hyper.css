@@ -4578,3 +4578,98 @@ tr.cart-item > td.cart-item__total > * {
     padding: 16px;
   }
 }
+
+/* PDP "In evidenza" = Figma 03 (238:17829): title 24/Bold/1.2 + 16; tiles gap 16, radius 10, padding 18, inner gap 8,
+   #F3F3F5; icon 26 + gap 10 + value 24/Bold/1.2 #1B2140; label 13/Regular/1.45 #5F6275; documents 13, icons 16,
+   gap 6, 28 between links. Long values wrap between words instead of shrinking. */
+.mc-hl__title {
+  margin: 0 0 16px !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  color: #1b2140 !important;
+}
+
+.mc-hl__tiles {
+  gap: 16px !important;
+}
+
+.mc-hl__tile {
+  gap: 8px !important;
+  padding: 18px !important;
+  border-radius: 10px !important;
+  background: #f3f3f5 !important;
+}
+
+.mc-hl__value {
+  gap: 10px !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  color: #1b2140 !important;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.mc-hl__value .mc-icon,
+.mc-hl__value svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.mc-hl__value .mc-energy__badge {
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 24px !important;
+  line-height: 1.2;
+}
+
+.mc-hl__label {
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  color: #5f6275 !important;
+}
+
+.mc-hl__docs {
+  gap: 8px 28px !important;
+}
+
+.mc-hl__docs a {
+  gap: 6px !important;
+  font-size: 13px !important;
+  line-height: 1.45;
+  color: #1b2140 !important;
+}
+
+.mc-hl__docs a svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* narrower columns: same proportions, smaller type so 4 tiles still fit */
+@media screen and (max-width: 1279px) {
+  .mc-hl__value {
+    font-size: 20px !important;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .mc-hl__tiles {
+    gap: 12px !important;
+  }
+
+  .mc-hl__tile {
+    padding: 14px !important;
+  }
+
+  .mc-hl__value {
+    font-size: 18px !important;
+  }
+
+  .mc-hl__value .mc-icon,
+  .mc-hl__value svg {
+    width: 22px;
+    height: 22px;
+  }
+}
