@@ -4535,3 +4535,17 @@ tr.mc-cart-child {
 .mc-cart-services.is-loading {
   opacity: 0.6;
 }
+
+/* Cart page: quantity and price at the top, next to the product name (the services box makes the row taller) */
+tr.cart-item > td {
+  vertical-align: top !important;
+}
+
+tr.cart-item > td.cart-item__product > .flex {
+  align-items: flex-start !important;
+}
+
+tr.cart-item > td.cart-item__quantity .cart-item__action,
+tr.cart-item > td.cart-item__total > * {
+  align-items: flex-start !important;
+}
