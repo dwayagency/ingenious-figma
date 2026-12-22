@@ -97,30 +97,75 @@
   endif
 -%}
 {%- if hide == false and dg != blank -%}
-  <fieldset class="mc-services mc-delivery" data-mc-addons data-mc-addon-error="{{ 'products.product.mc_addon_error' | t | escape }}" {{ block.shopify_attributes }}>
-    <legend class="mc-services__title">Consegna e installazione</legend>
-    <ul class="mc-services__list" role="list">
-      <li class="mc-services__card">
-        <label class="mc-services__item">
-          <input type="radio" class="mc-services__check" name="mc-delivery-{{ block.id }}" value="" checked>
-          <span class="mc-services__box mc-services__box--radio" aria-hidden="true"></span>
-          <span class="mc-services__text"><span class="mc-services__name">Nessun servizio aggiuntivo</span></span>
-        </label>
-      </li>
-      {%- for v in dg.variants -%}
-        {%- if v.available -%}
-          <li class="mc-services__card">
+  {%- liquid
+    # variants of the group product, recognised by their SKU suffix (scripts/servizi-consegna.py)
+    for v in dg.variants
+      assign sku_end = v.sku | split: '-' | last
+      case sku_end
+        when 'CP'
+          assign v_cp = v
+        when 'CPR'
+          assign v_cpr = v
+        when 'CPI'
+          assign v_cpi = v
+        when 'CPIR'
+          assign v_cpir = v
+      endcase
+    endfor
+    assign raee_extra = 0
+    if v_cpr and v_cp
+      assign raee_extra = v_cpr.price | minus: v_cp.price
+    endif
+    assign inst_label = v_cpi.title | remove: 'Consegna al piano e installazione' | strip
+  -%}
+  {%- if v_cp and v_cpi -%}
+    <fieldset class="mc-services mc-delivery" data-mc-addons data-mc-delivery data-mc-addon-error="{{ 'products.product.mc_addon_error' | t | escape }}" {{ block.shopify_attributes }}>
+      <legend class="mc-services__title">Consegna e installazione</legend>
+      {%- comment -%} The real add-on line: the variant (with or without pick-up) set by assets/mistercucina.js {%- endcomment -%}
+      <input type="checkbox" class="mc-services__check" data-mc-addon data-mc-mode="unit" data-variant-id="" hidden tabindex="-1" aria-hidden="true">
+      <ul class="mc-services__list" role="list">
+        <li class="mc-services__card">
+          <label class="mc-services__item">
+            <input type="radio" class="mc-services__check" name="mc-delivery-{{ block.id }}" value="" checked>
+            <span class="mc-services__box mc-services__box--radio" aria-hidden="true"></span>
+            <span class="mc-services__text"><span class="mc-services__name">Nessun servizio aggiuntivo</span></span>
+          </label>
+        </li>
+        <li class="mc-services__card">
+          <label class="mc-services__item">
+            <input type="radio" class="mc-services__check" name="mc-delivery-{{ block.id }}" value="{{ v_cp.id }}" data-raee-variant="{{ v_cpr.id }}">
+            <span class="mc-services__box mc-services__box--radio" aria-hidden="true"></span>
+            <span class="mc-services__text"><span class="mc-services__name">Consegna al piano</span></span>
+            <span class="mc-services__price">+ {{ v_cp.price | money_without_currency }} €</span>
+          </label>
+        </li>
+        <li class="mc-services__card">
+          <label class="mc-services__item">
+            <input type="radio" class="mc-services__check" name="mc-delivery-{{ block.id }}" value="{{ v_cpi.id }}" data-raee-variant="{{ v_cpir.id }}">
+            <span class="mc-services__box mc-services__box--radio" aria-hidden="true"></span>
+            <span class="mc-services__text">
+              <span class="mc-services__name">Consegna al piano e installazione</span>
+              {%- if inst_label != blank -%}<span class="mc-services__desc">{{ inst_label | remove: '(' | remove: ')' | capitalize | escape }}</span>{%- endif -%}
+            </span>
+            <span class="mc-services__price">+ {{ v_cpi.price | money_without_currency }} €</span>
+          </label>
+        </li>
+        {%- if v_cpr and v_cpir -%}
+          <li class="mc-services__card mc-delivery__raee">
             <label class="mc-services__item">
-              <input type="radio" class="mc-services__check" name="mc-delivery-{{ block.id }}" value="{{ v.id }}" data-mc-addon data-mc-mode="unit" data-variant-id="{{ v.id }}">
-              <span class="mc-services__box mc-services__box--radio" aria-hidden="true"></span>
-              <span class="mc-services__text"><span class="mc-services__name">{{ v.title | escape }}</span></span>
-              <span class="mc-services__price">{%- if v.price == 0 -%}Gratuito da selezionare{%- else -%}+ {{ v.price | money_without_currency }} €{%- endif -%}</span>
+              <input type="checkbox" class="mc-services__check" data-mc-raee disabled>
+              <span class="mc-services__box" aria-hidden="true">{% render 'mc-icon', name: 'check', size: 14 %}</span>
+              <span class="mc-services__text">
+                <span class="mc-services__name">Ritiro dell'usato (RAEE)</span>
+                <span class="mc-services__desc">Escluso smontaggio del vecchio. Disponibile con la consegna al piano.</span>
+              </span>
+              <span class="mc-services__price">{%- if raee_extra <= 0 -%}Gratuito da selezionare{%- else -%}+ {{ raee_extra | money_without_currency }} €{%- endif -%}</span>
             </label>
           </li>
         {%- endif -%}
-      {%- endfor -%}
-    </ul>
-  </fieldset>
+      </ul>
+    </fieldset>
+  {%- endif -%}
 {%- endif -%}
 {%- if hide == false and shown.size > 0 -%}
   <fieldset class="mc-services" data-mc-addons data-mc-addon-error="{{ 'products.product.mc_addon_error' | t | escape }}" {{ block.shopify_attributes }}>
