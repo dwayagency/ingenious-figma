@@ -78,7 +78,7 @@
   if raee_alone.available == false
     assign raee_alone = blank
   endif
-  assign warranty = settings.mc_warranty_product
+  assign warranty = settings.mc_warranty_product | default: all_products['garanzia-plus-3-anni']
   assign warranty_v = warranty.selected_or_first_available_variant
   if warranty == blank or warranty.available == false or p.tags contains 'no-garanzia'
     assign warranty_v = blank
@@ -115,15 +115,21 @@
   if dg == blank
     assign singles = 'servizio-consegna-al-piano,servizio-installazione,servizio-ritiro-usato' | split: ','
   endif
-  assign has_any = false
-  if dg != blank or warranty_v != blank
-    assign has_any = true
+  # has_visible: services the shopper sees here; has_any also counts Garanzia+, whose box is kept (hidden) so the
+  # Garanzia+ choice under the products can update this line
+  assign has_visible = false
+  if dg != blank
+    assign has_visible = true
   endif
   for h in singles
     if all_products[h].available
-      assign has_any = true
+      assign has_visible = true
     endif
   endfor
+  assign has_any = has_visible
+  if warranty_v != blank
+    assign has_any = true
+  endif
   if show == false
     assign has_any = false
   endif
@@ -144,6 +150,7 @@
     data-variant="{{ item.variant_id }}"
     data-quantity="{{ item.quantity }}"
     data-props="{{ visible_props | escape }}"
+    {% unless has_visible %}hidden{% endunless %}
   >
     <legend class="mc-cart-services__title">Servizi per questo prodotto</legend>
     <ul class="mc-cart-services__list" role="list">
@@ -189,10 +196,11 @@
         {%- endif -%}
       {%- endfor -%}
       {%- if warranty_v != blank -%}
+        {%- comment -%} Garanzia+ is chosen in the box under the products (snippets/mc-cart-warranty.liquid); this hidden box keeps its state in the line configuration {%- endcomment -%}
         {%- assign k_w = ',' | append: warranty_v.id | append: ',' -%}
-        <li>
+        <li hidden>
           <label class="mc-cart-services__item">
-            <input type="checkbox" data-kind="single" value="{{ warranty_v.id }}" {% if chosen contains k_w %}checked{% endif %}>
+            <input type="checkbox" data-kind="single" data-warranty value="{{ warranty_v.id }}" {% if chosen contains k_w %}checked{% endif %}>
             <span class="mc-cart-services__name">Garanzia+ 3 anni</span>
             <span class="mc-cart-services__price">+ {{ warranty_v.price | money_without_currency }} €</span>
           </label>

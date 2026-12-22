@@ -4556,3 +4556,25 @@ tr.cart-item > td.cart-item__total > * {
     display: none !important;
   }
 }
+
+/* Cart page (Figma 08 · 153:5685): Garanzia+ and "Richiedo la fattura" under the products, left column */
+.mc-cart-extras {
+  margin-top: 24px;
+}
+
+.mc-cart-invoice {
+  padding: 20px 24px;
+  border: 1px solid var(--mc-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.mc-cart-warranty.is-loading {
+  opacity: 0.6;
+}
+
+@media screen and (max-width: 749px) {
+  .mc-cart-invoice {
+    padding: 16px;
+  }
+}
