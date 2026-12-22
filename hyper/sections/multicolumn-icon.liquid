@@ -7,6 +7,38 @@
     assign enable_swipe_mobile = true
   endif
   assign columns_desktop = section.settings.columns_desktop
+
+  # MisterCucina: contact columns (MC · Contenuto dinamico) disappear when their data is missing; the grid then uses
+  # as many columns as the visible blocks, so it never leaves empty slots.
+  assign mc_visible = 0
+  assign mc_dynamic = false
+  for block in section.blocks
+    case block.settings.mc_contact
+      when 'phone'
+        assign mc_dynamic = true
+        if settings.mc_phone != blank
+          assign mc_visible = mc_visible | plus: 1
+        endif
+      when 'whatsapp'
+        assign mc_dynamic = true
+        if settings.mc_whatsapp != blank
+          assign mc_visible = mc_visible | plus: 1
+        endif
+      when 'hours'
+        assign mc_dynamic = true
+        if settings.mc_hours != blank
+          assign mc_visible = mc_visible | plus: 1
+        endif
+      when 'email', 'address'
+        assign mc_dynamic = true
+        assign mc_visible = mc_visible | plus: 1
+      else
+        assign mc_visible = mc_visible | plus: 1
+    endcase
+  endfor
+  if mc_dynamic and mc_visible > 0 and mc_visible < columns_desktop
+    assign columns_desktop = mc_visible
+  endif
   assign columns_tablet = columns_desktop
   if columns_desktop > 3
     assign columns_tablet = columns_desktop | divided_by: 2.0 | ceil
@@ -89,20 +121,41 @@
               when 'phone'
                 assign mc_value = settings.mc_phone | strip
                 assign mc_tel = mc_value | remove: ' ' | remove: '.' | remove: '-' | remove: '/'
+                assign mc_esc = mc_value | escape
                 capture mc_text
-                  echo '<p><a href="tel:' | append: mc_tel | append: '">' | append: mc_value | append: '</a></p>'
+                  echo '<p><a href="tel:' | append: mc_tel | append: '">' | append: mc_esc | append: '</a></p>'
                 endcapture
               when 'email'
                 assign mc_value = settings.mc_email | strip | default: shop.email
+                assign mc_esc = mc_value | escape
                 capture mc_text
-                  echo '<p><a href="mailto:' | append: mc_value | append: '">' | append: mc_value | append: '</a></p>'
+                  echo '<p><a href="mailto:' | append: mc_esc | append: '">' | append: mc_esc | append: '</a></p>'
                 endcapture
               when 'hours'
                 assign mc_value = settings.mc_hours | strip
-                assign mc_text = '<p>' | append: mc_value | append: '</p>'
+                assign mc_esc = mc_value | escape
+                assign mc_text = '<p>' | append: mc_esc | append: '</p>'
+              when 'whatsapp'
+                assign mc_value = settings.mc_whatsapp | strip
+                assign mc_wa = mc_value | remove: ' ' | remove: '+' | remove: '.' | remove: '-' | remove: '/'
+                assign mc_esc = mc_value | escape
+                capture mc_text
+                  echo '<p><a href="https://wa.me/' | append: mc_wa | append: '" target="_blank" rel="noopener">' | append: mc_esc | append: '</a></p>'
+                endcapture
               when 'address'
+                # Override in Theme settings, otherwise the city of the store address (Settings › General)
                 assign mc_value = settings.mc_address | strip
-                assign mc_text = '<p>' | append: mc_value | append: '</p>'
+                if mc_value == blank and shop.address.city != blank
+                  assign mc_value = shop.address.city
+                  if shop.address.province_code != blank
+                    assign mc_value = mc_value | append: ' (' | append: shop.address.province_code | append: ')'
+                  endif
+                endif
+                assign mc_maps = mc_value | url_encode | prepend: 'https://www.google.com/maps/search/?api=1&query='
+                assign mc_esc = mc_value | escape
+                capture mc_text
+                  echo '<p><a href="' | append: mc_maps | append: '" target="_blank" rel="noopener">' | append: mc_esc | append: '</a></p>'
+                endcapture
               else
                 assign mc_value = 'static'
             endcase
@@ -1170,6 +1223,10 @@
             {
               "value": "email",
               "label": "Email (link mailto:)"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp (link wa.me)"
             },
             {
               "value": "address",

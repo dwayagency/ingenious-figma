@@ -220,7 +220,8 @@
             "button_icon": "none",
             "mc_starts_at": "2026-12-21T00:00:00+01:00",
             "mc_expires_at": "2027-01-14T23:59:59+01:00"
-          }
+          },
+          "disabled": true
         },
         "garanzia": {
           "type": "item",

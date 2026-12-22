@@ -439,6 +439,10 @@
       "min_error": "Số lượng tối thiểu là {{ min }}",
       "max_error": "Số lượng tối đa là {{ max }}",
       "step_error": "Chỉ có thể thêm theo bội số {{ step }}"
+    },
+    "mc_promo": {
+      "pause": "Tạm dừng thông báo",
+      "play": "Tiếp tục chạy thông báo"
     }
   },
   "localization": {

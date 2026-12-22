@@ -278,7 +278,8 @@
         "content_alignment_mobile": "left",
         "padding_top": 40,
         "padding_bottom": 0
-      }
+      },
+      "disabled": true
     },
     "protagonisti": {
       "type": "featured-collection",

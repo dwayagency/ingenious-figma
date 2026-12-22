@@ -439,6 +439,10 @@
       "min_error": "Für diesen Artikel gilt eine Mindestbestellmenge von {{ min }}",
       "max_error": "Dieser Artikel hat eine Höchstmenge von {{ max }}",
       "step_error": "Sie können diesen Artikel nur in Schritten von {{ step }} hinzufügen"
+    },
+    "mc_promo": {
+      "pause": "Laufschrift anhalten",
+      "play": "Laufschrift fortsetzen"
     }
   },
   "localization": {

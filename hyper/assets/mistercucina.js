@@ -491,3 +491,122 @@ function initMcPdpCompare() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initMcPdpCompare());
 else initMcPdpCompare();
 document.addEventListener('shopify:section:load', () => initMcPdpCompare());
+
+/* ------------------------------------------------------------------ */
+/* Time windows (promo bar messages, "Offerte per te")                 */
+/* ------------------------------------------------------------------ */
+// snippets/mc-schedule.liquid writes data-mc-start / data-mc-end (Unix seconds, store time zone already applied).
+// Start included, end excluded. The page can stay open across a boundary: the next boundary re-runs the check.
+// Elements marked data-mc-design (theme editor) are never hidden, so merchants can still select and edit them.
+
+let mcScheduleTimer = 0;
+
+function mcScheduleTick() {
+  window.clearTimeout(mcScheduleTimer);
+  const now = Date.now() / 1000;
+  let next = Infinity;
+  document.querySelectorAll('[data-mc-start], [data-mc-end]').forEach((el) => {
+    if (!(el instanceof HTMLElement)) return;
+    const start = el.dataset.mcStart ? Number(el.dataset.mcStart) : -Infinity;
+    const end = el.dataset.mcEnd ? Number(el.dataset.mcEnd) : Infinity;
+    if (start > now) next = Math.min(next, start);
+    if (end > now) next = Math.min(next, end);
+    if (el.hasAttribute('data-mc-design')) return;
+    const live = now >= start && now < end;
+    if (el.hidden === live) el.hidden = !live;
+  });
+  mcUpdateScheduleHosts();
+  if (next !== Infinity) {
+    // setTimeout overflows above ~24.8 days: re-check then.
+    const delay = Math.min((next - now) * 1000 + 250, 2 ** 31 - 1);
+    mcScheduleTimer = window.setTimeout(mcScheduleTick, delay);
+  }
+}
+
+function mcUpdateScheduleHosts() {
+  // Promo bar: hidden when no message is live; no separator after the last visible message when it does not scroll.
+  document.querySelectorAll('[data-mc-sched-host="promo"]').forEach((host) => {
+    if (!(host instanceof HTMLElement)) return;
+    const original = host.querySelector('.promotion:not([aria-hidden="true"])');
+    const items = original ? Array.from(original.querySelectorAll(':scope > .promotion__item')) : [];
+    const visible = items.filter((item) => item instanceof HTMLElement && !item.hidden);
+    if (!window.Shopify?.designMode) host.hidden = visible.length === 0;
+    host.querySelectorAll('.promotion').forEach((promotion) => {
+      const list = Array.from(promotion.querySelectorAll(':scope > .promotion__item')).filter((i) => !(/** @type {HTMLElement} */ (i).hidden));
+      promotion.querySelectorAll('.is-mc-last').forEach((i) => i.classList.remove('is-mc-last'));
+      list.at(-1)?.classList.add('is-mc-last');
+    });
+  });
+  // "Offerte per te": count of the visible offers; tab and drawer gone at zero.
+  document.querySelectorAll('[data-mc-offers]').forEach((drawer) => {
+    const count = Array.from(drawer.querySelectorAll('.spotlight__item')).filter((i) => !(/** @type {HTMLElement} */ (i).hidden)).length;
+    drawer.querySelectorAll('[data-mc-offer-count]').forEach((el) => { el.textContent = String(count); });
+    const teaser = document.querySelector(`[data-toggle-spotlight][aria-controls="${drawer.id}"]`);
+    if (teaser) {
+      teaser.querySelectorAll('[data-mc-offer-count]').forEach((el) => { el.textContent = String(count); });
+      if (!window.Shopify?.designMode) teaser.toggleAttribute('data-mc-empty', count === 0);
+    }
+    if (count === 0 && !window.Shopify?.designMode && drawer.hasAttribute('open')) /** @type {any} */ (drawer).close?.();
+  });
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mcScheduleTick);
+else mcScheduleTick();
+document.addEventListener('shopify:section:load', mcScheduleTick);
+// Timers are throttled in background tabs: re-check when the tab comes back.
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') mcScheduleTick(); });
+
+/* Promo bar pause button (WCAG 2.2.2) */
+document.addEventListener('click', (event) => {
+  const button = event.target instanceof Element ? event.target.closest('.mc-promo-pause') : null;
+  if (!(button instanceof HTMLElement)) return;
+  const bar = button.closest('.section--scrolling-promotion')?.querySelector('scrolling-promotion');
+  if (!bar) return;
+  const paused = button.getAttribute('aria-pressed') !== 'true';
+  button.setAttribute('aria-pressed', String(paused));
+  button.setAttribute('aria-label', (paused ? button.dataset.labelPlay : button.dataset.labelPause) || '');
+  bar.toggleAttribute('data-mc-paused', paused);
+});
+
+/* ------------------------------------------------------------------ */
+/* Third-party widget slots ([data-mc-widget], e.g. Feedaty)           */
+/* ------------------------------------------------------------------ */
+// The slot stays out of the layout until the widget draws something visible (image, iframe, svg or text);
+// after MC_WIDGET_TIMEOUT without that (missing, slow or failing script) it is removed for good.
+const MC_WIDGET_TIMEOUT = 8000;
+
+function mcWidgetHasContent(/** @type {HTMLElement} */ slot) {
+  return Array.from(slot.querySelectorAll('*')).some((el) => {
+    if (/^(SCRIPT|STYLE|NOSCRIPT|LINK|META|TEMPLATE)$/.test(el.tagName)) return false;
+    const box = el.getBoundingClientRect();
+    if (box.width < 2 || box.height < 2) return false;
+    return /^(IMG|IFRAME|SVG|CANVAS|PICTURE|VIDEO)$/i.test(el.tagName) || (el.textContent || '').trim().length > 0;
+  });
+}
+
+function initMcWidgetSlot(/** @type {HTMLElement} */ slot) {
+  if (slot.hasAttribute('data-mc-widget-ready') || slot.hasAttribute('data-mc-widget-failed')) return;
+  const started = Date.now();
+  const check = () => {
+    if (mcWidgetHasContent(slot)) {
+      slot.setAttribute('data-mc-widget-ready', '');
+      return;
+    }
+    if (Date.now() - started > MC_WIDGET_TIMEOUT) {
+      slot.setAttribute('data-mc-widget-failed', '');
+      return;
+    }
+    window.setTimeout(check, 400);
+  };
+  check();
+}
+
+function initMcWidgetSlots() {
+  document.querySelectorAll('[data-mc-widget]').forEach((slot) => {
+    if (slot instanceof HTMLElement) initMcWidgetSlot(slot);
+  });
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMcWidgetSlots);
+else initMcWidgetSlots();
+document.addEventListener('shopify:section:load', initMcWidgetSlots);

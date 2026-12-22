@@ -439,6 +439,10 @@
       "min_error": "Este artículo tiene un mínimo de {{ min }}",
       "max_error": "Este artículo tiene un máximo de {{ max }}",
       "step_error": "Solo puedes añadir este artículo en incrementos de {{ step }}"
+    },
+    "mc_promo": {
+      "pause": "Pausar los mensajes",
+      "play": "Reanudar los mensajes"
     }
   },
   "localization": {

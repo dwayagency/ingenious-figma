@@ -1,5 +1,13 @@
 {% liquid
   assign position = 'left,center,right' | split: ','
+  # MisterCucina: one mount point per position. An app block (e.g. the Feedaty app) has no position setting and
+  # sits on the left: there the "MC · Widget HTML" block is not rendered, so the widget never appears twice.
+  assign mc_app_positions = ''
+  for block in section.blocks
+    if block.type == '@app'
+      assign mc_app_positions = mc_app_positions | append: ',left,'
+    endif
+  endfor
 %}
 <div
   class="topbar section--padding color-{{ section.settings.color_scheme }} page-width page-width--{{ section.settings.container }}{% if section.settings.show_separator_line %} topbar--show-separator-line{% endif %}"
@@ -35,11 +43,19 @@
                 <p>{{- block.settings.text -}}</p>
               </div>
             {% when '@app' %}
-              <div class="topbar__app mc-topbar-widget">{% render block %}</div>
+              <div class="topbar__app mc-topbar-widget" data-mc-widget="app">{% render block %}</div>
             {% when 'mc_html' %}
-              {%- comment -%} MisterCucina: free HTML widget (e.g. Feedaty) {%- endcomment -%}
-              {%- if block.settings.html != blank -%}
-                <div class="topbar__widget mc-topbar-widget{% if block.settings.show_mobile %} mc-topbar-widget--mobile{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.html }}</div>
+              {%- comment -%}
+                MisterCucina: free HTML widget (e.g. Feedaty). Kept out of the layout until it really shows something;
+                if it stays empty (missing, slow or failing script) it is removed: no empty box, no static score.
+              {%- endcomment -%}
+              {%- assign mc_pos_key = ',' | append: pos | append: ',' -%}
+              {%- if mc_app_positions contains mc_pos_key -%}
+                {%- if request.design_mode -%}
+                  <div class="topbar__widget mc-topbar-widget mc-topbar-widget--empty" {{ block.shopify_attributes }}>Un'app occupa già questa posizione: questo widget non viene mostrato</div>
+                {%- endif -%}
+              {%- elsif block.settings.html != blank -%}
+                <div class="topbar__widget mc-topbar-widget{% if block.settings.show_mobile %} mc-topbar-widget--mobile{% endif %}" data-mc-widget="html" {{ block.shopify_attributes }}>{{ block.settings.html }}</div>
               {%- elsif request.design_mode -%}
                 <div class="topbar__widget mc-topbar-widget mc-topbar-widget--empty" {{ block.shopify_attributes }}>Widget HTML (Feedaty): incollalo nel blocco</div>
               {%- endif -%}

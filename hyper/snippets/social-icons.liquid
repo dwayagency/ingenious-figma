@@ -37,11 +37,27 @@
     assign show_vimeo = true
   endif
 %}
+{%- liquid
+  # MisterCucina: a profile is shown only with a valid address (http:// or https://), never as an empty link.
+  assign mc_ok = ','
+  assign mc_nets = 'facebook,twitter,instagram,tiktok,pinterest,snapchat,tumblr,youtube,vimeo' | split: ','
+  for mc_net in mc_nets
+    assign mc_key = 'social_' | append: mc_net | append: '_link'
+    assign mc_url = settings[mc_key] | strip
+    assign mc_p8 = mc_url | slice: 0, 8 | downcase
+    assign mc_p7 = mc_url | slice: 0, 7 | downcase
+    if mc_url.size > 10
+      if mc_p8 == 'https://' or mc_p7 == 'http://'
+        assign mc_ok = mc_ok | append: mc_net | append: ','
+      endif
+    endif
+  endfor
+-%}
 <ul
   class="list-unstyled flex flex-wrap gap-x-3 gap-y-2 items-center socials--{{ icon_type | default: 'bordered' }}{% if class %} {{ class }}{% endif %}"
   role="list"
 >
-  {%- if settings.social_facebook_link != blank and show_facebook -%}
+  {%- if mc_ok contains ',facebook,' and show_facebook -%}
     <li class="social__item inline-flex">
       <a
         href="{{ settings.social_facebook_link }}"
@@ -52,7 +68,7 @@
       </a>
     </li>
   {%- endif -%}
-  {%- if settings.social_twitter_link != blank and show_twitter -%}
+  {%- if mc_ok contains ',twitter,' and show_twitter -%}
     <li class="social__item inline-flex">
       <a
         href="{{ settings.social_twitter_link }}"
@@ -63,7 +79,7 @@
       </a>
     </li>
   {%- endif -%}
-  {%- if settings.social_instagram_link != blank and show_instagram -%}
+  {%- if mc_ok contains ',instagram,' and show_instagram -%}
     <li class="social__item inline-flex">
       <a
         href="{{ settings.social_instagram_link }}"
@@ -74,7 +90,7 @@
       </a>
     </li>
   {%- endif -%}
-  {%- if settings.social_tiktok_link != blank and show_tiktok -%}
+  {%- if mc_ok contains ',tiktok,' and show_tiktok -%}
     <li class="social__item inline-flex">
       <a
         href="{{ settings.social_tiktok_link }}"
@@ -85,7 +101,7 @@
       </a>
     </li>
   {%- endif -%}
-  {%- if settings.social_pinterest_link != blank and show_pinterest -%}
+  {%- if mc_ok contains ',pinterest,' and show_pinterest -%}
     <li class="social__item inline-flex">
       <a
         href="{{ settings.social_pinterest_link }}"
@@ -96,7 +112,7 @@
       </a>
     </li>
   {%- endif -%}
-  {%- if settings.social_snapchat_link != blank and show_snapchat -%}
+  {%- if mc_ok contains ',snapchat,' and show_snapchat -%}
     <li class="social__item inline-flex">
       <a
         href="{{ settings.social_snapchat_link }}"
@@ -107,7 +123,7 @@
       </a>
     </li>
   {%- endif -%}
-  {%- if settings.social_tumblr_link != blank and show_tumblr -%}
+  {%- if mc_ok contains ',tumblr,' and show_tumblr -%}
     <li class="social__item inline-flex">
       <a
         href="{{ settings.social_tumblr_link }}"
@@ -118,7 +134,7 @@
       </a>
     </li>
   {%- endif -%}
-  {%- if settings.social_youtube_link != blank and show_youtube -%}
+  {%- if mc_ok contains ',youtube,' and show_youtube -%}
     <li class="social__item inline-flex">
       <a
         href="{{ settings.social_youtube_link }}"
@@ -129,7 +145,7 @@
       </a>
     </li>
   {%- endif -%}
-  {%- if settings.social_vimeo_link != blank and show_vimeo -%}
+  {%- if mc_ok contains ',vimeo,' and show_vimeo -%}
     <li class="social__item inline-flex">
       <a
         href="{{ settings.social_vimeo_link }}"

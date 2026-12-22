@@ -1924,12 +1924,12 @@
 
 /* Topbar widget on mobile (block "MC · Widget HTML" with "Mostra anche su mobile") */
 @media (max-width: 1023px) {
-  .topbar__column:has(.mc-topbar-widget--mobile) {
+  .topbar__column:has(.mc-topbar-widget--mobile[data-mc-widget-ready]) {
     display: flex !important;
     justify-content: center;
   }
 
-  .topbar__column:has(.mc-topbar-widget--mobile) > :not(.mc-topbar-widget--mobile) {
+  .topbar__column:has(.mc-topbar-widget--mobile[data-mc-widget-ready]) > :not(.mc-topbar-widget--mobile) {
     display: none;
   }
 }
@@ -4054,4 +4054,146 @@ sticky-atc-bar-minimalist .f-price-item {
   min-height: 32px;
   display: inline-flex;
   align-items: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scheduled content (snippets/mc-schedule.liquid + mistercucina.js)  */
+/* ------------------------------------------------------------------ */
+.mc-sched-host[hidden],
+[data-mc-start][hidden],
+[data-mc-end][hidden],
+.toggle-spotlight-drawer[data-mc-empty] {
+  display: none !important;
+}
+
+/* Theme editor only: messages and offers outside their window or switched off */
+.mc-sched-off {
+  opacity: 0.55;
+  outline: 1px dashed currentColor;
+  outline-offset: 2px;
+}
+
+.mc-sched-note {
+  display: inline-block;
+  margin-inline-start: 0.8rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #ca442e;
+  font-size: 1.2rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Promo bar: separator after each visible message (none after the last one when the bar does not scroll) */
+.promotion__item {
+  align-items: center;
+}
+
+.promotion__sep {
+  margin-inline-start: var(--h-spacing);
+  opacity: 0.9;
+}
+
+.promotion:not(.promotion--animated) .is-mc-last .promotion__sep {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .promotion__sep {
+    margin-inline-start: var(--h-spacing-mobile);
+  }
+}
+
+/* Promo bar: pause / play (the bar keeps its height; the button sits on the right edge) */
+.section--scrolling-promotion {
+  position: relative;
+}
+
+.mc-promo-pause {
+  position: absolute;
+  inset-inline-end: 0.8rem;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #ca442e;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.mc-promo-pause svg {
+  fill: currentColor;
+}
+
+.mc-promo-pause:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.mc-promo-pause .mc-promo-pause__play,
+.mc-promo-pause[aria-pressed='true'] .mc-promo-pause__pause {
+  display: none;
+}
+
+.mc-promo-pause[aria-pressed='true'] .mc-promo-pause__play {
+  display: block;
+}
+
+scrolling-promotion[data-mc-paused] .promotion--animated {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-promo-pause {
+    display: none;
+  }
+}
+
+/* "Offerte per te": optional image instead of the icon */
+.spotlight__item-icon.mc-offer-image img {
+  display: block;
+  width: 6.4rem;
+  height: 6.4rem;
+  object-fit: cover;
+  border-radius: 0.8rem;
+}
+
+/* Third-party widget slots (Feedaty…): rendered off-screen until they show something, removed if they never do */
+[data-mc-widget]:not([data-mc-widget-ready]) {
+  position: absolute !important;
+  inset-inline-start: -9999px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+[data-mc-widget][data-mc-widget-failed] {
+  display: none !important;
+}
+
+/* Footer: "I nostri brand" in orange (D02) */
+.footer a[href$='/pages/marche'] {
+  color: var(--mc-orange);
+}
+
+/* D01 · mobile header: logo exactly centred (Figma M01 115:2843), menu + search on the left, account + cart on the right */
+@media (max-width: 1023px) {
+  .header__top {
+    --header-grid-template: "icons-left logo icons" "search search search" / minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  }
+
+  .header__top .header__logo {
+    justify-self: center;
+  }
+
+  .header__top .header__icons {
+    justify-content: flex-end;
+  }
 }

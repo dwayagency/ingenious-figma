@@ -5,14 +5,6 @@
     "promo": {
       "type": "scrolling-promotion",
       "blocks": {
-        "text_sep0": {
-          "type": "text",
-          "settings": {
-            "text": "✦",
-            "text_size": "text-base",
-            "text_opacity": 100
-          }
-        },
         "text_msg0": {
           "type": "text",
           "settings": {
@@ -21,26 +13,10 @@
             "text_opacity": 100
           }
         },
-        "text_sep1": {
-          "type": "text",
-          "settings": {
-            "text": "✦",
-            "text_size": "text-base",
-            "text_opacity": 100
-          }
-        },
         "text_msg1": {
           "type": "text",
           "settings": {
             "text": "Garanzia+: 3 anni di protezione in più",
-            "text_size": "text-base",
-            "text_opacity": 100
-          }
-        },
-        "text_sep2": {
-          "type": "text",
-          "settings": {
-            "text": "✦",
             "text_size": "text-base",
             "text_opacity": 100
           }
@@ -55,11 +31,8 @@
         }
       },
       "block_order": [
-        "text_sep0",
         "text_msg0",
-        "text_sep1",
         "text_msg1",
-        "text_sep2",
         "text_msg2"
       ],
       "settings": {
@@ -70,7 +43,9 @@
         "h_spacing": 28,
         "show_section_divider": false,
         "padding_top": 8,
-        "padding_bottom": 8
+        "padding_bottom": 8,
+        "mc_separator": "✦",
+        "mc_pause_button": true
       }
     },
     "topbar": {

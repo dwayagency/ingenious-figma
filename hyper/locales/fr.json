@@ -439,6 +439,10 @@
       "min_error": "La quantité minimale pour cet article est de {{ min }}",
       "max_error": "La quantité maximale pour cet article est de {{ max }}",
       "step_error": "Vous ne pouvez ajouter cet article que par incréments de {{ step }}"
+    },
+    "mc_promo": {
+      "pause": "Mettre les messages en pause",
+      "play": "Reprendre le défilement des messages"
     }
   },
   "localization": {

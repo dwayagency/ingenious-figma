@@ -1967,31 +1967,38 @@
       },
       {
         "type": "paragraph",
-        "content": "Usati nella fascia contatti del footer (blocchi colonna con \"MC · Contenuto dinamico\"). Lascia vuoto un campo per nascondere il blocco corrispondente."
+        "content": "Usati nella fascia contatti del footer (blocchi colonna con \"MC · Contenuto dinamico\"): ordine, icona e visibilità si scelgono nel blocco. Un campo vuoto nasconde la colonna e la griglia si stringe. Inserisci solo dati verificati: nessun valore di esempio viene mostrato."
       },
       {
         "type": "text",
         "id": "mc_phone",
         "label": "Telefono (Chiamaci)",
-        "info": "Es. +39 0861 000000. Vuoto: il blocco Chiamaci non compare."
+        "info": "Es. 085 000 0000. Diventa un link tel:. Vuoto: colonna nascosta."
       },
       {
         "type": "text",
         "id": "mc_email",
         "label": "Email (Scrivici)",
-        "info": "Vuoto: si usa l'email del negozio impostata in Shopify."
+        "info": "Vuoto: l'email del negozio (Impostazioni › Generali). Diventa un link mailto:."
+      },
+      {
+        "type": "text",
+        "id": "mc_whatsapp",
+        "label": "WhatsApp (facoltativo)",
+        "info": "Numero con prefisso internazionale, es. +39 333 000 0000. Diventa un link wa.me. Vuoto: colonna nascosta."
       },
       {
         "type": "text",
         "id": "mc_hours",
         "label": "Orari servizio clienti",
-        "default": "Lun–Ven 9:00–18:00"
+        "info": "Es. Lun–Ven 9:00–18:00. Vuoto: colonna nascosta (nessun orario di esempio)."
       },
       {
         "type": "text",
         "id": "mc_address",
         "label": "Sede",
-        "default": "Mosciano Sant'Angelo (TE)"
+        "default": "Mosciano Sant'Angelo (TE)",
+        "info": "Vuoto: la città dell'indirizzo del negozio. Diventa un link a Google Maps."
       },
       {
         "type": "header",

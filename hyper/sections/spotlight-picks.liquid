@@ -1,8 +1,29 @@
 {%- liquid
   assign modal_id = 'SpotlightModal-' | append: section.id
   assign block_size = section.blocks.size
+
+  # MisterCucina: offers are entered by hand (no discount is imported). Each one can be switched off and scheduled
+  # (MC · Programmazione, snippets/mc-schedule.liquid). Shown to shoppers: enabled, with a title, inside the window.
+  # The count is the number of offers visible now; at zero the tab and the drawer are not shown.
+  assign mc_live = 0
+  assign mc_renderable = 0
+  for block in section.blocks
+    if block.settings.mc_enabled == false or block.settings.heading == blank
+      continue
+    endif
+    capture mc_sched
+      render 'mc-schedule', starts: block.settings.mc_starts_at, ends: block.settings.mc_expires_at
+    endcapture
+    assign mc_state = mc_sched | split: '|' | first
+    if mc_state == 'live'
+      assign mc_live = mc_live | plus: 1
+      assign mc_renderable = mc_renderable | plus: 1
+    elsif mc_state == 'upcoming'
+      assign mc_renderable = mc_renderable | plus: 1
+    endif
+  endfor
 -%}
-{%- if block_size > 0 -%}
+{%- if mc_renderable > 0 or request.design_mode and block_size > 0 -%}
   {%- style -%}
     .toggle-spotlight-drawer {
       position: fixed;
@@ -49,6 +70,7 @@
   <noscript>{{ 'section-spotlight-picks.css' | asset_url | stylesheet_tag }}</noscript>
   <spotlight-pick
     id="{{ modal_id }}"
+    data-mc-offers
     class="drawer drawer--right drawer--spotlight"
     shopify-design-mode
     hidden
@@ -71,11 +93,7 @@
                 hl_style_color: section.settings.highlight_style_color,
                 hl_text_color: section.settings.highlight_text_color
               %}
-              <span
-                >(
-                {{- block_size -}}
-                )</span
-              >
+              <span>(<span data-mc-offer-count>{{ mc_live }}</span>)</span>
             </{{ section.settings.heading_tag }}>
             <button
               class="drawer__close-btn z-1 static"
@@ -89,38 +107,67 @@
         </div>
         <div class="drawer__body flex-grow v-scrollable">
           <div class="spotlight__list flex flex-col">
-            {%- assign mc_now = 'now' | date: '%s' | plus: 0 -%}
             {%- for block in section.blocks -%}
-              {%- comment -%}
-                MisterCucina: an offer is shown only inside its real validity window ("MC · Valida dal / fino al"
-                in the block, e.g. the dates of the discount code in Shopify). Outside it, it is hidden to
-                shoppers; in the theme editor it stays visible so it can be edited.
-              {%- endcomment -%}
               {%- liquid
-                assign mc_hidden = false
-                if block.settings.mc_starts_at != blank
-                  assign mc_start = block.settings.mc_starts_at | date: '%s' | plus: 0
-                  if mc_start > mc_now
-                    assign mc_hidden = true
+                assign mc_off = false
+                if block.settings.mc_enabled == false
+                  assign mc_off = true
+                endif
+                capture mc_sched
+                  render 'mc-schedule', starts: block.settings.mc_starts_at, ends: block.settings.mc_expires_at
+                endcapture
+                assign mc_sched = mc_sched | split: '|'
+                assign mc_state = mc_sched[0]
+                if request.design_mode == false
+                  if mc_off or block.settings.heading == blank or mc_state == 'expired' or mc_state == 'invalid'
+                    continue
                   endif
                 endif
-                if block.settings.mc_expires_at != blank
-                  assign mc_end = block.settings.mc_expires_at | date: '%s' | plus: 0
-                  if mc_end > 0 and mc_end < mc_now
-                    assign mc_hidden = true
+                capture mc_attrs
+                  if mc_sched[1] != blank
+                    echo ' data-mc-start="' | append: mc_sched[1] | append: '"'
                   endif
-                endif
+                  if mc_sched[2] != blank
+                    echo ' data-mc-end="' | append: mc_sched[2] | append: '"'
+                  endif
+                  if request.design_mode
+                    echo ' data-mc-design'
+                  elsif mc_state == 'upcoming'
+                    echo ' hidden'
+                  endif
+                endcapture
+                capture mc_note
+                  if request.design_mode
+                    if mc_off
+                      echo 'Offerta disattivata. '
+                    endif
+                    if block.settings.heading == blank
+                      echo "Manca il titolo: l'offerta non è visibile. "
+                    endif
+                    if mc_state != 'live'
+                      echo mc_sched[3]
+                    endif
+                  endif
+                endcapture
+                assign mc_note = mc_note | strip
               -%}
-              {%- if mc_hidden and request.design_mode == false -%}{%- continue -%}{%- endif -%}
               <div
-                class="spotlight__item flex items-center gap-3 theme-radius color-{{ block.settings.color_scheme }}"
-                {{ block.shopify_attributes }}
+                class="spotlight__item flex items-center gap-3 theme-radius color-{{ block.settings.color_scheme }}{% if mc_note != blank %} mc-sched-off{% endif %}"
+                {{ block.shopify_attributes }}{{ mc_attrs }}
               >
                 {%- case block.type -%}
                   {%- when 'item' -%}
                     <div class="spotlight__item-info flex-grow flex gap-3">
-                      <div class="spotlight__item-icon shrink-0">
-                        {% render 'icons', icon: block.settings.icon, size: block.settings.icon_size %}
+                      <div class="spotlight__item-icon shrink-0{% if block.settings.mc_image != blank %} mc-offer-image{% endif %}">
+                        {%- if block.settings.mc_image != blank -%}
+                          {{
+                            block.settings.mc_image
+                            | image_url: width: 160
+                            | image_tag: loading: 'lazy', width: 64, height: 64, alt: ''
+                          }}
+                        {%- else -%}
+                          {% render 'icons', icon: block.settings.icon, size: block.settings.icon_size %}
+                        {%- endif -%}
                       </div>
                       <div class="spotlight__item-content flex flex-col gap-1">
                         <h3 class="spotlight__item-heading {{ block.settings.heading_size }}">
@@ -135,6 +182,7 @@
                         {%- if block.settings.description != blank -%}
                           <div class="rte text-subtext">{{- block.settings.description -}}</div>
                         {%- endif -%}
+                        {%- if mc_note != blank -%}<span class="mc-sched-note">{{ mc_note | escape }}</span>{%- endif -%}
                       </div>
                     </div>
                     {%- if block.settings.button_label != blank -%}
@@ -150,8 +198,16 @@
                     {%- endif -%}
                   {%- when 'discount' -%}
                     <div class="spotlight__item-info flex-grow flex gap-3">
-                      <div class="spotlight__item-icon shrink-0">
-                        {% render 'icons', icon: block.settings.icon, size: block.settings.icon_size %}
+                      <div class="spotlight__item-icon shrink-0{% if block.settings.mc_image != blank %} mc-offer-image{% endif %}">
+                        {%- if block.settings.mc_image != blank -%}
+                          {{
+                            block.settings.mc_image
+                            | image_url: width: 160
+                            | image_tag: loading: 'lazy', width: 64, height: 64, alt: ''
+                          }}
+                        {%- else -%}
+                          {% render 'icons', icon: block.settings.icon, size: block.settings.icon_size %}
+                        {%- endif -%}
                       </div>
                       <div class="spotlight__item-content flex flex-col gap-1">
                         <h3 class="spotlight__item-heading {{ block.settings.heading_size }}">
@@ -166,6 +222,7 @@
                         {%- if block.settings.description != blank -%}
                           <div class="rte text-subtext">{{- block.settings.description -}}</div>
                         {%- endif -%}
+                        {%- if mc_note != blank -%}<span class="mc-sched-note">{{ mc_note | escape }}</span>{%- endif -%}
                       </div>
                     </div>
                     {%- if block.settings.button_label != blank -%}
@@ -208,11 +265,12 @@
     aria-haspopup="dialog"
     aria-controls="{{ modal_id }}"
     data-toggle-spotlight
+    {% if mc_live == 0 and request.design_mode == false %}data-mc-empty{% endif %}
     style="--color-button: {{ section.settings.teaser_button_background.red }},{{ section.settings.teaser_button_background.green }},{{ section.settings.teaser_button_background.blue }};--color-button-text:{{ section.settings.teaser_button_text_color.red }},{{ section.settings.teaser_button_text_color.green }},{{ section.settings.teaser_button_text_color.blue }};"
   >
     <div class="btn__text flex items-center gap-2">
       <div class="badge shrink text-sm-extra inline-flex items-center justify-center">
-        <span class="badge-count">{{ block_size }}</span>
+        <span class="badge-count" data-mc-offer-count>{{ mc_live }}</span>
       </div>
       {{- section.settings.teaser_button_label -}}
       {%- if section.settings.show_close_teaser_button -%}
@@ -587,7 +645,6 @@
           "type": "inline_richtext",
           "id": "heading",
           "label": "t:general.heading.label",
-          "default": "New Arrivals",
           "info": "t:general.heading.info"
         },
         {
@@ -665,14 +722,12 @@
         {
           "type": "richtext",
           "id": "description",
-          "label": "t:general.text.label",
-          "default": "<p>Highlight new products to keep your store fresh and engaging</p>"
+          "label": "t:general.text.label"
         },
         {
           "type": "text",
           "id": "button_label",
-          "label": "t:general.button.button_label.label",
-          "default": "Button label"
+          "label": "t:general.button.button_label.label"
         },
         {
           "type": "url",
@@ -805,19 +860,31 @@
         },
         {
           "type": "header",
-          "content": "MC · Validità dell'offerta"
+          "content": "MC · Programmazione"
+        },
+        {
+          "type": "checkbox",
+          "id": "mc_enabled",
+          "label": "Attiva",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "mc_image",
+          "label": "Immagine",
+          "info": "Sostituisce l'icona. Quadrata, almeno 160 px."
         },
         {
           "type": "text",
           "id": "mc_starts_at",
-          "label": "Valida dal",
-          "info": "Data e ora ISO, es. 2026-12-21T00:00:00+01:00. Vuoto: subito."
+          "label": "Visibile dal",
+          "info": "AAAA-MM-GG oppure AAAA-MM-GG HH:MM, ora del negozio (Roma, ora legale inclusa). Incluso. Vuoto: subito."
         },
         {
           "type": "text",
           "id": "mc_expires_at",
-          "label": "Valida fino al",
-          "info": "Es. 2027-01-14T23:59:59+01:00 (come lo sconto in Shopify). Dopo questa data l'offerta sparisce. Vuoto: sempre visibile."
+          "label": "Visibile fino al",
+          "info": "Stesso formato. Escluso: a quell'ora l'offerta sparisce, anche a pagina aperta. Usa le stesse date dello sconto in Shopify: il tema non le legge da solo."
         }
       ]
     },
@@ -963,7 +1030,6 @@
           "type": "inline_richtext",
           "id": "heading",
           "label": "t:general.heading.label",
-          "default": "Highlight Deals and Discounts",
           "info": "t:general.heading.info"
         },
         {
@@ -1041,8 +1107,7 @@
         {
           "type": "richtext",
           "id": "description",
-          "label": "t:general.text.label",
-          "default": "<p>Showcase top discounts to help customers find great deals quickly</p>"
+          "label": "t:general.text.label"
         },
         {
           "type": "text",
@@ -1182,19 +1247,31 @@
         },
         {
           "type": "header",
-          "content": "MC · Validità dell'offerta"
+          "content": "MC · Programmazione"
+        },
+        {
+          "type": "checkbox",
+          "id": "mc_enabled",
+          "label": "Attiva",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "mc_image",
+          "label": "Immagine",
+          "info": "Sostituisce l'icona. Quadrata, almeno 160 px."
         },
         {
           "type": "text",
           "id": "mc_starts_at",
-          "label": "Valida dal",
-          "info": "Data e ora ISO, es. 2026-12-21T00:00:00+01:00. Vuoto: subito."
+          "label": "Visibile dal",
+          "info": "AAAA-MM-GG oppure AAAA-MM-GG HH:MM, ora del negozio (Roma, ora legale inclusa). Incluso. Vuoto: subito."
         },
         {
           "type": "text",
           "id": "mc_expires_at",
-          "label": "Valida fino al",
-          "info": "Es. 2027-01-14T23:59:59+01:00 (come lo sconto in Shopify). Dopo questa data l'offerta sparisce. Vuoto: sempre visibile."
+          "label": "Visibile fino al",
+          "info": "Stesso formato. Escluso: a quell'ora l'offerta sparisce, anche a pagina aperta. Usa le stesse date dello sconto in Shopify: il tema non le legge da solo."
         }
       ]
     }
