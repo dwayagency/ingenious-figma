@@ -85,16 +85,21 @@
       assign dg = blank
     endif
   endif
-  if dg != blank
-    assign kept = ''
-    for key in shown
-      assign s = block.settings[key]
-      unless s.handle == 'servizio-consegna-al-piano' or s.handle == 'servizio-installazione' or s.handle == 'servizio-ritiro-usato'
-        assign kept = kept | append: key | append: ','
-      endunless
-    endfor
-    assign shown = kept | split: ','
-  endif
+  # The single services "Consegna al piano" and "Installazione e allacciamento" are not sold any more (client
+  # decision 22/12/2026): delivery and installation exist only for the groups of the client table, above.
+  # "Ritiro dell'usato" stays as a single service on products outside those groups.
+  assign kept = ''
+  for key in shown
+    assign s = block.settings[key]
+    if s.handle == 'servizio-consegna-al-piano' or s.handle == 'servizio-installazione'
+      continue
+    endif
+    if dg != blank and s.handle == 'servizio-ritiro-usato'
+      continue
+    endif
+    assign kept = kept | append: key | append: ','
+  endfor
+  assign shown = kept | split: ','
 -%}
 {%- if hide == false and dg != blank -%}
   {%- liquid

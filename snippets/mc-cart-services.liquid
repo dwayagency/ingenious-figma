@@ -5,7 +5,7 @@
   data-mc-cart-services; rules in assets/mc-cart-config.js). Prices are the Shopify prices of the services.
     - appliances of a delivery group (snippets/mc-delivery-group.liquid): "Consegna al piano" / "Consegna al piano e
       installazione" (one at a time) and "Ritiro dell'usato (RAEE)", always its own cart line (product servizio-ritiro-usato)
-    - other appliances: the single services Consegna al piano, Installazione e allacciamento, Ritiro dell'usato
+    - other appliances: only "Ritiro dell'usato (RAEE)" (no delivery / installation outside the client table)
     - Garanzia+ (settings.mc_warranty_product), unless the product has the tag no-garanzia
   Not shown on service lines, nor on products tagged mc-addon / servizio / no-servizi.
 
@@ -113,7 +113,8 @@
   # appliances outside the delivery groups: the single services, as on the product page
   assign singles = ''
   if dg == blank
-    assign singles = 'servizio-consegna-al-piano,servizio-installazione,servizio-ritiro-usato' | split: ','
+    # outside the delivery groups only the pick-up is offered (no single delivery / installation: decision 22/12/2026)
+    assign singles = 'servizio-ritiro-usato' | split: ','
   endif
   # has_visible: services the shopper sees here; has_any also counts Garanzia+, whose box is kept (hidden) so the
   # Garanzia+ choice under the products can update this line
