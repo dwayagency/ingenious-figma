@@ -1,6 +1,6 @@
 {%- doc -%}
   "In evidenza" on the product page (Figma 03 / M03): up to 4 tiles with the product's key specs
-  (value + label) and the energy class, then the product documents.
+  (value + label) and the energy class, then the product documents (Icecat PDFs from custom.documenti when present).
 
   Tiles come from the metafields listed in "Specifiche in evidenza" (one "namespace.key: Etichetta | icona"
   per line, in priority order): the first ones with a value are shown, so each category shows its own
@@ -77,7 +77,23 @@
   endcapture
 
   capture docs
+    # Icecat PDFs (docs/mistercucina/scripts/icecat-documenti.py): metafield custom.documenti, normalised names, in order.
+    # When it is present it replaces the documents listed in the block settings.
+    assign icecat_docs = product.metafields.custom.documenti.value
+    if icecat_docs != blank
+      for d in icecat_docs
+        if d.url != blank and d.nome != blank
+          echo '<li><a href="' | append: d.url | append: '" target="_blank" rel="noopener">'
+          render 'mc-icon', name: 'file', size: 16
+          echo d.nome | escape
+          echo '<span class="visually-hidden"> (PDF, si apre in una nuova scheda)</span></a></li>'
+        endif
+      endfor
+    endif
     assign doc_lines = block.settings.documents | newline_to_br | split: '<br />'
+    if icecat_docs != blank
+      assign doc_lines = ''
+    endif
     for line in doc_lines
       assign parts = line | strip | split: ':'
       if parts.size < 2
