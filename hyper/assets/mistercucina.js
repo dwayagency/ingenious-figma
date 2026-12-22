@@ -817,11 +817,11 @@ document.addEventListener('change', (event) => {
   const line = /** @type {HTMLInputElement|null} */ (box.querySelector('input[data-mc-addon]'));
   if (!line) return;
   const base = radio?.value || '';
-  if (raee) {
-    raee.disabled = !base;
-    if (!base) raee.checked = false;
-  }
-  const variant = base && raee?.checked ? radio?.dataset.raeeVariant || base : base;
+  // pick-up price label: free with a delivery option, the single "Ritiro dell'usato" price without
+  const priceEl = /** @type {HTMLElement|null} */ (raee?.closest('label')?.querySelector('.mc-services__price') || null);
+  if (priceEl) priceEl.textContent = (base ? priceEl.dataset.with : priceEl.dataset.alone || priceEl.dataset.with) || '';
+  let variant = base;
+  if (raee?.checked) variant = base ? radio?.dataset.raeeVariant || base : raee.dataset.aloneVariant || '';
   line.checked = !!variant;
   line.dataset.variantId = variant;
   line.dispatchEvent(new Event('change', { bubbles: true }));
