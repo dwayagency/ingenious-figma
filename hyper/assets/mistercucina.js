@@ -739,39 +739,37 @@ function mcCartServicesSpec(/** @type {HTMLElement} */ box) {
   return services.filter((s) => s.id);
 }
 
-document.addEventListener('change', async (event) => {
-  const target = event.target;
-  if (!(target instanceof HTMLInputElement)) return;
-  const box = /** @type {HTMLElement|null} */ (target.closest('[data-mc-cart-services]'));
-  if (!box) return;
+/** New properties of an appliance line from its services box (configuration key + services list). */
+function mcCartServicesProps(/** @type {HTMLElement} */ box) {
   const cfg = /** @type {any} */ (window).MCCart;
-  if (!cfg) return;
-  // the two delivery options exclude each other
-  if (target.dataset.kind === 'delivery' && target.checked) {
-    box.querySelectorAll('input[data-kind="delivery"]').forEach((input) => {
-      if (input !== target) /** @type {HTMLInputElement} */ (input).checked = false;
-    });
-  }
   const services = mcCartServicesSpec(box);
-  const variant = box.dataset.variant || '';
   /** @type {Record<string, string>} */
   const properties = {};
   (box.dataset.props || '').split('¶').filter(Boolean).forEach((pair) => {
     const [name, value] = pair.split('§');
     if (name) properties[name] = value || '';
   });
-  const key = cfg.configKey(variant, services);
+  const key = cfg.configKey(box.dataset.variant || '', services);
   if (key) {
     properties._mc_key = key;
     properties._mc_services = cfg.servicesSpec(services);
   }
-  const status = box.querySelector('.mc-cart-services__status');
-  const inputs = Array.from(box.querySelectorAll('input'));
+  return properties;
+}
+
+/** Writes the configuration of the given appliance lines, then reconciles and re-renders the cart. */
+async function mcCartApply(/** @type {HTMLElement[]} */ boxes, /** @type {HTMLElement} */ host) {
+  if (!(/** @type {any} */ (window).MCCart)) return;
+  const status = host.querySelector('.mc-cart-services__status');
+  const inputs = Array.from(document.querySelectorAll('[data-mc-cart-services] input, [data-mc-cart-warranty] input'));
   inputs.forEach((input) => (/** @type {HTMLInputElement} */ (input).disabled = true));
-  box.classList.add('is-loading');
+  host.classList.add('is-loading');
   if (status) status.textContent = 'Aggiornamento del carrello…';
   try {
-    await mcPost('cart/change.js', { id: box.dataset.lineKey, quantity: Number(box.dataset.quantity || 1), properties });
+    // one line at a time: each change.js answer is the real cart, the next line key is read from the page
+    for (const box of boxes) {
+      await mcPost('cart/change.js', { id: box.dataset.lineKey, quantity: Number(box.dataset.quantity || 1), properties: mcCartServicesProps(box) });
+    }
     await mcReconcile();
     const anyWindow = /** @type {any} */ (window);
     if (anyWindow.FoxTheme?.storefrontActions?.refreshCart) await anyWindow.FoxTheme.storefrontActions.refreshCart();
@@ -779,6 +777,33 @@ document.addEventListener('change', async (event) => {
   } catch (error) {
     if (status) status.textContent = 'Non è stato possibile aggiornare i servizi: ricarica la pagina e riprova.';
     inputs.forEach((input) => (/** @type {HTMLInputElement} */ (input).disabled = false));
-    box.classList.remove('is-loading');
+    host.classList.remove('is-loading');
   }
+}
+
+document.addEventListener('change', (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement)) return;
+  // Garanzia+ under the products: on / off for every appliance of the cart
+  const warrantyBox = /** @type {HTMLElement|null} */ (target.closest('[data-mc-cart-warranty]'));
+  if (warrantyBox) {
+    const on = target.value === 'plus';
+    const boxes = Array.from(document.querySelectorAll('[data-mc-cart-services]')).filter((box) => {
+      const w = /** @type {HTMLInputElement|null} */ (box.querySelector('input[data-warranty]'));
+      if (!w || w.checked === on) return false;
+      w.checked = on;
+      return true;
+    });
+    if (boxes.length) mcCartApply(/** @type {HTMLElement[]} */ (boxes), warrantyBox);
+    return;
+  }
+  const box = /** @type {HTMLElement|null} */ (target.closest('[data-mc-cart-services]'));
+  if (!box) return;
+  // the two delivery options exclude each other
+  if (target.dataset.kind === 'delivery' && target.checked) {
+    box.querySelectorAll('input[data-kind="delivery"]').forEach((input) => {
+      if (input !== target) /** @type {HTMLInputElement} */ (input).checked = false;
+    });
+  }
+  mcCartApply([box], box);
 });

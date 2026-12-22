@@ -1,0 +1,73 @@
+{%- doc -%}
+  Cart page (Figma 08 · 153:5685): Garanzia+ box under the products, same look as the product page box.
+  "Garanzia+ 3 anni" adds Garanzia+ to every appliance of the cart that can have it, "Garanzia di legge" removes it
+  (assets/mistercucina.js, data-mc-cart-warranty: it rewrites the configuration of each appliance line and
+  reconciles the cart). Shown only when at least one appliance can have Garanzia+.
+{%- enddoc -%}
+{%- liquid
+  assign warranty = settings.mc_warranty_product | default: all_products['garanzia-plus-3-anni']
+  assign wv = warranty.selected_or_first_available_variant
+  assign eligible = 0
+  assign covered = 0
+  if warranty != blank and warranty.available
+    assign k_w = ',' | append: wv.id | append: ','
+    for item in cart.items
+      if item.properties['_mc_parent'] != blank or item.product.tags contains 'mc-addon' or item.product.tags contains 'servizio' or item.product.tags contains 'no-garanzia'
+        continue
+      endif
+      assign eligible = eligible | plus: 1
+      assign spec = item.properties['_mc_services'] | append: ''
+      assign parts = spec | split: '.'
+      assign chosen = ','
+      for part in parts
+        assign sid = part | split: ':' | first
+        assign chosen = chosen | append: sid | append: ','
+      endfor
+      if chosen contains k_w
+        assign covered = covered | plus: 1
+      endif
+    endfor
+  endif
+  assign all_covered = false
+  if eligible > 0 and covered == eligible
+    assign all_covered = true
+  endif
+-%}
+{%- if eligible > 0 -%}
+  <div class="mc-warranty mc-cart-warranty" data-mc-cart-warranty data-variant="{{ wv.id }}">
+    <div class="mc-warranty__head">
+      {% render 'mc-warranty-logo' %}
+      <span class="mc-warranty__tag">Consigliato</span>
+    </div>
+    <p class="mc-warranty__title" id="McCartWarrantyTitle">Proteggi i tuoi elettrodomestici per 3 anni in più</p>
+    <ul class="mc-warranty__benefits" role="list">
+      <li>{% render 'mc-icon', name: 'check', size: 16 %}Riparazione o sostituzione</li>
+      <li>{% render 'mc-icon', name: 'check', size: 16 %}Tecnico a domicilio</li>
+      <li>{% render 'mc-icon', name: 'check', size: 16 %}Zero franchigia</li>
+    </ul>
+    <div class="mc-warranty__options" role="radiogroup" aria-labelledby="McCartWarrantyTitle">
+      <label class="mc-warranty__option">
+        <input type="radio" name="mc-cart-warranty" value="legal" {% unless all_covered %}checked{% endunless %}>
+        <span class="mc-warranty__radio" aria-hidden="true"></span>
+        <span class="mc-warranty__option-text">
+          <strong>Garanzia di legge</strong>
+          <small>2 anni · inclusa</small>
+        </span>
+      </label>
+      <label class="mc-warranty__option mc-warranty__option--plus">
+        <input type="radio" name="mc-cart-warranty" value="plus" {% if all_covered %}checked{% endif %}>
+        <span class="mc-warranty__radio" aria-hidden="true"></span>
+        <span class="mc-warranty__option-text">
+          <strong>{{ warranty.title | escape }}</strong>
+          <small class="mc-warranty__option-price">
+            +{{ wv.price | money_without_currency }} € · {{ wv.price | divided_by: 36 | money_without_currency }} €/mese{% if eligible > 1 %} · per prodotto{% endif %}
+          </small>
+        </span>
+      </label>
+    </div>
+    {%- if covered > 0 and all_covered == false -%}
+      <p class="mc-warranty__note">Garanzia+ è già attiva su {{ covered }} prodotti su {{ eligible }}: scegli «{{ warranty.title | escape }}» per estenderla a tutti.</p>
+    {%- endif -%}
+    <p class="mc-cart-services__status" role="status" aria-live="polite"></p>
+  </div>
+{%- endif -%}

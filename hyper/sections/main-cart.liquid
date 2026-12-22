@@ -706,6 +706,15 @@
             </table>
           </cart-items>
         </form>
+        {%- if cart.item_count > 0 -%}
+          {%- comment -%} Figma 08 (153:5685): Garanzia+ and "Richiedo la fattura" under the products {%- endcomment -%}
+          <div class="mc-cart-extras grid gap-6">
+            {% render 'mc-cart-warranty' %}
+            <div class="cart__invoice mc-cart-invoice">
+              {% render 'invoice-request', form_id: 'cart', id_prefix: section.id %}
+            </div>
+          </div>
+        {%- endif -%}
       </div>
       <div class="cart__footer flex flex-col{% unless cart.item_count > 0 %} hidden{% endunless %}">
         <div class="sticky-element">
@@ -843,10 +852,6 @@
                         </button>
                       </noscript>
                     {% endcomment %}
-
-                    <div class="cart__invoice">
-                      {% render 'invoice-request', form_id: 'cart', id_prefix: section.id %}
-                    </div>
 
                     <button class="btn btn--primary w-full" type="submit" form="cart" name="checkout">
                       <span class="btn__text">Procedi al checkout</span>
