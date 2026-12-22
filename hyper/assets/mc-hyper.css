@@ -3939,14 +3939,41 @@ sticky-atc-bar-minimalist .f-price-item {
   padding-left: 18px;
 }
 
-.mc-cart-child .cart-item__details::before,
-.mc-cart-child .cart-item__product::before {
-  content: '';
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  border-left: 2px solid var(--mc-border);
+/* service lines (22/12/2026): no side line, no borders, no quantity: one service per appliance */
+.mc-cart-child,
+.mc-cart-child td,
+.mc-cart-child .cart-item__media,
+.mc-cart-child .cart-item__product--info {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.mc-cart-child quantity-input,
+.mc-cart-child .cart-item__quantity-wrapper quantity-input,
+.mc-cart-child .quantity__rules {
+  display: none !important;
+}
+
+.mc-cart-child__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+.mc-cart-child__label {
+  color: var(--mc-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mc-cart-child__choice {
+  color: var(--mc-navy, #1b2140);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 .mc-cart-child .cart-item__name,

@@ -1,0 +1,25 @@
+{%- doc -%}
+  Name of a service / Garanzia+ line in the cart, shown under its appliance: a short label and the chosen option,
+  without the technical product name, the "Abbinato a" property and the quantity (one service per appliance; the
+  quantity follows the appliance automatically, assets/mc-cart-config.js).
+    Consegna e installazione (tag consegna-installazione) → "Consegna e installazione" + option chosen
+    other services / Garanzia+                           → product title
+
+  @param {object} item - Cart line item (with property _mc_parent)
+{%- enddoc -%}
+{%- liquid
+  if item.product.tags contains 'consegna-installazione'
+    assign label = 'Consegna e installazione'
+    assign choice = item.variant.title
+  else
+    assign label = item.product.title
+    assign choice = ''
+    if item.product.has_only_default_variant == false
+      assign choice = item.variant.title
+    endif
+  endif
+-%}
+<p class="mc-cart-child__title">
+  <span class="mc-cart-child__label">{{ label | escape }}</span>
+  {%- if choice != blank -%}<span class="mc-cart-child__choice">{{ choice | escape }}</span>{%- endif -%}
+</p>
