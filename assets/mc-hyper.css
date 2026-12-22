@@ -4446,3 +4446,92 @@ scrolling-promotion[data-mc-paused] .promotion--animated {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* Cart page: services of each appliance as checkboxes (snippets/mc-cart-services.liquid). The service lines
+   themselves are not repeated as rows on the cart page: the ticked boxes show them, with their prices. */
+tr.mc-cart-child {
+  display: none !important;
+}
+
+.mc-cart-services {
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #f5f6f8;
+}
+
+.mc-cart-services__title {
+  float: left;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--mc-navy, #1b2140);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mc-cart-services__list {
+  clear: both;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-cart-services__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.mc-cart-services__item input {
+  position: static !important;
+  flex: none;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0;
+  accent-color: var(--mc-navy, #1b2140);
+  opacity: 1 !important;
+  cursor: pointer;
+}
+
+.mc-cart-services__name {
+  flex: 1;
+  color: var(--mc-navy, #1b2140);
+  font-size: 14px;
+}
+
+.mc-cart-services__item:has(input:checked) .mc-cart-services__name {
+  font-weight: 600;
+}
+
+.mc-cart-services__price {
+  color: var(--mc-navy, #1b2140);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mc-cart-services__note {
+  margin: 8px 0 0;
+  color: var(--mc-text-2);
+  font-size: 12px;
+}
+
+.mc-cart-services__status:empty {
+  display: none;
+}
+
+.mc-cart-services__status {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+.mc-cart-services.is-loading {
+  opacity: 0.6;
+}
