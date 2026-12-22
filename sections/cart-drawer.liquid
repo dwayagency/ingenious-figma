@@ -188,10 +188,19 @@
                           <div class="grid flex-1">
                             <div class="block">
                               {%- render 'mc-cart-line-meta', item: item, position: 'before' -%}
-                              <a href="{{ item.url }}" class="cart-item__title text-pcard-title reversed-link">{{- item.product.title | escape -}}</a>
+                              {%- if mc_child_parent != blank -%}{% render 'mc-cart-child-title', item: item %}{%- else -%}<a href="{{ item.url }}" class="cart-item__title text-pcard-title reversed-link">{{- item.product.title | escape -}}</a>{%- endif -%}
                               {%- render 'mc-cart-line-meta', item: item, position: 'after' -%}
                             </div>
-                            {%- if item.product.has_only_default_variant == false or item.properties.size != 0 or item.selling_plan_allocation != null -%}
+                            {%- liquid
+                              assign mc_show_opts = false
+                              if item.product.has_only_default_variant == false or item.properties.size != 0 or item.selling_plan_allocation != null
+                                assign mc_show_opts = true
+                              endif
+                              if mc_child_parent != blank
+                                assign mc_show_opts = false
+                              endif
+                            -%}
+                            {%- if mc_show_opts -%}
                               <div class="cart-item__options">
                                 {%- if item.product.has_only_default_variant == false -%}
                                   {%- assign last_index = item.options_with_values.size | minus: 1 -%}
