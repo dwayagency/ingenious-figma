@@ -254,7 +254,6 @@
                                       {%- if mc_child_parent != blank -%}{% render 'mc-cart-child-title', item: item %}{%- else -%}<a href="{{ item.url }}" class="cart-item__title text-pcard-title reversed-link">{{- item.product.title | escape -}}</a>{%- endif -%}
                                       {%- render 'mc-cart-line-meta', item: item, position: 'after' -%}
                                     </div>
-                                    {%- if mc_child_parent == blank -%}{% render 'mc-cart-services', item: item %}{%- endif -%}
                                   </div>
                                   {%- liquid
                               assign mc_show_opts = false
@@ -551,6 +550,7 @@
                                   </div>
                                 </div>
                               </template>
+                              {%- if mc_child_parent == blank -%}{% render 'mc-cart-services', item: item %}{%- endif -%}
                             </div>
                           </div>
                         </td>
