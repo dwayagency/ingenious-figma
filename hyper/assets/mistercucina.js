@@ -723,3 +723,67 @@ document.addEventListener('change', (event) => {
   line.dataset.variantId = variant;
   line.dispatchEvent(new Event('change', { bubbles: true }));
 });
+
+/* ------------------------------------------------------------------ */
+/* Cart page: services of each appliance as checkboxes                  */
+/* (snippets/mc-cart-services.liquid). A change rewrites the            */
+/* configuration of the appliance line (_mc_key / _mc_services) with    */
+/* cart/change.js, then the cart is reconciled (service lines added,    */
+/* removed, merged) and re-rendered. Prices are always Shopify's.       */
+/* ------------------------------------------------------------------ */
+function mcCartServicesSpec(/** @type {HTMLElement} */ box) {
+  /** @type {Array<{id: string, mode: string}>} */
+  const services = [];
+  const delivery = /** @type {HTMLInputElement|null} */ (box.querySelector('input[data-kind="delivery"]:checked'));
+  const raee = /** @type {HTMLInputElement|null} */ (box.querySelector('input[data-kind="raee"]'));
+  if (delivery) services.push({ id: raee?.checked ? delivery.dataset.raeeVariant || delivery.value : delivery.value, mode: 'unit' });
+  else if (raee?.checked && raee.dataset.aloneVariant) services.push({ id: raee.dataset.aloneVariant, mode: 'unit' });
+  box.querySelectorAll('input[data-kind="single"]:checked').forEach((input) => {
+    services.push({ id: /** @type {HTMLInputElement} */ (input).value, mode: /** @type {HTMLElement} */ (input).dataset.mode || 'unit' });
+  });
+  return services.filter((s) => s.id);
+}
+
+document.addEventListener('change', async (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement)) return;
+  const box = /** @type {HTMLElement|null} */ (target.closest('[data-mc-cart-services]'));
+  if (!box) return;
+  const cfg = /** @type {any} */ (window).MCCart;
+  if (!cfg) return;
+  // the two delivery options exclude each other
+  if (target.dataset.kind === 'delivery' && target.checked) {
+    box.querySelectorAll('input[data-kind="delivery"]').forEach((input) => {
+      if (input !== target) /** @type {HTMLInputElement} */ (input).checked = false;
+    });
+  }
+  const services = mcCartServicesSpec(box);
+  const variant = box.dataset.variant || '';
+  /** @type {Record<string, string>} */
+  const properties = {};
+  (box.dataset.props || '').split('¶').filter(Boolean).forEach((pair) => {
+    const [name, value] = pair.split('§');
+    if (name) properties[name] = value || '';
+  });
+  const key = cfg.configKey(variant, services);
+  if (key) {
+    properties._mc_key = key;
+    properties._mc_services = cfg.servicesSpec(services);
+  }
+  const status = box.querySelector('.mc-cart-services__status');
+  const inputs = Array.from(box.querySelectorAll('input'));
+  inputs.forEach((input) => (/** @type {HTMLInputElement} */ (input).disabled = true));
+  box.classList.add('is-loading');
+  if (status) status.textContent = 'Aggiornamento del carrello…';
+  try {
+    await mcPost('cart/change.js', { id: box.dataset.lineKey, quantity: Number(box.dataset.quantity || 1), properties });
+    await mcReconcile();
+    const anyWindow = /** @type {any} */ (window);
+    if (anyWindow.FoxTheme?.storefrontActions?.refreshCart) await anyWindow.FoxTheme.storefrontActions.refreshCart();
+    else window.location.reload();
+  } catch (error) {
+    if (status) status.textContent = 'Non è stato possibile aggiornare i servizi: ricarica la pagina e riprova.';
+    inputs.forEach((input) => (/** @type {HTMLInputElement} */ (input).disabled = false));
+    box.classList.remove('is-loading');
+  }
+});

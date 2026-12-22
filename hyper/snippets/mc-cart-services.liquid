@@ -1,0 +1,218 @@
+{%- doc -%}
+  Cart page: every service available for an appliance line, as checkboxes under the product (ticked when already
+  in the cart), so the shopper can add, change or remove them from the cart. A change rewrites the configuration
+  of the appliance line (_mc_key / _mc_services) and the cart is reconciled (assets/mistercucina.js,
+  data-mc-cart-services; rules in assets/mc-cart-config.js). Prices are the Shopify prices of the services.
+    - appliances of a delivery group (snippets/mc-delivery-group.liquid): "Consegna al piano" / "Consegna al piano e
+      installazione" (one at a time) and "Ritiro dell'usato (RAEE)"
+    - other appliances: the single services Consegna al piano, Installazione e allacciamento, Ritiro dell'usato
+    - Garanzia+ (settings.mc_warranty_product), unless the product has the tag no-garanzia
+  Not shown on service lines, nor on products tagged mc-addon / servizio / no-servizi.
+
+  @param {object} item - Cart line item of the appliance
+{%- enddoc -%}
+{%- liquid
+  assign p = item.product
+  assign show = true
+  if p.tags contains 'mc-addon' or p.tags contains 'servizio' or p.tags contains 'no-servizi'
+    assign show = false
+  endif
+  if item.properties['_mc_parent'] != blank
+    assign show = false
+  endif
+
+  # services already linked to this line
+  assign parent_key = item.properties['_mc_key'] | append: ''
+  assign legacy_key = item.variant_id | append: ''
+  assign chosen = ','
+  for c in cart.items
+    assign cp = c.properties['_mc_parent'] | append: ''
+    if cp == blank
+      continue
+    endif
+    if parent_key != blank and cp == parent_key
+      assign chosen = chosen | append: c.variant_id | append: ','
+    elsif parent_key == blank and cp == legacy_key
+      assign chosen = chosen | append: c.variant_id | append: ','
+    endif
+  endfor
+
+  # the configuration of the line is the source of truth when present (_mc_services "id:mode.id:mode")
+  assign spec = item.properties['_mc_services'] | append: ''
+  if spec != blank
+    assign chosen = ','
+    assign parts = spec | split: '.'
+    for part in parts
+      assign sid = part | split: ':' | first
+      assign chosen = chosen | append: sid | append: ','
+    endfor
+  endif
+
+  capture dg_handle
+    render 'mc-delivery-group', product: p
+  endcapture
+  assign dg_handle = dg_handle | strip
+  assign dg = blank
+  if dg_handle != ''
+    assign dg = all_products[dg_handle]
+    if dg.available == false
+      assign dg = blank
+    endif
+  endif
+  if dg != blank
+    for v in dg.variants
+      assign sku_end = v.sku | split: '-' | last
+      case sku_end
+        when 'CP'
+          assign v_cp = v
+        when 'CPR'
+          assign v_cpr = v
+        when 'CPI'
+          assign v_cpi = v
+        when 'CPIR'
+          assign v_cpir = v
+      endcase
+    endfor
+  endif
+  assign raee_alone = all_products['servizio-ritiro-usato'].selected_or_first_available_variant
+  if raee_alone.available == false
+    assign raee_alone = blank
+  endif
+  assign warranty = settings.mc_warranty_product
+  assign warranty_v = warranty.selected_or_first_available_variant
+  if warranty == blank or warranty.available == false or p.tags contains 'no-garanzia'
+    assign warranty_v = blank
+  endif
+
+  assign k_cp = ',' | append: v_cp.id | append: ','
+  assign k_cpr = ',' | append: v_cpr.id | append: ','
+  assign k_cpi = ',' | append: v_cpi.id | append: ','
+  assign k_cpir = ',' | append: v_cpir.id | append: ','
+  assign k_raee = ',' | append: raee_alone.id | append: ','
+  assign cp_on = false
+  assign cpi_on = false
+  assign raee_on = false
+  if v_cp and chosen contains k_cp
+    assign cp_on = true
+  endif
+  if v_cpr and chosen contains k_cpr
+    assign cp_on = true
+    assign raee_on = true
+  endif
+  if v_cpi and chosen contains k_cpi
+    assign cpi_on = true
+  endif
+  if v_cpir and chosen contains k_cpir
+    assign cpi_on = true
+    assign raee_on = true
+  endif
+  if raee_alone and chosen contains k_raee
+    assign raee_on = true
+  endif
+  if v_cpr and v_cp
+    assign raee_extra = v_cpr.price | minus: v_cp.price
+  else
+    assign raee_extra = 0
+  endif
+
+  # appliances outside the delivery groups: the single services, as on the product page
+  assign singles = ''
+  if dg == blank
+    assign singles = 'servizio-consegna-al-piano,servizio-installazione,servizio-ritiro-usato' | split: ','
+  endif
+  assign has_any = false
+  if dg != blank or warranty_v != blank
+    assign has_any = true
+  endif
+  for h in singles
+    if all_products[h].available
+      assign has_any = true
+    endif
+  endfor
+  if show == false
+    assign has_any = false
+  endif
+
+  assign visible_props = ''
+  for prop in item.properties
+    assign first_char = prop.first | slice: 0
+    if first_char != '_' and prop.first != 'Abbinato a' and prop.last != blank
+      assign visible_props = visible_props | append: prop.first | append: '§' | append: prop.last | append: '¶'
+    endif
+  endfor
+-%}
+{%- if has_any -%}
+  <fieldset
+    class="mc-cart-services"
+    data-mc-cart-services
+    data-line-key="{{ item.key }}"
+    data-variant="{{ item.variant_id }}"
+    data-quantity="{{ item.quantity }}"
+    data-props="{{ visible_props | escape }}"
+  >
+    <legend class="mc-cart-services__title">Servizi per questo prodotto</legend>
+    <ul class="mc-cart-services__list" role="list">
+      {%- if dg != blank and v_cp and v_cpi -%}
+        <li>
+          <label class="mc-cart-services__item">
+            <input type="checkbox" data-kind="delivery" value="{{ v_cp.id }}" data-raee-variant="{{ v_cpr.id }}" {% if cp_on %}checked{% endif %}>
+            <span class="mc-cart-services__name">Consegna al piano</span>
+            <span class="mc-cart-services__price">+ {{ v_cp.price | money_without_currency }} €</span>
+          </label>
+        </li>
+        <li>
+          <label class="mc-cart-services__item">
+            <input type="checkbox" data-kind="delivery" value="{{ v_cpi.id }}" data-raee-variant="{{ v_cpir.id }}" {% if cpi_on %}checked{% endif %}>
+            <span class="mc-cart-services__name">Consegna al piano e installazione</span>
+            <span class="mc-cart-services__price">+ {{ v_cpi.price | money_without_currency }} €</span>
+          </label>
+        </li>
+        {%- if v_cpr and v_cpir or raee_alone -%}
+          <li>
+            <label class="mc-cart-services__item">
+              <input type="checkbox" data-kind="raee" data-alone-variant="{{ raee_alone.id }}" {% if raee_on %}checked{% endif %}>
+              <span class="mc-cart-services__name">Ritiro dell'usato (RAEE)</span>
+              <span class="mc-cart-services__price">
+                {%- if cp_on or cpi_on -%}
+                  {%- if raee_extra <= 0 -%}Gratuito{%- else -%}+ {{ raee_extra | money_without_currency }} €{%- endif -%}
+                {%- elsif raee_alone -%}
+                  {%- if raee_alone.price == 0 -%}Gratuito{%- else -%}+ {{ raee_alone.price | money_without_currency }} €{%- endif -%}
+                {%- endif -%}
+              </span>
+            </label>
+          </li>
+        {%- endif -%}
+      {%- endif -%}
+      {%- for h in singles -%}
+        {%- assign sp = all_products[h] -%}
+        {%- if sp.available -%}
+          {%- assign sv = sp.selected_or_first_available_variant -%}
+          {%- assign k_s = ',' | append: sv.id | append: ',' -%}
+          <li>
+            <label class="mc-cart-services__item">
+              <input type="checkbox" data-kind="single" data-mode="{% if h == 'servizio-consegna-al-piano' %}order{% else %}unit{% endif %}" value="{{ sv.id }}" {% if chosen contains k_s %}checked{% endif %}>
+              <span class="mc-cart-services__name">{% if h == 'servizio-ritiro-usato' %}Ritiro dell'usato (RAEE){% else %}{{ sp.title | escape }}{% endif %}</span>
+              <span class="mc-cart-services__price">{%- if sv.price == 0 -%}Gratuito{%- else -%}+ {{ sv.price | money_without_currency }} €{%- endif -%}</span>
+            </label>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if warranty_v != blank -%}
+        {%- assign k_w = ',' | append: warranty_v.id | append: ',' -%}
+        <li>
+          <label class="mc-cart-services__item">
+            <input type="checkbox" data-kind="single" value="{{ warranty_v.id }}" {% if chosen contains k_w %}checked{% endif %}>
+            <span class="mc-cart-services__name">Garanzia+ 3 anni</span>
+            <span class="mc-cart-services__price">+ {{ warranty_v.price | money_without_currency }} €</span>
+          </label>
+        </li>
+      {%- endif -%}
+    </ul>
+    {%- if dg != blank -%}
+      <p class="mc-cart-services__note">Consegna e installazione escludono lo smontaggio del vecchio{% if dg_handle contains 'piano-cottura' %} e il tubo gas{% endif %}.{% if item.quantity > 1 %} Prezzi per ciascuno dei {{ item.quantity }} prodotti.{% endif %}</p>
+    {%- elsif item.quantity > 1 -%}
+      <p class="mc-cart-services__note">Prezzi per ciascuno dei {{ item.quantity }} prodotti.</p>
+    {%- endif -%}
+    <p class="mc-cart-services__status" role="status" aria-live="polite"></p>
+  </fieldset>
+{%- endif -%}
