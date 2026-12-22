@@ -221,7 +221,7 @@
         "sticky_header": "always",
         "enable_collapse_on_scroll": false,
         "show_sperator_line": false,
-        "customer_account_style": "icon-with-text",
+        "customer_account_style": "icon-only",
         "show_social_media_icons": false,
         "enable_language_selector": false,
         "enable_country_selector": false,

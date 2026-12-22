@@ -230,6 +230,12 @@
             {% endif %}
           </shopify-account>
         {%- endif -%}
+        {%- comment -%} MisterCucina: wishlist (saved in the browser, assets/mistercucina.js) between account and cart {%- endcomment -%}
+        <button type="button" class="mc-wishlist-button reversed-link flex items-center justify-center relative" data-mc-wishlist-open aria-haspopup="dialog" aria-controls="McWishlist">
+          {%- render 'mc-icon', name: 'heart', size: 26 -%}
+          <span class="visually-hidden">I tuoi preferiti</span>
+          <span class="mc-wishlist-button__count" data-mc-wishlist-count hidden>0</span>
+        </button>
         {%- liquid
           assign cart_icon_inline_css = ''
           if settings.cart_icon_color != blank and settings.cart_icon_color != 'rgba(0,0,0,0)'
@@ -278,6 +284,15 @@
 
   {%- render 'menu-drawer', section: section, blocks: section.blocks, custom_link: custom_link -%}
 </header>
+<dialog id="McWishlist" class="mc-wishlist-dialog" aria-labelledby="McWishlistTitle">
+  <div class="mc-wishlist-dialog__head">
+    <h2 id="McWishlistTitle" class="h5">I tuoi preferiti</h2>
+    <button type="button" class="mc-wishlist-dialog__close" data-mc-dialog-close aria-label="Chiudi">{% render 'mc-icon', name: 'close', size: 20 %}</button>
+  </div>
+  <ul class="mc-wishlist-dialog__list" role="list" data-mc-wishlist-list></ul>
+  <p class="mc-wishlist-dialog__empty" data-mc-wishlist-empty>Non hai ancora prodotti nei preferiti. Usa «Aggiungi ai preferiti» nella pagina di un prodotto.</p>
+  <p class="mc-wishlist-dialog__note">I preferiti sono salvati in questo browser.</p>
+</dialog>
 <div class="fixed-overlay fixed-overlay--header-section z-10"></div>
 
   {%- liquid
