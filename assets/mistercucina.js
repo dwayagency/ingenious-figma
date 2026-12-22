@@ -790,3 +790,16 @@ class McCapEstimator extends HTMLElement {
   }
 }
 if (!customElements.get('mc-cap-estimator')) customElements.define('mc-cap-estimator', McCapEstimator);
+
+/* Technical sheet: "Scopri di più" shows the other rows of the same table (snippets/mc-spec-table.liquid) */
+document.addEventListener('click', (event) => {
+  const button = event.target instanceof Element ? event.target.closest('[data-mc-spec-toggle]') : null;
+  if (!button) return;
+  const table = button.closest('[data-mc-spec]');
+  if (!table) return;
+  const open = button.getAttribute('aria-expanded') !== 'true';
+  button.setAttribute('aria-expanded', String(open));
+  table.querySelectorAll('.mc-spec-table__extra').forEach((row) => row.toggleAttribute('hidden', !open));
+  button.querySelector('.mc-spec-table__toggle-open')?.toggleAttribute('hidden', open);
+  button.querySelector('.mc-spec-table__toggle-close')?.toggleAttribute('hidden', !open);
+});
