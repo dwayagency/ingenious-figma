@@ -4406,3 +4406,22 @@ scrolling-promotion[data-mc-paused] .promotion--animated {
     margin-inline-start: 96px;
   }
 }
+
+/* Delivery / installation options (one choice per appliance): round boxes */
+.mc-services__box--radio {
+  border-radius: 50%;
+}
+
+.mc-services__check:checked + .mc-services__box--radio {
+  background: #fff;
+  box-shadow: inset 0 0 0 4px var(--mc-navy);
+}
+
+.mc-delivery .mc-services__name {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.mc-delivery + .mc-services {
+  margin-top: 16px;
+}
