@@ -446,19 +446,6 @@
     "mc_promo": {
       "pause": "Pause the messages",
       "play": "Resume the scrolling messages"
-    },
-    "mc_cap": {
-      "label": "Estimate shipping for your postcode",
-      "province": "Province",
-      "submit": "Calculate",
-      "invalid": "Enter a 5-digit postcode.",
-      "province_needed": "For this postcode the province is needed too.",
-      "loading": "Calculating…",
-      "none": "We do not ship to this postcode.",
-      "error": "Shipping could not be calculated: try again, or it will be calculated at checkout.",
-      "estimate": "Estimate for postcode [zip] (the final cost is the one at checkout):",
-      "product": "Postcode [zip] saved: shipping is calculated in the cart and at checkout, for all the products of the order.",
-      "free": "Free"
     }
   },
   "localization": {

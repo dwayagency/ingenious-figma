@@ -4288,50 +4288,6 @@ scrolling-promotion[data-mc-paused] .promotion--animated {
   cursor: pointer;
 }
 
-/* D24 CAP estimate */
-.mc-cap {
-  display: block;
-  margin: 1.6rem 0;
-}
-
-.mc-cap__label {
-  display: block;
-  margin-bottom: 0.6rem;
-  font-weight: 600;
-}
-
-.mc-cap__row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-}
-
-.mc-cap__input {
-  width: 12rem;
-  min-height: 4.4rem;
-  padding: 0 1.2rem;
-  border: 1px solid #ccc;
-  border-radius: 0.8rem;
-}
-
-.mc-cap__province {
-  min-height: 4.4rem;
-  border-radius: 0.8rem;
-}
-
-.mc-cap__result:not(:empty) {
-  margin-top: 0.8rem;
-  font-size: 1.4rem;
-}
-
-.mc-cap__result--error {
-  color: #b3261e;
-}
-
-.mc-cap__result ul {
-  margin: 0.4rem 0 0;
-  padding-inline-start: 1.8rem;
-}
 
 /* Technical sheet: 10 rows, then the other rows of the same table behind the last row "Scopri di più" */
 .mc-spec-table__group th {

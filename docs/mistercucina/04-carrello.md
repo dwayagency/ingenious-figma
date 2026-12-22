@@ -180,6 +180,11 @@ Ingenious: inviare il peso reale; in mancanza, segnalare la variante. Oggi le ta
 
 ## 6. D24 · Calcolatore CAP e prove nel browser
 
+> **Aggiornamento 22/12/2026:** su richiesta il calcolatore CAP è stato **rimosso completamente**, prima dalla scheda
+> prodotto e poi dal carrello: snippet, JS, CSS e testi eliminati. Sono stati disattivati anche i calcolatori nativi
+> di Hyper (blocco `cart_shipping_rate` nella pagina carrello, `show_shipping_rates_calculator` nel mini-carrello).
+> Il costo di spedizione si vede solo al checkout. Il testo sotto descrive la versione rimossa.
+
 **Calcolatore** (`snippets/mc-cap-estimator.liquid` + elemento `mc-cap-estimator`):
 - **Carrello:**
   - usa `POST /cart/shipping_rates.json`, l'endpoint del calcolatore di Hyper, con le tariffe reali dell'intero
