@@ -1,9 +1,9 @@
 {%- doc -%}
   "Servizi MisterCucina" on the product page (Figma 03 / M03), D13–D19.
   Each service is a real Shopify product chosen in the block (Consegna al piano, Installazione, Ritiro dell'usato…):
-  title, price and description are read from it, never fixed in the code. Card: icon, title, short description,
-  price, empty checkbox (EU: no pre-ticked paid extras) and "Scopri di più" opening an accessible dialog with the
-  full description. Ticked services are added with the appliance (assets/mistercucina.js, data-mc-addons).
+  title, price and description are read from it, never fixed in the code. Card: title, short description,
+  price ("Gratuito da selezionare" when the Shopify price is 0) and an empty checkbox (EU: no pre-ticked paid
+  extras). No icon and no "Scopri di più" (removed on request, 22/12/2026). Ticked services are added with the appliance (assets/mistercucina.js, data-mc-addons).
 
   Compatibility (first match wins):
     1. product metafield mc.servizi_esclusi (list of product references) contains the service → hidden
@@ -76,18 +76,6 @@
           assign s = block.settings[key]
           assign sv = s.selected_or_first_available_variant
           assign desc = s.metafields.mc.descrizione_breve.value | default: s.description | strip_html | strip | truncate: 110
-          assign icon = s.metafields.mc.icona.value
-          if icon == blank
-            if s.handle contains 'consegna'
-              assign icon = 'truck'
-            elsif s.handle contains 'ritiro'
-              assign icon = 'box'
-            elsif s.handle contains 'garanzia'
-              assign icon = 'shield'
-            else
-              assign icon = 'check'
-            endif
-          endif
           assign dialog_id = 'McService-' | append: block.id | append: '-' | append: s.id
           # D16: quantity of the service — unit (per appliance), line (once per cart line) or order (once per order).
           # Metafield mc.modalita_quantita of the service product; until it is set, the floor delivery product
@@ -109,29 +97,17 @@
               data-mc-addon
               data-variant-id="{{ sv.id }}"
               data-mc-mode="{{ mode }}"
-              aria-describedby="{{ dialog_id }}-desc"
+              {% if desc != blank %}aria-describedby="{{ dialog_id }}-desc"{% endif %}
             >
             <span class="mc-services__box" aria-hidden="true">{% render 'mc-icon', name: 'check', size: 14 %}</span>
-            <span class="mc-services__icon" aria-hidden="true">{% render 'mc-icon', name: icon, size: 20 %}</span>
             <span class="mc-services__text">
               <span class="mc-services__name">{{ s.title | escape }}</span>
               {%- if desc != blank -%}<span class="mc-services__desc" id="{{ dialog_id }}-desc">{{ desc | escape }}</span>{%- endif -%}
             </span>
             <span class="mc-services__price">
-              {%- if sv.price == 0 -%}Gratuito{%- else -%}+ {{ sv.price | money_without_currency }} €{%- endif -%}
+              {%- if sv.price == 0 -%}Gratuito da selezionare{%- else -%}+ {{ sv.price | money_without_currency }} €{%- endif -%}
             </span>
           </label>
-          {%- if s.description != blank -%}
-            <button type="button" class="mc-services__more link" data-mc-dialog-open="{{ dialog_id }}">{{ 'products.product.mc_service_more' | t }}</button>
-            <dialog id="{{ dialog_id }}" class="mc-service-dialog" aria-labelledby="{{ dialog_id }}-title">
-              <div class="mc-service-dialog__head">
-                <h2 class="h5" id="{{ dialog_id }}-title">{{ s.title | escape }}</h2>
-                <button type="button" class="mc-service-dialog__close" data-mc-dialog-close aria-label="{{ 'accessibility.close' | t }}">{% render 'mc-icon', name: 'close', size: 18 %}</button>
-              </div>
-              <div class="rte">{{ s.description }}</div>
-              <p class="mc-service-dialog__price"><strong>{% if sv.price == 0 %}Gratuito{% else %}{{ sv.price | money_without_currency }} €{% endif %}</strong></p>
-            </dialog>
-          {%- endif -%}
         </li>
       {%- endfor -%}
     </ul>
