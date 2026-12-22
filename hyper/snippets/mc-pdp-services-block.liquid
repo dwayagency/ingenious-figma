@@ -104,29 +104,15 @@
       case sku_end
         when 'CP'
           assign v_cp = v
-        when 'CPR'
-          assign v_cpr = v
         when 'CPI'
           assign v_cpi = v
-        when 'CPIR'
-          assign v_cpir = v
       endcase
     endfor
-    assign raee_extra = 0
-    if v_cpr and v_cp
-      assign raee_extra = v_cpr.price | minus: v_cp.price
-    endif
     assign inst_label = v_cpi.title | remove: 'Consegna al piano e installazione' | strip
     # pick-up without delivery: the single service product "Ritiro dell'usato"
     assign raee_alone = all_products['servizio-ritiro-usato'].selected_or_first_available_variant
     if raee_alone.available == false
       assign raee_alone = blank
-    endif
-    if raee_extra <= 0
-      assign raee_with_label = 'Gratuito da selezionare'
-    else
-      assign raee_fmt = raee_extra | money_without_currency
-      assign raee_with_label = '+ ' | append: raee_fmt | append: ' €'
     endif
     if raee_alone == blank
       assign raee_alone_label = ''
@@ -140,12 +126,12 @@
   {%- if v_cp and v_cpi -%}
     <fieldset class="mc-services mc-delivery" data-mc-addons data-mc-delivery data-mc-addon-error="{{ 'products.product.mc_addon_error' | t | escape }}" {{ block.shopify_attributes }}>
       <legend class="mc-services__title">Consegna e installazione</legend>
-      {%- comment -%} The real add-on line: the variant (with or without pick-up) set by assets/mistercucina.js {%- endcomment -%}
+      {%- comment -%} The delivery add-on line: the chosen delivery variant, set by assets/mistercucina.js. The pick-up (RAEE) is always its own line: the product "Ritiro dell'usato" {%- endcomment -%}
       <input type="checkbox" class="mc-services__check" data-mc-addon data-mc-mode="unit" data-variant-id="" hidden tabindex="-1" aria-hidden="true">
       <ul class="mc-services__list" role="list">
         <li class="mc-services__card">
           <label class="mc-services__item">
-            <input type="checkbox" class="mc-services__check" data-mc-delivery-opt value="{{ v_cp.id }}" data-raee-variant="{{ v_cpr.id }}">
+            <input type="checkbox" class="mc-services__check" data-mc-delivery-opt value="{{ v_cp.id }}">
             <span class="mc-services__box" aria-hidden="true">{% render 'mc-icon', name: 'check', size: 14 %}</span>
             <span class="mc-services__text"><span class="mc-services__name">Consegna al piano</span></span>
             <span class="mc-services__price">+ {{ v_cp.price | money_without_currency }} €</span>
@@ -153,7 +139,7 @@
         </li>
         <li class="mc-services__card">
           <label class="mc-services__item">
-            <input type="checkbox" class="mc-services__check" data-mc-delivery-opt value="{{ v_cpi.id }}" data-raee-variant="{{ v_cpir.id }}">
+            <input type="checkbox" class="mc-services__check" data-mc-delivery-opt value="{{ v_cpi.id }}">
             <span class="mc-services__box" aria-hidden="true">{% render 'mc-icon', name: 'check', size: 14 %}</span>
             <span class="mc-services__text">
               <span class="mc-services__name">Consegna al piano e installazione</span>
@@ -162,16 +148,16 @@
             <span class="mc-services__price">+ {{ v_cpi.price | money_without_currency }} €</span>
           </label>
         </li>
-        {%- if v_cpr and v_cpir -%}
+        {%- if raee_alone != blank -%}
           <li class="mc-services__card mc-delivery__raee">
             <label class="mc-services__item">
-              <input type="checkbox" class="mc-services__check" data-mc-raee data-alone-variant="{{ raee_alone.id }}" {% if raee_alone == blank %}disabled{% endif %}>
+              <input type="checkbox" class="mc-services__check" data-mc-raee data-mc-addon data-mc-mode="unit" data-variant-id="{{ raee_alone.id }}">
               <span class="mc-services__box" aria-hidden="true">{% render 'mc-icon', name: 'check', size: 14 %}</span>
               <span class="mc-services__text">
                 <span class="mc-services__name">Ritiro dell'usato (RAEE)</span>
                 <span class="mc-services__desc">Escluso smontaggio del vecchio</span>
               </span>
-              <span class="mc-services__price" data-with="{{ raee_with_label | escape }}" data-alone="{{ raee_alone_label | escape }}">{{ raee_alone_label | default: raee_with_label }}</span>
+              <span class="mc-services__price">{{ raee_alone_label }}</span>
             </label>
           </li>
         {%- endif -%}

@@ -696,8 +696,8 @@ document.addEventListener('click', (event) => {
 });
 
 /* Delivery / installation (snippets/mc-pdp-services-block.liquid, data-mc-delivery): checkboxes "Consegna al
-   piano" / "Consegna al piano e installazione" (one at a time) and "Ritiro dell'usato (RAEE)". The cart line is the matching variant of the
-   group service product (with or without pick-up), written on the hidden data-mc-addon input. */
+   piano" / "Consegna al piano e installazione" (one at a time) and "Ritiro dell'usato (RAEE)", always a separate line. The delivery line is the chosen variant of the group service product,
+   written on the hidden data-mc-addon input; the pick-up checkbox is itself an add-on ("Ritiro dell'usato"). */
 document.addEventListener('change', (event) => {
   const target = event.target;
   if (!(target instanceof HTMLInputElement) || target.hasAttribute('data-mc-addon')) return;
@@ -710,15 +710,10 @@ document.addEventListener('change', (event) => {
     });
   }
   const radio = /** @type {HTMLInputElement|null} */ (box.querySelector('[data-mc-delivery-opt]:checked'));
-  const raee = /** @type {HTMLInputElement|null} */ (box.querySelector('[data-mc-raee]'));
-  const line = /** @type {HTMLInputElement|null} */ (box.querySelector('input[data-mc-addon]'));
+  const line = /** @type {HTMLInputElement|null} */ (box.querySelector('input[data-mc-addon]:not([data-mc-raee])'));
   if (!line) return;
-  const base = radio?.value || '';
-  // pick-up price label: free with a delivery option, the single "Ritiro dell'usato" price without
-  const priceEl = /** @type {HTMLElement|null} */ (raee?.closest('label')?.querySelector('.mc-services__price') || null);
-  if (priceEl) priceEl.textContent = (base ? priceEl.dataset.with : priceEl.dataset.alone || priceEl.dataset.with) || '';
-  let variant = base;
-  if (raee?.checked) variant = base ? radio?.dataset.raeeVariant || base : raee.dataset.aloneVariant || '';
+  // the pick-up (RAEE) is its own add-on line (data-mc-addon on its checkbox): only the delivery line is set here
+  const variant = radio?.value || '';
   line.checked = !!variant;
   line.dataset.variantId = variant;
   line.dispatchEvent(new Event('change', { bubbles: true }));
@@ -736,8 +731,8 @@ function mcCartServicesSpec(/** @type {HTMLElement} */ box) {
   const services = [];
   const delivery = /** @type {HTMLInputElement|null} */ (box.querySelector('input[data-kind="delivery"]:checked'));
   const raee = /** @type {HTMLInputElement|null} */ (box.querySelector('input[data-kind="raee"]'));
-  if (delivery) services.push({ id: raee?.checked ? delivery.dataset.raeeVariant || delivery.value : delivery.value, mode: 'unit' });
-  else if (raee?.checked && raee.dataset.aloneVariant) services.push({ id: raee.dataset.aloneVariant, mode: 'unit' });
+  if (delivery) services.push({ id: delivery.value, mode: 'unit' });
+  if (raee?.checked && raee.dataset.aloneVariant) services.push({ id: raee.dataset.aloneVariant, mode: 'unit' }); // RAEE: always its own line
   box.querySelectorAll('input[data-kind="single"]:checked').forEach((input) => {
     services.push({ id: /** @type {HTMLInputElement} */ (input).value, mode: /** @type {HTMLElement} */ (input).dataset.mode || 'unit' });
   });

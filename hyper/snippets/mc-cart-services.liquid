@@ -4,7 +4,7 @@
   of the appliance line (_mc_key / _mc_services) and the cart is reconciled (assets/mistercucina.js,
   data-mc-cart-services; rules in assets/mc-cart-config.js). Prices are the Shopify prices of the services.
     - appliances of a delivery group (snippets/mc-delivery-group.liquid): "Consegna al piano" / "Consegna al piano e
-      installazione" (one at a time) and "Ritiro dell'usato (RAEE)"
+      installazione" (one at a time) and "Ritiro dell'usato (RAEE)", always its own cart line (product servizio-ritiro-usato)
     - other appliances: the single services Consegna al piano, Installazione e allacciamento, Ritiro dell'usato
     - Garanzia+ (settings.mc_warranty_product), unless the product has the tag no-garanzia
   Not shown on service lines, nor on products tagged mc-addon / servizio / no-servizi.
@@ -109,11 +109,6 @@
   if raee_alone and chosen contains k_raee
     assign raee_on = true
   endif
-  if v_cpr and v_cp
-    assign raee_extra = v_cpr.price | minus: v_cp.price
-  else
-    assign raee_extra = 0
-  endif
 
   # appliances outside the delivery groups: the single services, as on the product page
   assign singles = ''
@@ -167,17 +162,13 @@
             <span class="mc-cart-services__price">+ {{ v_cpi.price | money_without_currency }} €</span>
           </label>
         </li>
-        {%- if v_cpr and v_cpir or raee_alone -%}
+        {%- if raee_alone -%}
           <li>
             <label class="mc-cart-services__item">
               <input type="checkbox" data-kind="raee" data-alone-variant="{{ raee_alone.id }}" {% if raee_on %}checked{% endif %}>
               <span class="mc-cart-services__name">Ritiro dell'usato (RAEE)</span>
               <span class="mc-cart-services__price">
-                {%- if cp_on or cpi_on -%}
-                  {%- if raee_extra <= 0 -%}Gratuito{%- else -%}+ {{ raee_extra | money_without_currency }} €{%- endif -%}
-                {%- elsif raee_alone -%}
-                  {%- if raee_alone.price == 0 -%}Gratuito{%- else -%}+ {{ raee_alone.price | money_without_currency }} €{%- endif -%}
-                {%- endif -%}
+                {%- if raee_alone.price == 0 -%}Gratuito{%- else -%}+ {{ raee_alone.price | money_without_currency }} €{%- endif -%}
               </span>
             </label>
           </li>
