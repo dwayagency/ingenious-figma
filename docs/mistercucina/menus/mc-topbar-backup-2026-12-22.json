@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Assistenza",
+    "type": "HTTP",
+    "url": "/pages/contact"
+  },
+  {
+    "title": "I nostri brand",
+    "type": "HTTP",
+    "url": "/pages/marche"
+  },
+  {
+    "title": "Contattaci",
+    "type": "HTTP",
+    "url": "/pages/contact"
+  }
+]

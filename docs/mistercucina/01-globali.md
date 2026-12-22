@@ -90,6 +90,13 @@ Le aree bianche di alcune sezioni sono immagini in lazy-load non ancora caricate
 | Azioni residue | eseguire lo script dopo il go-live del tema; pubblicare la pagina `spedizioni` (fase 2): la voce compare da sola |
 | Ripristino | `git revert` del commit; menu: `--restore` |
 
+**Aggiornamento 22/12/2026, dopo il go-live del tema (su richiesta):**
+- pagina `spedizioni` creata e pubblicata («Spedizioni e consegne», template `page.spedizioni`);
+- menu `mc-topbar` applicato con `mc-topbar.py --apply`: Assistenza · Spedizioni · Contattaci;
+- verificato dal vivo;
+- backup del menu: `menus/mc-topbar-backup-2026-12-22.json`;
+- ripristino: `--restore` con quel file.
+
 ### D03 · Social
 
 | | |
