@@ -58,7 +58,7 @@
       endif
       assign shown = shown | plus: 1
       echo '<li class="mc-hl__tile"><span class="mc-hl__value">'
-      render 'mc-icon', name: icon, size: 18
+      render 'mc-icon', name: icon, size: 26
       echo value
       echo '</span><span class="mc-hl__label">' | append: label | append: '</span></li>'
     endfor
@@ -69,7 +69,7 @@
       endcapture
       if energy != blank
         echo '<li class="mc-hl__tile"><span class="mc-hl__value">'
-        render 'mc-icon', name: 'leaf', size: 18
+        render 'mc-icon', name: 'leaf', size: 26
         echo energy
         echo '</span><span class="mc-hl__label">Classe energetica</span></li>'
       endif
@@ -100,7 +100,7 @@
       endif
       if doc_url != blank
         echo '<li><a href="' | append: doc_url | append: '" target="_blank" rel="noopener">'
-        render 'mc-icon', name: 'file', size: 14
+        render 'mc-icon', name: 'file', size: 16
         echo doc_label | escape
         echo '<span class="visually-hidden"> (si apre in una nuova scheda)</span></a></li>'
       endif
