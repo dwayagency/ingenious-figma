@@ -15,7 +15,8 @@
         },
         "cart_shipping_rate_bnhQBk": {
           "type": "cart_shipping_rate",
-          "settings": {}
+          "settings": {},
+          "disabled": true
         },
         "subtotal_LeUiVY": {
           "type": "subtotal",

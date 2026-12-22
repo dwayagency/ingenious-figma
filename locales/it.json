@@ -446,19 +446,6 @@
     "mc_promo": {
       "pause": "Metti in pausa i messaggi",
       "play": "Riprendi lo scorrimento dei messaggi"
-    },
-    "mc_cap": {
-      "label": "Calcola la spedizione per il tuo CAP",
-      "province": "Provincia",
-      "submit": "Calcola",
-      "invalid": "Inserisci un CAP di 5 cifre.",
-      "province_needed": "Per questo CAP serve anche la provincia.",
-      "loading": "Calcolo in corso…",
-      "none": "Non spediamo a questo CAP.",
-      "error": "Non è stato possibile calcolare la spedizione: riprova, oppure il costo sarà calcolato al checkout.",
-      "estimate": "Stima per il CAP [zip] (il costo definitivo è quello del checkout):",
-      "product": "CAP [zip] salvato: il costo di spedizione viene calcolato nel carrello e al checkout, in base a tutti i prodotti dell'ordine.",
-      "free": "Gratuita"
     }
   },
   "localization": {
