@@ -533,7 +533,7 @@
             -%}
           </div>
           {%- comment -%} D24: reserved place of the postcode estimate (physical products only) {%- endcomment -%}
-          {%- if product.requires_shipping -%}
+          {%- if product.selected_or_first_available_variant.requires_shipping -%}
             <div class="{{ block_classes }} mc-cap-slot">{% render 'mc-cap-estimator', mode: 'product' %}</div>
           {%- endif -%}
         {%- when 'pickup_availability' -%}
