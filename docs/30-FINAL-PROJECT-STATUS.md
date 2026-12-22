@@ -1,6 +1,6 @@
 # 30 · Stato finale del progetto e accettazione
 
-Data: 2026-12-21. Release candidate: tema `5abdc85` sul branch `mc-release-candidate` (29).
+Data: 2026-12-21. Release candidate: tema `47daf8b` sul branch `mc-release-candidate` (29).
 
 **Legenda**
 - **CV** = COMPLETATO E VERIFICATO
