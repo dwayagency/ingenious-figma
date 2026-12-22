@@ -122,38 +122,12 @@
             {%- if block.settings.show_energy -%}{% render 'mc-energy-class', product: product %}{%- endif -%}
           </div>
         {%- when 'mc_compare' -%}
-          <div class="{{ block_classes }} mc-pdp-compare" {{ additional_attributes }} {{ block.shopify_attributes }}>
-            {%- comment -%} Hyper's own comparison (assets/compare.js, section product-compare in the overlay group) {%- endcomment -%}
-            <compare-checkbox>
-              <label class="mc-compare-toggle" for="CompareCheckbox-{{ section.id }}-{{ product.id }}">
-                <input
-                  id="CompareCheckbox-{{ section.id }}-{{ product.id }}"
-                  class="js-compare-checkbox mc-compare-toggle__input"
-                  type="checkbox"
-                  name="product-compare"
-                  data-product-id="{{ product.id }}"
-                  data-product-url="{{ product.url }}"
-                >
-                <span class="mc-compare-toggle__box" aria-hidden="true">{% render 'mc-icon', name: 'check', size: 12 %}</span>
-                <span class="mc-compare-toggle__label">{{ 'products.product.compare' | t }}</span>
-              </label>
-            </compare-checkbox>
-            {%- comment -%}
-              MisterCucina: the comparison popup (CompareDrawer, section product-compare) opens from here as soon
-              as 2 products are in the list; with 1 the hint says what to do (assets/mistercucina.js, initMcPdpCompare).
-            {%- endcomment -%}
-            <button
-              type="button"
-              class="mc-compare-open btn--link"
-              aria-controls="CompareDrawer"
-              aria-haspopup="dialog"
-              data-mc-compare-open
-              hidden
-            >
-              {{ block.settings.open_label | default: 'Apri il confronto' | escape }} (<span data-mc-compare-count>0</span>)
-            </button>
-            <p class="mc-compare-hint" data-mc-compare-hint hidden>{{ block.settings.hint | escape }}</p>
-          </div>
+          {%- assign mc_links_block = section.blocks | where: 'type', 'mc_help_links' | first -%}
+          {%- if mc_links_block == blank -%}
+            <div class="{{ block_classes }}" {{ additional_attributes }} {{ block.shopify_attributes }}>
+              {% render 'mc-pdp-compare-toggle', product: product, block: block %}
+            </div>
+          {%- endif -%}
         {%- when 'payment_info' -%}
           <div class="{{ block_classes }}" {{ additional_attributes }} {{ block.shopify_attributes }}>
             {%- render 'product-payment-info', block: block -%}

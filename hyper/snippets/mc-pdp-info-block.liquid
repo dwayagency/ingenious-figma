@@ -93,15 +93,35 @@
           {%- endif -%}
   {%- when 'mc_help_links' -%}
     {%- comment -%}
-      MisterCucina (Figma 43:1421): links under "Aggiungi al carrello". Only real destinations: the advice
-      link goes to the page chosen in the block (the contact page); no wishlist link without a wishlist.
+      MisterCucina: row under "Aggiungi al carrello": Aggiungi ai preferiti (theme wishlist, saved in the browser:
+      assets/mistercucina.js, data-mc-wishlist) · Chiedi consiglio a un esperto · Confronta (Hyper comparison, the
+      checkbox of the "MC · Confronta" block is shown here when that block is in the section).
     {%- endcomment -%}
-    {%- if block.settings.advice_link != blank and block.settings.advice_label != blank -%}
-      <div class="{{ block_classes }} mc-pdp-links flex flex-wrap items-center" {{ additional_attributes }} {{ block.shopify_attributes }}>
+    {%- assign mc_compare_block = section.blocks | where: 'type', 'mc_compare' | first -%}
+    <div class="{{ block_classes }} mc-pdp-links flex flex-wrap items-center" {{ additional_attributes }} {{ block.shopify_attributes }}>
+      <button
+        type="button"
+        class="mc-pdp-links__item mc-wishlist-toggle"
+        data-mc-wishlist
+        data-handle="{{ product.handle }}"
+        data-title="{{ product.title | escape }}"
+        data-url="{{ product.url }}"
+        data-image="{{ product.featured_image | image_url: width: 300 }}"
+        data-price="{{ product.price | money_without_currency }} €"
+        aria-pressed="false"
+      >
+        {%- render 'mc-icon', name: 'heart', size: 16 -%}
+        <span class="mc-wishlist-toggle__add">Aggiungi ai preferiti</span>
+        <span class="mc-wishlist-toggle__added" hidden>Nei preferiti</span>
+      </button>
+      {%- if block.settings.advice_link != blank and block.settings.advice_label != blank -%}
         <a class="mc-pdp-links__item" href="{{ block.settings.advice_link }}">
           {%- render 'mc-icon', name: 'chat', size: 16 -%}
           {{- block.settings.advice_label | escape -}}
         </a>
-      </div>
-    {%- endif -%}
+      {%- endif -%}
+      {%- if mc_compare_block != blank -%}
+        {% render 'mc-pdp-compare-toggle', product: product, block: mc_compare_block %}
+      {%- endif -%}
+    </div>
 {%- endcase -%}

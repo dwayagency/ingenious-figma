@@ -4673,3 +4673,53 @@ tr.cart-item > td.cart-item__total > * {
     height: 22px;
   }
 }
+
+/* PDP row under "Aggiungi al carrello": Aggiungi ai preferiti · Chiedi consiglio a un esperto · Confronta */
+.mc-wishlist-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mc-wishlist-toggle.is-active {
+  color: var(--mc-orange);
+}
+
+.mc-wishlist-toggle.is-active .mc-icon {
+  fill: currentColor;
+}
+
+.mc-pdp-links .mc-pdp-compare {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.mc-compare-toggle--icon {
+  gap: 6px !important;
+}
+
+.mc-compare-toggle--icon .mc-compare-toggle__input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0;
+}
+
+.mc-compare-toggle--icon:has(input:checked) {
+  color: var(--mc-orange);
+  font-weight: 600;
+}
+
+.mc-compare-toggle--icon:has(input:focus-visible) {
+  outline: 2px solid var(--mc-navy);
+  outline-offset: 2px;
+}
+
+.mc-pdp-links .mc-compare-hint {
+  color: var(--mc-text-2);
+  font-size: 12px;
+}

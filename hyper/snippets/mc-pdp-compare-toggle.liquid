@@ -1,0 +1,35 @@
+{%- doc -%}
+  "Confronta" on the product page, with the classic comparison icon: Hyper's own comparison (assets/compare.js,
+  section product-compare in the overlay group). The popup opens from here as soon as 2 products are in the list;
+  with 1 the hint says what to do (assets/mistercucina.js, initMcPdpCompare).
+
+  @param {object} product - Product
+  @param {object} block - The "MC · Confronta" block (open_label, hint)
+{%- enddoc -%}
+<span class="mc-pdp-compare">
+  <compare-checkbox>
+    <label class="mc-pdp-links__item mc-compare-toggle mc-compare-toggle--icon" for="CompareCheckbox-{{ section.id }}-{{ product.id }}">
+      <input
+        id="CompareCheckbox-{{ section.id }}-{{ product.id }}"
+        class="js-compare-checkbox mc-compare-toggle__input"
+        type="checkbox"
+        name="product-compare"
+        data-product-id="{{ product.id }}"
+        data-product-url="{{ product.url }}"
+      >
+      {%- render 'mc-icon', name: 'compare', size: 16 -%}
+      <span class="mc-compare-toggle__label">{{ 'products.product.compare' | t }}</span>
+    </label>
+  </compare-checkbox>
+  <button
+    type="button"
+    class="mc-compare-open btn--link"
+    aria-controls="CompareDrawer"
+    aria-haspopup="dialog"
+    data-mc-compare-open
+    hidden
+  >
+    {{ block.settings.open_label | default: 'Apri il confronto' | escape }} (<span data-mc-compare-count>0</span>)
+  </button>
+  <span class="mc-compare-hint" data-mc-compare-hint hidden>{{ block.settings.hint | escape }}</span>
+</span>
