@@ -1,4 +1,28 @@
 {%- liquid
+  # MisterCucina: each message can be switched off and scheduled (MC · Programmazione). Expired, invalid or
+  # switched-off messages are not rendered; scheduled ones are rendered hidden and shown by mistercucina.js at the
+  # start time, also while the page stays open. No message currently live → the bar is hidden.
+  assign mc_live = 0
+  assign mc_renderable = 0
+  for block in section.blocks
+    if block.settings.mc_enabled == false
+      continue
+    endif
+    capture mc_sched
+      render 'mc-schedule', starts: block.settings.mc_starts_at, ends: block.settings.mc_expires_at
+    endcapture
+    assign mc_state = mc_sched | split: '|' | first
+    if mc_state == 'live'
+      assign mc_live = mc_live | plus: 1
+      assign mc_renderable = mc_renderable | plus: 1
+    elsif mc_state == 'upcoming'
+      assign mc_renderable = mc_renderable | plus: 1
+    endif
+  endfor
+  assign mc_separator = section.settings.mc_separator | strip
+-%}
+{%- if mc_renderable > 0 or request.design_mode -%}
+{%- liquid
   assign speed = section.settings.speed
   assign duration = 6.0
   assign duration = duration | divided_by: speed
@@ -23,9 +47,24 @@
   {% endif %}
 {%- endstyle -%}
 <div
-  class="section section--padding section--scrolling-promotion color-{{ section.settings.color_scheme }}"
+  class="section section--padding section--scrolling-promotion mc-sched-host color-{{ section.settings.color_scheme }}"
   data-section-index="{{ section.index }}"
+  data-mc-sched-host="promo"
+  {% if mc_live == 0 and request.design_mode == false %}hidden{% endif %}
 >
+  {%- if section.settings.mc_pause_button -%}
+    <button
+      type="button"
+      class="mc-promo-pause"
+      aria-pressed="false"
+      aria-label="{{ 'sections.mc_promo.pause' | t }}"
+      data-label-pause="{{ 'sections.mc_promo.pause' | t }}"
+      data-label-play="{{ 'sections.mc_promo.play' | t }}"
+    >
+      <svg class="mc-promo-pause__pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg>
+      <svg class="mc-promo-pause__play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5v9a.5.5 0 0 0 .77.42l7-4.5a.5.5 0 0 0 0-.84l-7-4.5A.5.5 0 0 0 3 1.5Z"/></svg>
+    </button>
+  {%- endif -%}
   <scrolling-promotion
     data-section-type="scrolling-promotion"
     data-section-id="{{ section.id }}"
@@ -36,11 +75,51 @@
   >
     <div class="promotion">
       {%- for block in section.blocks -%}
+        {%- liquid
+          assign mc_off = false
+          if block.settings.mc_enabled == false
+            assign mc_off = true
+          endif
+          capture mc_sched
+            render 'mc-schedule', starts: block.settings.mc_starts_at, ends: block.settings.mc_expires_at
+          endcapture
+          assign mc_sched = mc_sched | split: '|'
+          assign mc_state = mc_sched[0]
+          if request.design_mode == false
+            if mc_off or mc_state == 'expired' or mc_state == 'invalid'
+              continue
+            endif
+          endif
+          capture mc_attrs
+            if mc_sched[1] != blank
+              echo ' data-mc-start="' | append: mc_sched[1] | append: '"'
+            endif
+            if mc_sched[2] != blank
+              echo ' data-mc-end="' | append: mc_sched[2] | append: '"'
+            endif
+            if request.design_mode
+              echo ' data-mc-design'
+            elsif mc_state == 'upcoming'
+              echo ' hidden'
+            endif
+          endcapture
+          capture mc_note
+            if request.design_mode
+              if mc_off
+                echo 'Messaggio disattivato. '
+              endif
+              if mc_state != 'live'
+                echo mc_sched[3]
+              endif
+            endif
+          endcapture
+          assign mc_note = mc_note | strip
+        -%}
         {%- case block.type -%}
           {%- when 'text' -%}
             <div
-              class="promotion__item promotion__item-{{ block.type }}"
-              {{ block.shopify_attributes }}
+              class="promotion__item promotion__item-{{ block.type }}{% if mc_note != blank %} mc-sched-off{% endif %}"
+              {{ block.shopify_attributes }}{{ mc_attrs }}
               style="{% if block.settings.use_custom_color %}--text-color: {{ block.settings.custom_color.red }}, {{ block.settings.custom_color.green }}, {{ block.settings.custom_color.blue }};{% endif %}--text-opacity: {{ block.settings.text_opacity | divided_by: 100.0 }};"
             >
               {%- if block.settings.text != blank -%}
@@ -61,12 +140,14 @@
                   </div>
                 </{{ tag }}>
               {%- endif -%}
+              {%- if mc_note != blank -%}<span class="mc-sched-note">{{ mc_note | escape }}</span>{%- endif -%}
+              {%- if mc_separator != blank -%}<span class="promotion__sep {{ block.settings.text_size }}" aria-hidden="true">{{ mc_separator | escape }}</span>{%- endif -%}
             </div>
           {%- when 'image' -%}
             <div
-              class="promotion__item promotion__item-{{ block.type }}"
+              class="promotion__item promotion__item-{{ block.type }}{% if mc_note != blank %} mc-sched-off{% endif %}"
               style="--image-height: {{ block.settings.image_height }}px;--image-height-mobile: {{ block.settings.image_height_mobile }}px;"
-              {{ block.shopify_attributes }}
+              {{ block.shopify_attributes }}{{ mc_attrs }}
             >
               {%- liquid
                 assign tag = 'div'
@@ -108,12 +189,15 @@
                   </svg>
                 {%- endif -%}
               </{{ tag }}>
+              {%- if mc_note != blank -%}<span class="mc-sched-note">{{ mc_note | escape }}</span>{%- endif -%}
+              {%- if mc_separator != blank -%}<span class="promotion__sep" aria-hidden="true">{{ mc_separator | escape }}</span>{%- endif -%}
             </div>
         {%- endcase -%}
       {%- endfor -%}
     </div>
   </scrolling-promotion>
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:sections.scrolling-promotion.name",
@@ -176,6 +260,23 @@
       "max": 200,
       "step": 2,
       "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "MC · Messaggi"
+    },
+    {
+      "type": "text",
+      "id": "mc_separator",
+      "label": "Separatore tra i messaggi",
+      "info": "Es. ✦. Compare solo tra i messaggi visibili, anche quando uno è programmato o disattivato."
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_pause_button",
+      "label": "Mostra il pulsante pausa",
+      "info": "Ferma lo scorrimento (WCAG 2.2.2). Con «riduci movimento» attivo la barra è già ferma e il pulsante non compare.",
+      "default": true
     },
     {
       "type": "header",
@@ -288,6 +389,28 @@
           "id": "custom_color",
           "label": "t:general.custom_color.custom_color.label",
           "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "MC · Programmazione"
+        },
+        {
+          "type": "checkbox",
+          "id": "mc_enabled",
+          "label": "Attivo",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "mc_starts_at",
+          "label": "Visibile dal",
+          "info": "AAAA-MM-GG oppure AAAA-MM-GG HH:MM, ora del negozio (Roma, ora legale inclusa). Incluso. Vuoto: subito."
+        },
+        {
+          "type": "text",
+          "id": "mc_expires_at",
+          "label": "Visibile fino al",
+          "info": "Stesso formato. Escluso: a quell'ora il messaggio sparisce, anche a pagina aperta. Vuoto: sempre."
         }
       ]
     },
@@ -334,6 +457,28 @@
           "max": 200,
           "step": 2,
           "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "MC · Programmazione"
+        },
+        {
+          "type": "checkbox",
+          "id": "mc_enabled",
+          "label": "Attivo",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "mc_starts_at",
+          "label": "Visibile dal",
+          "info": "AAAA-MM-GG oppure AAAA-MM-GG HH:MM, ora del negozio (Roma, ora legale inclusa). Incluso. Vuoto: subito."
+        },
+        {
+          "type": "text",
+          "id": "mc_expires_at",
+          "label": "Visibile fino al",
+          "info": "Stesso formato. Escluso: a quell'ora il messaggio sparisce, anche a pagina aperta. Vuoto: sempre."
         }
       ]
     }

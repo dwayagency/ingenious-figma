@@ -14,6 +14,10 @@
           {%- endcomment -%}
           {%- liquid
             assign mc_rating = product.metafields.reviews.rating.value
+            # D04: product reviews only once their source and scale are confirmed (Theme settings › MisterCucina)
+            unless settings.mc_reviews_confirmed
+              assign mc_rating = blank
+            endunless
             assign mc_rating_count = product.metafields.reviews.rating_count.value | default: 0
             assign mc_sku = product.selected_or_first_available_variant.sku
           -%}

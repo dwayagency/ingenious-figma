@@ -24,7 +24,7 @@
             "title": "La cucina dei tuoi sogni",
             "heading_size": "hd2",
             "heading_tag": "h1",
-            "description": "<p>Cucine a libera installazione, forni e piani cottura delle migliori marche. Consegna al piano e installazione su richiesta.</p>",
+            "description": "<p>Forni, piani cottura, cappe e frigoriferi delle migliori marche. Consegna al piano e installazione su richiesta.</p>",
             "description_size": "text-lg",
             "button_label": "Scopri la collezione",
             "button_link": "/collections/all",
@@ -33,7 +33,7 @@
             "enable_preload_image": true,
             "topic_title": "Collezione 2026",
             "topic_text": "La cucina dei tuoi sogni",
-            "button2_label": "Vedi le offerte",
+            "button2_label": "Tutti i prodotti",
             "button2_link": "/collections/all"
           }
         },
@@ -45,7 +45,7 @@
             "image_overlay_opacity": 0,
             "content_position": "top-left",
             "text_alignment": "left",
-            "subheading": "NOVITÀ",
+            "subheading": "COTTURA",
             "title": "Piani a induzione",
             "heading_size": "hd2",
             "heading_tag": "h2",
@@ -56,9 +56,9 @@
             "button_style": "btn--secondary",
             "button_icon": "none",
             "enable_preload_image": false,
-            "topic_title": "Novità",
+            "topic_title": "Cottura",
             "topic_text": "Piani a induzione",
-            "button2_label": "Vedi le offerte",
+            "button2_label": "Tutti i prodotti",
             "button2_link": "/collections/all"
           }
         },
@@ -70,20 +70,20 @@
             "image_overlay_opacity": 0,
             "content_position": "top-left",
             "text_alignment": "left",
-            "subheading": "FINO AL -30%",
-            "title": "Fino al -30% sui forni",
+            "subheading": "FORNI",
+            "title": "Forni da incasso",
             "heading_size": "hd2",
             "heading_tag": "h2",
-            "description": "<p>Forni da incasso, da 299 €.</p>",
+            "description": "<p>Multifunzione, a vapore e combinati microonde.</p>",
             "description_size": "text-lg",
             "button_label": "Scopri",
             "button_link": "/collections/b2c-forni",
             "button_style": "btn--secondary",
             "button_icon": "none",
             "enable_preload_image": false,
-            "topic_title": "Fino al -30%",
-            "topic_text": "Forni da incasso, da 299 €",
-            "button2_label": "Vedi le offerte",
+            "topic_title": "Forni",
+            "topic_text": "Forni da incasso",
+            "button2_label": "Tutti i prodotti",
             "button2_link": "/collections/all"
           }
         },
@@ -95,11 +95,11 @@
             "image_overlay_opacity": 0,
             "content_position": "top-left",
             "text_alignment": "left",
-            "subheading": "MACCHINE CAFFÈ",
-            "title": "Macchine caffè da incasso",
+            "subheading": "MACCHINE DA CAFFÈ",
+            "title": "Macchine da caffè",
             "heading_size": "hd2",
             "heading_tag": "h2",
-            "description": "<p>Da incasso, da 1.499 €.</p>",
+            "description": "<p>Espresso, automatiche, a capsule e cialde.</p>",
             "description_size": "text-lg",
             "button_label": "Scopri",
             "button_link": "/collections/b2c-macchine-da-caffe",
@@ -107,8 +107,8 @@
             "button_icon": "none",
             "enable_preload_image": false,
             "topic_title": "Macchine caffè",
-            "topic_text": "Da incasso, da 1.499 €",
-            "button2_label": "Vedi le offerte",
+            "topic_text": "Espresso, automatiche e a capsule",
+            "button2_label": "Tutti i prodotti",
             "button2_link": "/collections/all"
           }
         }
@@ -278,7 +278,8 @@
         "content_alignment_mobile": "left",
         "padding_top": 40,
         "padding_bottom": 0
-      }
+      },
+      "disabled": true
     },
     "protagonisti": {
       "type": "featured-collection",
@@ -554,11 +555,11 @@
             "color_scheme": "scheme-info",
             "product": "bosch-serie-8-hbg7721b2-forno-multifunzione-pirolitico-air-fry-nero-classe-a",
             "image": "shopify://shop_images/mc-preferiti-clienti.jpg",
-            "text": "<p>“Forno arrivato in due giorni e installato alla perfezione. Servizio impeccabile, lo consiglio a tutti.”</p>",
+            "text": "",
             "text_size": "h3",
-            "author": "Giulia R.",
+            "author": "",
             "author_html_tag": "p",
-            "bio": "Teramo"
+            "bio": ""
           }
         },
         "f1": {
@@ -567,18 +568,19 @@
             "color_scheme": "scheme-info",
             "product": "bosch-serie-2-sps2hkw59e-lavastoviglie-libera-installazione-9-coperti",
             "image": "shopify://shop_images/mc-reparto-lavaggio.jpg",
-            "text": "<p>“Lavastoviglie a un prezzo imbattibile e un'assistenza che mi ha seguito passo dopo passo.”</p>",
+            "text": "",
             "text_size": "h3",
-            "author": "Marco D.",
+            "author": "",
             "author_html_tag": "p",
-            "bio": "Pescara"
+            "bio": ""
           }
         }
       },
       "block_order": [
         "f0",
         "f1"
-      ]
+      ],
+      "disabled": true
     },
     "reparti": {
       "type": "collection-cards",
@@ -593,11 +595,11 @@
         "enable_slider": true,
         "columns_mobile": "1",
         "swipe_on_mobile": true,
-        "card_color_scheme": "scheme-info",
+        "card_color_scheme": "scheme-6",
         "image_ratio": "3/4",
         "show_product_count": true,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 0
       },
       "blocks": {
         "r0": {
@@ -724,7 +726,7 @@
         "image_position": "right",
         "image_ratio": "4/3",
         "collection_heading_size": "h3",
-        "padding_top": 40,
+        "padding_top": 60,
         "padding_bottom": 40,
         "mc_subheading": "EDIZIONE SPECIALE",
         "mc_description": "<p>Elettrodomestici scelti uno a uno dai nostri esperti per una cucina bella, efficiente e fatta per durare.</p>"
@@ -755,68 +757,9 @@
         "padding_top": 40,
         "padding_bottom": 40
       },
-      "blocks": {
-        "t0": {
-          "type": "testimonial",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/mc-prod-forno-electrolux-fr53x.jpg",
-            "heading": "Forno Electrolux FR53X",
-            "heading_tag": "h3",
-            "text": "<p>Consegna veloce e prodotto perfetto. Il prezzo migliore che ho trovato online: consigliato!</p>",
-            "author": "Laura M.",
-            "author_html_tag": "p",
-            "bio": "Acquisto verificato"
-          }
-        },
-        "t1": {
-          "type": "testimonial",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/mc-prod-lavastoviglie-candy.jpg",
-            "heading": "Lavastoviglie Candy",
-            "heading_tag": "h3",
-            "text": "<p>Installazione impeccabile, tecnici precisi e gentilissimi.</p>",
-            "author": "Paolo S.",
-            "author_html_tag": "p",
-            "bio": "Acquisto verificato"
-          }
-        },
-        "t2": {
-          "type": "testimonial",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/mc-prod-cappa-elica-cruise.jpg",
-            "heading": "Cappa Elica Cruise",
-            "heading_tag": "h3",
-            "text": "<p>Consegna veloce e prodotto perfetto. Il prezzo migliore che ho trovato online: consigliato!</p>",
-            "author": "Anna B.",
-            "author_html_tag": "p",
-            "bio": "Acquisto verificato",
-            "product": "elica-cruise-ix-a-60-cappa-aspirante-a-parete-acciaio-inox-900-m-h"
-          }
-        },
-        "t3": {
-          "type": "testimonial",
-          "settings": {
-            "icon": "none",
-            "image": "shopify://shop_images/mc-prod-frigo-bosch-kbn96.jpg",
-            "heading": "Frigo Bosch Serie 4",
-            "heading_tag": "h3",
-            "text": "<p>Ottima assistenza post-vendita: mi hanno richiamato in giornata.</p>",
-            "author": "Luca F.",
-            "author_html_tag": "p",
-            "bio": "Acquisto verificato",
-            "product": "bosch-serie-4-kbn96vse0-frigorifero-con-congelatore-da-incasso-383-l"
-          }
-        }
-      },
-      "block_order": [
-        "t0",
-        "t1",
-        "t2",
-        "t3"
-      ]
+      "blocks": {},
+      "block_order": [],
+      "disabled": true
     },
     "forni_multifunzione": {
       "type": "featured-collection",
@@ -1299,7 +1242,7 @@
         "container": "fixed",
         "color_scheme": "scheme-inverse",
         "layout": "horizontal",
-        "heading": "Promo e offerte, fino al <em>-10%</em>",
+        "heading": "Promo e novità per la tua cucina",
         "heading_size": "h2",
         "description": "",
         "alignment": "left",
@@ -1391,6 +1334,20 @@
         "ig4",
         "ig5"
       ]
+    },
+    "blog": {
+      "type": "featured-blog",
+      "settings": {
+        "blog": "news",
+        "heading": "Dal blog",
+        "post_limit": 3,
+        "columns_desktop": 3,
+        "show_tags": false,
+        "show_excerpt": true,
+        "show_date": true,
+        "show_author": false,
+        "show_button": false
+      }
     }
   },
   "order": [
@@ -1409,6 +1366,7 @@
     "ricerche_popolari",
     "brand",
     "servizi",
+    "blog",
     "newsletter",
     "instagram"
   ]

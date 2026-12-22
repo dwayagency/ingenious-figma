@@ -33,6 +33,9 @@
       >
         <div class="button-list__items flex{% if enable_slider %} swiper-wrapper{%  else %} flex-wrap justify-{{ section.settings.item_alignment | replace: 'left', 'start' | replace: 'right', 'end' }}{% endif %}{% if section.settings.swipe_on_mobile %} swipe-mobile__inner{% endif %}">
           {%- for block in section.blocks -%}
+            {%- comment -%} MisterCucina: no buttons to empty collections or blogs without articles (snippet mc-link-empty) {%- endcomment -%}
+            {%- capture mc_empty -%}{%- render 'mc-link-empty', url: block.settings.button_link -%}{%- endcapture -%}
+            {%- if mc_empty == 'true' -%}{%- continue -%}{%- endif -%}
             <div class="button-list__item{% if enable_slider %} swiper-slide{% endif %}">
               {%- liquid
                 assign tag = 'div'

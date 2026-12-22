@@ -41,7 +41,8 @@
     },
     "breadcrumbs": {
       "home": "Accueil",
-      "collections": "Collection"
+      "collections": "Collection",
+      "label": "Fil d'Ariane"
     },
     "search": {
       "search": "Rechercher",
@@ -104,6 +105,9 @@
     },
     "discount_code": {
       "label": "Code promo"
+    },
+    "navigation": {
+      "primary": "Menu principal"
     }
   },
   "newsletter": {
@@ -158,7 +162,8 @@
       "tags": "Étiquettes:",
       "previous_post": "Article précédent",
       "next_post": "Article suivant",
-      "related_posts_title": "Articles similaires"
+      "related_posts_title": "Articles similaires",
+      "mc_products_title": "Produits de l'article"
     }
   },
   "onboarding": {
@@ -265,7 +270,11 @@
       "xr_button": "Voir dans votre espace",
       "xr_button_label": "Afficher dans votre espace, charge l’article dans une fenêtre de réalité augmentée",
       "include_taxes": "Taxes comprises.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Frais de livraison</a> calculés lors du paiement."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Frais de livraison</a> calculés lors du paiement.",
+      "mc_addon_note": "Ce service s'ajoute depuis la fiche de l'appareil, avec le produit.",
+      "mc_addon_error": "Le produit est dans le panier, mais les services choisis n’ont pas pu être ajoutés.",
+      "mc_alternatives_title": "Alternatives disponibles",
+      "mc_service_more": "En savoir plus"
     },
     "compare": {
       "alert_message": "Vous ne pouvez ajouter qu’un maximum de {{ maximum }} produits à comparer.",
@@ -331,7 +340,8 @@
       "collections": "Collections",
       "clear": "Effacer",
       "most_searched_keywords": "Mots-clés les plus recherchés",
-      "most_searched_products": "Produits les plus recherchés"
+      "most_searched_products": "Produits les plus recherchés",
+      "mc_title_with_terms": "Résultats pour « {{ terms }} »"
     },
     "cart": {
       "cart": "Panier"
@@ -432,6 +442,23 @@
       "min_error": "La quantité minimale pour cet article est de {{ min }}",
       "max_error": "La quantité maximale pour cet article est de {{ max }}",
       "step_error": "Vous ne pouvez ajouter cet article que par incréments de {{ step }}"
+    },
+    "mc_promo": {
+      "pause": "Mettre les messages en pause",
+      "play": "Reprendre le défilement des messages"
+    },
+    "mc_cap": {
+      "label": "Estimate shipping for your postcode",
+      "province": "Province",
+      "submit": "Calculate",
+      "invalid": "Enter a 5-digit postcode.",
+      "province_needed": "For this postcode the province is needed too.",
+      "loading": "Calculating…",
+      "none": "We do not ship to this postcode.",
+      "error": "Shipping could not be calculated: try again, or it will be calculated at checkout.",
+      "estimate": "Estimate for postcode [zip] (the final cost is the one at checkout):",
+      "product": "Postcode [zip] saved: shipping is calculated in the cart and at checkout, for all the products of the order.",
+      "free": "Free"
     }
   },
   "localization": {
@@ -491,7 +518,8 @@
       "title": "Connexion",
       "sign_in": "Se connecter",
       "submit": "Envoyer",
-      "alternate_provider_separator": "ou"
+      "alternate_provider_separator": "ou",
+      "intro": "Si vous avez déjà un compte, connectez-vous."
     },
     "order": {
       "title": "Commande {{ name }}",

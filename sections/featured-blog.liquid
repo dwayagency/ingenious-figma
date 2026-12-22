@@ -1,3 +1,8 @@
+{%- comment -%}
+  MisterCucina (D11): with no published article the section is not shown to shoppers (Hyper would show placeholder
+  cards); in the theme editor the placeholders stay, so the section can be set up before the first article.
+{%- endcomment -%}
+{%- if request.design_mode or section.settings.blog != blank and section.settings.blog.articles_count > 0 -%}
 {{ 'component-article-card.css' | asset_url | stylesheet_tag }}
 {{ 'section-featured-blog.css' | asset_url | stylesheet_tag }}
 
@@ -99,6 +104,7 @@
   </div>
 </div>
 
+{%- endif -%}
 {% schema %}
 {
   "name": "t:sections.featured-blog.name",

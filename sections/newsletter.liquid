@@ -144,6 +144,11 @@
         class="newsletter__form grid gap-4 text-{{ alignment_mobile }} md:text-{{ section.settings.alignment }}"
         style="--form-width: {{ form_width }};"
       >
+        {% render 'mc-newsletter-promo',
+          enabled: section.settings.mc_promo_enabled,
+          text: section.settings.mc_promo_text,
+          percent: section.settings.mc_promo_percent
+        %}
         {% render 'newsletter-form',
           custom_id: section.id,
           button_style: section.settings.button_style,
@@ -165,7 +170,10 @@
   "tag": "section",
   "class": "section",
   "disabled_on": {
-    "groups": ["header", "custom.overlay"]
+    "groups": [
+      "header",
+      "custom.overlay"
+    ]
   },
   "settings": [
     {
@@ -476,6 +484,32 @@
           "label": "t:general.text_size.options__inherit.label"
         }
       ]
+    },
+    {
+      "type": "header",
+      "content": "MC · Promozione newsletter"
+    },
+    {
+      "type": "paragraph",
+      "content": "Testo editoriale: non crea sconti. Prima crea lo sconto in Shopify, poi attiva qui la promozione con la stessa percentuale."
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_promo_enabled",
+      "label": "Promozione attiva",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "mc_promo_text",
+      "label": "Testo promozionale",
+      "info": "[percentuale] viene sostituito dal valore qui sotto, es. «Iscriviti e ricevi il [percentuale] di sconto»."
+    },
+    {
+      "type": "number",
+      "id": "mc_promo_percent",
+      "label": "Percentuale",
+      "info": "0 = la promozione non compare."
     },
     {
       "type": "select",

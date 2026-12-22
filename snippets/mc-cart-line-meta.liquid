@@ -1,0 +1,25 @@
+{%- doc -%}
+  Brand, product code and availability of a cart line (Figma 08 · 153:5685 and 04 · 43:1932), from the real
+  product data. Not shown on service / Garanzia+ lines (property "_mc_parent") nor on products tagged
+  "servizio".
+
+  @param {object} item - Cart line item
+  @param {string} [position] - 'before' (brand above the title) or 'after' (code and availability under it)
+{%- enddoc -%}
+{%- liquid
+  assign parent_id = item.properties['_mc_parent'] | append: ''
+  assign is_service = false
+  if parent_id != blank or item.product.tags contains 'servizio' or item.product.tags contains 'servizi'
+    assign is_service = true
+  endif
+-%}
+{%- unless is_service -%}
+  {%- if position == 'before' -%}
+    {%- if item.product.vendor != blank -%}<p class="mc-cline-meta__brand">{{ item.product.vendor | escape }}</p>{%- endif -%}
+  {%- else -%}
+    <div class="mc-cline-meta">
+      {%- if item.sku != blank -%}<span class="mc-cline-meta__sku">Cod. {{ item.sku | escape }}</span>{%- endif -%}
+      {%- render 'mc-availability', product: item.product, variant: item.variant, size: 's' -%}
+    </div>
+  {%- endif -%}
+{%- endunless -%}

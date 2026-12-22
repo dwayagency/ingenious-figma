@@ -146,7 +146,9 @@
 </product-info>
 {%- assign block_atc_bar = section.blocks | where: 'type', 'sticky-atc-bar' | first -%}
 {%- if block_atc_bar != blank -%}
-  {%- render 'sticky-atc-bar', block: block_atc_bar, product_form_id: product_form_id -%}
+  {%- unless product.tags contains 'mc-addon' or product.metafields.mc.fuori_produzione.value == true -%}
+    {%- render 'sticky-atc-bar', block: block_atc_bar, product_form_id: product_form_id -%}
+  {%- endunless -%}
 {%- endif -%}
 {% schema %}
 {

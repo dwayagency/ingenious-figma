@@ -41,7 +41,8 @@
     },
     "breadcrumbs": {
       "home": "Trang chủ",
-      "collections": "Bộ sưu tập"
+      "collections": "Bộ sưu tập",
+      "label": "Đường dẫn"
     },
     "search": {
       "search": "Tìm kiếm",
@@ -104,6 +105,9 @@
     },
     "discount_code": {
       "label": "Mã giảm giá"
+    },
+    "navigation": {
+      "primary": "Menu chính"
     }
   },
   "newsletter": {
@@ -158,7 +162,8 @@
       "tags": "Thẻ:",
       "previous_post": "Bài trước",
       "next_post": "Bài sau",
-      "related_posts_title": "Bài viết liên quan"
+      "related_posts_title": "Bài viết liên quan",
+      "mc_products_title": "Sản phẩm trong bài viết"
     }
   },
   "onboarding": {
@@ -265,7 +270,11 @@
       "xr_button": "Xem trong không gian của bạn",
       "xr_button_label": "Xem sản phẩm trong không gian thực tế ảo (AR)",
       "include_taxes": "Đã bao gồm thuế.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Phí vận chuyển</a> được tính khi thanh toán."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Phí vận chuyển</a> được tính khi thanh toán.",
+      "mc_addon_note": "Dịch vụ này được thêm từ trang sản phẩm của thiết bị, cùng với sản phẩm.",
+      "mc_addon_error": "Sản phẩm đã có trong giỏ hàng, nhưng không thể thêm các dịch vụ đã chọn.",
+      "mc_alternatives_title": "Lựa chọn thay thế",
+      "mc_service_more": "Tìm hiểu thêm"
     },
     "compare": {
       "alert_message": "Bạn chỉ có thể so sánh tối đa {{ maximum }} sản phẩm.",
@@ -335,7 +344,8 @@
       "collections": "Bộ sưu tập",
       "clear": "Xóa",
       "most_searched_keywords": "Từ khóa tìm kiếm nhiều",
-      "most_searched_products": "Sản phẩm tìm kiếm nhiều"
+      "most_searched_products": "Sản phẩm tìm kiếm nhiều",
+      "mc_title_with_terms": "Kết quả cho \"{{ terms }}\""
     },
     "cart": {
       "cart": "Giỏ hàng"
@@ -432,6 +442,23 @@
       "min_error": "Số lượng tối thiểu là {{ min }}",
       "max_error": "Số lượng tối đa là {{ max }}",
       "step_error": "Chỉ có thể thêm theo bội số {{ step }}"
+    },
+    "mc_promo": {
+      "pause": "Tạm dừng thông báo",
+      "play": "Tiếp tục chạy thông báo"
+    },
+    "mc_cap": {
+      "label": "Estimate shipping for your postcode",
+      "province": "Province",
+      "submit": "Calculate",
+      "invalid": "Enter a 5-digit postcode.",
+      "province_needed": "For this postcode the province is needed too.",
+      "loading": "Calculating…",
+      "none": "We do not ship to this postcode.",
+      "error": "Shipping could not be calculated: try again, or it will be calculated at checkout.",
+      "estimate": "Estimate for postcode [zip] (the final cost is the one at checkout):",
+      "product": "Postcode [zip] saved: shipping is calculated in the cart and at checkout, for all the products of the order.",
+      "free": "Free"
     }
   },
   "localization": {
@@ -491,7 +518,8 @@
       "title": "Đăng nhập",
       "sign_in": "Đăng nhập",
       "submit": "Đăng nhập",
-      "alternate_provider_separator": "hoặc"
+      "alternate_provider_separator": "hoặc",
+      "intro": "Nếu bạn đã có tài khoản, vui lòng đăng nhập."
     },
     "order": {
       "title": "Đơn hàng {{ name }}",

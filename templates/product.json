@@ -41,20 +41,6 @@
           "type": "price",
           "settings": {}
         },
-        "icon_with_text": {
-          "type": "icon-with-text",
-          "settings": {
-            "layout": "horizontal",
-            "title_font": "body-bolder",
-            "title_size": "text-base",
-            "icon_1": "check",
-            "heading_1": "Modern",
-            "icon_2": "check",
-            "heading_2": "Eco-certified",
-            "icon_3": "check",
-            "heading_3": "Warranty"
-          }
-        },
         "inventory": {
           "type": "inventory",
           "settings": {
@@ -69,18 +55,6 @@
           "settings": {},
           "disabled": true
         },
-        "variant_picker": {
-          "type": "variant_picker",
-          "settings": {
-            "picker_type": "button",
-            "swatch_type": "shopify_swatch",
-            "swatch_style": "square",
-            "swatch_size": 32,
-            "button_style": "normal",
-            "size_title": "Size",
-            "size_chart_from_page": ""
-          }
-        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -89,108 +63,8 @@
             "show_gift_card_recipient": false
           }
         },
-        "icon_with_text_UAYgQU": {
-          "type": "icon-with-text",
-          "settings": {
-            "layout": "vertical",
-            "title_font": "body",
-            "title_size": "text-base",
-            "icon_1": "car-simple",
-            "heading_1": "Free International Shipping over $500",
-            "icon_2": "arrow-up-left",
-            "heading_2": "Free Returns Within 30 days",
-            "icon_3": "star-four",
-            "heading_3": ""
-          }
-        },
         "pickup_availability": {
           "type": "pickup_availability",
-          "settings": {}
-        },
-        "promotion_alert_L7ipQp": {
-          "type": "promotion_alert",
-          "settings": {
-            "text_color": "#049b6e",
-            "icon": "lightning",
-            "heading": "Limited time offer",
-            "description": "<p>Get $20 off when you spend $1,000 or more! <a href=\"/collections/all\" title=\"All products\">Learn more</a></p>"
-          }
-        },
-        "complementary": {
-          "type": "complementary",
-          "settings": {
-            "block_heading": "Perfect Match With",
-            "heading_size": "h4",
-            "show_below_product_media": false,
-            "make_collapsible_row": false,
-            "icon": "tag",
-            "product_list_limit": 6,
-            "layout": "grid",
-            "columns": 3,
-            "image_ratio": "1/1",
-            "enable_quick_add": true
-          }
-        },
-        "collapsible-row-1": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Specifications",
-            "heading_size": "h4",
-            "icon": "none",
-            "content": "",
-            "page": "content",
-            "default_open": true,
-            "show_below_product_media": true
-          }
-        },
-        "collapsible-row-2": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Product Details",
-            "heading_size": "h4",
-            "icon": "none",
-            "content": "<p>Designed with care and crafted from premium materials, our products combine durability, comfort, and timeless style. Each piece is thoughtfully made to enhance your living space, offering a perfect balance of functionality and elegance that complements any home and suits your unique lifestyle.</p>",
-            "page": "",
-            "default_open": false,
-            "show_below_product_media": true
-          }
-        },
-        "collapsible-row-3": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Materials & Care",
-            "heading_size": "h4",
-            "icon": "none",
-            "content": "<p>Carefully crafted from durable, sustainable materials, each piece is designed for long-lasting use and timeless style. For proper care, wipe gently with a soft, damp cloth to remove dust and dirt. Avoid using harsh chemicals, abrasive cleaners, or excessive moisture to protect the finish and maintain its pristine look.</p>",
-            "page": "",
-            "default_open": false,
-            "show_below_product_media": true
-          }
-        },
-        "payment_info": {
-          "type": "payment_info",
-          "settings": {
-            "color_scheme": "scheme-info",
-            "heading": "Payment & Security",
-            "highlight_style": "none",
-            "highlight_font_style": "italic",
-            "highlight_style_color": "",
-            "highlight_text_color": "",
-            "heading_size": "h5",
-            "description": "<p>Your payment information is processed securely. We do not store credit card details nor have access to your credit card information.</p>",
-            "show_payment_icons": true,
-            "show_below_product_media": true
-          }
-        },
-        "divider_pPz3Kw": {
-          "type": "divider",
-          "disabled": true,
-          "settings": {
-            "show_below_product_media": false
-          }
-        },
-        "social_sharing": {
-          "type": "social_sharing",
           "settings": {}
         },
         "sticky_atc_bar_7HgNgP": {
@@ -208,7 +82,8 @@
           "type": "mc_instalments",
           "settings": {
             "instalments": 3
-          }
+          },
+          "disabled": true
         },
         "mc_availability": {
           "type": "mc_availability",
@@ -283,7 +158,8 @@
             "require_deny": true,
             "text": "Solo [n] pezzi rimasti",
             "text_one": "Solo [n] pezzo rimasto"
-          }
+          },
+          "disabled": true
         },
         "mc_help_links": {
           "type": "mc_help_links",
@@ -380,7 +256,8 @@
         "navigation_alignment": "start",
         "padding_top": 24,
         "padding_bottom": 40,
-        "mc_default_tab": 2
+        "mc_default_tab": 2,
+        "mc_mobile_accordion": true
       }
     },
     "related-products": {

@@ -1,0 +1,23 @@
+{%- doc -%}
+  D12 · "da X €" of a collection: the cheapest variant that is physical, published, priced > 0 and in stock now,
+  computed by docs/mistercucina/scripts/collection-min-price.py into the collection metafields
+  mc.prezzo_min_disponibile (money) and mc.prezzo_min_aggiornato (date_time). Never a manual price, never computed
+  in the browser. Nothing is printed when the value is missing or older than the theme setting
+  "Validità del prezzo minimo" (hours): a stale minimum may no longer exist.
+
+  @param {object} collection - the collection
+{%- enddoc -%}
+{%- liquid
+  assign mc_min = collection.metafields.mc.prezzo_min_disponibile.value
+  assign mc_upd = collection.metafields.mc.prezzo_min_aggiornato.value
+  if mc_min != blank and mc_upd != blank
+    assign mc_age = 'now' | date: '%s' | plus: 0
+    assign mc_upd_s = mc_upd | date: '%s' | plus: 0
+    assign mc_max = settings.mc_min_price_max_age | default: 48 | times: 3600
+    assign mc_age = mc_age | minus: mc_upd_s
+    if mc_age >= 0 and mc_age <= mc_max and mc_min.amount > 0
+      echo 'da '
+      echo mc_min | money
+    endif
+  endif
+-%}

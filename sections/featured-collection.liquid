@@ -309,6 +309,8 @@ calc(100vw / {{ columns_desktop }})
                 {% endif %}
                 {%- assign card_id_suffix = '-' | append: block.id -%}
                 {%- for product in collection.products limit: products_to_display -%}
+              {%- comment -%} MisterCucina D34/D51: discontinued products and services are not listed {%- endcomment -%}
+                  {%- if product.metafields.mc.fuori_produzione.value == true -%}{%- continue -%}{%- endif -%}
                   <div class="f-column{% if enable_slider %} swiper-slide{% endif %}">
                     {%- render 'card-product',
                       product: product,

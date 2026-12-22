@@ -1,0 +1,260 @@
+{%- doc -%}
+  MisterCucina · time window of a block (promo bar messages, "Offerte per te" offers).
+
+  Prints "state|start|end|message", to be captured and split:
+    {%- capture mc_sched -%}{% render 'mc-schedule', starts: block.settings.mc_starts_at, ends: block.settings.mc_expires_at %}{%- endcapture -%}
+    {%- assign mc_sched = mc_sched | split: '|' -%}
+
+  - state: live | upcoming | expired | invalid
+  - start / end: Unix time in seconds, empty when open-ended
+  - message: Italian explanation for the theme editor (invalid or out-of-window blocks)
+
+  Accepted values (empty = no limit):
+    2027-01-14             → 00:00 shop time
+    2027-01-14 18:30       → shop time (also with "T" and seconds)
+    2027-01-14T18:30:00+01:00 / …Z / …+0100 → explicit offset (format of the previous version, still accepted)
+
+  Shop time is Europe/Rome (verified on the store, 2026-12-22): the offset of the given date is computed with the
+  EU summer-time rule (last Sunday of March 02:00 → last Sunday of October 03:00). If the store clock does not follow
+  that rule (time zone changed in Settings › General), the current store offset is used and the editor shows a warning.
+  The start is included, the end excluded: live when start <= now < end.
+
+  @param {string} [starts] - start of the window
+  @param {string} [ends] - end of the window
+{%- enddoc -%}
+{%- liquid
+  assign mc_now = 'now' | date: '%s' | plus: 0
+  assign mc_now_offset = 'now' | date: '%z'
+  assign mc_msg = ''
+  assign mc_invalid = false
+  assign mc_epochs = ''
+
+  # --- EU rule check against the store clock (for "now")
+  assign mc_rule_ok = true
+  assign n_y = 'now' | date: '%Y'
+  assign n_m = 'now' | date: '%m' | plus: 0
+  assign n_d = 'now' | date: '%d' | plus: 0
+  assign n_h = 'now' | date: '%H' | plus: 0
+  assign w = n_y | append: '-03-31T12:00:00+00:00' | date: '%w' | plus: 0
+  assign ls_mar = 31 | minus: w
+  assign w = n_y | append: '-10-31T12:00:00+00:00' | date: '%w' | plus: 0
+  assign ls_oct = 31 | minus: w
+  assign n_dst = false
+  if n_m > 3 and n_m < 10
+    assign n_dst = true
+  elsif n_m == 3
+    if n_d > ls_mar
+      assign n_dst = true
+    elsif n_d == ls_mar and n_h >= 3
+      assign n_dst = true
+    endif
+  elsif n_m == 10
+    if n_d < ls_oct
+      assign n_dst = true
+    elsif n_d == ls_oct and n_h < 2
+      assign n_dst = true
+    endif
+  endif
+  if n_dst
+    assign n_expected = '+0200'
+  else
+    assign n_expected = '+0100'
+  endif
+  if mc_now_offset != n_expected
+    assign mc_rule_ok = false
+  endif
+
+  assign mc_values = starts | default: '' | strip | append: '§' | append: ends | default: '' | split: '§'
+  for i in (0..1)
+    assign raw = mc_values[i] | default: '' | strip
+    if raw == blank
+      assign mc_epochs = mc_epochs | append: '§'
+      continue
+    endif
+    assign ok = true
+    assign norm = raw | replace: 'T', ' ' | replace: 't', ' '
+    assign dpart = norm | slice: 0, 10
+    assign rest = norm | slice: 10, 30 | strip
+    assign dp = dpart | split: '-'
+    if dp.size != 3
+      assign ok = false
+    else
+      assign y = dp[0]
+      assign mo = dp[1]
+      assign d = dp[2]
+      assign yn = y | plus: 0
+      assign mon = mo | plus: 0
+      assign dn = d | plus: 0
+      assign chk = yn | prepend: '0000' | slice: -4, 4
+      if chk != y
+        assign ok = false
+      endif
+      assign chk = mon | prepend: '00' | slice: -2, 2
+      if chk != mo
+        assign ok = false
+      endif
+      assign chk = dn | prepend: '00' | slice: -2, 2
+      if chk != d
+        assign ok = false
+      endif
+    endif
+    assign hn = 0
+    assign mn = 0
+    assign sn = 0
+    assign off = ''
+    if ok and rest != blank
+      assign hh = rest | slice: 0, 2
+      assign sep = rest | slice: 2, 1
+      assign mm = rest | slice: 3, 2
+      assign hn = hh | plus: 0
+      assign mn = mm | plus: 0
+      assign chk = hn | prepend: '00' | slice: -2, 2
+      if chk != hh or sep != ':'
+        assign ok = false
+      endif
+      assign chk = mn | prepend: '00' | slice: -2, 2
+      if chk != mm
+        assign ok = false
+      endif
+      assign tail = rest | slice: 5, 30
+      assign first = tail | slice: 0, 1
+      if first == ':'
+        assign ss = tail | slice: 1, 2
+        assign sn = ss | plus: 0
+        assign chk = sn | prepend: '00' | slice: -2, 2
+        if chk != ss
+          assign ok = false
+        endif
+        assign tail = tail | slice: 3, 30
+      endif
+      assign tail = tail | strip | remove: ':'
+      if tail == 'Z' or tail == 'z'
+        assign off = '+0000'
+      elsif tail != blank
+        assign sign = tail | slice: 0, 1
+        assign oh = tail | slice: 1, 4
+        assign ohn = oh | plus: 0
+        assign chk = ohn | prepend: '0000' | slice: -4, 4
+        if tail.size != 5 or chk != oh
+          assign ok = false
+        elsif sign != '+' and sign != '-'
+          assign ok = false
+        else
+          assign off = tail
+        endif
+      endif
+    endif
+    if ok
+      if mon < 1 or mon > 12 or dn < 1 or hn > 23 or mn > 59 or sn > 59
+        assign ok = false
+      else
+        assign dim = 31
+        if mon == 4 or mon == 6 or mon == 9 or mon == 11
+          assign dim = 30
+        elsif mon == 2
+          assign dim = 28
+          assign r4 = yn | modulo: 4
+          assign r100 = yn | modulo: 100
+          assign r400 = yn | modulo: 400
+          if r4 == 0 and r100 != 0
+            assign dim = 29
+          elsif r400 == 0
+            assign dim = 29
+          endif
+        endif
+        if dn > dim
+          assign ok = false
+        endif
+      endif
+    endif
+    if ok == false
+      assign mc_invalid = true
+      assign label = 'inizio'
+      if i == 1
+        assign label = 'fine'
+      endif
+      assign mc_msg = mc_msg | append: 'Data di ' | append: label | append: ' non valida ("' | append: raw | append: '"): usa AAAA-MM-GG oppure AAAA-MM-GG HH:MM. '
+      assign mc_epochs = mc_epochs | append: '§'
+      continue
+    endif
+    if off == blank
+      if mc_rule_ok
+        # offset of that date in Europe/Rome
+        assign w = y | append: '-03-31T12:00:00+00:00' | date: '%w' | plus: 0
+        assign lm = 31 | minus: w
+        assign w = y | append: '-10-31T12:00:00+00:00' | date: '%w' | plus: 0
+        assign lo = 31 | minus: w
+        assign dst = false
+        if mon > 3 and mon < 10
+          assign dst = true
+        elsif mon == 3
+          if dn > lm
+            assign dst = true
+          elsif dn == lm and hn >= 2
+            assign dst = true
+          endif
+        elsif mon == 10
+          if dn < lo
+            assign dst = true
+          elsif dn == lo and hn < 3
+            assign dst = true
+          endif
+        endif
+        if dst
+          assign off = '+0200'
+        else
+          assign off = '+0100'
+        endif
+      else
+        assign off = mc_now_offset
+      endif
+    endif
+    assign off_hh = off | slice: 0, 3
+    assign off_mm = off | slice: 3, 2
+    assign off_iso = off_hh | append: ':' | append: off_mm
+    assign iso = y | append: '-' | append: mo | append: '-' | append: d | append: 'T'
+    assign t_h = hn | prepend: '0' | slice: -2, 2
+    assign t_m = mn | prepend: '0' | slice: -2, 2
+    assign t_s = sn | prepend: '0' | slice: -2, 2
+    assign iso = iso | append: t_h | append: ':' | append: t_m | append: ':' | append: t_s | append: off_iso
+    assign epoch = iso | date: '%s'
+    assign mc_epochs = mc_epochs | append: epoch | append: '§'
+  endfor
+
+  assign ep = mc_epochs | split: '§'
+  assign s_ep = ep[0] | default: ''
+  assign e_ep = ep[1] | default: ''
+
+  if mc_invalid == false and s_ep != blank and e_ep != blank
+    assign s_n = s_ep | plus: 0
+    assign e_n = e_ep | plus: 0
+    if e_n <= s_n
+      assign mc_invalid = true
+      assign mc_msg = "La fine deve essere successiva all'inizio. "
+    endif
+  endif
+
+  if mc_invalid
+    assign state = 'invalid'
+  else
+    assign state = 'live'
+    if s_ep != blank
+      assign s_n = s_ep | plus: 0
+      if s_n > mc_now
+        assign state = 'upcoming'
+        assign mc_msg = 'Programmato: visibile da ' | append: starts | append: '. '
+      endif
+    endif
+    if e_ep != blank
+      assign e_n = e_ep | plus: 0
+      if e_n <= mc_now
+        assign state = 'expired'
+        assign mc_msg = 'Scaduto: era visibile fino a ' | append: ends | append: '. '
+      endif
+    endif
+  endif
+  if mc_rule_ok == false and state != 'live'
+    assign mc_msg = mc_msg | append: "Il fuso del negozio non segue l'ora di Roma: verifica Impostazioni › Generali."
+  endif
+  echo state | append: '|' | append: s_ep | append: '|' | append: e_ep | append: '|' | append: mc_msg
+-%}

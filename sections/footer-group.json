@@ -23,7 +23,7 @@
             "title": "Servizio clienti",
             "heading_size": "text-base",
             "heading_font": "heading",
-            "text": "<p>Lun–Ven 9:00–18:00</p>",
+            "text": "<p></p>",
             "text_size": "text-base",
             "mc_contact": "hours"
           }
@@ -69,12 +69,27 @@
             "text_size": "text-base",
             "mc_contact": "phone"
           }
+        },
+        "c_wa": {
+          "type": "column",
+          "settings": {
+            "icon": "chat",
+            "max_width": 28,
+            "max_width_mb": 28,
+            "title": "WhatsApp",
+            "heading_size": "text-base",
+            "heading_font": "heading",
+            "text": "<p></p>",
+            "text_size": "text-base",
+            "mc_contact": "whatsapp"
+          }
         }
       },
       "block_order": [
         "c0",
         "c_tel",
         "c1",
+        "c_wa",
         "c2"
       ],
       "settings": {
@@ -241,4 +256,3 @@
     "sticky_bar"
   ]
 }
-

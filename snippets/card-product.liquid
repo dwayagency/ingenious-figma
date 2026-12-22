@@ -44,6 +44,10 @@
 
   if enable_quick_add == null
     assign enable_quick_add = settings.pcard_show_cart_button
+  # D34: no quick add for a discontinued product (e.g. in recently viewed)
+  if product.metafields.mc.fuori_produzione.value == true
+    assign enable_quick_add = false
+  endif
   endif
 
   if enable_quick_view == null
@@ -346,8 +350,9 @@
         MisterCucina (Figma "Card prodotto · griglia", 213:12401): stars only when a reviews app fills
         reviews.rating, availability, prices in Italian format with discount and savings, energy class row.
       {%- endcomment -%}
+      {%- comment -%} D04: product reviews only once their source and scale are confirmed (Theme settings › MisterCucina) {%- endcomment -%}
       {%- assign mc_rating = product.metafields.reviews.rating.value -%}
-      {%- if mc_rating != blank -%}
+      {%- if mc_rating != blank and settings.mc_reviews_confirmed -%}
         {%- assign mc_rating_count = product.metafields.reviews.rating_count.value | default: 0 -%}
         {%- assign mc_rating_pct = mc_rating.rating | divided_by: mc_rating.scale_max | times: 100.0 -%}
         <div class="mc-pcard-reviews" aria-label="{{ mc_rating.rating | round: 1 }} su {{ mc_rating.scale_max }}">

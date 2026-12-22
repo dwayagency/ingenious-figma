@@ -59,15 +59,6 @@
   color: rgb(var(--color-subtext));
 }
 
-.mc-pcard-status {
-  margin-top: 8px;
-  min-height: 22px;
-}
-
-.mc-pcard-status:empty {
-  display: none;
-}
-
 /* Collection banner (navy): sub-category pills (block "MC · Sottocategorie") */
 .mc-collection-pills {
   padding-bottom: 32px;
@@ -349,8 +340,10 @@
 
 .mc-hero__progress > span {
   display: block;
-  width: 0;
+  width: 100%;
   height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
   border-radius: 2px;
   background: var(--mc-orange);
 }
@@ -359,12 +352,20 @@
   animation: mc-hero-progress var(--mc-hero-delay) linear forwards;
 }
 
+/* transform only: animating width re-ran layout on the whole page every frame */
 @keyframes mc-hero-progress {
   from {
-    width: 0;
+    transform: scaleX(0);
   }
   to {
-    width: 100%;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-hero__topic.is-active .mc-hero__progress > span {
+    animation: none;
+    transform: scaleX(1);
   }
 }
 
@@ -706,7 +707,6 @@
   font-weight: 600;
   line-height: 1.5;
 }
-
 
 /* --- Cucinare con stile: centred header, highlighted words, tag pill top-left --- */
 [id$='__cucinare_con_stile'] .section__subheading {
@@ -1761,6 +1761,11 @@
   font-weight: 600 !important;
 }
 
+/* Reparti cards: white card with the #ccc border of the Figma (1:1909) */
+[id$='__reparti'] .collection-item {
+  border-color: #cccccc;
+}
+
 /* Reparti cards: titles 24 / Bold */
 [id$='__reparti'] .collection-cards h3,
 [id$='__reparti'] h3.font-semibold {
@@ -1919,12 +1924,12 @@
 
 /* Topbar widget on mobile (block "MC · Widget HTML" with "Mostra anche su mobile") */
 @media (max-width: 1023px) {
-  .topbar__column:has(.mc-topbar-widget--mobile) {
+  .topbar__column:has(.mc-topbar-widget--mobile[data-mc-widget-ready]) {
     display: flex !important;
     justify-content: center;
   }
 
-  .topbar__column:has(.mc-topbar-widget--mobile) > :not(.mc-topbar-widget--mobile) {
+  .topbar__column:has(.mc-topbar-widget--mobile[data-mc-widget-ready]) > :not(.mc-topbar-widget--mobile) {
     display: none;
   }
 }
@@ -2876,6 +2881,7 @@
 }
 
 .mc-cmp-pill {
+  min-height: 32px;
   padding: 6px 13px;
   border: 1px solid var(--mc-border);
   border-radius: 999px;
@@ -3899,4 +3905,430 @@ sticky-atc-bar-minimalist .f-price-item {
   .compare-drawer .compare-table td {
     font-size: 13px;
   }
+}
+
+/* =====================================================================
+   Cart page and drawer (Figma 08 · 153:5685, 04 · 43:1932)
+   ===================================================================== */
+/* Count in the title: plain "(3)", not the orange header badge */
+.cart__title .cart-count,
+.cart-count--blank {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Services and Garanzia+ sit right under their product, indented, without a photo slot */
+.mc-cart-child td,
+.mc-cart-child {
+  border-top: 0 !important;
+}
+
+.cart-items .mc-cart-child td:first-child,
+.cart-items .mc-cart-child .cart-item__details {
+  padding-top: 0;
+}
+
+.mc-cart-child .cart-item__details,
+.mc-cart-child .cart-item__product {
+  position: relative;
+  padding-left: 18px;
+}
+
+.mc-cart-child .cart-item__details::before,
+.mc-cart-child .cart-item__product::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-left: 2px solid var(--mc-border);
+}
+
+.mc-cart-child .cart-item__name,
+.mc-cart-child .cart-item__title {
+  font-size: 14px;
+}
+
+/* "Abbinato a: <product>" on one line: label never wraps, product name cut with an ellipsis */
+.cart-item dt {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.mc-cart-child dd {
+  display: block;
+  min-width: 0;
+  max-width: min(36ch, 46vw);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cart-item .price,
+.cart-item__price-wrapper,
+.cart-item__totals,
+.cart-item .text-right {
+  white-space: nowrap;
+}
+
+.mc-cline-meta__brand {
+  margin: 0 0 2px;
+  color: var(--mc-text-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mc-cline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 4px;
+  color: var(--mc-text-2);
+  font-size: 12px;
+}
+
+.mc-cline-meta .mc-availability {
+  font-size: 12px;
+}
+
+/* Search results header (Figma 09 · 153:6093): title left, count under it */
+.mc-search-head {
+  justify-items: start;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.mc-search-head .template-search__heading {
+  text-align: start;
+}
+
+.mc-search-head__count {
+  color: var(--mc-text-2);
+  font-size: 14px;
+}
+
+/* Product card price: scales with the card width so "IVA inclusa" stays on the price line in narrow
+   grids (search with filters, 4 columns) as in the Figma card 213:12401 */
+.mc-pcard-prices {
+  container-type: inline-size;
+}
+
+.mc-pcard-price {
+  font-size: clamp(21px, 12cqi, 32px);
+}
+
+@media (max-width: 767.98px) {
+  /* 2-column mobile grid: "IVA inclusa" always on its own line, so every card looks the same */
+  .product-card-style-card .mc-pcard-vat {
+    flex-basis: 100%;
+  }
+}
+
+/* Add-ons: error when services / Garanzia+ could not be added; note on a service product page */
+.mc-addons-error {
+  margin: 8px 0 0;
+  color: var(--mc-orange);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mc-addon-note {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--mc-surface);
+  color: var(--mc-text-2);
+  font-size: 14px;
+}
+
+/* WCAG 2.5.8: minimum 24x24 px targets (audit 2026-12-21) */
+.collection-tab__button .btn,
+.collection-tab__button a {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scheduled content (snippets/mc-schedule.liquid + mistercucina.js)  */
+/* ------------------------------------------------------------------ */
+.mc-sched-host[hidden],
+[data-mc-start][hidden],
+[data-mc-end][hidden],
+.toggle-spotlight-drawer[data-mc-empty] {
+  display: none !important;
+}
+
+/* Theme editor only: messages and offers outside their window or switched off */
+.mc-sched-off {
+  opacity: 0.55;
+  outline: 1px dashed currentColor;
+  outline-offset: 2px;
+}
+
+.mc-sched-note {
+  display: inline-block;
+  margin-inline-start: 0.8rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #ca442e;
+  font-size: 1.2rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Promo bar: separator after each visible message (none after the last one when the bar does not scroll) */
+.promotion__item {
+  align-items: center;
+}
+
+.promotion__sep {
+  margin-inline-start: var(--h-spacing);
+  opacity: 0.9;
+}
+
+.promotion:not(.promotion--animated) .is-mc-last .promotion__sep {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .promotion__sep {
+    margin-inline-start: var(--h-spacing-mobile);
+  }
+}
+
+/* Promo bar: pause / play (the bar keeps its height; the button sits on the right edge) */
+.section--scrolling-promotion {
+  position: relative;
+}
+
+.mc-promo-pause {
+  position: absolute;
+  inset-inline-end: 0.8rem;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #ca442e;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.mc-promo-pause svg {
+  fill: currentColor;
+}
+
+.mc-promo-pause:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.mc-promo-pause .mc-promo-pause__play,
+.mc-promo-pause[aria-pressed='true'] .mc-promo-pause__pause {
+  display: none;
+}
+
+.mc-promo-pause[aria-pressed='true'] .mc-promo-pause__play {
+  display: block;
+}
+
+scrolling-promotion[data-mc-paused] .promotion--animated {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-promo-pause {
+    display: none;
+  }
+}
+
+/* "Offerte per te": optional image instead of the icon */
+.spotlight__item-icon.mc-offer-image img {
+  display: block;
+  width: 6.4rem;
+  height: 6.4rem;
+  object-fit: cover;
+  border-radius: 0.8rem;
+}
+
+/* Third-party widget slots (Feedaty…): rendered off-screen until they show something, removed if they never do */
+[data-mc-widget]:not([data-mc-widget-ready]) {
+  position: absolute !important;
+  inset-inline-start: -9999px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+[data-mc-widget][data-mc-widget-failed] {
+  display: none !important;
+}
+
+/* Footer: "I nostri brand" in orange (D02) */
+.footer a[href$='/pages/marche'] {
+  color: var(--mc-orange);
+}
+
+/* D01 · mobile header: logo exactly centred (Figma M01 115:2843), menu + search on the left, account + cart on the right */
+@media (max-width: 1023px) {
+  .header__top {
+    --header-grid-template: "icons-left logo icons" "search search search" / minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  }
+
+  .header__top .header__logo {
+    justify-self: center;
+  }
+
+  .header__top .header__icons {
+    justify-content: flex-end;
+  }
+}
+
+/* D06–D07 newsletter promotional line (off by default) */
+.mc-newsletter-promo {
+  margin: 0 0 0.8rem;
+  font-weight: 600;
+}
+
+/* D29 / D34 availability states and discontinued product */
+.mc-availability--discontinued .mc-availability__dot {
+  background: #9a9cab;
+}
+
+.mc-discontinued__note {
+  padding: 1.2rem 1.6rem;
+  border-radius: 0.8rem;
+  background: #f3f3f5;
+  color: var(--mc-navy, #1b2140);
+  font-weight: 600;
+}
+
+.mc-discontinued-alternatives {
+  margin-top: 2rem;
+}
+
+.mc-discontinued-alternatives h2 {
+  margin-bottom: 1.2rem;
+}
+
+/* D13–D19 service cards and "Scopri di più" dialog */
+.mc-services__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mc-services__icon {
+  display: inline-flex;
+  color: var(--mc-navy, #1b2140);
+}
+
+.mc-services__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mc-services__desc {
+  font-size: 1.3rem;
+  color: #5f6275;
+}
+
+.mc-services__more {
+  align-self: flex-start;
+  min-height: 2.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mc-navy, #1b2140);
+  font-size: 1.3rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.mc-service-dialog {
+  width: min(52rem, 92vw);
+  padding: 2.4rem;
+  border: 0;
+  border-radius: 1.2rem;
+}
+
+.mc-service-dialog::backdrop {
+  background: rgb(27 33 64 / 0.5);
+}
+
+.mc-service-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.mc-service-dialog__close {
+  min-width: 4rem;
+  min-height: 4rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* D24 CAP estimate */
+.mc-cap {
+  display: block;
+  margin: 1.6rem 0;
+}
+
+.mc-cap__label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.mc-cap__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.mc-cap__input {
+  width: 12rem;
+  min-height: 4.4rem;
+  padding: 0 1.2rem;
+  border: 1px solid #ccc;
+  border-radius: 0.8rem;
+}
+
+.mc-cap__province {
+  min-height: 4.4rem;
+  border-radius: 0.8rem;
+}
+
+.mc-cap__result:not(:empty) {
+  margin-top: 0.8rem;
+  font-size: 1.4rem;
+}
+
+.mc-cap__result--error {
+  color: #b3261e;
+}
+
+.mc-cap__result ul {
+  margin: 0.4rem 0 0;
+  padding-inline-start: 1.8rem;
 }

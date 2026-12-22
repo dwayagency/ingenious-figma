@@ -5,26 +5,10 @@
     "promo": {
       "type": "scrolling-promotion",
       "blocks": {
-        "text_sep0": {
-          "type": "text",
-          "settings": {
-            "text": "✦",
-            "text_size": "text-base",
-            "text_opacity": 100
-          }
-        },
         "text_msg0": {
           "type": "text",
           "settings": {
-            "text": "Promo Bosch -50%",
-            "text_size": "text-base",
-            "text_opacity": 100
-          }
-        },
-        "text_sep1": {
-          "type": "text",
-          "settings": {
-            "text": "✦",
+            "text": "Consegna al piano, installazione e ritiro dell'usato su richiesta",
             "text_size": "text-base",
             "text_opacity": 100
           }
@@ -32,15 +16,7 @@
         "text_msg1": {
           "type": "text",
           "settings": {
-            "text": "Black Week: fino al -30% sul lavaggio",
-            "text_size": "text-base",
-            "text_opacity": 100
-          }
-        },
-        "text_sep2": {
-          "type": "text",
-          "settings": {
-            "text": "✦",
+            "text": "Garanzia+: 3 anni di protezione in più",
             "text_size": "text-base",
             "text_opacity": 100
           }
@@ -48,18 +24,15 @@
         "text_msg2": {
           "type": "text",
           "settings": {
-            "text": "Estensione garanzia 1 anno gratuita",
+            "text": "Oltre 3.000 elettrodomestici delle migliori marche",
             "text_size": "text-base",
             "text_opacity": 100
           }
         }
       },
       "block_order": [
-        "text_sep0",
         "text_msg0",
-        "text_sep1",
         "text_msg1",
-        "text_sep2",
         "text_msg2"
       ],
       "settings": {
@@ -70,7 +43,9 @@
         "h_spacing": 28,
         "show_section_divider": false,
         "padding_top": 8,
-        "padding_bottom": 8
+        "padding_bottom": 8,
+        "mc_separator": "✦",
+        "mc_pause_button": true
       }
     },
     "topbar": {
@@ -268,4 +243,3 @@
     "header"
   ]
 }
-

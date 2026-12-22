@@ -194,6 +194,8 @@
               assign current_position = 1
             -%}
             {%- for product in collection.products -%}
+              {%- comment -%} MisterCucina D34/D51: discontinued products and services are not listed {%- endcomment -%}
+              {%- if product.metafields.mc.fuori_produzione.value == true or product.tags contains 'mc-addon' -%}{%- continue -%}{%- endif -%}
               {%- for block in section.blocks -%}
                 {%- if block.type == 'image_card' and block.settings.image_position == current_position -%}
                   <div class="f-column image-column relative">

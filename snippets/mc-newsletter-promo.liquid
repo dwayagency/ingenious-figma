@@ -1,0 +1,19 @@
+{%- doc -%}
+  D06–D07 · optional promotional line of the newsletter (home section, footer block).
+  Shown only when switched on AND the percentage is above zero. "[percentuale]" in the text becomes e.g. "10%".
+  It is editorial text only: it does not create or apply any discount (create the discount in Shopify first).
+
+  @param {boolean} enabled - "MC · Promozione attiva"
+  @param {string} text - promotional text with the [percentuale] placeholder
+  @param {number} percent - percentage shown
+{%- enddoc -%}
+{%- liquid
+  assign pct = percent | default: 0 | plus: 0
+  assign t = text | strip
+-%}
+{%- if enabled and pct > 0 and t != blank -%}
+  {%- assign pct_label = pct | append: '%' -%}
+  <p class="mc-newsletter-promo">{{ t | escape | replace: '[percentuale]', pct_label }}</p>
+{%- elsif enabled and request.design_mode -%}
+  <p class="mc-newsletter-promo mc-sched-note">Promozione attiva ma senza percentuale o testo: non viene mostrata.</p>
+{%- endif -%}

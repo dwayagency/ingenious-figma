@@ -222,7 +222,22 @@
   // Cart section morphs replace markup around the form. Pick up new blocks and
   // keep express checkout hidden without writing when nothing changed.
   function boot() { init(); syncExpress(); }
-  new MutationObserver(function () { boot(); }).observe(document.documentElement, { childList: true, subtree: true });
+  // Batch DOM changes: only element insertions matter, and one boot per burst is
+  // enough (sliders and marquees mutate the DOM continuously on every page).
+  var bootQueued = false;
+  new MutationObserver(function (mutations) {
+    if (bootQueued) return;
+    for (var m = 0; m < mutations.length; m++) {
+      var added = mutations[m].addedNodes;
+      for (var n = 0; n < added.length; n++) {
+        if (added[n].nodeType === 1) {
+          bootQueued = true;
+          setTimeout(function () { bootQueued = false; boot(); }, 150);
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

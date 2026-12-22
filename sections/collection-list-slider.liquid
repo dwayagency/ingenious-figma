@@ -48,7 +48,8 @@
     <div class="section__wrapper">
       {%- comment -%} MisterCucina: free HTML widget (e.g. Feedaty) in place of the heading {%- endcomment -%}
       {%- if section.settings.mc_widget_html != blank -%}
-        <div class="section__header mc-widget-box">{{ section.settings.mc_widget_html }}</div>
+        {%- comment -%} D04: same slot as the topbar: shown only once the widget draws something, removed if it never does {%- endcomment -%}
+        <div class="section__header mc-widget-box" data-mc-widget="html">{{ section.settings.mc_widget_html }}</div>
       {%- elsif request.design_mode and section.settings.mc_widget_slot -%}
         <div class="section__header mc-widget-box mc-widget-box--empty">Widget HTML: incollalo in "MC · Widget HTML"</div>
       {%- else -%}

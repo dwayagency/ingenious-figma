@@ -112,6 +112,26 @@
               <div class="article__block article__content rte text-subtext" {{ block.shopify_attributes }}>
                 {{ article.content }}
               </div>
+              {%- comment -%}
+                MisterCucina (D11): products chosen in the article metafield custom.prodotti (list of product references).
+                Only published, available products are shown; nothing is rendered without them.
+              {%- endcomment -%}
+              {%- assign mc_products = article.metafields.custom.prodotti.value -%}
+              {%- if mc_products != blank -%}
+                {%- capture mc_cards -%}
+                  {%- for mc_p in mc_products limit: 8 -%}
+                    {%- if mc_p.available and mc_p.price > 0 -%}
+                      <div class="f-column">{% render 'card-product', product: mc_p, card_id_suffix: 'mc-article', section_index: section.index, index: forloop.index %}</div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endcapture -%}
+                {%- if mc_cards != blank -%}
+                  <div class="article__block mc-article-products">
+                    <h2 class="h4">{{ 'blogs.article.mc_products_title' | t }}</h2>
+                    <div class="f-grid f-grid-2-cols md:f-grid-3-cols f-grid--gap-small">{{ mc_cards }}</div>
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
             {%- when 'share' -%}
               <div
                 class="article__block article__footer flex flex-col md:flex-row md:items-center justify-between gap-4"

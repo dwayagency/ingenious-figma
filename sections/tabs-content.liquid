@@ -33,7 +33,7 @@
   {%- if section.blocks.size > 0 -%}
     <div class="flex flex-col md:flex-row{% if sidebar != blank %} help-sidebar__wrapper help-sidebar--{{ sidebar.settings.position }}{% endif %}">
       {%- assign mc_default_tab = section.settings.mc_default_tab | default: 1 | minus: 1 -%}
-      <tabs-component class="flex-1 tabs tabs-nav--{{ nav_style }}" data-default-index="{{ mc_default_tab }}">
+      <tabs-component class="flex-1 tabs tabs-nav--{{ nav_style }}{% if section.settings.mc_mobile_accordion %} hidden md:block{% endif %}" data-default-index="{{ mc_default_tab }}">
         <div
           class="tabs__header flex justify-{{ section.settings.navigation_alignment }}"
           role="tablist"
@@ -226,6 +226,33 @@
           {%- endfor -%}
         </div>
       </tabs-component>
+      {%- if section.settings.mc_mobile_accordion -%}
+        {%- comment -%}
+          MisterCucina (Figma M03 · 116:3398): on mobile the same tabs are an accordion (Hyper accordion
+          markup, as in the collapsible-tabs section). The tab opened at start stays open here too.
+        {%- endcomment -%}
+        {{ 'section-collapsible-tabs.css' | asset_url | stylesheet_tag }}
+        <div class="mc-tabs-accordion accordion-parent md:hidden">
+          {%- assign mc_acc_index = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type != 'tab' -%}{%- continue -%}{%- endif -%}
+            <div class="accordion-item accordion-divider">
+              <details class="accordion-details" is="accordion-group"{% if mc_acc_index == mc_default_tab %} open aria-expanded="true"{% else %} aria-expanded="false"{% endif %}>
+                <summary class="accordion-details__summary flex items-center justify-between focus-inset gap-2">
+                  <h2 class="h5 inline-richtext">{{ block.settings.navigation_title | default: 'Tab' }}</h2>
+                  {%- render 'icon-plus-toggle' -%}
+                </summary>
+                <div class="accordion-details__content page__content rte text-subtext">
+                  {{ block.settings.content }}
+                  {{ block.settings.custom_liquid }}
+                  {{ block.settings.page.content }}
+                </div>
+              </details>
+            </div>
+            {%- assign mc_acc_index = mc_acc_index | plus: 1 -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
       {%- if sidebar != blank -%}
         {% render 'help-sidebar', sidebar: sidebar %}
       {%- endif -%}
@@ -252,6 +279,13 @@
       "max": 8,
       "step": 1,
       "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "mc_mobile_accordion",
+      "label": "MC · Accordion su mobile",
+      "info": "Su mobile le tab diventano un accordion (Figma M03).",
+      "default": false
     },
     {
       "type": "paragraph",

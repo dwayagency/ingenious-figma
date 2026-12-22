@@ -41,7 +41,8 @@
     },
     "breadcrumbs": {
       "home": "Inicio",
-      "collections": "Colección"
+      "collections": "Colección",
+      "label": "Ruta de navegación"
     },
     "search": {
       "search": "Buscar",
@@ -104,6 +105,9 @@
     },
     "discount_code": {
       "label": "Código de descuento"
+    },
+    "navigation": {
+      "primary": "Menú principal"
     }
   },
   "newsletter": {
@@ -158,7 +162,8 @@
       "tags": "Etiquetas:",
       "previous_post": "Entrada anterior",
       "next_post": "Entrada siguiente",
-      "related_posts_title": "Entradas relacionadas"
+      "related_posts_title": "Entradas relacionadas",
+      "mc_products_title": "Productos del artículo"
     }
   },
   "onboarding": {
@@ -265,7 +270,11 @@
       "xr_button": "Ver en tu espacio",
       "xr_button_label": "Ver en tu espacio, carga el artículo en una ventana de realidad aumentada",
       "include_taxes": "Impuestos incluidos.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Envío</a> calculado al finalizar la compra."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Envío</a> calculado al finalizar la compra.",
+      "mc_addon_note": "Este servicio se añade desde la ficha del electrodoméstico, junto con el producto.",
+      "mc_addon_error": "El producto está en el carrito, pero no se pudieron añadir los servicios seleccionados.",
+      "mc_alternatives_title": "Alternativas disponibles",
+      "mc_service_more": "Más información"
     },
     "compare": {
       "alert_message": "Solo puedes añadir un máximo de {{ maximum }} productos para comparar.",
@@ -335,7 +344,8 @@
       "collections": "Colecciones",
       "clear": "Borrar",
       "most_searched_keywords": "Palabras clave más buscadas",
-      "most_searched_products": "Productos más buscados"
+      "most_searched_products": "Productos más buscados",
+      "mc_title_with_terms": "Resultados para \"{{ terms }}\""
     },
     "cart": {
       "cart": "Carrito"
@@ -432,6 +442,23 @@
       "min_error": "Este artículo tiene un mínimo de {{ min }}",
       "max_error": "Este artículo tiene un máximo de {{ max }}",
       "step_error": "Solo puedes añadir este artículo en incrementos de {{ step }}"
+    },
+    "mc_promo": {
+      "pause": "Pausar los mensajes",
+      "play": "Reanudar los mensajes"
+    },
+    "mc_cap": {
+      "label": "Estimate shipping for your postcode",
+      "province": "Province",
+      "submit": "Calculate",
+      "invalid": "Enter a 5-digit postcode.",
+      "province_needed": "For this postcode the province is needed too.",
+      "loading": "Calculating…",
+      "none": "We do not ship to this postcode.",
+      "error": "Shipping could not be calculated: try again, or it will be calculated at checkout.",
+      "estimate": "Estimate for postcode [zip] (the final cost is the one at checkout):",
+      "product": "Postcode [zip] saved: shipping is calculated in the cart and at checkout, for all the products of the order.",
+      "free": "Free"
     }
   },
   "localization": {
@@ -491,7 +518,8 @@
       "title": "Iniciar sesión",
       "sign_in": "Iniciar sesión",
       "submit": "Enviar",
-      "alternate_provider_separator": "o"
+      "alternate_provider_separator": "o",
+      "intro": "Si ya tienes una cuenta, inicia sesión."
     },
     "order": {
       "title": "Pedido {{ name }}",

@@ -30,7 +30,7 @@
 -%}
 
 {%- unless hide -%}
-  <div class="mc-warranty" data-mc-warranty data-mc-addons {{ block.shopify_attributes }}>
+  <div class="mc-warranty" data-mc-warranty data-mc-addons data-mc-addon-error="{{ 'products.product.mc_addon_error' | t | escape }}" {{ block.shopify_attributes }}>
     <div class="mc-warranty__head">
       {% render 'mc-warranty-logo' %}
       <span class="mc-warranty__tag">Consigliato</span>
@@ -55,7 +55,7 @@
         </span>
       </label>
       <label class="mc-warranty__option mc-warranty__option--plus">
-        <input type="radio" name="mc-warranty-{{ block.id }}" value="plus" data-mc-addon data-variant-id="{{ warranty_variant.id }}">
+        <input type="radio" name="mc-warranty-{{ block.id }}" value="plus" data-mc-addon data-mc-mode="unit" data-variant-id="{{ warranty_variant.id }}">
         <span class="mc-warranty__radio" aria-hidden="true"></span>
         <span class="mc-warranty__option-text">
           <strong>{{ warranty.title | escape }}</strong>

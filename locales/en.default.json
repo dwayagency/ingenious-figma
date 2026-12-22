@@ -41,7 +41,8 @@
     },
     "breadcrumbs": {
       "home": "Home",
-      "collections": "Collection"
+      "collections": "Collection",
+      "label": "Breadcrumbs"
     },
     "search": {
       "search": "Search",
@@ -104,6 +105,9 @@
     },
     "discount_code": {
       "label": "Discount code"
+    },
+    "navigation": {
+      "primary": "Primary"
     }
   },
   "newsletter": {
@@ -158,7 +162,8 @@
       "tags": "Tags:",
       "previous_post": "Previous Post",
       "next_post": "Next Post",
-      "related_posts_title": "Related Posts"
+      "related_posts_title": "Related Posts",
+      "mc_products_title": "Products in this article"
     }
   },
   "onboarding": {
@@ -265,7 +270,11 @@
       "xr_button": "View in your space",
       "xr_button_label": "View in your space, loads item in augmented reality window",
       "include_taxes": "Tax included.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+      "mc_addon_note": "This service is added from the product page of the appliance it refers to, together with the product.",
+      "mc_addon_error": "The product is in the cart, but the selected services could not be added. Please try again or contact us.",
+      "mc_alternatives_title": "Available alternatives",
+      "mc_service_more": "Learn more"
     },
     "compare": {
       "alert_message": "You can only add a maximum of {{ maximum }} products to compare.",
@@ -331,7 +340,8 @@
       "collections": "Collections",
       "clear": "Clear",
       "most_searched_keywords": "Most searched keywords",
-      "most_searched_products": "Most searched products"
+      "most_searched_products": "Most searched products",
+      "mc_title_with_terms": "Results for \"{{ terms }}\""
     },
     "cart": {
       "cart": "Cart"
@@ -432,6 +442,23 @@
       "min_error": "This item has a minimum of {{ min }}",
       "max_error": "This item has a maximum of {{ max }}",
       "step_error": "You can only add this item in increments of {{ step }}"
+    },
+    "mc_promo": {
+      "pause": "Pause the messages",
+      "play": "Resume the scrolling messages"
+    },
+    "mc_cap": {
+      "label": "Estimate shipping for your postcode",
+      "province": "Province",
+      "submit": "Calculate",
+      "invalid": "Enter a 5-digit postcode.",
+      "province_needed": "For this postcode the province is needed too.",
+      "loading": "Calculating…",
+      "none": "We do not ship to this postcode.",
+      "error": "Shipping could not be calculated: try again, or it will be calculated at checkout.",
+      "estimate": "Estimate for postcode [zip] (the final cost is the one at checkout):",
+      "product": "Postcode [zip] saved: shipping is calculated in the cart and at checkout, for all the products of the order.",
+      "free": "Free"
     }
   },
   "localization": {
@@ -491,7 +518,8 @@
       "title": "Login",
       "sign_in": "Sign in",
       "submit": "Submit",
-      "alternate_provider_separator": "or"
+      "alternate_provider_separator": "or",
+      "intro": "If you have an account with us, please log in."
     },
     "order": {
       "title": "Order {{ name }}",

@@ -313,7 +313,12 @@
           <button type="button" class="mc-hero__topic{% if forloop.first %} is-active{% endif %}" role="tab" data-mc-hero-topic="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
             <span class="mc-hero__progress" aria-hidden="true"><span></span></span>
             <span class="mc-hero__topic-head"><span class="mc-hero__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ block.settings.topic_title | default: block.settings.subheading | strip_html | escape }}</span>
-            <span class="mc-hero__topic-text">{{ block.settings.topic_text | default: block.settings.title | strip_html | escape }}</span>
+            <span class="mc-hero__topic-text">{{ block.settings.topic_text | default: block.settings.title | strip_html | escape }}
+              {%- if block.settings.mc_price_collection != blank -%}
+                {%- capture mc_from -%}{% render 'mc-collection-from-price', collection: block.settings.mc_price_collection %}{%- endcapture -%}
+                {%- if mc_from != blank %} · {{ mc_from }}{%- endif -%}
+              {%- endif -%}
+            </span>
           </button>
         {%- endfor -%}
       </div>
@@ -883,6 +888,12 @@
           "type": "text",
           "id": "topic_text",
           "label": "Argomento: testo"
+        },
+        {
+          "type": "collection",
+          "id": "mc_price_collection",
+          "label": "MC · «da X €» dalla collezione",
+          "info": "Prezzo minimo reale della collezione (prodotti disponibili subito). Senza valore aggiornato non compare: nessun prezzo manuale."
         }
       ]
     },

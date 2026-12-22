@@ -1,5 +1,11 @@
 {
   "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "text_alignment": "start"
+      }
+    },
     "main": {
       "type": "main-search",
       "settings": {
@@ -13,6 +19,7 @@
     }
   },
   "order": [
+    "breadcrumbs",
     "main"
   ]
 }

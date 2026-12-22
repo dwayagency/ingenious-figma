@@ -93,8 +93,12 @@
             additional_attributes: additional_attributes
           -%}
         {%- when 'mc_services' -%}
+          {%- capture mc_state -%}{% render 'mc-product-state', product: product %}{%- endcapture -%}
+          {%- if mc_state == 'discontinued' -%}{%- continue -%}{%- endif -%}
           <div class="{{ block_classes }}" {{ additional_attributes }}>{% render 'mc-pdp-services-block', product: product, block: block %}</div>
         {%- when 'mc_garanzia' -%}
+          {%- capture mc_state -%}{% render 'mc-product-state', product: product %}{%- endcapture -%}
+          {%- if mc_state == 'discontinued' -%}{%- continue -%}{%- endif -%}
           <div class="{{ block_classes }}" {{ additional_attributes }}>{% render 'mc-garanzia-block', product: product, block: block %}</div>
         {%- when 'mc_alternatives' -%}
           <div class="{{ block_classes }}" {{ additional_attributes }}>{% render 'mc-pdp-alternatives-block', product: product, block: block %}</div>
@@ -113,8 +117,8 @@
             </p>
           </div>
         {%- when 'mc_availability' -%}
-          <div class="{{ block_classes }} mc-pdp-status flex items-center flex-wrap gap-4" {{ additional_attributes }} {{ block.shopify_attributes }}>
-            {% render 'mc-availability', product: product, size: 'm' %}
+          <div id="McAvailability-{{ section.id }}" class="{{ block_classes }} mc-pdp-status flex items-center flex-wrap gap-4" {{ additional_attributes }} {{ block.shopify_attributes }}>
+            {% render 'mc-availability', product: product, variant: product.selected_or_first_available_variant, size: 'm' %}
             {%- if block.settings.show_energy -%}{% render 'mc-energy-class', product: product %}{%- endif -%}
           </div>
         {%- when 'mc_compare' -%}
@@ -496,6 +500,29 @@
             %}
           </div>
         {%- when 'buy_buttons' -%}
+          {%- capture mc_state -%}{% render 'mc-product-state', product: product %}{%- endcapture -%}
+          {%- if mc_state == 'discontinued' -%}
+            {%- comment -%}
+              D34: a discontinued product stays published and indexable, but cannot be bought here, in quick add or in
+              the sticky bar. Shopify itself still accepts /cart/add for it unless the variant is set to "deny" with
+              stock 0 (see docs/mistercucina/03-catalogo.md, residual platform block).
+            {%- endcomment -%}
+            <div class="{{ block_classes }} mc-discontinued" {{ additional_attributes }} {{ block.shopify_attributes }}>
+              <p class="mc-discontinued__note m-0">{{ settings.mc_availability_discontinued | default: 'Prodotto fuori produzione' }}</p>
+              {% render 'mc-discontinued-alternatives', product: product %}
+            </div>
+            {%- continue -%}
+          {%- endif -%}
+          {%- if product.tags contains 'mc-addon' -%}
+            {%- comment -%}
+              MisterCucina: a service / Garanzia+ is bought together with an appliance (it is linked to it with
+              _mc_parent); sold alone it would be removed from the cart as an orphan, so no add to cart here.
+            {%- endcomment -%}
+            <div class="{{ block_classes }} mc-addon-note" {{ additional_attributes }} {{ block.shopify_attributes }}>
+              <p class="m-0">{{ 'products.product.mc_addon_note' | t }}</p>
+            </div>
+            {%- continue -%}
+          {%- endif -%}
           <div class="{{ block_classes }}" {{ additional_attributes }} {{ block.shopify_attributes }}>
             {%- render 'buy-buttons',
               block: block,
@@ -505,6 +532,10 @@
               product_id: product.id
             -%}
           </div>
+          {%- comment -%} D24: reserved place of the postcode estimate (physical products only) {%- endcomment -%}
+          {%- if product.requires_shipping -%}
+            <div class="{{ block_classes }} mc-cap-slot">{% render 'mc-cap-estimator', mode: 'product' %}</div>
+          {%- endif -%}
         {%- when 'pickup_availability' -%}
           <div class="{{ block_classes }}" {{ additional_attributes }} {{ block.shopify_attributes }}>
             {%- render 'product-pickup-availability', product: product -%}

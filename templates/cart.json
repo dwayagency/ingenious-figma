@@ -36,35 +36,10 @@
         "padding_top": 16,
         "padding_bottom": 80
       }
-    },
-    "recently_viewed_products_w4PGc3": {
-      "type": "recently-viewed-products",
-      "settings": {
-        "color_scheme": "",
-        "heading": "Visti di recente",
-        "heading_size": "h2",
-        "subheading": "",
-        "description": "",
-        "section_header_alignment": "left",
-        "section_header_alignment_mobile": "inherit",
-        "limit": 8,
-        "columns": 4,
-        "column_gap": "medium",
-        "row_gap": "inherit",
-        "enable_slider": true,
-        "pcard_image_ratio": "",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 60,
-        "padding_bottom": 80,
-        "show_section_divider": true,
-        "divider_width": "full"
-      }
     }
   },
   "order": [
     "breadcrumbs_96z8tE",
-    "main-cart",
-    "recently_viewed_products_w4PGc3"
+    "main-cart"
   ]
 }
