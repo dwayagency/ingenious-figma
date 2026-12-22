@@ -594,11 +594,11 @@
         "enable_slider": true,
         "columns_mobile": "1",
         "swipe_on_mobile": true,
-        "card_color_scheme": "scheme-info",
+        "card_color_scheme": "scheme-6",
         "image_ratio": "3/4",
         "show_product_count": true,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 0
       },
       "blocks": {
         "r0": {
@@ -725,7 +725,7 @@
         "image_position": "right",
         "image_ratio": "4/3",
         "collection_heading_size": "h3",
-        "padding_top": 40,
+        "padding_top": 60,
         "padding_bottom": 40,
         "mc_subheading": "EDIZIONE SPECIALE",
         "mc_description": "<p>Elettrodomestici scelti uno a uno dai nostri esperti per una cucina bella, efficiente e fatta per durare.</p>"

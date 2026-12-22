@@ -1761,6 +1761,11 @@
   font-weight: 600 !important;
 }
 
+/* Reparti cards: white card with the #ccc border of the Figma (1:1909) */
+[id$='__reparti'] .collection-item {
+  border-color: #cccccc;
+}
+
 /* Reparti cards: titles 24 / Bold */
 [id$='__reparti'] .collection-cards h3,
 [id$='__reparti'] h3.font-semibold {
