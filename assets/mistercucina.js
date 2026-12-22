@@ -807,3 +807,61 @@ document.addEventListener('change', (event) => {
   }
   mcCartApply([box], box);
 });
+
+/* ------------------------------------------------------------------ */
+/* Wishlist ("Aggiungi ai preferiti", snippets/mc-pdp-info-block.liquid) */
+/* Shopify has no native wishlist: the list is kept in the browser      */
+/* (localStorage "mc-wishlist": handle, title, url, image, price), so   */
+/* it is per device and not tied to the customer account.               */
+/* ------------------------------------------------------------------ */
+const MC_WISHLIST = 'mc-wishlist';
+
+function mcWishlistRead() {
+  try {
+    const list = JSON.parse(localStorage.getItem(MC_WISHLIST) || '[]');
+    return Array.isArray(list) ? list : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function mcWishlistWrite(/** @type {any[]} */ list) {
+  try {
+    localStorage.setItem(MC_WISHLIST, JSON.stringify(list.slice(0, 100)));
+  } catch (e) {
+    /* storage full or blocked: the button state still changes for this page */
+  }
+  document.dispatchEvent(new CustomEvent('mc:wishlist-change', { detail: { count: list.length } }));
+}
+
+function mcWishlistPaint() {
+  const handles = new Set(mcWishlistRead().map((p) => p.handle));
+  document.querySelectorAll('[data-mc-wishlist]').forEach((button) => {
+    const on = handles.has(/** @type {HTMLElement} */ (button).dataset.handle || '');
+    button.setAttribute('aria-pressed', String(on));
+    button.classList.toggle('is-active', on);
+    button.querySelector('.mc-wishlist-toggle__add')?.toggleAttribute('hidden', on);
+    button.querySelector('.mc-wishlist-toggle__added')?.toggleAttribute('hidden', !on);
+  });
+  document.querySelectorAll('[data-mc-wishlist-count]').forEach((el) => (el.textContent = String(handles.size)));
+}
+
+document.addEventListener('click', (event) => {
+  const button = event.target instanceof Element ? /** @type {HTMLElement|null} */ (event.target.closest('[data-mc-wishlist]')) : null;
+  if (!button) return;
+  event.preventDefault();
+  const handle = button.dataset.handle || '';
+  if (!handle) return;
+  let list = mcWishlistRead();
+  if (list.some((p) => p.handle === handle)) list = list.filter((p) => p.handle !== handle);
+  else list.unshift({ handle, title: button.dataset.title, url: button.dataset.url, image: button.dataset.image, price: button.dataset.price, added: Date.now() });
+  mcWishlistWrite(list);
+  mcWishlistPaint();
+});
+
+window.addEventListener('storage', (event) => {
+  if (event.key === MC_WISHLIST) mcWishlistPaint();
+});
+document.addEventListener('shopify:section:load', mcWishlistPaint);
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mcWishlistPaint);
+else mcWishlistPaint();
