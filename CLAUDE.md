@@ -103,6 +103,12 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
   - New: scheduled blocks via `snippets/mc-schedule.liquid` + `mistercucina.js` (promo bar, "Offerte per te");
     widget slots `[data-mc-widget]`; footer contacts with Maps/WhatsApp.
   - The shared menu `mc-topbar` is changed only with `docs/mistercucina/menus/mc-topbar.py`, after this theme is live.
+- **Phases 2–5 (2026-12-22):** same local branch, reports `docs/mistercucina/02-contenuti.md` … `05-verifica-finale.md`.
+  - Availability state in one place (`snippets/mc-product-state.liquid`); cart configuration rules in
+    `hyper/assets/mc-cart-config.js` (tests `tests/contract/cart-config.test.mjs`).
+  - Catalogue rules and specs for Ingenious in `docs/mistercucina/scripts/` (read-only by default).
+  - Browser checks `tests/e2e/mc-p3check.cjs`, `mc-p4check.cjs`, `mc-p5audit.cjs`: the store's Cloudflare blocked
+    this container (challenge, HTTP 429), so phase 4 and the visual audit still have to be run.
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is

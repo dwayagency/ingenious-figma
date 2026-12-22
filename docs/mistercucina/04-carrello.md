@@ -11,7 +11,7 @@ tariffa, nessuno sconto e nessun prodotto è stato modificato. CUCINA30 resta in
 
 ## 1. D13–D19 · Configurazione prodotto + servizi
 
-**Stato: SOLO TEST LOCALE (12/12) + IMPLEMENTATO E TESTATO sull'anteprima (§ 6).**
+**Stato: SOLO TEST LOCALE (12/12).** Il codice è caricato sull'anteprima; la prova nel browser è **BLOCCATA** (§ 6).
 
 ### Modello
 
@@ -138,8 +138,8 @@ Ingenious: inviare il peso reale; in mancanza, segnalare la variante. Oggi le ta
 ## 4. D30–D33, D41–D43 · Prenotazioni
 
 - **Pagamento integrale:** **GIÀ PRESENTE.** La policy CONTINUE fa sì che il checkout incassi tutto.
-- **Stessa riga con quantità oltre lo stock:** **IMPLEMENTATO E TESTATO** (§ 6). Una riga, nessun avviso,
-  evasione manuale.
+- **Stessa riga con quantità oltre lo stock:** **IMPLEMENTATO E TESTATO** (`03-catalogo.md` § 3: quantità 5 con stock 1,
+  una sola riga). Nessun avviso, evasione manuale.
 - **Articoli distinti, disponibili + su ordinazione, con spedizioni separate e costi esposti:** **BLOCCANTE per quel
   flusso.**
   - Il checkout dello store ha un solo profilo e calcola una spedizione per ordine.
@@ -197,13 +197,41 @@ Ingenious: inviare il peso reale; in mancanza, segnalare la variante. Oggi le ta
 
 **Prove nel browser:** `evidenze/03-catalogo/p3check.json`, esito sotto.
 
-ESITO_BROWSER
+**Esito: BLOCCATO, nessun risultato funzionale.**
+
+| Giro | Esito |
+|---|---|
+| 1° (insieme alla fase 3) | i 14 controlli di fase 3 superati; al primo `/cart.js` dopo l'aggiunta con servizi, 6 risposte 429 consecutive in 2 minuti → interrotto |
+| 2° (solo fase 4, dopo 25 min di pausa e con pause di 30–60 s) | la prima pagina risponde 429 per 4 tentativi in 5 minuti |
+| Controllo con `curl` | `/`, `/password` e `/products.json` → 429 con intestazione `Cf-Mitigated: challenge` |
+
+Cloudflare applica una **verifica anti-bot** a tutte le richieste di questa macchina verso la vetrina, non solo un
+limite temporaneo. L'Admin API funziona.
+
+Ho interrotto i test per non aggravare il blocco. Lo script è nel repository e va rieseguito da una rete non bloccata:
+
+```bash
+MC_STORE_PASSWORD=<password vetrina> MC_SHOTS_DIR=./shots node tests/e2e/mc-p4check.cjs out.json
+```
+
+Controlli previsti dallo script (nessuno ha un esito; tutti **NON VERIFICATI** nel browser):
+- chiave stabile sulla riga prodotto;
+- installazione + Garanzia+ collegate per unità;
+- stessa configurazione sommata su una riga;
+- stessa variante con servizi diversi su righe separate;
+- consegna al piano una volta;
+- totale = somma dei prezzi Shopify;
+- rimozione di una configurazione con orfani eliminati e servizi delle altre righe conservati;
+- calcolatore CAP: CAP non valido, stima, CAP salvato nella sessione;
+- servizio orfano aggiunto via `/cart/add.js`: accettato da Shopify? rimosso dal tema?
+- schermate di carrello pieno e mini-carrello.
 
 ## 7. Test e controlli
 
 | Comando | Esito |
 |---|---|
 | `node --test tests/contract/cart-config.test.mjs` | 12/12 |
+| `tests/e2e/mc-p4check.cjs` (browser) | **bloccato** da Cloudflare (§ 6) |
 | `python3 -m unittest tests/scripts/test_shipping_and_preorder.py` | 10/10 |
 | `node --test shopify/invoice-request/tests/*.test.*` | 18/18 |
 | Theme Check | 0 errori |
