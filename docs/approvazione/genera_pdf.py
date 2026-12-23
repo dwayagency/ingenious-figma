@@ -37,6 +37,7 @@ M = 15 * mm
 TOP = 34 * mm          # reserved for the letterhead
 BOTTOM = 24 * mm       # reserved for the letterhead / footer
 FOOT_Y = 11 * mm       # baseline of page number / sigla line
+SIGLA_BOX = False      # initials box on every page (removed on request, 23/12/2026)
 
 
 def use_letterhead_layout():
@@ -48,7 +49,7 @@ INK = (0.10, 0.11, 0.13)
 GREY = (0.42, 0.44, 0.48)
 LINE = (0.82, 0.83, 0.86)
 DATE = '17/12/2026'
-VERSION = 'v1.2'
+VERSION = 'v1.3'
 
 SITES = [
     ('t', 'TamTam Price', 'www.tamtamprice.com', (0.80, 0.10, 0.13)),
@@ -165,7 +166,7 @@ def footer_fields(c, page_no, total, sigla=True):
     c.setFont('Sans', 7.5)
     c.setFillColorRGB(*GREY)
     c.drawCentredString(W / 2, FOOT_Y, f'Pag. {page_no} di {total}')
-    if sigla:
+    if sigla and SIGLA_BOX:
         c.drawRightString(W - M - 32 * mm, FOOT_Y, 'Sigla per approvazione')
         c.setStrokeColorRGB(*GREY)
         c.setLineWidth(0.5)
@@ -336,8 +337,7 @@ class Doc:
         c.drawString(M, y, 'Come leggere le tavole')
         para(c, 'Le tavole desktop (larghezza 1920 px) sono riprodotte a tutta pagina e, quando sono lunghe, '
                 'divise in più parti nell’ordine di lettura. Le schermate mobile (larghezza 390 px) sono '
-                'affiancate in colonne. Ogni pagina ha uno spazio per la sigla; la firma va apposta '
-                'nell’ultima pagina.', M, y - 5.5 * mm, W - 2 * M, size=9.5, color=(0.25, 0.27, 0.3))
+                'affiancate in colonne. La firma va apposta nell’ultima pagina.', M, y - 5.5 * mm, W - 2 * M, size=9.5, color=(0.25, 0.27, 0.3))
 
     def index_pages(self):
         # Three columns, one per site, on one page.
@@ -533,7 +533,7 @@ class Doc:
             c.setFont('Sans-Bold', 10)
             c.setFillColorRGB(*INK)
             c.drawString(x, yy, who)
-            for lab in ['Nome e cognome', 'Ruolo', 'Luogo e data', 'Timbro e firma']:
+            for lab in ['Nome e cognome', 'Luogo e data', 'Timbro e firma']:
                 yy -= 13 * mm
                 c.setStrokeColorRGB(*INK)
                 c.setLineWidth(0.5)
