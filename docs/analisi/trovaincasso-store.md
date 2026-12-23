@@ -127,3 +127,13 @@ Finché la lingua principale resta l'inglese, un'app o l'auto-traduzione può ri
 - Riquadri accanto allo slider: prodotto su verde chiaro (`ti-home-riquadro-*.jpg`), senza i testi demo del Figma ("Fino a 100 €", "Da 199 €").
 - **Pubblicazione:** un'impostazione nuova in un file `*-group.json` va persa se arriva a Shopify prima della sua sezione. Serve un secondo invio del JSON:
   lo mostra `cmp.py`.
+
+## Home: offerte, sottocategorie, recensioni (23/12/2026)
+
+- **Banner e "Le nostre offerte":** nessun prodotto ha un prezzo barrato, quindi usano la promo INCASSO30 (setting "Promo e codice sconto"). Il -40% del Figma
+  non è stato messo: nessuno sconto reale lo raggiunge. Per averlo: codice in Sconti, voce in Metaobject › Promo, scelta nel banner.
+- **Raccolte a mano:** `offerte-in-corso` (15: forni, piani, lavastoviglie con più scorta) e `novita-in-evidenza` (10 con foto). `novita` è automatica e il
+  23/12 mostrava i prodotti appena importati, senza foto. Script `raccolte.py`.
+- **Sottocategorie:** sezione `ti-chips`, 17 collezioni di quarto livello scelte nell'editor.
+- **Recensioni:** sezione `ti-reviews`, 5 recensioni vere copiate alla lettera da feedaty.com/it/recensioni/trovaincasso, con data. Accetta anche il codice del widget.
+- **CI:** `scripts/install-theme-check.sh` riprova quando npm non risponde (errore `EAI_AGAIN` del 23/12, run 51371832190), con cache.

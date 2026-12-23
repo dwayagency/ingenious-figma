@@ -1,0 +1,52 @@
+{{ 'ti-home.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+{%- endstyle -%}
+{%- comment -%} Trovaincasso: row of subcategories with a small photo (Figma 1:3598). An empty collection is not shown. {%- endcomment -%}
+{%- capture chips -%}
+  {%- for collection in section.settings.collections -%}
+    {%- liquid
+      if collection.products_count == 0
+        continue
+      endif
+      assign photo = collection.image
+      if photo == blank
+        for product in collection.products limit: 12
+          if product.featured_image
+            assign photo = product.featured_image
+            break
+          endif
+        endfor
+      endif
+    -%}
+    <li>
+      <a class="ti-pill" href="{{ collection.url }}">
+        <span class="ti-pill__photo">{%- if photo != blank -%}{{- photo | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 48, height: 48, widths: '48, 96, 120', sizes: '48px' -}}{%- endif -%}</span>
+        {{- collection.title | escape -}}
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign chips = chips | strip -%}
+{%- if chips != blank -%}
+  <div class="section--padding">
+    <nav class="page-width page-width--fixed" aria-label="{{ 'ti.subcategories' | t }}">
+      <ul class="ti-pills" role="list">{{ chips }}</ul>
+    </nav>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TI · Sottocategorie",
+  "disabled_on": { "groups": ["header", "footer", "custom.overlay"] },
+  "settings": [
+    { "type": "collection_list", "id": "collections", "label": "Sottocategorie", "info": "Foto della collezione o, se manca, del primo prodotto che ne ha una." },
+    { "type": "range", "id": "padding_top", "label": "Sopra", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Sotto", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 }
+  ],
+  "presets": [{ "name": "TI · Sottocategorie" }]
+}
+{% endschema %}

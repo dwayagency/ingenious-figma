@@ -5,6 +5,9 @@
   }
 {%- endstyle -%}
 {%- comment -%} Trovaincasso: big discount banners (Figma 1:3570). A banner without real discounts is not shown. {%- endcomment -%}
+{%- liquid
+  assign now_key = 'now' | date: '%s' | plus: 0
+-%}
 {%- capture banners -%}
   {%- for block in section.blocks -%}
     {%- liquid
@@ -12,10 +15,18 @@
       if s.collection == blank
         continue
       endif
-      capture discount
-        render 'ti-max-discount', collection: s.collection
-      endcapture
-      assign discount = discount | strip
+      # With a Promo: its discount, until it ends. Without: the highest discount of the products
+      assign promo = s.promo
+      assign end_key = promo.fine.value | date: '%s' | plus: 0
+      if end_key > now_key
+        assign discount = promo.sconto.value
+      else
+        assign promo = null
+        capture discount
+          render 'ti-max-discount', collection: s.collection
+        endcapture
+        assign discount = discount | strip
+      endif
       if discount == blank
         continue
       endif
@@ -23,9 +34,9 @@
     -%}
     <a class="ti-discount ti-discount--{{ s.color }}" href="{{ s.link | default: s.collection.url }}" {{ block.shopify_attributes }}>
       <span class="ti-discount__text">
-        {%- if s.eyebrow != blank -%}<span class="ti-discount__eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}
+        {%- if s.eyebrow != blank -%}<span class="ti-discount__eyebrow">{{ s.eyebrow | escape }}{% if promo %} · {{ 'ti.up_to' | t }} {{ promo.fine.value | date: '%d/%m' }}{% endif %}</span>{%- endif -%}
         <span class="ti-discount__title">{{ s.heading | default: s.collection.title | escape }}</span>
-        <span class="ti-discount__upto">{{ 'ti.up_to' | t }}</span>
+        <span class="ti-discount__upto">{% if promo %}{{ 'ti.with_code' | t }} <strong>{{ promo.codice.value | escape }}</strong>{% else %}{{ 'ti.up_to' | t }}{% endif %}</span>
         <span class="ti-discount__row"><strong>-{{ discount }}%</strong>{%- if s.text != blank -%}<span>{{ s.text | escape }}</span>{%- endif -%}</span>
         {%- if s.button_label != blank -%}<span class="btn btn--primary"><span class="btn__text">{{ s.button_label | escape }}</span></span>{%- endif -%}
       </span>
@@ -55,7 +66,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Lo sconto è calcolato sui prodotti disponibili della collezione (i primi 50), con la stessa regola delle card. Se non ci sono sconti non compare."
+      "content": "Con una promo: sconto e scadenza della promo. Senza: lo sconto più alto tra i primi 50 prodotti della collezione; se non ce ne sono il banner non compare."
     },
     {
       "type": "header",
@@ -87,6 +98,13 @@
       "type": "banner",
       "name": "Banner",
       "settings": [
+        {
+          "type": "metaobject",
+          "id": "promo",
+          "label": "Promo e codice sconto",
+          "metaobject_type": "ti_promo",
+          "info": "Lo sconto mostrato è quello della promo, fino alla scadenza."
+        },
         {
           "type": "collection",
           "id": "collection",

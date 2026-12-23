@@ -20,17 +20,22 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
+      # The registry is asked only when the pinned version is not here yet
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-theme-check-node-4.2.0
       - name: Structure, JSON, schema, template and render references
         run: python3 scripts/theme_preflight.py hyper
       - name: Theme Check (errors fail the job)
         run: |
-          npm i --no-save --no-audit --no-fund @shopify/theme-check-node@4.2.0
+          ./scripts/install-theme-check.sh
           node scripts/run-theme-check.cjs hyper --fail-level=error
       - name: Editor changes on tema-trovaincasso-installabile not yet in hyper/
         run: ./scripts/check-editor-drift.sh "${{ github.event.pull_request.head.sha || github.sha }}"

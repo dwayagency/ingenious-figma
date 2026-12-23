@@ -23,16 +23,21 @@ jobs:
     runs-on: ubuntu-latest
     environment: shopify-live   # optional: required reviewers / wait timer in Settings > Environments
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
+      # The registry is asked only when the pinned version is not here yet
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-theme-check-node-4.2.0
       - name: Validate hyper/
         run: |
           python3 scripts/theme_preflight.py hyper
-          npm i --no-save --no-audit --no-fund @shopify/theme-check-node@4.2.0
+          ./scripts/install-theme-check.sh
           node scripts/run-theme-check.cjs hyper --fail-level=error
       - name: Publish hyper into tema-trovaincasso-installabile (3-way, stops on conflicts)
         run: ./scripts/sync-hyper-installable.sh

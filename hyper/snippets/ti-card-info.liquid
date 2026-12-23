@@ -8,6 +8,7 @@
   @param {string} card_link_id - Id of the title link, used by the buttons' aria-labelledby
   @param {boolean} [show_vendor]
   @param {boolean} [show_price]
+  @param {object} [promo] - Promo (metaobject ti_promo) whose code lowers the price
 {%- enddoc -%}
 {%- capture sale -%}{%- render 'ti-sale', product: product -%}{%- endcapture -%}
 {%- liquid
@@ -64,6 +65,10 @@
         <span class="ti-card__price">{{ v.price | money }}</span>
         {%- if cart.taxes_included -%}<span class="ti-card__vat">{{ 'ti.vat' | t }}</span>{%- endif -%}
       </p>
+      {%- if promo != blank -%}
+        {%- assign promo_price = 100 | minus: promo.sconto.value | times: v.price | divided_by: 100.0 | round -%}
+        <p class="ti-card__promo"><strong>{{ promo_price | money }}</strong> {{ 'ti.with_code' | t }} {{ promo.codice.value | escape }}</p>
+      {%- endif -%}
       {%- if on_sale -%}
         {%- assign saving_money = saving | money -%}
         <p class="ti-card__save">{{ 'ti.save' | t: amount: saving_money }}</p>
