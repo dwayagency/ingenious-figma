@@ -81,6 +81,9 @@
       {%- elsif template == 'cart' -%}
         <span aria-hidden="true" class="breadcrumbs--sep"></span>
         <span class="breadcrumbs--last text-subtext">{{ 'general.cart.title' | t }}</span>
+      {%- elsif template contains 'search' -%}
+        <span aria-hidden="true" class="breadcrumbs--sep"></span>
+        <span class="breadcrumbs--last text-subtext">{{ 'general.search.search' | t }}</span>
       {%- else -%}
         <span aria-hidden="true" class="breadcrumbs--sep"></span>
         <span class="breadcrumbs--last text-subtext">{{ page_title }}</span>

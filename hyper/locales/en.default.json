@@ -772,7 +772,7 @@
     "wishlist_added": "In your favourites",
     "wishlist_remove": "Remove {{ title }} from favourites",
     "wishlist_empty": "You have no favourites yet",
-    "wishlist_empty_text": "Tap “Add to favourites” on a product page to find it here.",
+    "wishlist_empty_text": "Tap the heart on a product to find it here.",
     "wishlist_all": "See all favourites",
     "wishlist_note": "Favourites are saved in this browser and not linked to your account.",
     "wishlist_clear": "Clear favourites",
@@ -782,6 +782,13 @@
     "no_service": "No extra service",
     "compare_title": "Compare products",
     "compare_text": "Open a category, turn on “Compare” above the products and pick the ones you like: here you see them side by side.",
-    "compare_open": "Open comparison"
+    "compare_open": "Open comparison",
+    "search_title": "Results for “{{ terms }}”",
+    "search_category": "Looking for a category?",
+    "search_pages": "Pages and guides",
+    "tab_products": "Products",
+    "tab_categories": "Categories",
+    "tab_pages": "Pages",
+    "search_tabs": "Type of result"
   }
 }

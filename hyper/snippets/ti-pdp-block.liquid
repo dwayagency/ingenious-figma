@@ -161,7 +161,7 @@
           data-handle="{{ product.handle }}"
           data-title="{{ product.title | escape }}"
           data-url="{{ product.url | split: '?' | first }}"
-          data-image="{{ product.featured_image | image_url: width: 160 }}"
+          data-image="{% if product.featured_image %}{{ product.featured_image | image_url: width: 160 }}{% endif %}"
           data-on="{{ 'ti.wishlist_added' | t }}"
           data-off="{{ 'ti.wishlist_add' | t }}"
           aria-pressed="false"

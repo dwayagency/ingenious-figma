@@ -314,6 +314,12 @@
         </div>
       </div>
     {% endif %}
+    {%- if section.settings.ti_contacts != blank or section.settings.ti_feedaty != blank -%}
+      <div class="ti-foot page-width lg:hidden">
+        {%- if section.settings.ti_contacts != blank -%}<div class="ti-foot__contacts">{{ section.settings.ti_contacts }}</div>{%- endif -%}
+        {%- if section.settings.ti_feedaty != blank -%}<p class="ti-foot__feedaty"><span aria-hidden="true">★</span> {{ section.settings.ti_feedaty | escape }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
     <div class="footer__bottom page-width page-width--{{ section.settings.container }}">
       {% liquid
         assign enable_country_selector = false
@@ -1482,6 +1488,22 @@
       "id": "footer_bottom_menu",
       "label": "t:general.menu.label",
       "default": "footer"
+    },
+    {
+      "type": "header",
+      "content": "TI · Solo telefono e tablet"
+    },
+    {
+      "type": "richtext",
+      "id": "ti_contacts",
+      "label": "Contatti",
+      "info": "Sostituisce la fascia dei contatti sopra il footer"
+    },
+    {
+      "type": "text",
+      "id": "ti_feedaty",
+      "label": "Recensioni",
+      "info": "Aggiornalo insieme a quello della barra superiore"
     },
     {
       "type": "checkbox",

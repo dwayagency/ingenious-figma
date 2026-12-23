@@ -772,7 +772,7 @@
     "wishlist_added": "Đã yêu thích",
     "wishlist_remove": "Xóa {{ title }} khỏi yêu thích",
     "wishlist_empty": "Bạn chưa có sản phẩm yêu thích",
-    "wishlist_empty_text": "Chạm «Thêm vào yêu thích» ở trang sản phẩm để xem lại tại đây.",
+    "wishlist_empty_text": "Chạm vào biểu tượng trái tim trên sản phẩm để xem lại tại đây.",
     "wishlist_all": "Xem tất cả yêu thích",
     "wishlist_note": "Danh sách được lưu trong trình duyệt này, không gắn với tài khoản.",
     "wishlist_clear": "Xóa danh sách",
@@ -782,6 +782,13 @@
     "no_service": "Không thêm dịch vụ",
     "compare_title": "So sánh sản phẩm",
     "compare_text": "Mở một danh mục, bật «So sánh» và chọn sản phẩm để xem cạnh nhau tại đây.",
-    "compare_open": "Mở so sánh"
+    "compare_open": "Mở so sánh",
+    "search_title": "Kết quả cho “{{ terms }}”",
+    "search_category": "Bạn tìm danh mục?",
+    "search_pages": "Trang và hướng dẫn",
+    "tab_products": "Sản phẩm",
+    "tab_categories": "Danh mục",
+    "tab_pages": "Trang",
+    "search_tabs": "Loại kết quả"
   }
 }

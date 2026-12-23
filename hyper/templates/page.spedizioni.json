@@ -1,0 +1,131 @@
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "container": "fixed",
+        "text_alignment": "start",
+        "padding_top": 16,
+        "padding_bottom": 20
+      }
+    },
+    "main": {
+      "type": "ti-shipping",
+      "blocks": {
+        "s1": {
+          "type": "state",
+          "settings": {
+            "state": "green",
+            "title": "Disponibile",
+            "text": "Il prodotto è in magazzino: spedizione in 24/48h."
+          }
+        },
+        "s2": {
+          "type": "state",
+          "settings": {
+            "state": "yellow",
+            "title": "Su ordinazione",
+            "text": "Puoi acquistarlo anche se non è in magazzino: lo ordiniamo al nostro fornitore e arriva in circa 30 giorni."
+          }
+        },
+        "s3": {
+          "type": "state",
+          "settings": {
+            "state": "red",
+            "title": "Non disponibile",
+            "text": "Non acquistabile al momento. Contattaci per sapere quando torna o per trovare un’alternativa."
+          }
+        },
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Garanzia+",
+            "text": "La garanzia legale dura 24 mesi. Puoi estenderla con Garanzia+: la aggiungi dalla pagina del prodotto o dal carrello."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Resi entro 14 giorni",
+            "text": "Hai diritto di recesso entro 14 giorni dalla consegna. Contatta il servizio clienti per avviare la richiesta."
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "Fattura",
+            "text": "Puoi richiederla nel carrello: privato (codice fiscale) o azienda (partita IVA e codice SDI o PEC)."
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "title": "Posso comprare un prodotto su ordinazione insieme a uno disponibile?",
+            "text": "<p>Sì. Puoi ricevere tutto insieme oppure in due spedizioni.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "title": "Dove consegnate?",
+            "text": "<p>Consegniamo in tutta Italia, esclusi Livigno e Campione d’Italia.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "title": "Come seguo la spedizione?",
+            "text": "<p>Quando l’ordine parte ti inviamo il numero di tracciamento.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "title": "Fate l’installazione degli elettrodomestici da incasso?",
+            "text": "<p>Sì, l’installazione a domicilio è un servizio su richiesta, su prenotazione.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "title": "Ritirate il vecchio elettrodomestico?",
+            "text": "<p>Sì, su richiesta: selezionalo nel carrello e lo ritiriamo alla consegna.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "c1",
+        "c2",
+        "c3",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "heading": "Spedizioni, disponibilità e garanzia",
+        "intro": "Tempi di consegna, costi di spedizione, installazione, resi e garanzia.",
+        "states_heading": "Cosa significa la disponibilità",
+        "rates_heading": "Costi di spedizione",
+        "rates_text": "<p>Il costo della spedizione viene calcolato al checkout, prima del pagamento, in base ai prodotti e all’indirizzo.</p>",
+        "services_heading": "Consegna e installazione",
+        "services_text": "<p>Li aggiungi dalla pagina del prodotto o dal carrello. Se lo scegli, il ritiro dell’usato è compreso nel prezzo. Smontaggio del vecchio apparecchio e tubo del gas esclusi.</p>",
+        "questions_heading": "Domande frequenti",
+        "help_heading": "Hai altre domande?",
+        "help_text": "Servizio clienti <a href=\"tel:+393882472151\">(+39) 388 24 72 151</a> · Lun–Ven 15:00–17:00",
+        "help_button": "Contattaci",
+        "help_link": "/pages/contact",
+        "padding_top": 0,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main"
+  ]
+}

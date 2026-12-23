@@ -5,6 +5,8 @@
 Fonti: controllo dal vivo dello store (8 pagine, computer e telefono), lettura con l'Admin API, confronto tra tema e Figma.
 Chi: **Tema** = lo sviluppa Claude · **Store** = Claude può farlo con il tuo via libera · **Voi** = serve un dato, una scelta o l'admin.
 
+> **Aggiornamento, stessa sera:** risolti sul branch i punti 8–14, 16, 18, 19, 20; tolte dallo store le traduzioni sbagliate (4). Restano 15 e 17 e quanto dipende da voi.
+
 ## 1. Bloccanti: senza questi non si vende
 
 | # | Cosa | Situazione | Chi |

@@ -74,3 +74,20 @@ salvataggio.
 6 prodotti `servizio-consegna-*`, 4 opzioni ciascuno, più Garanzia+ 3 anni a 25 €. Tag `mc-addon`, inventario non tracciato, `seo.hidden`. Il gruppo viene dai
 campi `catalog.*` (`snippets/ti-delivery-group.liquid`); eccezioni con `mc.gruppo_consegna`. Nessun servizio per cappe, lavelli, congelatori, microonde a libera
 installazione. Il servizio segue la quantità dell'elettrodomestico. Le 3 bozze generiche senza prezzo sono state eliminate.
+
+## Traduzioni automatiche (23/12/2026)
+
+Tra le 14:59 e le 15:30 UTC sono comparse traduzioni `it` di testi già italiani: menu, collezioni, prodotti e campi `catalog.*` ("Lavastoviglie" → "Dishwasher").
+Con il campo tradotto il tema non riconosce il gruppo e non propone consegna e installazione. Tolte con `rimuovi-traduzioni.py`; copia in
+`traduzioni-it-backup-2026-12-23.tar.gz`. **Non** toccate, perché giuste: email, privacy, filtri, testi del tema e del checkout, voci dell'account.
+Finché la lingua principale resta l'inglese, un'app o l'auto-traduzione può ricrearle: va messo l'italiano come principale (Impostazioni › Lingue).
+
+## Footer, ricerca, spedizioni (23/12/2026)
+
+- **Menu** `footer-info`, `footer-spedizioni`, `footer-catalogo`, `footer-bottom`; pagina `spedizioni` (template `page.spedizioni`).
+- **Footer:** verde con newsletter gialla sotto i 1024 px. Ragione sociale e partita IVA dal footer di trovaincasso.it.
+- **Tariffe di spedizione:** blocchi "Tariffa di spedizione" della sezione `ti-shipping`; senza blocchi la tabella non compare. I prezzi di consegna e
+  installazione vengono dai prodotti-servizio.
+- **Prodotti simili** (`ti-similar-products`): stessa sottocategoria, prezzo più vicino. Usati nel confronto e in "Potrebbe interessarti anche".
+- **Classe energetica:** forni e cappe sulla scala A+++–D (A è gialla), gli altri A–G. Sui piani cottura compare solo con cappa integrata.
+- **Wishlist:** cuore anche sulle card e sotto il titolo della scheda.

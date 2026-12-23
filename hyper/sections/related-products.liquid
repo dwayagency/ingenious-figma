@@ -45,9 +45,21 @@
     class="related-products"
     data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ limit }}"
   >
-    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    {%- if recommendations.performed -%}
+      {%- comment -%} Trovaincasso: the next similar products after the ones compared above; Shopify's own if there are none {%- endcomment -%}
+      {%- capture ti_similar -%}{%- if product -%}{%- render 'ti-similar-products', product: product, limit: limit, skip: 4 -%}{%- endif -%}{%- endcapture -%}
       {%- liquid
-        assign products_to_display = recommendations.products_count
+        assign ti_similar = ti_similar | strip | split: ','
+        if ti_similar.size > 1
+          assign ti_items = ti_similar
+        else
+          assign ti_items = recommendations.products
+        endif
+      -%}
+    {%- endif -%}
+    {%- if ti_items.size > 0 -%}
+      {%- liquid
+        assign products_to_display = ti_items.size
         if products_to_display > limit
           assign products_to_display = limit
         endif
@@ -72,7 +84,13 @@
           id="product-list-{{ section.id }}"
         >
           <div class="products-grid f-grid f-grid--gap-{{ section.settings.column_gap }} f-grid--row-gap-{{ section.settings.row_gap }}{% if enable_slider %} swiper-wrapper{% endif %}{% if enable_swipe_mobile %} swipe-mobile__inner{% endif %}">
-            {%- for recommendation in recommendations.products -%}
+            {%- for ti_item in ti_items -%}
+              {%- liquid
+                assign recommendation = ti_item
+                if ti_similar.size > 1
+                  assign recommendation = all_products[ti_item]
+                endif
+              -%}
               <div class="f-column swiper-slide">
                 {% render 'card-product',
                   view_context: 'recommendation',

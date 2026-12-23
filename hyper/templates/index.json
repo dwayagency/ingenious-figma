@@ -764,7 +764,7 @@
         "image_card_BXpdq6": {
           "type": "image-card",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "scheme-inverse",
             "content_alignment": "center",
             "heading": "Forni da incasso",
             "highlight_style": "none",
@@ -782,7 +782,7 @@
         "image_card_yb3htw": {
           "type": "image-card",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "scheme-inverse",
             "content_alignment": "center",
             "heading": "Cappe design",
             "highlight_style": "none",
@@ -800,7 +800,7 @@
         "image_card_7KqpyL": {
           "type": "image-card",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "scheme-inverse",
             "content_alignment": "center",
             "heading": "Lavastoviglie",
             "highlight_style": "none",
@@ -818,7 +818,7 @@
         "image_card_ag7Eb3": {
           "type": "image-card",
           "settings": {
-            "color_scheme": "",
+            "color_scheme": "scheme-inverse",
             "content_alignment": "center",
             "heading": "Macchine caffè",
             "highlight_style": "none",

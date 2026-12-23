@@ -820,6 +820,17 @@ a.ti-hero__tile:hover .ti-hero__image {
   }
 
   .ti-cat__photo {
-    height: 7.2rem;
+    width: 44%;
+    height: 6.4rem;
+  }
+
+  .ti-cat__title,
+  .ti-cat__text {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ti-cat__arrow {
+    margin-top: 3.6rem;
   }
 }

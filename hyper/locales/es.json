@@ -773,7 +773,7 @@
     "wishlist_added": "En favoritos",
     "wishlist_remove": "Quitar {{ title }} de favoritos",
     "wishlist_empty": "Aún no tienes favoritos",
-    "wishlist_empty_text": "Toca «Añadir a favoritos» en la página de un producto para encontrarlo aquí.",
+    "wishlist_empty_text": "Toca el corazón de un producto para encontrarlo aquí.",
     "wishlist_all": "Ver todos los favoritos",
     "wishlist_note": "Los favoritos se guardan en este navegador y no en tu cuenta.",
     "wishlist_clear": "Vaciar favoritos",
@@ -783,6 +783,13 @@
     "no_service": "Sin servicio adicional",
     "compare_title": "Compara productos",
     "compare_text": "Abre una categoría, activa «Comparar» y elige los que te interesan: aquí los ves uno junto a otro.",
-    "compare_open": "Abrir comparación"
+    "compare_open": "Abrir comparación",
+    "search_title": "Resultados para «{{ terms }}»",
+    "search_category": "¿Buscas una categoría?",
+    "search_pages": "Páginas y guías",
+    "tab_products": "Productos",
+    "tab_categories": "Categorías",
+    "tab_pages": "Páginas",
+    "search_tabs": "Tipo de resultado"
   }
 }

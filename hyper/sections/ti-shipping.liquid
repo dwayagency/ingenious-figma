@@ -1,0 +1,164 @@
+{%- comment -%}
+  Trovaincasso: "Spedizioni, disponibilità e garanzia" (Figma 156:6195, 166:7515). The service prices are read from the
+  service products. The shipping rates are blocks: with none, the table is not shown.
+{%- endcomment -%}
+{{ 'ti-shipping.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign states = section.blocks | where: 'type', 'state'
+  assign rates = section.blocks | where: 'type', 'rate'
+  assign cards = section.blocks | where: 'type', 'card'
+  assign questions = section.blocks | where: 'type', 'question'
+  assign service_handles = 'servizio-consegna-forno-incasso,servizio-consegna-piano-cottura,servizio-consegna-lavastoviglie,servizio-consegna-lavatrice-asciugatrice-incasso,servizio-consegna-frigorifero,servizio-consegna-frigorifero-americano' | split: ','
+-%}
+<div
+  class="ti-ship page-width page-width--fixed section--padding"
+  style="{% render 'section-padding', settings: section.settings %}"
+>
+  <h1 class="ti-ship__title">{{ section.settings.heading | default: page.title | escape }}</h1>
+  {%- if section.settings.intro != blank -%}<p class="ti-ship__intro">{{ section.settings.intro | escape }}</p>{%- endif -%}
+
+  {%- if states.size > 0 -%}
+    <h2 class="ti-ship__heading">{{ section.settings.states_heading | escape }}</h2>
+    <ul class="ti-ship__cols" role="list">
+      {%- for block in states -%}
+        <li class="ti-ship__state" {{ block.shopify_attributes }}>
+          <h3><span class="ti-ship__dot ti-ship__dot--{{ block.settings.state }}" aria-hidden="true"></span>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <div class="ti-ship__split" id="spedizione">
+    <div>
+      <h2 class="ti-ship__heading">{{ section.settings.rates_heading | escape }}</h2>
+      <div class="ti-ship__text rte">{{ section.settings.rates_text }}</div>
+    </div>
+    {%- if rates.size > 0 -%}
+      <table class="ti-ship__table">
+        <thead><tr><th scope="col">Categoria</th><th scope="col">Spedizione a domicilio</th></tr></thead>
+        <tbody>
+          {%- for block in rates -%}
+            <tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.title | escape }}</th><td>{{ block.settings.price | escape }}</td></tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    {%- endif -%}
+  </div>
+
+  {%- capture service_rows -%}
+    {%- for handle in service_handles -%}
+      {%- assign service = all_products[handle] -%}
+      {%- if service.title != blank and service.available -%}
+        <tr>
+          <th scope="row">{{ service.title | split: ' · ' | last | escape }}</th>
+          <td>{{ service.price_min | money }}</td>
+          <td>{{ service.price_max | money }}</td>
+        </tr>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if service_rows contains '<tr' -%}
+    <div class="ti-ship__split" id="servizi">
+      <div>
+        <h2 class="ti-ship__heading">{{ section.settings.services_heading | escape }}</h2>
+        <div class="ti-ship__text rte">{{ section.settings.services_text }}</div>
+      </div>
+      <table class="ti-ship__table">
+        <thead><tr><th scope="col">Elettrodomestico</th><th scope="col">Consegna al piano</th><th scope="col">Con installazione</th></tr></thead>
+        <tbody>{{ service_rows }}</tbody>
+      </table>
+    </div>
+  {%- endif -%}
+
+  {%- if cards.size > 0 -%}
+    <ul class="ti-ship__cols ti-ship__cols--cards" id="garanzia" role="list">
+      {%- for block in cards -%}
+        <li class="ti-ship__card" {{ block.shopify_attributes }}>
+          <h2>{{ block.settings.title | escape }}</h2>
+          <p>{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if questions.size > 0 -%}
+    <h2 class="ti-ship__heading">{{ section.settings.questions_heading | escape }}</h2>
+    <div class="ti-ship__faq">
+      {%- for block in questions -%}
+        <details {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.title | escape }}<span aria-hidden="true"></span></summary>
+          <div class="rte">{{ block.settings.text }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.help_text != blank -%}
+    <div class="ti-ship__help">
+      <p><strong>{{ section.settings.help_heading | escape }}</strong> {{ section.settings.help_text }}</p>
+      {%- if section.settings.help_link != blank -%}
+        <a class="btn btn--primary" href="{{ section.settings.help_link }}"><span class="btn__text">{{ section.settings.help_button | escape }}</span></a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "TI · Spedizioni",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titolo", "info": "Vuoto: titolo della pagina" },
+    { "type": "text", "id": "intro", "label": "Introduzione" },
+    { "type": "text", "id": "states_heading", "label": "Titolo disponibilità", "default": "Cosa significa la disponibilità" },
+    { "type": "text", "id": "rates_heading", "label": "Titolo costi", "default": "Costi di spedizione" },
+    { "type": "richtext", "id": "rates_text", "label": "Testo costi" },
+    { "type": "text", "id": "services_heading", "label": "Titolo servizi", "default": "Consegna e installazione", "info": "I prezzi vengono dai prodotti-servizio" },
+    { "type": "richtext", "id": "services_text", "label": "Testo servizi" },
+    { "type": "text", "id": "questions_heading", "label": "Titolo domande", "default": "Domande frequenti" },
+    { "type": "text", "id": "help_heading", "label": "Aiuto: titolo", "default": "Hai altre domande?" },
+    { "type": "inline_richtext", "id": "help_text", "label": "Aiuto: testo" },
+    { "type": "text", "id": "help_button", "label": "Aiuto: pulsante", "default": "Contattaci" },
+    { "type": "url", "id": "help_link", "label": "Aiuto: link" },
+    { "type": "range", "id": "padding_top", "label": "Spazio sopra", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Spazio sotto", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "state",
+      "name": "Disponibilità",
+      "settings": [
+        { "type": "select", "id": "state", "label": "Colore", "default": "green", "options": [{ "value": "green", "label": "Verde" }, { "value": "yellow", "label": "Giallo" }, { "value": "red", "label": "Rosso" }] },
+        { "type": "text", "id": "title", "label": "Titolo" },
+        { "type": "textarea", "id": "text", "label": "Testo" }
+      ]
+    },
+    {
+      "type": "rate",
+      "name": "Tariffa di spedizione",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Categoria" },
+        { "type": "text", "id": "price", "label": "Prezzo", "info": "Deve essere uguale alla tariffa in Impostazioni › Spedizione" }
+      ]
+    },
+    {
+      "type": "card",
+      "name": "Riquadro",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titolo" },
+        { "type": "textarea", "id": "text", "label": "Testo" }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Domanda",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Domanda" },
+        { "type": "richtext", "id": "text", "label": "Risposta" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "TI · Spedizioni" }]
+}
+{% endschema %}

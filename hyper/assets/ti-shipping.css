@@ -1,0 +1,51 @@
+/* Trovaincasso: "Spedizioni, disponibilità e garanzia" (Figma 156:6195, 166:7515) */
+.ti-ship .ti-ship__title { margin: 0; font-size: 4.8rem; line-height: 1.15; }
+.ti-ship__intro { margin: 1rem 0 0; color: rgb(var(--color-subtext)); }
+.ti-ship .ti-ship__heading { margin: 5.6rem 0 2rem; font-size: 3.2rem; line-height: 1.2; }
+.ti-ship__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem; margin: 0; padding: 0; list-style: none; }
+.ti-ship__cols--cards { margin-top: 5.6rem; scroll-margin-top: 16rem; }
+.ti-ship__state, .ti-ship__card { padding: 2.4rem; border-radius: 1.4rem; }
+.ti-ship__state { background: rgb(var(--color-secondary-background)); }
+.ti-ship__card { border: 0.1rem solid rgb(var(--color-border)); }
+.ti-ship :is(.ti-ship__state h3, .ti-ship__card h2) { display: flex; align-items: center; gap: 1rem; margin: 0 0 0.8rem; font-size: 2.4rem; line-height: 1.25; }
+.ti-ship :is(.ti-ship__state, .ti-ship__card) p { margin: 0; color: rgb(var(--color-subtext)); }
+.ti-ship__dot { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #1f9d5b; }
+.ti-ship__dot--yellow { background: #f5a300; }
+.ti-ship__dot--red { background: #d92d20; }
+.ti-ship__split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.4rem 4.8rem; align-items: start; margin-top: 5.6rem; scroll-margin-top: 16rem; }
+.ti-ship .ti-ship__split .ti-ship__heading { margin: 0 0 1.2rem; }
+.ti-ship__split > :only-child { grid-column: 1 / -1; max-width: 80rem; }
+.ti-ship__text { color: rgb(var(--color-subtext)); }
+.ti-ship .ti-ship__table { width: 100%; margin: 0; border: 0.1rem solid rgb(var(--color-border)); border-collapse: separate; border-spacing: 0; border-radius: 1rem; overflow: hidden; }
+.ti-ship__table :is(th, td) { padding: 1.3rem 2rem; border: 0; font-weight: 400; text-align: start; vertical-align: middle; }
+.ti-ship__table :is(th, td):not(:first-child) { text-align: end; white-space: nowrap; }
+.ti-ship__table td { font-weight: 500; }
+.ti-ship__table thead th { background: var(--ti-on-accent); color: #fff; }
+.ti-ship__table tbody tr:nth-child(odd) { background: rgb(var(--color-secondary-background)); }
+.ti-ship__faq details { border-bottom: 0.1rem solid rgb(var(--color-border)); }
+.ti-ship__faq summary { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem 0; font-size: 1.8rem; font-weight: 500; cursor: pointer; list-style: none; }
+.ti-ship__faq summary::-webkit-details-marker { display: none; }
+.ti-ship__faq summary span { flex: none; width: 1.2rem; height: 1.2rem; background: linear-gradient(currentColor, currentColor) center / 100% 0.2rem no-repeat, linear-gradient(currentColor, currentColor) center / 0.2rem 100% no-repeat; }
+.ti-ship__faq details[open] summary span { background-size: 100% 0.2rem, 0 0; }
+.ti-ship__faq .rte { padding-bottom: 2rem; color: rgb(var(--color-subtext)); }
+.ti-ship__help { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-top: 5.6rem; padding: 2.8rem 3.2rem; border-radius: 1.4rem; background: #aed8c1; color: #000; }
+.ti-ship__help p { margin: 0; }
+.ti-ship__help a:not(.btn) { color: inherit; text-decoration: underline; }
+
+@media (max-width: 1023.98px) {
+  .ti-ship__cols { grid-template-columns: 1fr; gap: 1.6rem; }
+  .ti-ship__split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767.98px) {
+  .ti-ship .ti-ship__title { font-size: 3.2rem; }
+  .ti-ship .ti-ship__heading { margin: 3.2rem 0 1.6rem; font-size: 2.4rem; }
+  .ti-ship__split, .ti-ship__cols--cards, .ti-ship__help { margin-top: 3.2rem; }
+  .ti-ship__state, .ti-ship__card { padding: 1.6rem; }
+  .ti-ship :is(.ti-ship__state h3, .ti-ship__card h2) { font-size: 1.8rem; }
+  .ti-ship__dot { width: 1.3rem; height: 1.3rem; }
+  .ti-ship__table :is(th, td) { padding: 1.2rem; font-size: 1.4rem; }
+  .ti-ship__table thead th { white-space: normal !important; }
+  .ti-ship__faq summary { padding: 1.6rem 0; font-size: 1.6rem; }
+  .ti-ship__help { flex-direction: column; align-items: stretch; padding: 1.6rem; }
+}

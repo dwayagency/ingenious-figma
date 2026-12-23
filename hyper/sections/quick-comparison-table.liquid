@@ -17,20 +17,20 @@
     class="quick-comparison-table"
     data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ limit }}"
   >
-    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    {%- comment -%} Trovaincasso: similar products chosen by the theme (snippets/ti-similar-products.liquid), loaded after the page {%- endcomment -%}
+    {%- if recommendations.performed -%}
+      {%- capture ti_similar -%}{%- render 'ti-similar-products', product: product, limit: limit -%}{%- endcapture -%}
+      {%- assign ti_similar = ti_similar | strip | split: ',' -%}
+    {%- endif -%}
+    {%- if ti_similar.size > 0 -%}
       {%- liquid
-        assign products_to_display = recommendations.products_count
-        if products_to_display > limit
-          assign products_to_display = limit
-        endif
-
         # The product image's width in the info row (section-quick-comparison-table.scss): the
         # product column less the info cell's side padding (64 a column; from 1280 to 1439 it is
         # (100vw - 960px) / 15 a side). Product columns share the width after the 180 label
         # column: up to 4 of them below xl, floored at 190 (126 image), up to 5 from xl; fewer
         # products share it all. Page padding: 16 below 1200 and on a full container, 50 from
         # 1200, and from xxl the content is min(100vw - 270, page width).
-        assign columns = recommendations.products.size | plus: 1
+        assign columns = ti_similar.size | plus: 1
         assign columns_xl = columns | at_most: 5
         assign columns_lg = columns | at_most: 4
         assign floor_from = columns_lg | times: 190 | plus: 212
@@ -87,7 +87,8 @@
                   endif
                 endfor
                 if row_option_name == blank
-                  for recommendation in recommendations.products
+                  for ti_handle in ti_similar
+                    assign recommendation = all_products[ti_handle]
                     for option in recommendation.options_with_values
                       assign current_option = option.name | downcase
                       if current_option == wanted_option
@@ -129,7 +130,8 @@
                 option_name: row_option_name,
                 image_sizes: image_sizes
               %}
-              {%- for recommendation in recommendations.products -%}
+              {%- for ti_handle in ti_similar -%}
+                {%- assign recommendation = all_products[ti_handle] -%}
                 {% render 'quick-comparison-table-col',
                   product: recommendation,
                   block: block,
