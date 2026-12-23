@@ -5712,3 +5712,63 @@ cart-drawer li.mc-cart-child {
 .mc-drawer-warranty .mc-warranty__option {
   padding: 10px 12px;
 }
+
+/* Orange buttons, one hover for all: white background, orange text and border (Hyper's fill effect switched off so it
+   can no longer paint white on white). Covers card / PDP "Aggiungi al carrello", checkout in cart and mini-cart,
+   .mc-btn--accent and every Hyper button of an orange colour scheme. */
+.product-card-style-card .product-card__atc,
+.product-form__submit,
+.mc-btn--accent,
+.mc-cart-summary .cart__footer--buttons button[name='checkout'],
+#CartDrawer button[name='checkout'],
+cart-drawer button[name='checkout'],
+.color-scheme-2 .btn--primary,
+.color-scheme-9 .btn--primary,
+.color-scheme-12 .btn--primary,
+.color-scheme-14 .btn--primary {
+  border: 2px solid var(--mc-orange, #ca442e) !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.product-card-style-card .product-card__atc::before,
+.product-form__submit::before,
+.mc-btn--accent::before,
+.mc-cart-summary .cart__footer--buttons button[name='checkout']::before,
+#CartDrawer button[name='checkout']::before,
+cart-drawer button[name='checkout']::before,
+.color-scheme-2 .btn--primary::before,
+.color-scheme-9 .btn--primary::before,
+.color-scheme-12 .btn--primary::before,
+.color-scheme-14 .btn--primary::before {
+  display: none !important;
+}
+
+@media (hover: hover) {
+  .product-card-style-card .product-card__atc:hover,
+  .product-form__submit:hover:not([disabled]),
+  .mc-btn--accent:hover,
+  .mc-cart-summary .cart__footer--buttons button[name='checkout']:hover,
+  #CartDrawer button[name='checkout']:hover,
+  cart-drawer button[name='checkout']:hover,
+  .color-scheme-2 .btn--primary:hover,
+  .color-scheme-9 .btn--primary:hover,
+  .color-scheme-12 .btn--primary:hover,
+  .color-scheme-14 .btn--primary:hover {
+    border-color: var(--mc-orange, #ca442e) !important;
+    background: #fff !important;
+    color: var(--mc-orange, #ca442e) !important;
+  }
+
+  .product-card-style-card .product-card__atc:hover *,
+  .product-form__submit:hover:not([disabled]) *,
+  .mc-btn--accent:hover *,
+  .mc-cart-summary .cart__footer--buttons button[name='checkout']:hover *,
+  #CartDrawer button[name='checkout']:hover *,
+  cart-drawer button[name='checkout']:hover *,
+  .color-scheme-2 .btn--primary:hover *,
+  .color-scheme-9 .btn--primary:hover *,
+  .color-scheme-12 .btn--primary:hover *,
+  .color-scheme-14 .btn--primary:hover * {
+    color: var(--mc-orange, #ca442e) !important;
+  }
+}
