@@ -1,0 +1,154 @@
+{%- doc -%}
+  The size table of the Product measurements section: one row per measurement_row entry the section passes, its value
+  printed in both unit systems (cm / in for a length, kg / lb for a weight); the section's data-unit hides one of them.
+  A row without a label, or with neither a length nor a weight, is left out; with no row left nothing is printed.
+
+  @param {object[]} [rows] - The product's measurement_row entries (product_measurements.rows.value).
+  @param {boolean} [placeholder] - The product has no measurements: ten placeholder rows (100 cm / 39.4 in).
+
+  @example
+  {% content_for 'block', type: '_measurements-table', id: 'table', rows: m.rows.value, placeholder: placeholder %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  assign cm = 'products.measurements.cm' | t
+  assign in = 'products.measurements.in' | t
+  assign kg = 'products.measurements.kg' | t
+  assign lb = 'products.measurements.lb' | t
+
+  assign row_count = 0
+  capture rows_html
+    if placeholder and rows == blank
+      assign row_count = 10
+      assign label = 'products.measurements.placeholder_label' | t
+      for i in (1..10)
+        echo '<div class="measurements__row"><dt class="measurements__label text-subtext">' | append: label | append: '</dt>'
+        echo '<dd class="measurements__value"><span data-unit-metric>100 ' | append: cm | append: '</span>'
+        echo '<span data-unit-imperial>39.4 ' | append: in | append: '</span></dd></div>'
+      endfor
+    else
+      for row in rows
+        assign label = row.label.value | strip | escape
+        assign measure = row.length.value
+        assign kind = 'length'
+        if measure == blank
+          assign measure = row.weight.value
+          assign kind = 'weight'
+        endif
+        if label == blank or measure == blank
+          continue
+        endif
+
+        # Convert from the merchant's own number (no rounding on the way): lengths to cm then in, weights to kg then lb.
+        assign unit = measure.unit | downcase
+        assign amount = measure.value | times: 1.0
+        if kind == 'length'
+          case unit
+            when 'mm', 'millimeters', 'millimetres'
+              assign metric = amount | times: 0.1
+            when 'm', 'meters', 'metres'
+              assign metric = amount | times: 100
+            when 'in', 'inches'
+              assign metric = amount | times: 2.54
+            when 'ft', 'feet'
+              assign metric = amount | times: 30.48
+            when 'yd', 'yards'
+              assign metric = amount | times: 91.44
+            else
+              assign metric = amount
+          endcase
+          assign imperial = metric | divided_by: 2.54
+          assign metric_unit = cm
+          assign imperial_unit = in
+        else
+          case unit
+            when 'g', 'grams'
+              assign metric = amount | times: 0.001
+            when 'oz', 'ounces'
+              assign metric = amount | times: 0.0283495
+            when 'lb', 'lbs', 'pounds'
+              assign metric = amount | times: 0.453592
+            else
+              assign metric = amount
+          endcase
+          assign imperial = metric | times: 2.20462
+          assign metric_unit = kg
+          assign imperial_unit = lb
+        endif
+
+        # One decimal, a dot in every locale; "224.0" prints as "224".
+        assign metric = metric | round: 1 | append: '' | remove_last: '.0'
+        assign imperial = imperial | round: 1 | append: '' | remove_last: '.0'
+
+        assign row_count = row_count | plus: 1
+        echo '<div class="measurements__row"><dt class="measurements__label text-subtext">' | append: label | append: '</dt>'
+        echo '<dd class="measurements__value"><span data-unit-metric>' | append: metric | append: ' ' | append: metric_unit | append: '</span>'
+        echo '<span data-unit-imperial>' | append: imperial | append: ' ' | append: imperial_unit | append: '</span></dd></div>'
+      endfor
+    endif
+  endcapture
+  assign rows_html = rows_html | strip
+
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
+-%}
+
+{%- if rows_html != blank -%}
+  <{{ motion_tag }}
+    class="measurements__table-wrap block"
+    {% if s.motion != 'none' %}
+      data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- comment -%} One row takes the full width from 1024 px; two columns only from two rows. {%- endcomment -%}
+    <dl class="measurements__table{% if row_count == 1 %} measurements__table--single{% endif %} m-0">
+      {{- rows_html -}}
+    </dl>
+  </{{ motion_tag }}>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks._measurements-table.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks._measurements-table.settings.paragraph.content"
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
+      "options": [
+        { "value": "none", "label": "t:general.motion.options__none.label" },
+        { "value": "fade-in", "label": "t:general.motion.options__fade_in.label" },
+        { "value": "fade-up", "label": "t:general.motion.options__fade_up.label" },
+        { "value": "zoom-in", "label": "t:general.motion.options__zoom_in.label" },
+        { "value": "zoom-out", "label": "t:general.motion.options__zoom_out.label" }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 200,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
+    }
+  ]
+}
+{% endschema %}

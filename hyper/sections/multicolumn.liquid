@@ -1,0 +1,1387 @@
+{{ 'component-multicolumn-card.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign custom_id = section.settings.custom_id | handleize
+  assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+  assign enable_swipe_mobile = false
+  # With a custom column width the number of columns is hidden in the editor, so its saved value must have no effect
+  if section.settings.swipe_on_mobile and section.settings.swipe_custom_width_column
+    assign columns_mobile_int = 1
+  endif
+  if section.settings.swipe_on_mobile and section.blocks.size > columns_mobile_int
+    assign enable_swipe_mobile = true
+  endif
+
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_tablet = columns_desktop
+  if columns_desktop > 3
+    assign columns_tablet = columns_desktop | divided_by: 2.0 | ceil
+  endif
+
+  assign header_alignment = section.settings.section_header_alignment
+  assign header_alignment_mobile = section.settings.section_header_alignment_mobile
+  if header_alignment_mobile == 'inherit'
+    assign header_alignment_mobile = header_alignment
+  endif
+
+  # image_position only sets the order of image and text; card_style only sets the background and the inset text.
+  assign image_position = section.settings.image_position
+  assign is_card = false
+  if section.settings.card_style == 'card'
+    assign is_card = true
+  endif
+
+  assign column_class = 'color-scheme-inherit'
+  if is_card
+    assign column_class = 'multicolumn-card--card blocks-radius color-' | append: section.settings.card_color_scheme
+  endif
+  if is_card or image_position == 'bottom'
+    assign column_class = column_class | append: ' flex flex-col'
+  endif
+
+  # Custom column width replaces the 1 / 2 / 3 column presets of the swipe row on mobile
+  assign swipe_custom_width = false
+  assign swipe_mobile_class = 'swipe-mobile--' | append: section.settings.columns_mobile | append: '-cols'
+  if enable_swipe_mobile and section.settings.swipe_custom_width_column
+    assign swipe_custom_width = true
+    assign swipe_mobile_class = 'swipe-mobile--custom-width'
+  endif
+
+  assign size_desktop = 100.0 | divided_by: columns_desktop | round: 2
+  assign size_tablet = 100.0 | divided_by: columns_tablet | round: 2
+  assign size_mobile = 100.0 | divided_by: columns_mobile_int | round: 2
+  if swipe_custom_width
+    assign size_mobile = section.settings.swipe_column_width
+  elsif enable_swipe_mobile
+    # The column widths of the swipe row: --column-width-mobile in _component-scrollable.scss
+    case columns_mobile_int
+      when 1
+        assign size_mobile = 68
+      when 2
+        assign size_mobile = 42
+      when 3
+        assign size_mobile = 28
+    endcase
+  endif
+  assign column_sizes = '(min-width: 1024px) ' | append: size_desktop | append: 'vw, (min-width: 768px) ' | append: size_tablet | append: 'vw, ' | append: size_mobile | append: 'vw'
+
+  assign image_sizes = null
+  if is_card
+    assign image_sizes = column_sizes
+  endif
+
+  assign has_video = false
+  if section.settings.show_image
+    for block in section.blocks
+      if block.settings.media_type == 'video'
+        assign has_video = true
+        break
+      endif
+    endfor
+  endif
+-%}
+
+{% style %}
+  .section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+    --f-columns-mobile: {{ columns_mobile_int }};
+    --f-columns-md: {{ columns_tablet }};
+    --f-columns-lg: {{ columns_desktop }};
+    {%- if swipe_custom_width %}
+    --swipe-column-width: {{ section.settings.swipe_column_width | divided_by: 100.0 }};
+    {%- endif %}
+  }
+{% endstyle %}
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+<div
+  {% if custom_id != blank %}id="{{ custom_id }}" tabindex="-1"{% endif %}
+  class="section section-{{ section.id }} section--padding multicolumn color-{{ section.settings.color_scheme }}{% if custom_id != blank %} focus-none{% endif %}"
+>
+  <div class="section__container page-width page-width--{{ section.settings.container }}">
+    {% render 'section-heading',
+      section_settings: section.settings,
+      button_label: section.settings.button_label,
+      button_link: section.settings.button_link,
+      button_style: section.settings.button_style,
+      button_icon: section.settings.button_icon,
+      button_visible: true
+    %}
+
+    {% if has_video %}<fx-multicolumn-videos class="block">{% endif %}
+    <div class="section__content block f-grid--gap-{{ section.settings.column_gap }} f-grid--row-gap-{{ section.settings.row_gap }}{% if enable_swipe_mobile %} swipe-mobile {{ swipe_mobile_class }}{% endif %}">
+      <div class="multicolumn__items f-grid{% if enable_swipe_mobile %} swipe-mobile__inner{% endif %}">
+        {%- for block in section.blocks -%}
+          <div
+            class="f-column relative multicolumn-card multicolumn-card--layout-{{ image_position }} multicolumn-card--image-full text-{{ section.settings.content_alignment }} {{ column_class }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- capture column_image -%}
+              {%- if section.settings.show_image and block.settings.media_type != 'video' -%}
+                {% assign alt = block.settings.image.alt | default: block.settings.title | escape %}
+                <div class="multicolumn-card__image hover-wrapper{% unless is_card %} blocks-radius{% endunless %}">
+                  <motion-element
+                    class="block w-full h-full"
+                    data-motion="zoom-out-sm"
+                  >
+                    <picture class="card-media__media media-wrapper{% if block.settings.image == blank %} bg-none{% endif %}" style="--aspect-ratio: {{ block.settings.image.aspect_ratio | default: 1 }};">
+                      {%- if block.settings.image != blank -%}
+                      {{
+                        block.settings.image
+                        | image_url: width: 1100
+                        | image_tag:
+                          loading: 'lazy',
+                          class: 'motion-reduce absolute hover-scale-up hover-scale-up--lg inset-0 w-full h-full',
+                          widths: '165, 360, 535, 750, 940, 1100',
+                          is: 'image-lazy',
+                          sizes: image_sizes,
+                          alt: alt
+                        }}
+                      {%- else -%}
+                        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                      {%- endif -%}
+                    </picture>
+                  </motion-element>
+                </div>
+              {%- elsif section.settings.show_image -%}
+                {%- liquid
+                  assign video_ratio = block.settings.video_ratio | default: 'adapt'
+                  if video_ratio == 'adapt'
+                    assign video_ratio = block.settings.cover_image.aspect_ratio | default: block.settings.video.aspect_ratio | default: block.settings.video.preview_image.aspect_ratio | default: '16/9'
+                  endif
+
+                  # Inline rich text is HTML already ("&" is stored as "&amp;") and the snippet escapes the text again.
+                  assign video_title = block.settings.title | strip_html | replace: '&nbsp;', ' ' | replace: '&amp;', '&' | strip
+                  assign video_description = block.settings.video_description | default: video_title
+                  assign play_label = null
+                  if video_description != blank
+                    assign play_label = 'accessibility.play_video_named' | t: description: video_description
+                  endif
+                -%}
+                <div class="multicolumn-card__image multicolumn-card__video{% unless is_card %} blocks-radius{% endunless %}">
+                  <motion-element
+                    class="block w-full h-full"
+                    data-motion="zoom-out-sm"
+                  >
+                    <div style="--aspect-ratio: {{ video_ratio }};">
+                      {%- render 'video',
+                        video: block.settings.video,
+                        video_url: block.settings.video_url,
+                        cover_image: block.settings.cover_image,
+                        description: video_description,
+                        controls: true,
+                        loading: 'lazy',
+                        sizes: column_sizes,
+                        show_play_button: true,
+                        play_button_class: 'glass glass--shine',
+                        play_label: play_label
+                      -%}
+                    </div>
+                  </motion-element>
+                </div>
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- liquid
+              assign show_info = true
+              if is_card and section.settings.show_col_count == false and block.settings.subheading == blank and block.settings.title == blank and block.settings.text == blank and block.settings.button_label == blank
+                assign show_info = false
+              endif
+            -%}
+
+            {%- if image_position != 'bottom' -%}
+              {{ column_image }}
+            {%- endif -%}
+            {%- if show_info -%}
+              <div class="multicolumn-card__info rich-text rich-text--tight">
+                {%- if section.settings.show_col_count == true -%}
+                  <div class="multicolumn-card__count rich-text__subheading f-grid items-center gap-x-3 h6">
+                    {{ forloop.index | append: '.' }}
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.subheading != blank -%}
+                  <p class="multicolumn-card__subheading rich-text__subheading text-subheading text-subtext">
+                    {{ block.settings.subheading | escape }}
+                  </p>
+                {%- endif -%}
+
+                {%- if block.settings.title != blank -%}
+                  <h3 class="multicolumn-card__title rich-text__heading {{ block.settings.heading_size }}">
+                    {% render 'highlight-text',
+                      hl_text: block.settings.title,
+                      hl_style: block.settings.highlight_style,
+                      hl_font_style: block.settings.highlight_font_style,
+                      hl_style_color: block.settings.highlight_style_color,
+                      hl_text_color: block.settings.highlight_text_color
+                    %}
+                  </h3>
+                {%- endif -%}
+
+                {%- if block.settings.text != blank -%}
+                  <div class="multicolumn-card__text rich-text__text rte {{ block.settings.text_size }} text-subtext">
+                    {{ block.settings.text }}
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.button_label != blank -%}
+                  {% render 'button',
+                    button_style: block.settings.button_style,
+                    button_link: block.settings.button_link,
+                    button_label: block.settings.button_label,
+                    button_icon: block.settings.button_icon
+                  %}
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+            {%- if image_position == 'bottom' -%}
+              {{ column_image }}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+    {% if has_video %}</fx-multicolumn-videos>{% endif %}
+  </div>
+</div>
+{%- if has_video -%}
+  <script src="{{ 'multicolumn.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:sections.multicolumn.name",
+  "class": "section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["footer", "header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "[Read How-to](https://go.foxecom.com/0QuVpXO)"
+    },
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "options": [
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        },
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        }
+      ],
+      "default": "fixed",
+      "label": "t:general.container.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:general.section_header.content"
+    },
+    {
+      "id": "section_header_alignment",
+      "type": "select",
+      "label": "t:general.text_alignment.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:general.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:general.text_alignment.options__3.label"
+        }
+      ]
+    },
+    {
+      "id": "section_header_alignment_mobile",
+      "type": "select",
+      "label": "t:general.text_alignment.mobile.label",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "t:general.text_alignment.options__4.label"
+        },
+        {
+          "value": "left",
+          "label": "t:general.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:general.text_alignment.options__3.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_width",
+      "label": "t:general.heading_max_width.label",
+      "info": "t:general.width_type.info",
+      "default": "fill",
+      "options": [
+        {
+          "value": "fill",
+          "label": "t:general.width_type.options__fill.label"
+        },
+        {
+          "value": "px",
+          "label": "t:general.width_type.options__px.label"
+        },
+        {
+          "value": "percent",
+          "label": "t:general.width_type.options__percent.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "heading_width_px",
+      "label": "t:general.heading_max_width.max.label",
+      "min": 400,
+      "max": 1400,
+      "step": 10,
+      "unit": "px",
+      "default": 880,
+      "visible_if": "{{ section.settings.heading_width == 'px' }}"
+    },
+    {
+      "type": "range",
+      "id": "heading_width_percent",
+      "label": "t:general.heading_max_width.max.label",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.heading_width == 'percent' }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "t:general.subheading.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Multicolumn",
+      "label": "t:general.heading.label",
+      "info": "t:general.heading.info"
+    },
+    {
+      "type": "select",
+      "id": "highlight_style",
+      "label": "t:general.highlight_text.highlight_style.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.highlight_text.highlight_style.options.option__1.label"
+        },
+        {
+          "value": "hand_drawn_circle",
+          "label": "t:general.highlight_text.highlight_style.options.option__2.label"
+        },
+        {
+          "value": "thick_underline",
+          "label": "t:general.highlight_text.highlight_style.options.option__3.label"
+        },
+        {
+          "value": "wave_underline",
+          "label": "t:general.highlight_text.highlight_style.options.option__4.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "highlight_font_style",
+      "label": "t:general.highlight_text.highlight_font_style.label",
+      "options": [
+        {
+          "value": "italic",
+          "label": "t:general.highlight_text.highlight_font_style.options.option__1.label"
+        },
+        {
+          "value": "normal",
+          "label": "t:general.highlight_text.highlight_font_style.options.option__2.label"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "highlight_style_color",
+      "label": "t:general.highlight_text.highlight_style_color.label"
+    },
+    {
+      "type": "color",
+      "id": "highlight_text_color",
+      "label": "t:general.highlight_text.highlight_text_color.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h5",
+          "label": "t:general.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:general.text_size.options__h1.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:general.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:general.text_size.options__hd1.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:general.heading_tag.label",
+      "info": "t:general.heading_tag.info",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:general.heading_tag.options__h1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.heading_tag.options__h2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.heading_tag.options__h3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.heading_tag.options__h4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:general.heading_tag.options__h5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:general.heading_tag.options__h6.label"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:general.text.label"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:general.text_size.text.label",
+      "default": "text-base",
+      "options": [
+        {
+          "value": "text-sm",
+          "label": "t:general.text_size.options__small.label"
+        },
+        {
+          "value": "text-base",
+          "label": "t:general.text_size.options__base.label"
+        },
+        {
+          "value": "text-lg",
+          "label": "t:general.text_size.options__large.label"
+        },
+        {
+          "value": "text-inherit",
+          "label": "t:general.text_size.options__inherit.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:general.button.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:general.button.button_link.label"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:general.button.button_style.label",
+      "options": [
+        {
+          "value": "btn--primary",
+          "label": "t:general.button.button_style.options__1.label"
+        },
+        {
+          "value": "btn--secondary",
+          "label": "t:general.button.button_style.options__2.label"
+        },
+        {
+          "value": "btn--underline",
+          "label": "t:general.button.button_style.options__4.label"
+        },
+        {
+          "value": "btn--plain",
+          "label": "t:general.button.button_style.options__7.label"
+        }
+      ],
+      "default": "btn--underline"
+    },
+    {
+      "type": "select",
+      "id": "button_icon",
+      "label": "t:general.button.button_icon.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.button.button_icon.options__1.label"
+        },
+        {
+          "value": "caret-right",
+          "label": "t:general.button.button_icon.options__2.label"
+        },
+        {
+          "value": "caret-left",
+          "label": "t:general.button.button_icon.options__22.label"
+        },
+        {
+          "value": "arrow-right",
+          "label": "t:general.button.button_icon.options__3.label"
+        },
+        {
+          "value": "arrow-left",
+          "label": "t:general.button.button_icon.options__23.label"
+        },
+        {
+          "value": "close",
+          "label": "t:general.button.button_icon.options__4.label"
+        },
+        {
+          "value": "home",
+          "label": "t:general.button.button_icon.options__5.label"
+        },
+        {
+          "value": "search",
+          "label": "t:general.button.button_icon.options__6.label"
+        },
+        {
+          "value": "hamburger",
+          "label": "t:general.button.button_icon.options__7.label"
+        },
+        {
+          "value": "pencil",
+          "label": "t:general.button.button_icon.options__8.label"
+        },
+        {
+          "value": "plus",
+          "label": "t:general.button.button_icon.options__9.label"
+        },
+        {
+          "value": "cart",
+          "label": "t:general.button.button_icon.options__10.label"
+        },
+        {
+          "value": "account",
+          "label": "t:general.button.button_icon.options__11.label"
+        },
+        {
+          "value": "sign-in",
+          "label": "t:general.button.button_icon.options__12.label"
+        },
+        {
+          "value": "chat",
+          "label": "t:general.button.button_icon.options__13.label"
+        },
+        {
+          "value": "download",
+          "label": "t:general.button.button_icon.options__14.label"
+        },
+        {
+          "value": "upload",
+          "label": "t:general.button.button_icon.options__15.label"
+        },
+        {
+          "value": "heart",
+          "label": "t:general.button.button_icon.options__16.label"
+        },
+        {
+          "value": "play-outline",
+          "label": "t:general.button.button_icon.options__17.label"
+        },
+        {
+          "value": "pause",
+          "label": "t:general.button.button_icon.options__18.label"
+        },
+        {
+          "value": "stop",
+          "label": "t:general.button.button_icon.options__19.label"
+        },
+        {
+          "value": "speaker",
+          "label": "t:general.button.button_icon.options__20.label"
+        },
+        {
+          "value": "setting",
+          "label": "t:general.button.button_icon.options__21.label"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "t:general.header__card_settings.content"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "t:general.content_alignment.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:general.content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.content_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:general.content_alignment.options__3.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_col_count",
+      "label": "t:sections.multicolumn.settings.show_col_count.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:sections.multicolumn.settings.show_image.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:general.image_position.label",
+      "default": "top",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:general.image_position.options__top.label"
+        },
+        {
+          "value": "bottom",
+          "label": "t:general.image_position.options__bottom.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.show_image }}"
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "t:sections.collection-list.settings.card_style.label",
+      "default": "standard",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:sections.collection-list.settings.card_style.options__1.label"
+        },
+        {
+          "value": "card",
+          "label": "t:sections.collection-list.settings.card_style.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.card_style == 'card' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.grid.name"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "t:general.grid.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "column_gap",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.grid.gap.options__none.label"
+        },
+        {
+          "value": "2xs",
+          "label": "t:general.grid.gap.options__2xs.label"
+        },
+        {
+          "value": "extra-small",
+          "label": "t:general.grid.gap.options__xs.label"
+        },
+        {
+          "value": "small",
+          "label": "t:general.grid.gap.options__sm.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:general.grid.gap.options__md.label"
+        },
+        {
+          "value": "large",
+          "label": "t:general.grid.gap.options__lg.label"
+        },
+        {
+          "value": "extra-large",
+          "label": "t:general.grid.gap.options__xl.label"
+        }
+      ],
+      "default": "large",
+      "label": "t:general.grid.column_gap.label"
+    },
+    {
+      "type": "select",
+      "id": "row_gap",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "t:general.grid.gap.options__inherit.label"
+        },
+        {
+          "value": "none",
+          "label": "t:general.grid.gap.options__none.label"
+        },
+        {
+          "value": "2xs",
+          "label": "t:general.grid.gap.options__2xs.label"
+        },
+        {
+          "value": "extra-small",
+          "label": "t:general.grid.gap.options__xs.label"
+        },
+        {
+          "value": "small",
+          "label": "t:general.grid.gap.options__sm.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:general.grid.gap.options__md.label"
+        },
+        {
+          "value": "large",
+          "label": "t:general.grid.gap.options__lg.label"
+        },
+        {
+          "value": "extra-large",
+          "label": "t:general.grid.gap.options__xl.label"
+        }
+      ],
+      "default": "inherit",
+      "label": "t:general.grid.row_gap.label"
+    },
+    {
+      "type": "header",
+      "content": "t:general.mobile.name"
+    },
+    {
+      "type": "checkbox",
+      "id": "swipe_on_mobile",
+      "default": true,
+      "label": "t:general.mobile.swipe_on_mobile.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "swipe_custom_width_column",
+      "default": false,
+      "label": "t:general.mobile.swipe_custom_width_column.label",
+      "visible_if": "{{ section.settings.swipe_on_mobile == true }}"
+    },
+    {
+      "type": "range",
+      "id": "swipe_column_width",
+      "min": 20,
+      "max": 90,
+      "step": 1,
+      "unit": "%",
+      "default": 68,
+      "label": "t:general.mobile.swipe_column_width.label",
+      "visible_if": "{{ section.settings.swipe_on_mobile == true and section.settings.swipe_custom_width_column == true }}"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "visible_if": "{{ section.settings.swipe_on_mobile == false or section.settings.swipe_custom_width_column == false }}",
+      "label": "t:general.mobile.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:general.mobile.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:general.mobile.columns_mobile.options__2.label"
+        },
+        {
+          "value": "3",
+          "label": "t:general.mobile.columns_mobile.options__3.label"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "t:general.padding.top.label",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "t:general.padding.bottom.label",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.divider.section_heading.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:general.divider.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        }
+      ],
+      "default": "fixed",
+      "label": "t:general.divider.width.label",
+      "visible_if": "{{ section.settings.show_section_divider }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.custom_attr.header"
+    },
+    {
+      "type": "text",
+      "id": "custom_id",
+      "label": "t:general.custom_attr.custom_id.label",
+      "info": "t:general.custom_attr.custom_id.info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "t:sections.multicolumn.blocks.column.name",
+      "settings": [
+        {
+          "type": "header",
+          "content": "t:sections.main-product.settings.header.content",
+          "visible_if": "{{ section.settings.show_image }}"
+        },
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "t:sections.hero-slideshow.blocks.slide.settings.media_type.label",
+          "default": "image",
+          "options": [
+            {
+              "value": "image",
+              "label": "t:general.image.label"
+            },
+            {
+              "value": "video",
+              "label": "t:general.video.label"
+            }
+          ],
+          "visible_if": "{{ section.settings.show_image }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:general.image.label",
+          "visible_if": "{{ section.settings.show_image and block.settings.media_type == 'image' }}"
+        },
+        {
+          "type": "header",
+          "content": "t:general.video.header__hosted_video.content",
+          "visible_if": "{{ section.settings.show_image and block.settings.media_type == 'video' }}"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "t:general.video.label",
+          "visible_if": "{{ section.settings.show_image and block.settings.media_type == 'video' }}"
+        },
+        {
+          "type": "header",
+          "content": "t:general.video.header__external_video.content",
+          "info": "t:general.video.header__external_video.info",
+          "visible_if": "{{ section.settings.show_image and block.settings.media_type == 'video' }}"
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "accept": ["vimeo", "youtube"],
+          "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+          "label": "t:general.video.video_url.label",
+          "info": "t:general.video.video_url.info",
+          "visible_if": "{{ section.settings.show_image and block.settings.media_type == 'video' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "cover_image",
+          "label": "t:general.video.cover_image.label",
+          "visible_if": "{{ section.settings.show_image and block.settings.media_type == 'video' }}"
+        },
+        {
+          "type": "text",
+          "id": "video_description",
+          "label": "t:general.video.description.label",
+          "info": "t:general.video.description.info",
+          "visible_if": "{{ section.settings.show_image and block.settings.media_type == 'video' }}"
+        },
+        {
+          "type": "select",
+          "id": "video_ratio",
+          "label": "t:general.video.video_ratio.label",
+          "options": [
+            {
+              "value": "adapt",
+              "label": "t:general.video.video_ratio.options__1.label"
+            },
+            {
+              "value": "1/1",
+              "label": "t:general.video.video_ratio.options__2.label"
+            },
+            {
+              "value": "4/3",
+              "label": "t:general.video.video_ratio.options__3.label"
+            },
+            {
+              "value": "3/4",
+              "label": "t:general.image_ratio.options__3.label"
+            },
+            {
+              "value": "4/5",
+              "label": "t:general.video.video_ratio.options__4.label"
+            },
+            {
+              "value": "16/9",
+              "label": "t:general.video.video_ratio.options__5.label"
+            },
+            {
+              "value": "9/16",
+              "label": "t:general.video.video_ratio.options__6.label"
+            }
+          ],
+          "default": "adapt",
+          "visible_if": "{{ section.settings.show_image and block.settings.media_type == 'video' }}"
+        },
+        {
+          "type": "header",
+          "content": "t:general.header__content_settings.content"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "t:general.subheading.label"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "default": "Column",
+          "label": "t:general.heading.label",
+          "info": "t:general.heading.info"
+        },
+        {
+          "type": "select",
+          "id": "highlight_style",
+          "label": "t:general.highlight_text.highlight_style.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:general.highlight_text.highlight_style.options.option__1.label"
+            },
+            {
+              "value": "hand_drawn_circle",
+              "label": "t:general.highlight_text.highlight_style.options.option__2.label"
+            },
+            {
+              "value": "thick_underline",
+              "label": "t:general.highlight_text.highlight_style.options.option__3.label"
+            },
+            {
+              "value": "wave_underline",
+              "label": "t:general.highlight_text.highlight_style.options.option__4.label"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "highlight_font_style",
+          "label": "t:general.highlight_text.highlight_font_style.label",
+          "options": [
+            {
+              "value": "italic",
+              "label": "t:general.highlight_text.highlight_font_style.options.option__1.label"
+            },
+            {
+              "value": "normal",
+              "label": "t:general.highlight_text.highlight_font_style.options.option__2.label"
+            }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "highlight_style_color",
+          "label": "t:general.highlight_text.highlight_style_color.label"
+        },
+        {
+          "type": "color",
+          "id": "highlight_text_color",
+          "label": "t:general.highlight_text.highlight_text_color.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "t:general.text_size.heading.label",
+          "default": "h4",
+          "options": [
+            {
+              "value": "h6",
+              "label": "t:general.text_size.options__h6.label"
+            },
+            {
+              "value": "h5",
+              "label": "t:general.text_size.options__h5.label"
+            },
+            {
+              "value": "h4",
+              "label": "t:general.text_size.options__h4.label"
+            },
+            {
+              "value": "h3",
+              "label": "t:general.text_size.options__h3.label"
+            },
+            {
+              "value": "h2",
+              "label": "t:general.text_size.options__h2.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:general.text_size.options__h1.label"
+            },
+            {
+              "value": "hd2",
+              "label": "t:general.text_size.options__hd2.label"
+            },
+            {
+              "value": "hd1",
+              "label": "t:general.text_size.options__hd1.label"
+            }
+          ]
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+          "label": "t:general.text.label"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "label": "t:general.text_size.text.label",
+          "default": "text-base",
+          "options": [
+            {
+              "value": "text-sm",
+              "label": "t:general.text_size.options__small.label"
+            },
+            {
+              "value": "text-base",
+              "label": "t:general.text_size.options__base.label"
+            },
+            {
+              "value": "text-lg",
+              "label": "t:general.text_size.options__large.label"
+            },
+            {
+              "value": "text-inherit",
+              "label": "t:general.text_size.options__inherit.label"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:general.button.button_label.label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:general.button.button_link.label"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "t:general.button.button_style.label",
+          "options": [
+            {
+              "value": "btn--primary",
+              "label": "t:general.button.button_style.options__1.label"
+            },
+            {
+              "value": "btn--secondary",
+              "label": "t:general.button.button_style.options__2.label"
+            },
+            {
+              "value": "btn--underline",
+              "label": "t:general.button.button_style.options__4.label"
+            },
+            {
+              "value": "btn--plain",
+              "label": "t:general.button.button_style.options__7.label"
+            }
+          ],
+          "default": "btn--underline"
+        },
+        {
+          "type": "select",
+          "id": "button_icon",
+          "label": "t:general.button.button_icon.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:general.button.button_icon.options__1.label"
+            },
+            {
+              "value": "caret-right",
+              "label": "t:general.button.button_icon.options__2.label"
+            },
+            {
+              "value": "caret-left",
+              "label": "t:general.button.button_icon.options__22.label"
+            },
+            {
+              "value": "arrow-right",
+              "label": "t:general.button.button_icon.options__3.label"
+            },
+            {
+              "value": "arrow-left",
+              "label": "t:general.button.button_icon.options__23.label"
+            },
+            {
+              "value": "close",
+              "label": "t:general.button.button_icon.options__4.label"
+            },
+            {
+              "value": "home",
+              "label": "t:general.button.button_icon.options__5.label"
+            },
+            {
+              "value": "search",
+              "label": "t:general.button.button_icon.options__6.label"
+            },
+            {
+              "value": "hamburger",
+              "label": "t:general.button.button_icon.options__7.label"
+            },
+            {
+              "value": "pencil",
+              "label": "t:general.button.button_icon.options__8.label"
+            },
+            {
+              "value": "plus",
+              "label": "t:general.button.button_icon.options__9.label"
+            },
+            {
+              "value": "cart",
+              "label": "t:general.button.button_icon.options__10.label"
+            },
+            {
+              "value": "account",
+              "label": "t:general.button.button_icon.options__11.label"
+            },
+            {
+              "value": "sign-in",
+              "label": "t:general.button.button_icon.options__12.label"
+            },
+            {
+              "value": "chat",
+              "label": "t:general.button.button_icon.options__13.label"
+            },
+            {
+              "value": "download",
+              "label": "t:general.button.button_icon.options__14.label"
+            },
+            {
+              "value": "upload",
+              "label": "t:general.button.button_icon.options__15.label"
+            },
+            {
+              "value": "heart",
+              "label": "t:general.button.button_icon.options__16.label"
+            },
+            {
+              "value": "play-outline",
+              "label": "t:general.button.button_icon.options__17.label"
+            },
+            {
+              "value": "pause",
+              "label": "t:general.button.button_icon.options__18.label"
+            },
+            {
+              "value": "stop",
+              "label": "t:general.button.button_icon.options__19.label"
+            },
+            {
+              "value": "speaker",
+              "label": "t:general.button.button_icon.options__20.label"
+            },
+            {
+              "value": "setting",
+              "label": "t:general.button.button_icon.options__21.label"
+            }
+          ],
+          "default": "none"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.multicolumn.name",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

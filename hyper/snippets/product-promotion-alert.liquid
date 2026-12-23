@@ -1,0 +1,46 @@
+{%- doc -%}
+  Renders the Promotion alert block in its default style: an optional icon, a heading and a description, and a close
+  button. The colours come from the block's `text_color` and, when set, `background_color`. The ticket style is `product-promotion-ticket`.
+
+  @param {object} block - the promotion_alert block
+  @param {string} block_classes - classes of the block wrapper
+  @param {string} additional_attributes - extra attributes of the block wrapper (data-block-id ...)
+
+  @example
+  {% render 'product-promotion-alert', block: block, block_classes: block_classes, additional_attributes: additional_attributes %}
+{%- enddoc -%}
+{%- capture rgb -%}
+  {{ block.settings.text_color.red }},{{ block.settings.text_color.green }},{{ block.settings.text_color.blue }}
+{%- endcapture -%}
+<div
+  class="{{ block_classes }}"
+  {{ additional_attributes }}
+  {{ block.shopify_attributes }}
+  style="color: {{ block.settings.text_color }};--color-foreground:{{ rgb }};--color-link:{{ rgb }};--color-button-text:{{ rgb }}{% if block.settings.background_color != blank %};--alert-bg:{{ block.settings.background_color }}{% endif %}"
+>
+  {%- if block.settings.heading != blank or block.settings.description != blank -%}
+    <product-promotion-alert class="product__promotion-alert relative flex items-center gap-3 blocks-radius">
+      {%- if block.settings.icon != 'none' -%}
+        <div class="product__promotion-alert-icon flex shrink-0">
+          {%- render 'icons', icon: block.settings.icon, size: 'extra-large' -%}
+        </div>
+      {%- endif -%}
+      <div class="product__promotion-alert-info flex flex-grow flex-col gap-1">
+        {%- if block.settings.heading != blank -%}
+          <div class="product__promotion-alert-heading font-body-bolder">{{ block.settings.heading }}</div>
+        {%- endif -%}
+        {%- if block.settings.description != blank -%}
+          <div class="product__promotion-alert-heading rte text-sm-extra">
+            {{ block.settings.description }}
+          </div>
+        {%- endif -%}
+      </div>
+      <button
+        class="btn--small btn--icon btn--icon-circle no-js-hidden"
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        {%- render 'icon-close', size: 'small' -%}
+      </button>
+    </product-promotion-alert>
+  {%- endif -%}
+</div>

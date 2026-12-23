@@ -1,0 +1,292 @@
+.collection-tabs .tooltip-element {
+  --translate-x: -50%;
+  --translate-y: 0;
+  position: fixed;
+  background-color: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+  padding: 0.4rem 1.2rem;
+  z-index: 10;
+  width: max-content;
+  inset-inline-start: 50%;
+  transform: translate(var(--translate-x), var(--translate-y));
+  opacity: 0;
+  transition: transform var(--animation-default), opacity var(--animation-default);
+  transform-origin: center;
+  backface-visibility: hidden;
+  will-change: transform;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  height: 2.8rem;
+}
+.collection-tabs .section__heading {
+  margin-bottom: 2.4rem;
+}
+@media (max-width: 767.98px) {
+  .collection-tabs .section__heading {
+    margin-bottom: 2rem;
+  }
+  .collection-tabs .section__heading:is(.h1, .h2, .h3, .hd1, .hd2) {
+    margin-bottom: 2rem;
+  }
+}
+.collection-tabs .collection-tab__image {
+  margin-bottom: 1.2rem;
+}
+.collection-tabs .collection-tab__desc, .collection-tabs .collection-tab__button {
+  margin-top: 2.4rem;
+}
+.collection-tabs .collection-tab__products {
+  --f-column-gap: 0.4rem;
+}
+.collection-tabs .collection-tab__products .f-column {
+  width: min(94px, 25%);
+}
+@media (min-width: 1280px) {
+  .collection-tabs .collection-tab__products .f-column {
+    width: min(104px, 25%);
+  }
+}
+@media (min-width: 768px) {
+  .collection-tabs__content {
+    align-self: center;
+    padding-block: 2.4rem;
+    padding-inline-end: 5rem;
+    width: 44.5%;
+  }
+}
+@media (min-width: 1024px) {
+  .collection-tabs__content {
+    padding-block: 6rem;
+  }
+}
+@media (min-width: 1280px) {
+  .collection-tabs__content {
+    padding-inline-end: 10rem;
+    width: 50%;
+  }
+}
+@media (min-width: 768px) {
+  .collection-tabs__images {
+    align-self: stretch;
+    width: 55.5%;
+  }
+  .collection-tabs__images .media-wrapper,
+  .collection-tabs__images .placeholder-svg {
+    height: 100%;
+  }
+}
+@media (min-width: 1280px) {
+  .collection-tabs__images {
+    width: 50%;
+  }
+}
+.collection-tabs__image {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s;
+}
+.collection-tabs__image.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.collection-tabs--transition-slide_up .collection-tabs__image {
+  overflow: hidden;
+  opacity: 1;
+  visibility: hidden;
+  transition: none;
+}
+.collection-tabs--transition-slide_up .collection-tabs__image.is-active, .collection-tabs--transition-slide_up .collection-tabs__image.is-leaving {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .collection-tabs--transition-slide_up .collection-tabs__image.is-entering, .collection-tabs--transition-slide_up .collection-tabs__image.is-leaving, .collection-tabs--transition-slide_up .collection-tabs__image.is-entering > motion-element, .collection-tabs--transition-slide_up .collection-tabs__image.is-leaving > motion-element {
+    animation: 0.9s cubic-bezier(0.6, 0.08, 0.02, 0.99) both;
+  }
+  .collection-tabs--transition-slide_up .collection-tabs__image.is-entering {
+    animation-name: collection-tabs-enter;
+  }
+  .collection-tabs--transition-slide_up .collection-tabs__image.is-leaving {
+    animation-name: collection-tabs-leave;
+  }
+  .collection-tabs--transition-slide_up .collection-tabs__image.is-entering > motion-element {
+    animation-name: collection-tabs-enter-media;
+  }
+  .collection-tabs--transition-slide_up .collection-tabs__image.is-leaving > motion-element {
+    animation-name: collection-tabs-leave-media;
+  }
+}
+.collection-tabs .tabs__header {
+  margin-bottom: 0;
+}
+.collection-tabs .tabs__nav-wrap {
+  display: block;
+  margin-inline: 0;
+  padding-block-end: 0.4rem;
+}
+.collection-tabs .tabs__nav-js {
+  row-gap: 1.2rem;
+}
+@media (min-width: 1024px) {
+  .collection-tabs .tabs__nav-js {
+    row-gap: 1.6rem;
+  }
+}
+.collection-tabs .tabs__tab {
+  position: relative;
+  transition: opacity 0.3s;
+  opacity: 0.3;
+}
+.collection-tabs .tabs__tab * {
+  pointer-events: none;
+}
+.collection-tabs .tabs__tab[aria-selected=true], .collection-tabs .tabs__tab:hover {
+  opacity: 1;
+}
+.collection-tabs .tabs__tab[aria-selected=true] .tabs__tab-name {
+  background-position-x: var(--transform-origin-start);
+  background-size: 100% 0.2rem;
+}
+.collection-tabs .tabs__tab-name {
+  background: linear-gradient(to var(--transform-origin-end), currentColor, currentColor) 0 100%/0 0.2rem no-repeat;
+  background-position-x: var(--transform-origin-end);
+  transition: background-size var(--animation-default);
+}
+.collection-tabs .tabs__panel {
+  margin-top: 4rem;
+}
+@media (max-width: 1023.98px) {
+  .collection-tabs .tabs__panel {
+    margin-top: 3.2rem;
+  }
+}
+@media (max-width: 767.98px) {
+  .collection-tabs .tabs__panel {
+    margin-top: 1.2rem;
+  }
+}
+@media (max-width: 767.98px) {
+  .collection-tabs__content {
+    display: contents;
+  }
+  .collection-tabs__content > * {
+    width: calc(100vw - var(--page-padding, 0rem));
+  }
+  .collection-tabs__images {
+    order: 2;
+    margin-top: 2.4rem;
+  }
+  .collection-tabs .tabs__header {
+    order: 1;
+  }
+  .collection-tabs .tabs__panel {
+    order: 3;
+  }
+}
+@media (min-width: 768px) {
+  .collection-tabs--image-left .collection-tabs__images {
+    order: -1;
+  }
+}
+@media (min-width: 1024px) {
+  .collection-tabs--image-left .collection-tabs__content {
+    padding-inline-end: 0;
+    padding-inline-start: 10rem;
+  }
+}
+@media (min-width: 768px) {
+  .collection-tabs--image-left .collection-tabs__content {
+    padding-inline-end: 0;
+    padding-inline-start: 5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .js .collection-tabs__track:not(.is-sized) {
+    padding-block-end: calc((var(--collection-tabs-count, 1) - 1) * 70vh);
+  }
+  .collection-tabs--sticky .tabs__panel {
+    display: grid;
+  }
+  .collection-tabs--sticky .tabs__content {
+    grid-area: 1/1;
+  }
+  .collection-tabs--sticky .tabs__content[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+  .collection-tabs--sticky.is-pinned {
+    position: sticky;
+    top: max(0px, (100vh - var(--collection-tabs-pin-height, 0px)) / 2);
+    z-index: 2;
+  }
+  .collection-tabs--sticky.is-pinned::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgb(var(--color-background));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s linear, visibility 0s 0.2s;
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .collection-tabs--sticky.is-pinned:not(.is-instant) {
+    transition: top var(--animation-default);
+  }
+}
+@media (min-width: 768px) {
+  body.header-pinned .collection-tabs--sticky.is-pinned {
+    top: max(var(--header-height, 0px), (100vh - var(--collection-tabs-pin-height, 0px) + var(--header-height, 0px)) / 2);
+  }
+  body.header-pinned.is-hide-nav .collection-tabs--sticky.is-pinned {
+    --collection-tabs-header: calc(var(--header-height, 0px) - var(--header-navigation-height, 0px) - 0.1rem);
+    top: max(var(--collection-tabs-header), (100vh - var(--collection-tabs-pin-height, 0px) + var(--collection-tabs-header)) / 2);
+  }
+  .collection-tabs--sticky.is-stuck {
+    z-index: 3;
+  }
+  .collection-tabs--sticky.is-stuck::before {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.2s linear;
+  }
+  .collection-tabs--sticky.is-instant.is-pinned::before {
+    transition: none;
+  }
+  .collection-tabs.collection-tabs--sticky.is-instant .collection-tabs__image,
+  .collection-tabs.collection-tabs--sticky.is-instant .collection-tabs__image > motion-element {
+    animation: none;
+    transition: none;
+  }
+}
+@keyframes collection-tabs-enter {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes collection-tabs-leave {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes collection-tabs-enter-media {
+  from {
+    translate: 0 -50%;
+  }
+}
+@keyframes collection-tabs-leave-media {
+  to {
+    translate: 0 50%;
+  }
+}
+@media (min-width: 1024px) {
+  .section--collection-tabs-inset collection-tabs {
+    padding-inline: 5rem;
+  }
+}

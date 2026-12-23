@@ -1,0 +1,406 @@
+{%- liquid
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_mobile = section.settings.columns_mobile
+  assign columns_md = columns_desktop | at_most: 3
+  assign heading_tag = section.settings.heading_tag
+  assign heading_second_line = section.settings.heading_second_line
+  assign motion_delay = 50
+
+  capture children
+    content_for 'blocks'
+  endcapture
+  assign children = children | strip
+
+  assign is_empty = false
+  if children == blank
+    assign is_empty = true
+  endif
+
+  # The stagger pattern 80 · 0 · 40 · 80 repeats by column position (D-7): the first row only, the masonry stacks the rest.
+  assign stagger_pattern = '80px,0px,40px,80px' | split: ','
+-%}
+
+{%- if is_empty == false or request.design_mode -%}
+  {{ 'section-testimonials-wall.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'testimonials-wall.js' | asset_url }}" defer="defer"></script>
+
+  {% render 'divider',
+    show_divider: section.settings.show_section_divider,
+    divider_width: section.settings.divider_width
+  %}
+
+  {%- style -%}
+    .section-{{ section.id }} {
+      {% render 'section-padding', settings: section.settings %}
+      --f-columns-mobile: {{ columns_mobile }};
+      --f-columns-md: {{ columns_md }};
+      --f-columns-lg: {{ columns_desktop }};
+    }
+    {%- if section.settings.stagger_columns -%}
+      @media (min-width: 768px) {
+        {%- for i in (1..columns_md) -%}
+          {%- assign pattern_index = i | minus: 1 | modulo: 4 -%}
+          .section-{{ section.id }} .testimonials-wall__items > .f-column:nth-child({{ i }}) { --offset-top: {{ stagger_pattern[pattern_index] }}; }
+        {%- endfor -%}
+      }
+      @media (min-width: 1024px) {
+        {%- for i in (1..columns_desktop) -%}
+          {%- assign pattern_index = i | minus: 1 | modulo: 4 -%}
+          .section-{{ section.id }} .testimonials-wall__items > .f-column:nth-child({{ i }}) { --offset-top: {{ stagger_pattern[pattern_index] }}; }
+        {%- endfor -%}
+      }
+    {%- endif -%}
+  {%- endstyle -%}
+
+  <div class="section section-{{ section.id }} section--padding testimonials-wall{% if section.settings.inset_layout %} testimonials-wall--inset{% endif %} color-{{ section.settings.color_scheme }}">
+    <div class="page-width page-width--{{ section.settings.container }}">
+      <div class="testimonials-wall__body block relative{% if section.settings.heading != blank or heading_second_line != blank %} testimonials-wall__body--has-heading{% endif %}">
+        {%- if section.settings.heading != blank or heading_second_line != blank -%}
+          <div class="testimonials-wall__sticky">
+            <fx-wall-heading class="testimonials-wall__sticky-inner block">
+              <div class="testimonials-wall__header rich-text rich-text--tight text-center">
+                {%- comment -%}
+                  `lines` is a type `motion-element` does not animate: it only marks the heading in view, and the
+                  section's CSS animates it (the lines converge on scroll from md, else the heading fades up)
+                {%- endcomment -%}
+                <motion-element data-motion="lines" data-motion-delay="{{ motion_delay }}" class="block">
+                    <{{ heading_tag }} class="testimonials-wall__heading rich-text__heading {{ section.settings.heading_size }} m-0">
+                      {%- if section.settings.heading != blank %}
+                        <span class="testimonials-wall__line">
+                          <span class="testimonials-wall__line-inner block">
+                            {%- render 'highlight-text',
+                              hl_text: section.settings.heading,
+                              hl_style: section.settings.highlight_style,
+                              hl_font_style: section.settings.highlight_font_style,
+                              hl_style_color: section.settings.highlight_style_color,
+                              hl_text_color: section.settings.highlight_text_color
+                            -%}
+                          </span>
+                        </span>
+                      {%- endif -%}
+                      {%- if heading_second_line != blank %}
+                        <span class="testimonials-wall__line testimonials-wall__line--second">
+                          <span class="testimonials-wall__line-inner block">
+                            {%- render 'highlight-text',
+                              hl_text: heading_second_line,
+                              hl_style: section.settings.highlight_style,
+                              hl_font_style: section.settings.highlight_font_style,
+                              hl_style_color: section.settings.highlight_style_color,
+                              hl_text_color: section.settings.highlight_text_color
+                            -%}
+                          </span>
+                        </span>
+                      {%- endif -%}
+                    </{{ heading_tag }}>
+                </motion-element>
+              </div>
+            </fx-wall-heading>
+          </div>
+        {%- endif -%}
+
+        <masonry-layout
+          class="testimonials-wall__items f-grid f-grid--gap-{{ section.settings.column_gap }} f-grid--row-gap-{{ section.settings.row_gap }} relative{% if is_empty %} tb-empty no-empty{% endif %}"
+          data-mobile
+          data-shortest-column
+        >
+          {{- children -}}
+        </masonry-layout>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.testimonials-wall.name",
+  "class": "shopify-section-testimonials-wall",
+  "disabled_on": {
+    "groups": ["footer", "header", "custom.overlay"]
+  },
+  "blocks": [
+    {
+      "type": "_testimonial-card"
+    },
+    {
+      "type": "_testimonial-video"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:general.container.label",
+      "default": "fixed",
+      "options": [
+        { "value": "full", "label": "t:general.container.options__full.label" },
+        { "value": "fixed", "label": "t:general.container.options__fixed.label" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "inset_layout",
+      "label": "t:sections.testimonials-wall.settings.inset_layout.label",
+      "info": "t:sections.testimonials-wall.settings.inset_layout.info",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:general.section_header.content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:general.heading.label",
+      "default": "t:sections.testimonials-wall.settings.heading.default",
+      "info": "t:general.heading.info"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_second_line",
+      "label": "t:sections.testimonials-wall.settings.heading_second_line.label",
+      "default": "t:sections.testimonials-wall.settings.heading_second_line.default"
+    },
+    {
+      "type": "select",
+      "id": "highlight_style",
+      "label": "t:general.highlight_text.highlight_style.label",
+      "options": [
+        { "value": "none", "label": "t:general.highlight_text.highlight_style.options.option__1.label" },
+        { "value": "hand_drawn_circle", "label": "t:general.highlight_text.highlight_style.options.option__2.label" },
+        { "value": "thick_underline", "label": "t:general.highlight_text.highlight_style.options.option__3.label" },
+        { "value": "wave_underline", "label": "t:general.highlight_text.highlight_style.options.option__4.label" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "highlight_font_style",
+      "label": "t:general.highlight_text.highlight_font_style.label",
+      "options": [
+        { "value": "italic", "label": "t:general.highlight_text.highlight_font_style.options.option__1.label" },
+        { "value": "normal", "label": "t:general.highlight_text.highlight_font_style.options.option__2.label" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "highlight_style_color",
+      "label": "t:general.highlight_text.highlight_style_color.label"
+    },
+    {
+      "type": "color",
+      "id": "highlight_text_color",
+      "label": "t:general.highlight_text.highlight_text_color.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.text_size.heading.label",
+      "options": [
+        { "value": "h5", "label": "t:general.text_size.options__h5.label" },
+        { "value": "h4", "label": "t:general.text_size.options__h4.label" },
+        { "value": "h3", "label": "t:general.text_size.options__h3.label" },
+        { "value": "h2", "label": "t:general.text_size.options__h2.label" },
+        { "value": "h1", "label": "t:general.text_size.options__h1.label" },
+        { "value": "hd2", "label": "t:general.text_size.options__hd2.label" },
+        { "value": "hd1", "label": "t:general.text_size.options__hd1.label" }
+      ],
+      "default": "hd1"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:general.heading_tag.label",
+      "info": "t:general.heading_tag.info",
+      "default": "h2",
+      "options": [
+        { "value": "h1", "label": "t:general.heading_tag.options__h1.label" },
+        { "value": "h2", "label": "t:general.heading_tag.options__h2.label" },
+        { "value": "h3", "label": "t:general.heading_tag.options__h3.label" },
+        { "value": "h4", "label": "t:general.heading_tag.options__h4.label" },
+        { "value": "h5", "label": "t:general.heading_tag.options__h5.label" },
+        { "value": "h6", "label": "t:general.heading_tag.options__h6.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:general.header__layout_settings.content"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:sections.testimonials-wall.settings.columns_desktop.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "column_gap",
+      "label": "t:general.grid.column_gap.label",
+      "options": [
+        { "value": "none", "label": "t:general.grid.gap.options__none.label" },
+        { "value": "2xs", "label": "t:general.grid.gap.options__2xs.label" },
+        { "value": "extra-small", "label": "t:general.grid.gap.options__xs.label" },
+        { "value": "small", "label": "t:general.grid.gap.options__sm.label" },
+        { "value": "medium", "label": "t:general.grid.gap.options__md.label" },
+        { "value": "large", "label": "t:general.grid.gap.options__lg.label" },
+        { "value": "extra-large", "label": "t:general.grid.gap.options__xl.label" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "row_gap",
+      "label": "t:general.grid.row_gap.label",
+      "options": [
+        { "value": "inherit", "label": "t:general.grid.gap.options__inherit.label" },
+        { "value": "none", "label": "t:general.grid.gap.options__none.label" },
+        { "value": "2xs", "label": "t:general.grid.gap.options__2xs.label" },
+        { "value": "extra-small", "label": "t:general.grid.gap.options__xs.label" },
+        { "value": "small", "label": "t:general.grid.gap.options__sm.label" },
+        { "value": "medium", "label": "t:general.grid.gap.options__md.label" },
+        { "value": "large", "label": "t:general.grid.gap.options__lg.label" },
+        { "value": "extra-large", "label": "t:general.grid.gap.options__xl.label" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "checkbox",
+      "id": "stagger_columns",
+      "label": "t:sections.testimonials-wall.settings.stagger_columns.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_autoplay",
+      "label": "t:general.video.enable_video_autoplay.label",
+      "info": "t:general.video.enable_video_autoplay.info",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:general.mobile.name"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:general.mobile.columns_mobile.label",
+      "default": "2",
+      "options": [
+        { "value": "1", "label": "t:general.mobile.columns_mobile.options__1.label" },
+        { "value": "2", "label": "t:general.mobile.columns_mobile.options__2.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:general.padding.top.label",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:general.padding.bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.divider.section_heading.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "label": "t:general.divider.show_divider.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "label": "t:general.divider.width.label",
+      "default": "fixed",
+      "options": [
+        { "value": "fixed", "label": "t:general.container.options__fixed.label" },
+        { "value": "full", "label": "t:general.container.options__full.label" }
+      ],
+      "visible_if": "{{ section.settings.show_section_divider }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.testimonials-wall.presets.name",
+      "blocks": [
+        { "type": "_testimonial-card" },
+        { "type": "_testimonial-video" },
+        { "type": "_testimonial-card" },
+        { "type": "_testimonial-video" },
+        { "type": "_testimonial-video" },
+        { "type": "_testimonial-video" },
+        { "type": "_testimonial-card" },
+        { "type": "_testimonial-card" },
+        { "type": "_testimonial-card" },
+        { "type": "_testimonial-card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

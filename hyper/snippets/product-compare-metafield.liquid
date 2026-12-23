@@ -1,0 +1,29 @@
+{%- doc -%}
+  Renders the value of a product metafield in a compare table column; prints nothing when the key is wrong or the
+  value is blank.
+
+  Supports text, numbers and lists of 'Single line text' values. References (metaobject, file, product…) and other
+  lists print nothing: `metafield_tag` prints a Liquid error for a list of metaobjects.
+
+  @param {product} product - The product to read the metafield from
+  @param {object} block - The metafield block (`metafield_key` is `namespace.key`, e.g. `custom.material`)
+
+  @example
+  {% render 'product-compare-metafield', product: product, block: block %}
+{%- enddoc -%}
+{%- liquid
+  assign key_parts = block.settings.metafield_key | strip | split: '.'
+  assign metafield_namespace = key_parts[0]
+  assign metafield_name = key_parts[1]
+  assign metafield = product.metafields[metafield_namespace][metafield_name]
+
+  assign is_supported = true
+  if metafield.type contains '_reference'
+    assign is_supported = false
+  elsif metafield.type contains 'list.' and metafield.type != 'list.single_line_text_field'
+    assign is_supported = false
+  endif
+-%}
+{%- if metafield != blank and is_supported -%}
+  {{- metafield | metafield_tag -}}
+{%- endif -%}

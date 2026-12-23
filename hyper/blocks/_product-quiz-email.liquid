@@ -1,0 +1,180 @@
+{%- doc -%}
+  Email step of the style quiz (STATIC child of `sections/recommendation-quiz.liquid`). Port of Motrix
+  `_product-quiz-email`. Hidden with the editor's eye toggle, it renders nothing and the last question goes
+  straight to the results.
+
+  Posts Shopify's customer (newsletter) form: the same `{% form 'customer' %}` + `contact[email]` +
+  `contact[tags]` contract as snippets/newsletter-form.liquid, in this block's own layout. The runtime fills
+  `contact[tags]` with `newsletter`, the prefix and one tag per answer, keeps the answers in sessionStorage and
+  posts the form natively (Shopify's hCaptcha binds to every customer form, so a fetch is rejected); on return it
+  restores the results. `return_to` stays disabled until that submit, where the runtime points it back at this page
+  + quiz. The discount offer itself is the merchant's Shopify Email / Flow automation; this block only stores the
+  prefix, and the results screen reveals the code.
+
+  The heading and the description are the theme's static `heading` and `text` blocks. The screen itself takes
+  focus on a screen change (`data-quiz-focus`), and the runtime announces `data-quiz-label`.
+
+  @example
+  {% content_for 'block', type: '_product-quiz-email', id: 'product-quiz-email' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  assign form_id = 'ProductQuizEmail-' | append: section.id
+  assign skip_style = s.skip_button_style | default: 'btn--underline'
+  assign skip_label = 'sections.recommendation_quiz.skip_email' | t
+  assign submit_label = 'sections.recommendation_quiz.submit' | t
+  assign invalid_message = 'sections.recommendation_quiz.email_invalid' | t
+  assign error_message = 'sections.recommendation_quiz.email_error' | t
+  assign fallback_label = 'newsletter.label' | t
+  assign placeholder = 'newsletter.placeholder' | t
+
+  capture heading_html
+    content_for 'block', type: 'heading', id: 'heading'
+  endcapture
+  capture text_html
+    content_for 'block', type: 'text', id: 'text'
+  endcapture
+  assign heading_html = heading_html | strip
+  assign text_html = text_html | strip
+
+  # The results screen reveals the code, but a sibling block cannot read these settings, so the
+  # finished message ships here as a <template> the runtime copies into the results header.
+  assign discount_code = s.discount_code | strip
+  if discount_code != blank
+    assign code_html = discount_code | escape | prepend: '<strong class="product-quiz-results__code">' | append: '</strong>'
+    assign discount_html = s.discount_message | default: '[code]' | escape | replace: '[code]', code_html
+  endif
+-%}
+<div
+  class="product-quiz__screen product-quiz-email"
+  data-quiz-email
+  tabindex="-1"
+  data-quiz-focus
+  data-quiz-label="{{ fallback_label | escape }}"
+  data-tag-prefix="{{ s.tag_prefix | escape }}"
+  data-error-invalid="{{ invalid_message | escape }}"
+  data-error-generic="{{ error_message | escape }}"
+  {{ block.shopify_attributes }}
+  hidden
+>
+  {%- if heading_html != blank or text_html != blank -%}
+    <div class="product-quiz-email__text" data-quiz-copy>
+      {{- heading_html -}}
+      {{- text_html -}}
+    </div>
+  {%- endif -%}
+
+  {%- form 'customer', id: form_id, class: 'product-quiz-email__form', novalidate: 'novalidate' -%}
+    <input type="hidden" name="contact[tags]" value="newsletter" data-quiz-email-tags>
+    <input type="hidden" name="return_to" value="" data-quiz-email-return-to disabled>
+    <div class="product-quiz-email__field">
+      <label class="visually-hidden" for="{{ form_id }}-email">{{ 'newsletter.label' | t }}</label>
+      <input
+        id="{{ form_id }}-email"
+        class="product-quiz-email__input form-control"
+        type="email"
+        name="contact[email]"
+        placeholder="{{ placeholder | escape }}"
+        autocomplete="email"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        aria-required="true"
+        aria-describedby="{{ form_id }}-error"
+        data-quiz-email-input
+        required
+      >
+      <button type="submit" class="product-quiz-email__submit btn btn--primary" data-quiz-email-submit>
+        <span class="btn__text" data-label="{{ submit_label | escape }}">{{ submit_label }}</span>
+        {% render 'loading-spinner' %}
+      </button>
+    </div>
+    <p
+      class="product-quiz-email__error"
+      id="{{ form_id }}-error"
+      data-quiz-email-error
+      role="alert"
+      hidden
+    ></p>
+    {%- if s.show_skip -%}
+      <div class="product-quiz-email__skip">
+        <button type="button" class="btn {{ skip_style }} no-js-hidden" data-quiz-action="skipEmail">
+          <span class="btn__text">{{ skip_label }}</span>
+          {% render 'icon-caret-right', size: '2xs' %}
+        </button>
+      </div>
+    {%- endif -%}
+    {%- if s.consent != blank -%}
+      <div class="product-quiz-email__consent rte text-subtext text-sm-extra">{{ s.consent }}</div>
+    {%- endif -%}
+  {%- endform -%}
+  {%- if discount_code != blank -%}
+    <template data-quiz-discount-template>{{ discount_html }}</template>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_quiz_email.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.content.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_skip",
+      "label": "t:blocks.product_quiz_email.settings.show_skip.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "skip_button_style",
+      "label": "t:blocks.product_quiz_email.settings.skip_button_style.label",
+      "options": [
+        { "value": "btn--primary", "label": "t:general.button.button_style.options__1.label" },
+        { "value": "btn--secondary", "label": "t:general.button.button_style.options__2.label" },
+        { "value": "btn--underline", "label": "t:general.button.button_style.options__4.label" },
+        { "value": "btn--plain", "label": "t:general.button.button_style.options__7.label" }
+      ],
+      "default": "btn--plain",
+      "visible_if": "{{ block.settings.show_skip }}"
+    },
+    {
+      "type": "richtext",
+      "id": "consent",
+      "label": "t:blocks.product_quiz_email.settings.consent.label"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.product_quiz_email.settings.discount.content"
+    },
+    {
+      "type": "text",
+      "id": "discount_code",
+      "label": "t:blocks.product_quiz_email.settings.discount_code.label",
+      "info": "t:blocks.product_quiz_email.settings.discount_code.info"
+    },
+    {
+      "type": "text",
+      "id": "discount_message",
+      "label": "t:blocks.product_quiz_email.settings.discount_message.label",
+      "info": "t:blocks.product_quiz_email.settings.discount_message.info",
+      "default": "Use code [code] for 10% off your order"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.product_quiz_email.settings.customer_tags.content"
+    },
+    {
+      "type": "text",
+      "id": "tag_prefix",
+      "label": "t:blocks.product_quiz_email.settings.tag_prefix.label",
+      "info": "t:blocks.product_quiz_email.settings.tag_prefix.info",
+      "default": "quiz"
+    }
+  ]
+}
+{% endschema %}

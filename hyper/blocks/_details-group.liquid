@@ -1,0 +1,161 @@
+{%- doc -%}
+  One accordion group of the Product details section: a title, a striped two-column table (label · value) and
+  rich text. The section renders this same static block once per detail_group entry, or four times with
+  placeholders, so every group shares one look. The title and content settings win over the entry's own fields;
+  the table always comes from the entry's rows.
+
+  @param {object} [group] - The detail_group metaobject entry; its fields show when the settings are empty.
+  @param {boolean} [placeholder] - The product has no details: empty settings show the neutral placeholder.
+  @param {number} index - The group's position (1-based): every pass shares one block.id, so the content id uses it.
+  @param {boolean} [open] - Open on load.
+
+  @example
+  {% content_for 'block', type: '_details-group', id: 'group', closest.metaobject.detail_group: group, group: group, index: forloop.index, open: true %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  # A setting wins over the entry's field (the preset links no dynamic source; the section passes the entry).
+  # No rows setting: the Theme Store allows only standard metaobject types in settings, and spec_row is the theme's own.
+  assign title = s.title | default: group.title.value | strip
+  assign rows = group.rows.value
+
+  # A setting linked to a source with no value still prints an empty `<span class="metafield-string">`: test the text.
+  assign content = s.content
+  assign content_plain = content | strip_html | strip
+  if content_plain == blank
+    assign content = ''
+    if group.content != blank
+      assign content = group.content | metafield_tag
+    endif
+  endif
+
+  assign show_placeholder = false
+  if placeholder and title == blank and rows == blank and content == blank
+    assign show_placeholder = true
+    assign title = 'products.details.placeholder_group_title' | t
+  endif
+
+  # Rows missing a label or a value are left out; the stripes follow the rows that are printed (CSS nth-child).
+  capture rows_html
+    for row in rows
+      assign row_label = row.label.value | strip | escape
+      assign row_value = row.value.value | strip | escape
+      if row_label != blank and row_value != blank
+        echo '<tr><th scope="row">' | append: row_label | append: '</th><td>' | append: row_value | append: '</td></tr>'
+      endif
+    endfor
+    if show_placeholder
+      assign placeholder_label = 'products.details.placeholder_row_label' | t | escape
+      assign placeholder_value = 'products.details.placeholder_row_value' | t | escape
+      for i in (1..4)
+        echo '<tr><th scope="row">' | append: placeholder_label | append: '</th><td>' | append: placeholder_value | append: '</td></tr>'
+      endfor
+    endif
+  endcapture
+  assign rows_html = rows_html | strip
+
+  # A group needs a title and something to open: a table or rich text.
+  assign show_group = false
+  if title != blank
+    if rows_html != blank or content != blank
+      assign show_group = true
+    endif
+  endif
+
+  assign content_id = 'Details-' | append: section.id | append: '-' | append: index
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
+-%}
+
+{%- if show_group -%}
+  <{{ motion_tag }}
+    class="product-details__group block"
+    {% if s.motion != 'none' %}
+      data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    <details
+      class="accordion-details"
+      is="accordion-group"
+      {% if open %}
+        open aria-expanded="true"
+      {% else %}
+        aria-expanded="false"
+      {% endif %}
+      aria-controls="{{ content_id }}"
+    >
+      <summary class="accordion-details__summary flex items-center justify-between gap-4">
+        <h3 class="product-details__group-title h4 m-0">{{ title | escape }}</h3>
+        {%- render 'icon-plus-toggle' -%}
+      </summary>
+      <div class="accordion-details__content product-details__group-content" id="{{ content_id }}">
+        {%- if rows_html != blank -%}
+          <table class="product-details__table">
+            <tbody>
+              {{- rows_html -}}
+            </tbody>
+          </table>
+        {%- endif -%}
+        {%- if content != blank -%}
+          <div class="product-details__group-text rte text-base text-subtext">{{ content }}</div>
+        {%- endif -%}
+      </div>
+    </details>
+  </{{ motion_tag }}>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks._details-group.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:general.heading.label"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "t:blocks._details-group.settings.content.label"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:blocks._details-group.settings.paragraph.content"
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
+      "options": [
+        { "value": "none", "label": "t:general.motion.options__none.label" },
+        { "value": "fade-in", "label": "t:general.motion.options__fade_in.label" },
+        { "value": "fade-up", "label": "t:general.motion.options__fade_up.label" },
+        { "value": "zoom-in", "label": "t:general.motion.options__zoom_in.label" },
+        { "value": "zoom-out", "label": "t:general.motion.options__zoom_out.label" }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 200,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
+    }
+  ]
+}
+{% endschema %}

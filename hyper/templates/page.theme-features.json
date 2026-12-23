@@ -1,0 +1,1431 @@
+{
+  "sections": {
+    "tf_hero": {
+      "type": "video-hero",
+      "custom_css": [
+        "@media (min-width:768px){.video-hero__content-wrapper{max-width:50rem}}",
+        "@media (min-width:1200px){.content-overlay{padding-inline:5rem}.rich-text__heading{font-size:4.8rem}}",
+        "@media (min-width:1536px){.content-overlay{padding-inline:max(13.5rem,50vw - var(--scrollbar-width,0px)/2 - var(--page-width)/2)}}",
+        "@media (max-width:767px){.content-overlay{padding:3.2rem 1.6rem}.rich-text__heading{font-size:3.8rem}}"
+      ],
+      "settings": {
+        "container": "full",
+        "video_url": "",
+        "description": "Hyper storefront on a tablet",
+        "video_height": "adapt",
+        "video_mobile_height": "adapt",
+        "overlay_opacity": 30,
+        "enable_parallax": false,
+        "color_scheme": "scheme-inverse",
+        "content_position": "middle-left",
+        "content_alignment": "left",
+        "content_position_mobile": "top-left",
+        "content_alignment_mobile": "left",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding": "custom",
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "overlay_style": "gradient"
+      },
+      "blocks": {
+        "subheading_tf": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "Theme Features"
+          }
+        },
+        "heading_tf": {
+          "type": "heading",
+          "settings": {
+            "heading": "A Premium Wholesale & B2B Website Template",
+            "heading_size": "hd2",
+            "heading_tag": "h1",
+            "highlight_style": "none"
+          }
+        },
+        "text_tf": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Bulk ordering, tiered pricing and spec-rich product pages come built into every Hyper preset.</p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_tf": {
+          "type": "button",
+          "settings": {
+            "button_label": "Explore All Features",
+            "button_link": "#all-features",
+            "button_style": "btn--secondary",
+            "button_icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_tf",
+        "heading_tf",
+        "text_tf",
+        "button_tf"
+      ]
+    },
+    "tf_interactive": {
+      "type": "multicolumn",
+      "custom_css": [
+        "@media screen and (max-width: 767px) {.f-grid {--f-row-gap-mobile: 3.2rem;}}"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "section_header_alignment": "center",
+        "heading_size": "h1",
+        "text_size": "text-lg",
+        "content_alignment": "left",
+        "show_col_count": false,
+        "show_image": true,
+        "image_position": "top",
+        "card_style": "standard",
+        "columns_desktop": 3,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 80,
+        "padding_bottom": 0,
+        "subheading": "Interactive Sections",
+        "heading": "Bring your catalog to life",
+        "heading_width": "px",
+        "heading_width_px": 720,
+        "description": "<p>Motion, 3D and shoppable media that present products the way a showroom would. Use any of them in any preset, even if its demo leaves them out.</p>"
+      },
+      "blocks": {
+        "tf_interactive_col_1": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Hero slideshow",
+            "heading_size": "h4",
+            "text": "<p>Image or video slides glide in with a parallax effect, headings reveal word by word, and products can be tagged on each slide.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_interactive_col_2": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "3D product showcase",
+            "heading_size": "h4",
+            "text": "<p>A 3D model buyers can rotate, that updates with each variant and adds to cart right there.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_interactive_col_3": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Shoppable video carousel",
+            "heading_size": "h4",
+            "text": "<p>Vertical clips autoplay as buyers scroll, and each one opens the product it features.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_interactive_col_4": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "View in your space",
+            "heading_size": "h4",
+            "text": "<p>Buyers place the product in their own room with AR, so they can check size, color and fit before they order.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_interactive_col_5": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Testimonials wall",
+            "heading_size": "h4",
+            "text": "<p>Short review videos from real customers, each paired with the product they bought, so new buyers see it in use before they order.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_interactive_col_6": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Expanding image cards",
+            "heading_size": "h4",
+            "text": "<p>Category or campaign cards that widen on hover to reveal more of the image.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_interactive_col_7": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "UGC polaroids",
+            "heading_size": "h4",
+            "text": "<p>Customer photos pinned like polaroids, tilted and lifting on hover — real spaces that build trust.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_interactive_col_8": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Products bundle selection",
+            "heading_size": "h4",
+            "text": "<p>A styled room with numbered hotspots where buyers tick the pieces they want, watch the total update and add the whole set to cart at once.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_interactive_col_9": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Multiple product bundles",
+            "heading_size": "h4",
+            "text": "<p>Show several ready-made bundles side by side so buyers pick the right kit fast.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "tf_interactive_col_1",
+        "tf_interactive_col_2",
+        "tf_interactive_col_3",
+        "tf_interactive_col_4",
+        "tf_interactive_col_5",
+        "tf_interactive_col_6",
+        "tf_interactive_col_7",
+        "tf_interactive_col_8",
+        "tf_interactive_col_9"
+      ]
+    },
+    "tf_wholesale": {
+      "type": "multicolumn",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "section_header_alignment": "center",
+        "heading_size": "h1",
+        "text_size": "text-lg",
+        "content_alignment": "center",
+        "show_col_count": false,
+        "show_image": true,
+        "image_position": "bottom",
+        "card_style": "card",
+        "columns_desktop": 3,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 80,
+        "padding_bottom": 0,
+        "card_color_scheme": "scheme-15",
+        "subheading": "B2B & Wholesale",
+        "heading": "Wholesale ordering, made simple",
+        "heading_width": "px",
+        "heading_width_px": 720,
+        "description": "<p>Give trade customers the pack sizes, price tiers and bulk forms they expect — so reorders take minutes, not emails.</p>"
+      },
+      "blocks": {
+        "tf_wholesale_col_1": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Quick order list",
+            "heading_size": "h3",
+            "text": "<p>List every variant in a single table so buyers enter quantities for each finish and check out in one go.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_wholesale_col_2": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Quantity rules",
+            "heading_size": "h3",
+            "text": "<p>Enforce minimums, caps and pack sizes so every cart matches your trade terms.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_wholesale_col_3": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Volume pricing",
+            "heading_size": "h3",
+            "text": "<p>Price breaks sit beside the buy button and update the unit price the moment buyers raise the quantity.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "tf_wholesale_col_1",
+        "tf_wholesale_col_2",
+        "tf_wholesale_col_3"
+      ]
+    },
+    "tf_product_page": {
+      "type": "collapsible-tabs",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "header_layout": "horizontal",
+        "subheading": "Product Page",
+        "heading": "Every spec a buyer checks before a big order",
+        "heading_size": "h1",
+        "description": "<p>Specs, dimensions and what’s in the box — the details a business buyer checks before ordering in volume.</p>",
+        "text_size": "text-lg",
+        "column_gap": "extra-large",
+        "row_gap": "extra-large",
+        "item_style": "numbered",
+        "item_bullet_style": "circle_check",
+        "item_heading_font": "heading",
+        "item_heading_size": "h3",
+        "item_image_position": "right",
+        "item_image_width": 50,
+        "item_image_ratio": "1/1",
+        "item_image_transition": "slide_up",
+        "item_image_order_first": true,
+        "padding_top": 80,
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "tf_product_page_item_1": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Product overview & details",
+            "content": "<p>Highlights, specs and materials pulled straight from your product data, with a tab bar that sticks under the header as buyers scroll.</p><ul><li>Sticky tabs for Overview, Details, What’s included and Measurements</li><li>Icons for warranty, materials and certifications</li><li>Spec table with collapsible rows</li></ul>",
+            "open": true
+          }
+        },
+        "tf_product_page_item_2": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Product measurements",
+            "content": "<p>A dimension drawing and size table built from product data, so buyers check the fit before ordering in volume.</p><ul><li>“Will it fit?” block with a product drawing</li><li>Switch between cm and inches</li><li>Size table with dimensions and weight</li></ul>",
+            "open": false
+          }
+        },
+        "tf_product_page_item_3": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Product gallery & videos",
+            "content": "<p>A new gallery layout with thumbnails, zoom and vertical product videos right below the main image.</p><ul><li>Thumbnail or slider navigation</li><li>Zoom and full-screen view</li><li>Vertical videos under the gallery</li></ul>",
+            "open": false
+          }
+        },
+        "tf_product_page_item_4": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Add-on services",
+            "content": "<p>Offer extras like assembly or an extended warranty with a simple toggle next to the add-to-cart button.</p><ul><li>Add a service to the cart with one switch</li><li>Service price shown before checkout</li><li>Details open in an info pop-up</li></ul>",
+            "open": false
+          }
+        },
+        "tf_product_page_item_5": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Combined listings",
+            "content": "<p>Show separate products as one listing, so each color or material keeps its own page, images and stock.</p><ul><li>One product page for related items</li><li>Swatches link between the products</li><li>Available on Shopify Plus</li></ul>",
+            "open": false,
+            "badge": "Shopify Plus"
+          }
+        }
+      },
+      "block_order": [
+        "tf_product_page_item_1",
+        "tf_product_page_item_2",
+        "tf_product_page_item_3",
+        "tf_product_page_item_4",
+        "tf_product_page_item_5"
+      ]
+    },
+    "tf_pdp_cards": {
+      "type": "multicolumn",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "section_header_alignment": "center",
+        "heading_size": "h1",
+        "text_size": "text-lg",
+        "content_alignment": "left",
+        "show_col_count": false,
+        "show_image": true,
+        "image_position": "top",
+        "card_style": "standard",
+        "columns_desktop": 4,
+        "column_gap": "medium",
+        "swipe_on_mobile": true,
+        "padding_top": 60,
+        "padding_bottom": 0,
+        "swipe_custom_width_column": true,
+        "swipe_column_width": 69,
+        "heading": ""
+      },
+      "blocks": {
+        "tf_pdp_cards_col_1": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Complete the look",
+            "heading_size": "h4",
+            "text": "<p>Suggest matching pieces right on the product page, like a side table or lamp for the sofa, and add them in one click.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_pdp_cards_col_2": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Pickup & stock availability",
+            "heading_size": "h4",
+            "text": "<p>Show which stores have the item and when it’s ready for pickup, so buyers plan large orders with confidence.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_pdp_cards_col_3": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Info modal",
+            "heading_size": "h4",
+            "text": "<p>Warranty, returns and delivery details open in a pop-up without leaving the page.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_pdp_cards_col_4": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Compare similar items",
+            "heading_size": "h4",
+            "text": "<p>A side-by-side table that pulls price, size, color and materials for each product.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "tf_pdp_cards_col_1",
+        "tf_pdp_cards_col_2",
+        "tf_pdp_cards_col_3",
+        "tf_pdp_cards_col_4"
+      ]
+    },
+    "tf_collection_page": {
+      "type": "collapsible-tabs",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "header_layout": "horizontal",
+        "subheading": "Collection Page",
+        "heading": "Big catalogs, made easy to browse",
+        "heading_size": "h1",
+        "description": "<p>Smart filters, swatches and list views help buyers narrow large ranges in a few clicks.</p>",
+        "text_size": "text-lg",
+        "column_gap": "extra-large",
+        "row_gap": "extra-large",
+        "item_style": "numbered",
+        "item_bullet_style": "circle_check",
+        "item_heading_font": "heading",
+        "item_heading_size": "h3",
+        "item_image_position": "right",
+        "item_image_width": 50,
+        "item_image_ratio": "1/1",
+        "item_image_transition": "slide_up",
+        "item_image_order_first": true,
+        "padding_top": 80,
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "tf_collection_page_item_1": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Filters & sorting",
+            "content": "<p>Stock, price, color and material filters live in a sidebar or a pull-out drawer, with sorting one click away.</p><ul><li>Clearer filter buttons, styled to your brand</li><li>Swatch filters for colors and finishes</li><li>Grid or list view to suit any catalog</li></ul>",
+            "open": true
+          }
+        },
+        "tf_collection_page_item_2": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Shoppable image",
+            "content": "<p>A large image tile inside the product grid that opens the products shown in the photo.</p><ul><li>Sits between product cards</li><li>Opens a list of tagged products</li><li>Add to cart without leaving the grid</li></ul>",
+            "open": false
+          }
+        },
+        "tf_collection_page_item_3": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Collection banner & categories",
+            "content": "<p>A header for each collection with an image, a short description and quick links to its subcategories.</p><ul><li>Banner image and description</li><li>Subcategory links under the title</li><li>Breadcrumbs back to the parent category</li></ul>",
+            "open": false
+          }
+        },
+        "tf_collection_page_item_4": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Promotion card",
+            "content": "<p>A promo tile inside the product grid for offers, trade accounts or new arrivals.</p><ul><li>Place it at any position in the grid</li><li>Image, text and button</li><li>Links to any page or collection</li></ul>",
+            "open": false
+          }
+        },
+        "tf_collection_page_item_5": {
+          "type": "collapsible_item",
+          "settings": {
+            "icon": "none",
+            "heading": "Product compare",
+            "content": "<p>Turn on Compare in the collection toolbar, tick products in the grid and open a side-by-side table of their specs.</p><ul><li>Compare toggle in the collection toolbar</li><li>Pick products straight from the grid</li><li>Side-by-side table of price, size and materials</li></ul>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "tf_collection_page_item_1",
+        "tf_collection_page_item_2",
+        "tf_collection_page_item_3",
+        "tf_collection_page_item_4",
+        "tf_collection_page_item_5"
+      ]
+    },
+    "tf_global": {
+      "type": "multicolumn",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "section_header_alignment": "center",
+        "heading_size": "h1",
+        "text_size": "text-lg",
+        "content_alignment": "center",
+        "show_col_count": false,
+        "show_image": true,
+        "image_position": "bottom",
+        "card_style": "card",
+        "columns_desktop": 3,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "card_color_scheme": "scheme-15",
+        "heading": ""
+      },
+      "blocks": {
+        "tf_global_col_1": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Mega menu & live search",
+            "heading_size": "h3",
+            "text": "<p>Large dropdowns organize deep catalogs with images and promos, and predictive search surfaces SKUs as buyers type.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "subheading": "Navigation & Search"
+          }
+        },
+        "tf_global_col_2": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Quick view & cart drawer",
+            "heading_size": "h3",
+            "text": "<p>Buyers check a product without leaving the grid, then adjust quantities, notes and pickup in a drawer cart.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "subheading": "Shopping Cart"
+          }
+        },
+        "tf_global_col_3": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Every page, ready-made",
+            "heading_size": "h3",
+            "text": "<p>Every page beyond the catalog comes as a ready-made template, styled to match your store.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "subheading": "Other Pages"
+          }
+        }
+      },
+      "block_order": [
+        "tf_global_col_1",
+        "tf_global_col_2",
+        "tf_global_col_3"
+      ]
+    },
+    "tf_customize": {
+      "type": "multicolumn",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-14",
+        "section_header_alignment": "center",
+        "heading_size": "h1",
+        "text_size": "text-lg",
+        "content_alignment": "left",
+        "show_col_count": false,
+        "show_image": true,
+        "image_position": "top",
+        "card_style": "standard",
+        "columns_desktop": 4,
+        "column_gap": "medium",
+        "swipe_on_mobile": true,
+        "padding_top": 100,
+        "padding_bottom": 84,
+        "subheading": "Design & Customization",
+        "heading": "Make it yours, without code",
+        "heading_width": "px",
+        "heading_width_px": 720,
+        "description": "<p>Fine-tune every detail of your storefront from the theme editor — from layout and type to color and motion.</p>",
+        "swipe_custom_width_column": true,
+        "swipe_column_width": 69,
+        "mobile_padding": "custom",
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 64
+      },
+      "blocks": {
+        "tf_customize_col_1": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Theme blocks",
+            "heading_size": "h4",
+            "text": "<p>Add, reorder and nest blocks inside sections to build flexible layouts — no developer needed.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_customize_col_2": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Typography",
+            "heading_size": "h4",
+            "text": "<p>Pair heading and body fonts, use large display sizes and an accent font for handwritten highlights.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_customize_col_3": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Color schemes",
+            "heading_size": "h4",
+            "text": "<p>Create schemes once and apply them to any section to keep your store on-brand.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        },
+        "tf_customize_col_4": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "New animations",
+            "heading_size": "h4",
+            "text": "<p>Set how sections and images animate in, for a store that feels smooth and alive.</p>",
+            "text_size": "text-base",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "tf_customize_col_1",
+        "tf_customize_col_2",
+        "tf_customize_col_3",
+        "tf_customize_col_4"
+      ]
+    },
+    "tf_mobile": {
+      "type": "multicolumn",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "section_header_alignment": "center",
+        "heading_size": "h1",
+        "text_size": "text-lg",
+        "content_alignment": "left",
+        "show_col_count": false,
+        "show_image": true,
+        "image_position": "top",
+        "card_style": "standard",
+        "columns_desktop": 4,
+        "column_gap": "medium",
+        "swipe_on_mobile": true,
+        "padding_top": 80,
+        "padding_bottom": 0,
+        "subheading": "Designed for Mobile",
+        "heading": "Ready for orders on the go",
+        "heading_width": "px",
+        "heading_width_px": 760,
+        "description": "<p>Trade buyers often reorder from a warehouse floor or a job site. Hyper’s sections get their own mobile layouts, so nothing feels cramped on a small screen.</p>",
+        "swipe_custom_width_column": true,
+        "swipe_column_width": 64
+      },
+      "blocks": {
+        "tf_mobile_col_1": {
+          "type": "column",
+          "settings": {
+            "media_type": "video",
+            "title": "Mobile homepage",
+            "heading_size": "h4",
+            "text": "<p>Sections switch to phone-friendly layouts with larger tap targets.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "video_ratio": "adapt"
+          }
+        },
+        "tf_mobile_col_2": {
+          "type": "column",
+          "settings": {
+            "media_type": "video",
+            "title": "Menu & bottom nav bar",
+            "heading_size": "h4",
+            "text": "<p>Categories open in a drawer, and a fixed bottom bar holds search, account and cart.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "video_ratio": "adapt"
+          }
+        },
+        "tf_mobile_col_3": {
+          "type": "column",
+          "settings": {
+            "media_type": "video",
+            "title": "Mobile product page",
+            "heading_size": "h4",
+            "text": "<p>Swipe through images while the add-to-cart button stays pinned to the screen.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "video_ratio": "adapt"
+          }
+        },
+        "tf_mobile_col_4": {
+          "type": "column",
+          "settings": {
+            "media_type": "video",
+            "title": "Mobile cart",
+            "heading_size": "h4",
+            "text": "<p>Set quantities for every variant and check out without leaving the page.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "video_ratio": "adapt"
+          }
+        }
+      },
+      "block_order": [
+        "tf_mobile_col_1",
+        "tf_mobile_col_2",
+        "tf_mobile_col_3",
+        "tf_mobile_col_4"
+      ]
+    },
+    "tf_all_features": {
+      "type": "feature-list",
+      "settings": {
+        "subheading": "All Features",
+        "heading": "The full feature list",
+        "description": "<p>What comes standard with Hyper, grouped by what it helps you do.</p>",
+        "heading_width": "px",
+        "heading_width_px": 720,
+        "padding_bottom": 0,
+        "mobile_padding": "auto",
+        "padding_top": 80
+      },
+      "blocks": {
+        "group_1": {
+          "type": "_feature-list-group",
+          "settings": {
+            "title": "B2B & wholesale",
+            "text": "Tools for repeat, high-volume buyers.",
+            "open_mobile": true,
+            "motion_delay": 0
+          },
+          "blocks": {
+            "item_1": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Quick order list",
+                "text": "Every variant in one table."
+              }
+            },
+            "item_2": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Quantity rules",
+                "text": "Minimum, maximum and pack sizes."
+              }
+            },
+            "item_3": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Volume pricing",
+                "text": "Tiered price breaks (Shopify Plus)."
+              }
+            },
+            "item_4": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Bulk ordering",
+                "text": "Large orders without the back-and-forth."
+              }
+            },
+            "item_5": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Products bundle selection",
+                "text": "Buyers build their own set."
+              }
+            },
+            "item_6": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Multiple product bundles",
+                "text": "Ready-made kits side by side."
+              }
+            }
+          },
+          "block_order": [
+            "item_1",
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_6"
+          ]
+        },
+        "group_2": {
+          "type": "_feature-list-group",
+          "settings": {
+            "title": "Building blocks",
+            "text": "Sections to build homepages, campaign pages and brand stories.",
+            "open_mobile": false,
+            "motion_delay": 0
+          },
+          "blocks": {
+            "item_1": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Slideshow & video hero",
+                "text": "Big opening banners with images or video."
+              }
+            },
+            "item_2": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Banner with categories & hotspots",
+                "text": "Shop straight from a banner."
+              }
+            },
+            "item_3": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Grid banner & image cards",
+                "text": "Flexible promo and category tiles."
+              }
+            },
+            "item_4": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Layered images & highlight text",
+                "text": "Editorial layouts for your brand story."
+              }
+            },
+            "item_5": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Testimonials & press",
+                "text": "Reviews, masonry walls and press logos."
+              }
+            },
+            "item_6": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Custom content & custom Liquid",
+                "text": "Flexible blocks, plus room for your own code."
+              }
+            },
+            "item_7": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Featured collection & featured product",
+                "text": "Spotlight a range or a single hero item."
+              }
+            },
+            "item_8": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Collection list, slider & tabs",
+                "text": "Many ways to show your categories."
+              }
+            },
+            "item_9": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Image with text, overlay & slider",
+                "text": "Pair visuals with copy in any layout."
+              }
+            },
+            "item_10": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Multicolumn & slider with multicolumn",
+                "text": "Benefits, services or steps in tidy columns."
+              }
+            },
+            "item_11": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Scrolling banner, gallery & promotion",
+                "text": "Moving strips of text, logos or images."
+              }
+            },
+            "item_12": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Rich text, tabs content & video",
+                "text": "Copy, tabbed details and video anywhere."
+              }
+            },
+            "item_13": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Brand logos & email signup",
+                "text": "Show your partners and grow your list."
+              }
+            },
+            "item_14": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Feature tabs",
+                "text": "Tell a product line’s story, one tab at a time."
+              }
+            }
+          },
+          "block_order": [
+            "item_1",
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_6",
+            "item_7",
+            "item_8",
+            "item_9",
+            "item_10",
+            "item_11",
+            "item_12",
+            "item_13",
+            "item_14"
+          ]
+        },
+        "group_3": {
+          "type": "_feature-list-group",
+          "settings": {
+            "title": "Merchandising",
+            "text": "Show each product clearly, from every angle.",
+            "open_mobile": false,
+            "motion_delay": 0
+          },
+          "blocks": {
+            "item_1": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Color & image swatches",
+                "text": "Color chips or real-material photos for every finish."
+              }
+            },
+            "item_2": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Size chart & measurements",
+                "text": "Dimensions right on the product page."
+              }
+            },
+            "item_3": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Image zoom, rollover & gallery",
+                "text": "High-resolution product views."
+              }
+            },
+            "item_4": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Before/after image slider",
+                "text": "Slide between two photos to show a change."
+              }
+            },
+            "item_5": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Comparison table",
+                "text": "Specs side by side."
+              }
+            },
+            "item_6": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Lookbook & shop the feed",
+                "text": "Shop the look from real spaces."
+              }
+            },
+            "item_7": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Product cards",
+                "text": "A spec line under each name, plus badges and swatches."
+              }
+            },
+            "item_8": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Ingredient & materials info",
+                "text": "Composition and care details on the product page."
+              }
+            }
+          },
+          "block_order": [
+            "item_1",
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_6",
+            "item_7",
+            "item_8"
+          ]
+        },
+        "group_4": {
+          "type": "_feature-list-group",
+          "settings": {
+            "title": "Navigation & discovery",
+            "text": "Shorter paths from search to the right product.",
+            "open_mobile": false,
+            "motion_delay": 0
+          },
+          "blocks": {
+            "item_1": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Mega menu & enhanced search",
+                "text": "Find any SKU in seconds."
+              }
+            },
+            "item_2": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Filtering & swatch filters",
+                "text": "Narrow big catalogs fast."
+              }
+            },
+            "item_3": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Breadcrumbs & infinite scroll",
+                "text": "Easy browsing on long lists."
+              }
+            },
+            "item_4": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Sticky header & back-to-top",
+                "text": "Menus and a scroll-up button always in reach."
+              }
+            },
+            "item_5": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Announcement bar & top bar",
+                "text": "Offers and quick links above the header."
+              }
+            },
+            "item_6": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Spotlight picks",
+                "text": "Hand-picked products in reach from every page."
+              }
+            },
+            "item_7": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Redesigned footer",
+                "text": "Info blocks, social links and a fresh layout."
+              }
+            },
+            "item_8": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Other page templates",
+                "text": "Gift card, contact, FAQ, blog, search, cart and password."
+              }
+            }
+          },
+          "block_order": [
+            "item_1",
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_6",
+            "item_7",
+            "item_8"
+          ]
+        },
+        "group_5": {
+          "type": "_feature-list-group",
+          "settings": {
+            "title": "Cart & conversion",
+            "text": "Tools that nudge buyers from browsing to checkout.",
+            "open_mobile": false,
+            "motion_delay": 0
+          },
+          "blocks": {
+            "item_1": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Quick view & quick buy",
+                "text": "Add to cart from any card."
+              }
+            },
+            "item_2": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Cart notes, gift wrap & pickup",
+                "text": "Order details buyers need."
+              }
+            },
+            "item_3": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Flash sale timer & stock counter",
+                "text": "Urgency for offers and restocks."
+              }
+            },
+            "item_4": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Trust badges & product badges",
+                "text": "Promises and labels where they count."
+              }
+            },
+            "item_5": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Promo popups, tiles & banners",
+                "text": "Share trade offers and grow your mailing list."
+              }
+            },
+            "item_6": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Cross-selling & recently viewed",
+                "text": "Suggest add-ons and bring back items buyers viewed."
+              }
+            },
+            "item_7": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Sticky cart",
+                "text": "The cart stays in reach on long pages."
+              }
+            },
+            "item_8": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Coming soon & sold-out states",
+                "text": "Launch labels and clearly marked sold-out variants."
+              }
+            }
+          },
+          "block_order": [
+            "item_1",
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_6",
+            "item_7",
+            "item_8"
+          ]
+        },
+        "group_6": {
+          "type": "_feature-list-group",
+          "settings": {
+            "title": "Performance & reach",
+            "text": "Speed, search visibility and international selling.",
+            "open_mobile": false,
+            "motion_delay": 0
+          },
+          "blocks": {
+            "item_1": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Mobile-first design",
+                "text": "Layouts planned for small screens from the start."
+              }
+            },
+            "item_2": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "AI-ready theme structure",
+                "text": "Well-structured markup that search and AI tools can read."
+              }
+            },
+            "item_3": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Country & currency selector",
+                "text": "Prices and checkout in each buyer’s currency."
+              }
+            },
+            "item_4": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Sign in with Shop",
+                "text": "One-tap login for returning buyers."
+              }
+            },
+            "item_5": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Right-to-left support",
+                "text": "Layouts that mirror for Arabic and Hebrew."
+              }
+            },
+            "item_6": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "EU translations",
+                "text": "English, French, Italian, German, Spanish."
+              }
+            },
+            "item_7": {
+              "type": "_feature-list-item",
+              "settings": {
+                "title": "Custom CSS",
+                "text": "Fine-tune styling without editing theme files."
+              }
+            }
+          },
+          "block_order": [
+            "item_1",
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_6",
+            "item_7"
+          ]
+        }
+      },
+      "block_order": [
+        "group_1",
+        "group_2",
+        "group_3",
+        "group_4",
+        "group_5",
+        "group_6"
+      ]
+    },
+    "tf_presets": {
+      "type": "multicolumn",
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-1",
+        "section_header_alignment": "center",
+        "heading_size": "h1",
+        "text_size": "text-lg",
+        "content_alignment": "left",
+        "show_col_count": false,
+        "show_image": true,
+        "image_position": "top",
+        "card_style": "standard",
+        "columns_desktop": 5,
+        "column_gap": "extra-small",
+        "swipe_on_mobile": true,
+        "padding_top": 100,
+        "padding_bottom": 0,
+        "subheading": "Five Presets, One Theme",
+        "heading": "Pick a starting point",
+        "heading_width": "px",
+        "heading_width_px": 620,
+        "description": "<p>Five complete store designs, each with its own style. Every feature on this page works in all of them.</p>",
+        "swipe_custom_width_column": true,
+        "swipe_column_width": 64
+      },
+      "blocks": {
+        "tf_presets_col_1": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Hyper",
+            "heading_size": "h4",
+            "text": "<p>Modern furniture and home décor, built for trade and retail buyers.</p>",
+            "text_size": "text-base",
+            "button_label": "View Demo",
+            "button_link": "https://themes.shopify.com/themes/hyper/presets/hyper",
+            "button_style": "btn--plain",
+            "button_icon": "caret-right"
+          }
+        },
+        "tf_presets_col_2": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Ceramide",
+            "heading_size": "h4",
+            "text": "<p>A website template for beauty products to convert at large scale</p>",
+            "text_size": "text-base",
+            "button_label": "View Demo",
+            "button_link": "https://themes.shopify.com/themes/hyper/presets/ceramide",
+            "button_style": "btn--plain",
+            "button_icon": "caret-right"
+          }
+        },
+        "tf_presets_col_3": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Trove",
+            "heading_size": "h4",
+            "text": "<p>A theme for organic food market with seamless shopping</p>",
+            "text_size": "text-base",
+            "button_label": "View Demo",
+            "button_link": "https://themes.shopify.com/themes/hyper/presets/trove",
+            "button_style": "btn--plain",
+            "button_icon": "caret-right"
+          }
+        },
+        "tf_presets_col_4": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Pillar",
+            "heading_size": "h4",
+            "text": "<p>A theme for organic food market with seamless shopping</p>",
+            "text_size": "text-base",
+            "button_label": "View Demo",
+            "button_link": "https://themes.shopify.com/themes/hyper/presets/pillar",
+            "button_style": "btn--plain",
+            "button_icon": "caret-right"
+          }
+        },
+        "tf_presets_col_5": {
+          "type": "column",
+          "settings": {
+            "media_type": "image",
+            "title": "Nexvo",
+            "heading_size": "h4",
+            "text": "<p>High-converting B2B website template for tech & gadgets</p>",
+            "text_size": "text-base",
+            "button_label": "View Demo",
+            "button_link": "https://themes.shopify.com/themes/hyper/presets/nexvo",
+            "button_style": "btn--plain",
+            "button_icon": "caret-right"
+          }
+        }
+      },
+      "block_order": [
+        "tf_presets_col_1",
+        "tf_presets_col_2",
+        "tf_presets_col_3",
+        "tf_presets_col_4",
+        "tf_presets_col_5"
+      ]
+    },
+    "tf_cta": {
+      "type": "rich-text",
+      "custom_css": [
+        ".rich-text{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.2rem;padding:4.8rem 2.4rem}",
+        ".rich-text>*{flex-basis:100%}",
+        "@media (min-width:768px){.rich-text{padding:8rem 6rem}.rich-text__text p{max-width:52.4rem;margin-inline:auto}.rich-text>motion-element:has(.btn){flex-basis:auto}}",
+        "@media (min-width:1200px){.rich-text{padding:10rem 29.5rem}}",
+        "@media (max-width:767px){.rich-text .btn{width:100%}}"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "scheme-14",
+        "use_color_scheme_in_container": true,
+        "content_spacing": "standard",
+        "content_alignment": "center",
+        "content_width": "fill",
+        "padding_top": 80,
+        "padding_bottom": 20,
+        "mobile_padding": "custom",
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      },
+      "blocks": {
+        "heading_cta": {
+          "type": "heading",
+          "settings": {
+            "heading": "Start selling wholesale with Hyper",
+            "heading_size": "h1",
+            "heading_tag": "h2",
+            "highlight_style": "none"
+          }
+        },
+        "text_cta": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Preview Hyper on your own store for free.</p>",
+            "text_size": "text-lg"
+          }
+        },
+        "button_cta_1": {
+          "type": "button",
+          "settings": {
+            "button_label": "Try Hyper free",
+            "button_link": "https://themes.shopify.com/themes/hyper",
+            "button_style": "btn--primary",
+            "button_icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "heading_cta",
+        "text_cta",
+        "button_cta_1"
+      ]
+    }
+  },
+  "order": [
+    "tf_hero",
+    "tf_interactive",
+    "tf_wholesale",
+    "tf_product_page",
+    "tf_pdp_cards",
+    "tf_collection_page",
+    "tf_global",
+    "tf_customize",
+    "tf_mobile",
+    "tf_all_features",
+    "tf_presets",
+    "tf_cta"
+  ]
+}

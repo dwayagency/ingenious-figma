@@ -1,0 +1,285 @@
+{%- liquid
+  assign s = block.settings
+  # Width (desktop only): the narrowed block sits on the side of its desktop alignment (tb-max-width)
+  assign width_style = blank
+  if s.max_width == 'px'
+    assign width_style = '--tb-max-width: ' | append: s.max_width_px | append: 'px;'
+  elsif s.max_width == 'percent'
+    assign width_style = '--tb-max-width: ' | append: s.max_width_percent | append: '%;'
+  endif
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
+-%}
+
+{%- if s.heading != blank -%}
+  <{{ motion_tag }}
+    class="tb-heading tb-w--fill tb-w-mobile--fill tb-align--{{ s.text_alignment }} tb-align-mobile--{{ s.text_alignment_mobile }}{% if width_style != blank %} tb-max-width{% endif %}"
+    {% if s.motion != 'none' %}
+      data-motion="{% if s.motion == 'inherit' %}fade-up{% else %}{{ s.motion }}{% endif %}" data-motion-delay="{{ s.motion_delay }}"
+    {% endif %}
+    {% if width_style != blank %}style="{{ width_style }}"{% endif %}
+    {{ block.shopify_attributes }}
+  >
+    <{{ s.heading_tag }} class="tb-heading__text {{ s.heading_size }} m-0">
+      {%- render 'highlight-text',
+        hl_text: s.heading,
+        hl_style: s.highlight_style,
+        hl_font_style: s.highlight_font_style,
+        hl_style_color: s.highlight_style_color,
+        hl_text_color: s.highlight_text_color
+      -%}
+    </{{ s.heading_tag }}>
+  </{{ motion_tag }}>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.heading.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:general.heading.label",
+      "default": "Talk about your brand",
+      "info": "t:general.heading.info"
+    },
+    {
+      "type": "select",
+      "id": "highlight_style",
+      "label": "t:general.highlight_text.highlight_style.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.highlight_text.highlight_style.options.option__1.label"
+        },
+        {
+          "value": "hand_drawn_circle",
+          "label": "t:general.highlight_text.highlight_style.options.option__2.label"
+        },
+        {
+          "value": "thick_underline",
+          "label": "t:general.highlight_text.highlight_style.options.option__3.label"
+        },
+        {
+          "value": "wave_underline",
+          "label": "t:general.highlight_text.highlight_style.options.option__4.label"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "highlight_font_style",
+      "label": "t:general.highlight_text.highlight_font_style.label",
+      "options": [
+        {
+          "value": "italic",
+          "label": "t:general.highlight_text.highlight_font_style.options.option__1.label"
+        },
+        {
+          "value": "normal",
+          "label": "t:general.highlight_text.highlight_font_style.options.option__2.label"
+        }
+      ],
+      "visible_if": "{{ block.settings.highlight_style != 'none' }}",
+      "default": "italic"
+    },
+    {
+      "type": "color",
+      "id": "highlight_style_color",
+      "label": "t:general.highlight_text.highlight_style_color.label",
+      "visible_if": "{{ block.settings.highlight_style != 'none' }}"
+    },
+    {
+      "type": "color",
+      "id": "highlight_text_color",
+      "label": "t:general.highlight_text.highlight_text_color.label",
+      "visible_if": "{{ block.settings.highlight_style != 'none' }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.text_size.heading.label",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h5",
+          "label": "t:general.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:general.text_size.options__h1.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:general.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:general.text_size.options__hd1.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:general.heading_tag.label",
+      "info": "t:general.heading_tag.info",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:general.heading_tag.options__h1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.heading_tag.options__h2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.heading_tag.options__h3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.heading_tag.options__h4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:general.heading_tag.options__h5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:general.heading_tag.options__h6.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "t:general.text_alignment.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:general.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:general.text_alignment.options__3.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "text_alignment_mobile",
+      "label": "t:general.text_alignment.mobile.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:general.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:general.text_alignment.options__3.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "max_width",
+      "label": "t:general.block_max_width.label",
+      "info": "t:general.width_type.info",
+      "default": "fill",
+      "options": [
+        { "value": "fill", "label": "t:general.width_type.options__fill.label" },
+        { "value": "px", "label": "t:general.width_type.options__px.label" },
+        { "value": "percent", "label": "t:general.width_type.options__percent.label" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "max_width_px",
+      "label": "t:general.block_max_width.max.label",
+      "min": 400,
+      "max": 1400,
+      "step": 10,
+      "unit": "px",
+      "default": 880,
+      "visible_if": "{{ block.settings.max_width == 'px' }}"
+    },
+    {
+      "type": "range",
+      "id": "max_width_percent",
+      "label": "t:general.block_max_width.max.label",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.max_width == 'percent' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "info": "t:general.motion.heading_info",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.motion.options__none.label"
+        },
+        {
+          "value": "inherit",
+          "label": "t:general.motion.options__inherit.label"
+        }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 0,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.heading.name"
+    }
+  ]
+}
+{% endschema %}

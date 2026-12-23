@@ -1,0 +1,67 @@
+{%- doc -%}
+  Renders a nested cart line (a line added with `parent_id`, e.g. the B18 add-on service) under its parent line,
+  in the cart drawer and on the cart page (HYPER-248). It has no quantity box: the theme keeps an add-on service's
+  quantity in step with its product (`FoxTheme.AddonService.syncCart`), and removing the product removes it.
+
+  @param {object} item - The nested line item
+  @param {string} id - The line's element id, `CartDrawer-Item-<n>` or `CartItem-<n>` (cart.js finds lines by it)
+  @param {string} section_id - The section's id, for the remove link's loader id
+
+  Its `updates[]` input is not here: the section prints it at the line's own place in `cart.items` (a discount that
+  splits the parent puts the nested line after the split-off line), since a form submit sends `updates[]` by position.
+
+  @example
+  {% render 'cart-item-child', item: child, id: 'CartItem-2', section_id: section.id %}
+{%- enddoc -%}
+{%- liquid
+  assign line = item.index | plus: 1
+  # The add-on block's icon, sent as `_icon` when the line was added (`none`: no icon); a line added before `_icon`
+  # existed shows the block's default, the wrench.
+  assign child_icon = item.properties['_icon'] | default: 'wrench'
+  if settings.currency_code_enabled
+    assign child_price = item.final_price | money_with_currency
+    assign child_original_price = item.original_price | money_with_currency
+  else
+    assign child_price = item.final_price | money
+    assign child_original_price = item.original_price | money
+  endif
+-%}
+<div
+  id="{{ id }}"
+  class="cart-item cart-item--child flex items-center gap-2 blocks-radius-sm"
+  data-line-key="{{ item.key }}"
+  data-line-quantity="{{ item.quantity }}"
+  data-variant-id="{{ item.variant_id }}"
+>
+  {%- render 'icons', icon: child_icon, size: 'medium' -%}
+  <div class="cart-item--child__info flex flex-col items-start flex-1">
+    <span class="cart-item--child__title font-body-bolder">
+      {{- item.product.title | escape -}}
+      {%- unless item.product.has_only_default_variant %} – {{ item.variant.title | escape }}{% endunless -%}
+    </span>
+    <a
+      id="Loader-{{ section_id }}-{{ line }}"
+      is="cart-remove-item"
+      class="cart-item--child__remove relative inline-flex items-center justify-center text-sm-extra text-subtext"
+      href="{{ item.url_to_remove }}"
+      data-index="{{ line }}"
+      aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
+    >
+      <span>{{ 'general.cart.remove' | t }}</span>
+      {%- render 'loading-spinner', size: 'small' -%}
+    </a>
+  </div>
+  <div class="cart-item--child__price price flex flex-wrap items-center justify-end gap-1{% if item.original_price != item.final_price %} price--on-sale{% endif %}">
+    {%- if item.original_price != item.final_price -%}
+      <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+      <span class="price__regular">{{ child_price }}</span>
+      <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+      <s class="text-subtext">{{ child_original_price }}</s>
+    {%- else -%}
+      <span>{{ child_price }}</span>
+    {%- endif -%}
+    {%- if item.quantity > 1 -%}
+      <span class="text-subtext">× {{ item.quantity }}</span>
+    {%- endif -%}
+  </div>
+</div>

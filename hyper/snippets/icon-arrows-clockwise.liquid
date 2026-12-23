@@ -1,0 +1,23 @@
+{%- doc -%}
+  Renders the ArrowsClockwise icon (Phosphor regular): the "drag to rotate" hint of the 3D product showcase.
+
+  @param {string} [size] - Icon size class suffix (icon--<size>), default 'medium'
+  @param {string} [thickness] - Stroke class suffix (icon--<thickness>): 'regular' or 'thick', default 'thick'
+  @param {string} [classes] - Extra classes
+
+  @example
+  {% render 'icon-arrows-clockwise', size: 'small', thickness: 'regular' %}
+{%- enddoc -%}
+<svg
+  class="icon icon-arrows-clockwise icon--{{ size | default: 'medium' }} icon--{{ thickness | default: 'thick' }} {{ classes }}"
+  aria-hidden="true"
+  focusable="false"
+  viewBox="0 0 20 20"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path d="M13.75 8.125H17.5V4.375" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5.14 5.14C7.82 2.45 12.18 2.45 14.86 5.14L17.5 7.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6.25 11.875H2.5V15.625" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14.86 14.86C12.18 17.55 7.82 17.55 5.14 14.86L2.5 12.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

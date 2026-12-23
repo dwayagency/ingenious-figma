@@ -1,0 +1,362 @@
+{%- liquid
+  # The data is the product's own measurements (data.json: product.foxtheme.measurements). The preset links no dynamic
+  # source (a store without the definitions would reject it), so the section passes the data to each block as a
+  # parameter; a block shows its own setting first, then this data. closest.metaobject is passed too, so merchants can
+  # still link a source by hand. Without measurements every block shows its neutral placeholder (as B22–B24).
+  assign m = product.metafields.foxtheme.measurements.value
+  assign placeholder = false
+  if m == blank
+    assign placeholder = true
+  endif
+  # Online store only: with "Hide when empty" on, a product without this section's data
+  # prints nothing (no divider, padding or anchor). The theme editor keeps the placeholders.
+  assign hide_section = false
+  if placeholder and section.settings.hide_without_data and request.design_mode == false
+    assign hide_section = true
+  endif
+  assign custom_id = section.settings.custom_id | handleize
+  assign default_unit = section.settings.default_unit
+
+  capture heading_html
+    content_for 'block', type: '_heading-static', id: 'heading'
+  endcapture
+
+  # The description: the product's own text; without it the block's Fallback text setting (D-6).
+  assign description = m.description.value | escape | newline_to_br
+  capture text_html
+    content_for 'block', type: '_text-fallback-no-alignment', id: 'text', closest.metaobject.product_measurements: m, fallback_text: description
+  endcapture
+
+  capture table_html
+    content_for 'block', type: '_measurements-table', id: 'table', rows: m.rows.value, placeholder: placeholder
+  endcapture
+
+  # The table comes first: without it the drawing takes the full width, which its image sizes follow.
+  assign table_html = table_html | strip
+  assign drawing_single = false
+  if table_html == blank
+    assign drawing_single = true
+  endif
+  capture drawing_html
+    content_for 'block', type: '_measurements-drawing', id: 'drawing', closest.metaobject.product_measurements: m, fallback_image: m.drawing.value, placeholder: placeholder, single: drawing_single
+  endcapture
+
+  assign heading_html = heading_html | strip
+  assign text_html = text_html | strip
+  assign drawing_html = drawing_html | strip
+
+  # The cm / inches switch only matters when the table has rows (D-8).
+  assign show_toggle = false
+  if table_html != blank
+    assign show_toggle = true
+  endif
+
+  assign body_class = ''
+  if drawing_html == blank or table_html == blank
+    assign body_class = ' measurements__body--single'
+  endif
+-%}
+
+{%- unless hide_section -%}
+{{ 'component-pill-group.css' | asset_url | stylesheet_tag }}
+{{ 'section-product-measurements.css' | asset_url | stylesheet_tag }}
+{%- comment -%} pill-group.js comes second: the remembered unit is applied before the pill is first placed. {%- endcomment -%}
+<script src="{{ 'product-measurements.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'pill-group.js' | asset_url }}" defer="defer"></script>
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+{%- style -%}
+  .section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+{%- endstyle -%}
+
+<div
+  {% if custom_id != blank %}id="{{ custom_id }}"{% endif %}
+  class="section section--padding page-width page-width--{{ section.settings.container }} color-{{ section.settings.color_scheme }} section-{{ section.id }} measurements focus-none"
+  data-unit="{{ default_unit }}"
+  {% if show_toggle %}data-unit-pending{% endif %}
+  tabindex="-1"
+>
+  {%- if heading_html != blank or text_html != blank or show_toggle -%}
+    {%- assign heading_width_selector = '#shopify-section-' | append: section.id | append: ' .measurements__header-text' -%}
+    {% render 'max-width-style',
+      selector: heading_width_selector,
+      width: section.settings.heading_width,
+      width_px: section.settings.heading_width_px,
+      width_percent: section.settings.heading_width_percent
+    %}
+    <div class="measurements__header">
+      {%- if heading_html != blank or text_html != blank -%}
+        <div class="measurements__header-text">
+          {{- heading_html -}}
+          {{- text_html -}}
+        </div>
+      {%- endif -%}
+
+      {%- if show_toggle -%}
+        <motion-element class="measurements__toggle-wrap no-js-hidden" data-motion="fade-up" data-motion-delay="100">
+          <fx-unit-toggle class="measurements__toggle" data-default-unit="{{ default_unit }}">
+            <fx-pill-group class="pill-group" role="group" aria-label="{{ 'products.measurements.units_label' | t }}">
+              <button
+                type="button"
+                class="pill-group__item measurements__unit"
+                data-text-roll="link"
+                data-unit-value="metric"
+                aria-pressed="{% if default_unit == 'metric' %}true{% else %}false{% endif %}"
+              >
+                {{- 'products.measurements.toggle_metric' | t -}}
+              </button>
+              <button
+                type="button"
+                class="pill-group__item measurements__unit"
+                data-text-roll="link"
+                data-unit-value="imperial"
+                aria-pressed="{% if default_unit == 'imperial' %}true{% else %}false{% endif %}"
+              >
+                {{- 'products.measurements.toggle_imperial' | t -}}
+              </button>
+            </fx-pill-group>
+          </fx-unit-toggle>
+        </motion-element>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if drawing_html != blank or table_html != blank -%}
+    <div class="measurements__body{{ body_class }}">
+      {{- drawing_html -}}
+      {{- table_html -}}
+    </div>
+  {%- endif -%}
+</div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "t:sections.product-measurements.name",
+  "class": "shopify-section-product-measurements",
+  "limit": 1,
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_without_data",
+      "label": "t:general.metafield_section.hide_without_data.label",
+      "info": "t:general.metafield_section.hide_without_data.info",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:general.container.label",
+      "default": "fixed",
+      "options": [
+        { "value": "fixed", "label": "t:general.container.options__fixed.label" },
+        { "value": "full", "label": "t:general.container.options__full.label" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "default_unit",
+      "label": "t:sections.product-measurements.settings.default_unit.label",
+      "info": "t:sections.product-measurements.settings.default_unit.info",
+      "default": "metric",
+      "options": [
+        { "value": "metric", "label": "t:sections.product-measurements.settings.default_unit.options__1.label" },
+        { "value": "imperial", "label": "t:sections.product-measurements.settings.default_unit.options__2.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:general.section_header.content"
+    },
+    {
+      "type": "select",
+      "id": "heading_width",
+      "label": "t:general.heading_max_width.label",
+      "info": "t:general.width_type.info",
+      "default": "fill",
+      "options": [
+        {
+          "value": "fill",
+          "label": "t:general.width_type.options__fill.label"
+        },
+        {
+          "value": "px",
+          "label": "t:general.width_type.options__px.label"
+        },
+        {
+          "value": "percent",
+          "label": "t:general.width_type.options__percent.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "heading_width_px",
+      "label": "t:general.heading_max_width.max.label",
+      "min": 400,
+      "max": 1400,
+      "step": 10,
+      "unit": "px",
+      "default": 880,
+      "visible_if": "{{ section.settings.heading_width == 'px' }}"
+    },
+    {
+      "type": "range",
+      "id": "heading_width_percent",
+      "label": "t:general.heading_max_width.max.label",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.heading_width == 'percent' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:general.padding.top.label",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:general.padding.bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.divider.section_heading.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "label": "t:general.divider.show_divider.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "label": "t:general.divider.width.label",
+      "default": "fixed",
+      "options": [
+        { "value": "fixed", "label": "t:general.container.options__fixed.label" },
+        { "value": "full", "label": "t:general.container.options__full.label" }
+      ],
+      "visible_if": "{{ section.settings.show_section_divider }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.custom_attr.header"
+    },
+    {
+      "type": "text",
+      "id": "custom_id",
+      "label": "t:general.custom_attr.custom_id.label",
+      "info": "t:general.custom_attr.custom_id.info",
+      "default": "measurements"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product-measurements.presets.name",
+      "blocks": {
+        "heading": {
+          "type": "_heading-static",
+          "static": true,
+          "settings": {
+            "heading": "Will it fit comfortably in your space?",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "motion_delay": 50
+          }
+        },
+        "text": {
+          "type": "_text-fallback-no-alignment",
+          "static": true,
+          "settings": {
+            "text_color": "subtext",
+            "motion_delay": 100
+          }
+        },
+        "drawing": {
+          "type": "_measurements-drawing",
+          "static": true
+        },
+        "table": {
+          "type": "_measurements-table",
+          "static": true
+        }
+      }
+    }
+  ]
+}
+{% endschema %}

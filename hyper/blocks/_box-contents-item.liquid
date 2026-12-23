@@ -1,0 +1,189 @@
+{%- doc -%}
+  One card of the "What's in the box" grid. The section renders this same static block once per box_item entry, or
+  four times with placeholders, so every card shares one look. Each setting wins over the entry's own field.
+
+  @param {object} [item] - The box_item metaobject entry of this card; its fields show when the settings are empty.
+  @param {boolean} [placeholder] - The product has no box items: empty settings show the neutral placeholder.
+  @param {string} sizes - The image's sizes attribute, from the section's columns.
+  @param {string} loading - The image's loading attribute ('eager' in the first two template sections).
+  @param {number} index - The card's position, from 0: its motion delay is the setting's delay plus 50 ms per card.
+
+  @example
+  {% content_for 'block', type: '_box-contents-item', id: 'item', closest.metaobject.box_item: entry, item: entry, sizes: sizes, loading: loading, index: forloop.index0 %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  # A setting wins over the entry's field (the presets link no dynamic source; the section passes the entry).
+  assign image = s.image | default: item.image.value
+  assign name = s.name | default: item.name.value
+  assign quantity = s.quantity | default: item.quantity.value
+  assign description = s.description | default: item.description.value
+  assign image_alt = image.alt | default: name
+  # Values are escaped here; the placeholder strings come from `t`, which already escapes them.
+  assign name = name | escape
+  assign quantity = quantity | escape
+  assign description = description | escape
+  if placeholder
+    if name == blank
+      assign name = 'products.box_contents.placeholder_name' | t
+      if quantity == blank
+        assign quantity = 1
+      endif
+    endif
+    if description == blank
+      assign description = 'products.box_contents.placeholder_description' | t
+    endif
+  endif
+
+  assign ratio = s.image_ratio
+  if ratio == 'adapt'
+    assign ratio = image.aspect_ratio | default: 1
+  endif
+  assign ratio_mobile = s.image_ratio_mobile
+  if ratio_mobile == 'adapt'
+    assign ratio_mobile = image.aspect_ratio | default: 1
+  endif
+
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
+  # The delay setting is the first card's; every next card waits 50 ms more.
+  assign motion_delay = index | default: 0 | times: 50 | plus: s.motion_delay
+-%}
+
+{%- if name != blank or image != blank -%}
+  <li class="box-contents__item" {{ block.shopify_attributes }}>
+    <{{ motion_tag }}
+      class="block"
+      {% if s.motion != 'none' %}
+        data-motion="{{ s.motion }}" data-motion-delay="{{ motion_delay }}"
+      {% endif %}
+    >
+      <div
+        class="box-contents__media media-wrapper hover-wrapper blocks-radius"
+        style="--aspect-ratio: {{ ratio }}; --aspect-ratio-mobile: {{ ratio_mobile }};"
+      >
+        {%- if image != blank -%}
+          {{-
+            image
+            | image_url: width: 1000
+            | image_tag:
+              loading: loading,
+              sizes: sizes,
+              widths: '300,400,500,600,800,1000',
+              alt: image_alt,
+              class: 'motion-reduce hover-scale-up hover-scale-up--lg',
+              is: 'image-lazy'
+          -}}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg hover-scale-up hover-scale-up--lg' }}
+        {%- endif -%}
+      </div>
+      {%- if name != blank or description != blank -%}
+        <div class="box-contents__text">
+          {%- if name != blank -%}
+            <h3 class="box-contents__name h5 m-0">
+              {%- if quantity != blank -%}
+                {{- 'products.box_contents.item_quantity' | t: quantity: quantity, name: name -}}
+              {%- else -%}
+                {{- name -}}
+              {%- endif -%}
+            </h3>
+          {%- endif -%}
+          {%- if description != blank -%}
+            <p class="box-contents__description text-base text-subtext m-0">{{ description }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </{{ motion_tag }}>
+  </li>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks._box-contents-item.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks._box-contents-item.settings.paragraph.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:general.image.label"
+    },
+    {
+      "type": "text",
+      "id": "quantity",
+      "label": "t:blocks._box-contents-item.settings.quantity.label"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:blocks._box-contents-item.settings.name.label"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "t:blocks._box-contents-item.settings.description.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:general.image_ratio.label",
+      "default": "1/1",
+      "options": [
+        { "value": "adapt", "label": "t:general.image_ratio.options__1.label" },
+        { "value": "1/1", "label": "t:general.image_ratio.options__2.label" },
+        { "value": "3/4", "label": "t:general.image_ratio.options__3.label" },
+        { "value": "4/3", "label": "t:general.image_ratio.options__4.label" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_ratio_mobile",
+      "label": "t:blocks._box-contents-item.settings.image_ratio_mobile.label",
+      "default": "1/1",
+      "options": [
+        { "value": "adapt", "label": "t:general.image_ratio.options__1.label" },
+        { "value": "1/1", "label": "t:general.image_ratio.options__2.label" },
+        { "value": "3/4", "label": "t:general.image_ratio.options__3.label" },
+        { "value": "4/3", "label": "t:general.image_ratio.options__4.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
+      "options": [
+        { "value": "none", "label": "t:general.motion.options__none.label" },
+        { "value": "fade-in", "label": "t:general.motion.options__fade_in.label" },
+        { "value": "fade-up", "label": "t:general.motion.options__fade_up.label" },
+        { "value": "zoom-in", "label": "t:general.motion.options__zoom_in.label" },
+        { "value": "zoom-out", "label": "t:general.motion.options__zoom_out.label" }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "info": "t:blocks._box-contents-item.settings.motion_delay.info",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 150,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
+    }
+  ]
+}
+{% endschema %}

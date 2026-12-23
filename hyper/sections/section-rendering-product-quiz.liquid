@@ -1,0 +1,43 @@
+{% comment %}
+  Section Rendering API data endpoint of `sections/recommendation-quiz.liquid` (`<fx-recommendation-quiz>`).
+  Never placed: no presets, so the editor never offers it. Port of Motrix
+  `sections/section-rendering-product-quiz.liquid`, product-list mode only.
+
+  Fetched as `/search?type=product&q=id:1 OR id:2 …&section_id=section-rendering-product-quiz`, so
+  `search.results` holds exactly those products, in relevance order. Emits, inside `<div hidden>`,
+  `[data-quiz-products]` with the first 12 AVAILABLE products (sold-out ones are skipped) as
+  `snippets/product-quiz-result.liquid`. The runtime trims to the section's `results_limit` and
+  re-orders to its own ranking. Liquid cannot read an arbitrary query param, so the cap is fixed here.
+{% endcomment %}
+{%- liquid
+  assign max_rows = 12
+  assign rendered = 0
+-%}
+<div hidden>
+  {%- if search.performed -%}
+    <div data-quiz-products>
+      {%- paginate search.results by 24 -%}
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' and item.available -%}
+            {% render 'product-quiz-result', product: item %}
+            {%- assign rendered = rendered | plus: 1 -%}
+            {%- if rendered >= max_rows -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endpaginate -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.section_rendering_product_quiz.name",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["footer", "header", "custom.overlay"]
+  },
+  "settings": []
+}
+{% endschema %}

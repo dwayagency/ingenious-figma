@@ -1,0 +1,32 @@
+{% comment %}
+  Outputs the .f-grid--gap-* column gap in px per breakpoint as "mobile,md,lg,xl",
+  mirroring src/scss/global/_grid.scss — keep both in sync. Used to build image `sizes`.
+
+  Accepts:
+  - gap: {String} The gap setting value (extra-large, large, medium, small, extra-small, 2xs, none)
+
+  Usage:
+  {%- liquid
+    capture gaps
+      render 'grid-gap', gap: section.settings.column_gap
+    endcapture
+    assign gaps = gaps | strip | split: ','
+    assign gap_md = gaps[1] | plus: 0
+  -%}
+{% endcomment %}
+{%- case gap -%}
+  {%- when 'extra-large' -%}
+    24,30,50,100
+  {%- when 'large' -%}
+    12,30,50,50
+  {%- when 'medium' -%}
+    12,30,30,30
+  {%- when 'small' -%}
+    12,20,20,20
+  {%- when 'extra-small' -%}
+    12,12,12,12
+  {%- when '2xs' -%}
+    8,8,8,8
+  {%- else -%}
+    0,0,0,0
+{%- endcase -%}

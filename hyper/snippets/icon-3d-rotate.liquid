@@ -1,0 +1,25 @@
+{%- doc -%}
+  Renders the arrows-out-on-three-axes icon: the load button of the 3D product showcase (B9).
+
+  @param {string} [size] - Icon size class suffix (icon--<size>), default 'medium'
+  @param {string} [thickness] - Stroke class suffix (icon--<thickness>): 'regular' or 'thick', default 'regular'
+
+  @example
+  {% render 'icon-3d-rotate' %}
+{%- enddoc -%}
+<svg
+  class="icon icon-3d-rotate icon--{{ size | default: 'medium' }} icon--{{ thickness | default: 'regular' }}"
+  aria-hidden="true"
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+>
+  <path d="M21.75 12.75H11.25V2.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11.25 12.75L4.5 19.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.75 9.75L21.75 12.75L18.75 15.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.25 5.25L11.25 2.25L14.25 5.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4.5 15V19.5H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

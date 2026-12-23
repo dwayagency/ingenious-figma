@@ -1,0 +1,112 @@
+.countdown-timer-display:not(.hidden) {
+  display: flex;
+}
+.countdown-timer-display.hidden:not(:defined) {
+  display: flex;
+  visibility: hidden;
+}
+.countdown-timer-display .countdown-timer__block .text-subtext {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.countdown-timer-display--default {
+  --countdown-default-margin: 1.5rem;
+}
+@media (min-width: 768px) {
+  .countdown-timer-display--default {
+    --countdown-default-margin: 1.6rem;
+  }
+}
+.countdown-timer-display--default .countdown-timer__block div::after {
+  width: 1em;
+  inset-inline-end: calc(-1 * (var(--countdown-default-margin) + 0.5em));
+  text-align: center;
+}
+
+.countdown-timer-display--box {
+  --countdown-cell-size: 4.4rem;
+  --countdown-colon-size: 1.5rem;
+  --countdown-colon-width: 0.5rem;
+  --countdown-colon-gap: 0.6rem;
+  --countdown-cell-radius: var(--blocks-radius-mobile);
+  --countdown-colon-color: rgb(var(--color-foreground));
+}
+@media (min-width: 768px) {
+  .countdown-timer-display--box {
+    --countdown-cell-radius: var(--blocks-radius);
+  }
+}
+@media (min-width: 1024px) {
+  .countdown-timer-display--box {
+    --countdown-cell-size: 6rem;
+    --countdown-colon-size: 1.8rem;
+    --countdown-colon-gap: 1rem;
+  }
+}
+.countdown-timer-display--box .countdown-timer__inner {
+  gap: calc(var(--countdown-colon-gap) * 2 + var(--countdown-colon-width));
+}
+.countdown-timer-display--box .countdown-timer__block {
+  min-width: var(--countdown-cell-size);
+  margin: 0;
+}
+.countdown-timer-display--box .countdown-timer__block div::after {
+  width: 1em;
+  inset-inline-end: calc(-1 * (var(--countdown-colon-gap) + var(--countdown-colon-width) / 2 + 0.5em));
+  font-size: calc(var(--countdown-colon-size) + var(--countdown-colon-extra, 0rem));
+  line-height: 1;
+  text-align: center;
+  color: var(--countdown-colon-color);
+}
+.countdown-timer-display--box .countdown-timer-display__number {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--countdown-cell-size);
+  min-height: var(--countdown-cell-size);
+  padding: var(--countdown-cell-padding-block, 0) 0.4rem;
+  border-radius: var(--countdown-cell-radius);
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  line-height: 1;
+}
+@media (min-width: 1024px) {
+  .countdown-timer-display--box .countdown-timer-display__number {
+    padding-inline: 0.8rem;
+  }
+}
+.countdown-timer-display--box .countdown-timer-display__number.h2 {
+  --countdown-cell-padding-block: 0.2rem;
+}
+.countdown-timer-display--box .countdown-timer-display__number.h1 {
+  --countdown-cell-padding-block: 0.3rem;
+  --countdown-colon-extra: 0.3rem;
+}
+.countdown-timer-display--box .countdown-timer-display__number.hd2 {
+  --countdown-cell-padding-block: 0.4rem;
+  --countdown-colon-extra: 0.6rem;
+}
+.countdown-timer-display--box .countdown-timer-display__number.hd1 {
+  --countdown-cell-padding-block: 0.5rem;
+  --countdown-colon-extra: 1rem;
+}
+
+@media (max-width: 767.98px) {
+  .countdown-timer-display .countdown-timer__number.hd2 {
+    --countdown-colon-extra: 0.3rem;
+    font-size: min(3.2rem, var(--font-hd2-fluid, calc(var(--font-heading-mobile-scale) * var(--font-hd2-size))));
+  }
+  .countdown-timer-display .countdown-timer__number.hd1 {
+    --countdown-colon-extra: 0.3rem;
+    font-size: min(3.2rem, var(--font-hd1-fluid, calc(var(--font-heading-mobile-scale) * var(--font-hd1-size))));
+  }
+}

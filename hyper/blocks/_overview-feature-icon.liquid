@@ -1,0 +1,286 @@
+{%- doc -%}
+  The icon of a Product overview feature: the merchant's image (an SVG or picture), else an icon of the theme's
+  library (Lightning by default; None shows no icon). With the image setting empty, the feature's own icon
+  (fallback_image) is used before the library icon.
+
+  @param {object} [fallback_image] - The feature's icon image, used when the image setting is empty.
+
+  @example
+  {% content_for 'block', type: '_overview-feature-icon', id: 'icon', fallback_image: feature.icon.value %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  assign image = s.image | default: fallback_image
+  assign library_icon = s.icon
+
+  # Icon colour on a background (library icons only; an image keeps its own colours). Blank: black or white,
+  # whichever reads on the chosen background colour; with no background colour the icon keeps the scheme's text
+  # colour, made to read on the scheme's secondary background (as the F3 icon block).
+  assign icon_color = blank
+  if s.show_background and image == blank
+    assign icon_color = s.icon_color
+    if icon_color == blank and s.background_color != blank
+      assign background_brightness = s.background_color | color_brightness
+      if background_brightness > 128
+        assign icon_color = '#000000'
+      else
+        assign icon_color = '#ffffff'
+      endif
+    endif
+  endif
+-%}
+
+{%- if image != blank or library_icon != 'none' -%}
+  <span
+    class="product-overview__icon product-overview__icon--{{ s.icon_size }}{% if s.show_background %} product-overview__icon--background{% endif %} flex items-center justify-center"
+    {% if s.show_background %}
+      style="--icon-padding: {{ s.background_padding }}px; --icon-padding-mobile: {{ s.background_padding_mobile }}px;{% if s.background_color != blank %} --icon-background: {{ s.background_color }};{% endif %}{% if icon_color != blank %} --icon-color: {{ icon_color }};{% endif %}"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- if image != blank -%}
+      {%- liquid
+        assign icon_px = 24
+        if s.icon_size == 'medium'
+          assign icon_px = 32
+        endif
+        assign icon_2x = icon_px | times: 2
+        assign icon_3x = icon_px | times: 3
+        assign icon_widths = icon_px | append: ',' | append: icon_2x | append: ',' | append: icon_3x
+        assign icon_sizes = icon_px | append: 'px'
+      -%}
+      {{-
+        image
+        | image_url: width: icon_3x
+        | image_tag:
+          width: icon_px,
+          height: icon_px,
+          widths: icon_widths,
+          sizes: icon_sizes,
+          alt: '',
+          loading: 'lazy'
+      -}}
+    {%- else -%}
+      {%- render 'icons', icon: library_icon -%}
+    {%- endif -%}
+  </span>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks._overview-feature-icon.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:general.image.label",
+      "info": "t:blocks._overview-feature-icon.settings.image.info"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:general.icon.label",
+      "info": "t:blocks._overview-feature-icon.settings.icon.info",
+      "default": "lightning",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.icon.options__1.label"
+        },
+        {
+          "value": "car-simple",
+          "label": "t:general.icon.options__2.label"
+        },
+        {
+          "value": "truck",
+          "label": "t:general.icon.options__3.label"
+        },
+        {
+          "value": "package",
+          "label": "t:general.icon.options__4.label"
+        },
+        {
+          "value": "currency-circle-dollar",
+          "label": "t:general.icon.options__5.label"
+        },
+        {
+          "value": "gift",
+          "label": "t:general.icon.options__6.label"
+        },
+        {
+          "value": "heart",
+          "label": "t:general.icon.options__7.label"
+        },
+        {
+          "value": "globe",
+          "label": "t:general.icon.options__8.label"
+        },
+        {
+          "value": "check",
+          "label": "t:general.icon.options__9.label"
+        },
+        {
+          "value": "arrow-up-left",
+          "label": "t:general.icon.options__10.label"
+        },
+        {
+          "value": "lightning",
+          "label": "t:general.icon.options__11.label"
+        },
+        {
+          "value": "calendar-blank",
+          "label": "t:general.icon.options__12.label"
+        },
+        {
+          "value": "bell-ringing",
+          "label": "t:general.icon.options__13.label"
+        },
+        {
+          "value": "location",
+          "label": "t:general.icon.options__14.label"
+        },
+        {
+          "value": "tag",
+          "label": "t:general.icon.options__15.label"
+        },
+        {
+          "value": "map-pin",
+          "label": "t:general.icon.options__16.label"
+        },
+        {
+          "value": "smiley",
+          "label": "t:general.icon.options__17.label"
+        },
+        {
+          "value": "stool",
+          "label": "t:general.icon.options__18.label"
+        },
+        {
+          "value": "clock",
+          "label": "t:general.icon.options__19.label"
+        },
+        {
+          "value": "phone",
+          "label": "t:general.icon.options__20.label"
+        },
+        {
+          "value": "chat",
+          "label": "t:general.icon.options__21.label"
+        },
+        {
+          "value": "paperplane",
+          "label": "t:general.icon.options__22.label"
+        },
+        {
+          "value": "sliders",
+          "label": "t:general.icon.options__23.label"
+        },
+        {
+          "value": "sound",
+          "label": "t:general.icon.options__24.label"
+        },
+        {
+          "value": "music",
+          "label": "t:general.icon.options__25.label"
+        },
+        {
+          "value": "airplane",
+          "label": "t:general.icon.options__26.label"
+        },
+        {
+          "value": "alarm",
+          "label": "t:general.icon.options__27.label"
+        },
+        {
+          "value": "play-list",
+          "label": "t:general.icon.options__28.label"
+        },
+        {
+          "value": "drop-slash",
+          "label": "t:general.icon.options__29.label"
+        },
+        {
+          "value": "pause-circle",
+          "label": "t:general.icon.options__30.label"
+        },
+        {
+          "value": "acorn",
+          "label": "t:general.icon.options__34.label"
+        },
+        {
+          "value": "leaf",
+          "label": "t:general.icon.options__35.label"
+        },
+        {
+          "value": "credit-card",
+          "label": "t:general.icon.options__43.label"
+        },
+        {
+          "value": "shield-check",
+          "label": "t:general.icon.options__40.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "icon_size",
+      "label": "t:general.icon_size.label",
+      "default": "small",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:general.icon_size.options__sm.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:general.icon_size.options__md.label"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_background",
+      "label": "t:general.icon_background.show_background.label",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:general.icon_background.background_color.label",
+      "info": "t:general.icon_background.background_color.info",
+      "visible_if": "{{ block.settings.show_background }}"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "t:general.icon_background.icon_color.label",
+      "info": "t:general.icon_background.icon_color.info",
+      "visible_if": "{{ block.settings.show_background and block.settings.image == blank }}"
+    },
+    {
+      "type": "range",
+      "id": "background_padding",
+      "label": "t:general.icon_background.padding.label",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ block.settings.show_background }}"
+    },
+    {
+      "type": "range",
+      "id": "background_padding_mobile",
+      "label": "t:general.icon_background.padding_mobile.label",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 12,
+      "visible_if": "{{ block.settings.show_background }}"
+    }
+  ]
+}
+{% endschema %}

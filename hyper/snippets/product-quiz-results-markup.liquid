@@ -1,0 +1,158 @@
+{%- doc -%}
+  Results screen of the style quiz, shared by `blocks/_product-quiz-results.liquid` (the full screen, from its
+  settings) and `sections/recommendation-quiz.liquid` (a BARE screen when the merchant hid the Results block:
+  the list + Retake only, so the quiz never dead-ends). Port of Motrix `snippets/product-quiz-results-markup.liquid`.
+
+  Layout: a text column (subheading, heading, description, Retake) and the results carousel
+  (`[data-quiz-carousel]` > `[data-quiz-results-list]` > items; the runtime adds the swiper classes for
+  FoxTheme.Carousel). The runtime fills the list with results fetched from
+  sections/section-rendering-product-quiz.liquid, wrapping each in the `<template>` item. Heading and description
+  keep their original HTML in `data-template` / `data-fallback-template` so `[question_id]` tokens can be
+  re-rendered on every run and restored on Retake. While the results load, the runtime fills the list with
+  skeleton cards cloned from `[data-quiz-skeleton-template]` (the `product-quiz-result-skeleton` snippet); the
+  visually-hidden `[data-quiz-results-loading]` text is what it announces. In the theme editor the list is pre-filled with the fallback
+  products (or placeholder cards) so the screen previews without a quiz run.
+
+  Without a block there is no heading, so the screen itself takes focus (`data-quiz-focus`) and the runtime
+  announces its `data-quiz-label`.
+
+  @param {object} section - The quiz section (its `results_limit`).
+  @param {object} [block] - The results block. Blank renders the bare screen.
+
+  @example
+  {% render 'product-quiz-results-markup', section: section, block: block %}
+{%- enddoc -%}
+
+{%- liquid
+  assign results_limit = section.settings.results_limit | default: 3
+  assign retake_label = 'sections.recommendation_quiz.retake' | t
+  assign retake_style = 'btn--primary'
+  assign show_summary = false
+  assign fallback_products = nil
+  assign fallback_ids = ''
+  assign heading_size = 'h1'
+  assign card_scheme = 'scheme-1'
+
+  if block
+    assign heading_size = block.settings.heading_size | default: 'h1'
+    assign retake_style = block.settings.retake_button_style | default: 'btn--primary'
+    assign show_summary = block.settings.show_summary
+    assign fallback_products = block.settings.fallback_products
+    assign fallback_ids = fallback_products | map: 'id' | join: ','
+    assign card_scheme = block.settings.card_color_scheme | default: 'scheme-1'
+  endif
+-%}
+<div
+  class="product-quiz__screen product-quiz-results"
+  data-quiz-results
+  data-fallback-ids="{{ fallback_ids }}"
+  data-show-summary="{{ show_summary }}"
+  {% if block %}
+    {{ block.shopify_attributes }}
+  {% else %}
+    tabindex="-1"
+    data-quiz-focus
+    data-quiz-label="{{ 'sections.recommendation_quiz.results_label' | t | escape }}"
+  {% endif %}
+  hidden
+>
+  <div class="product-quiz-results__content">
+    {%- if block -%}
+      <div class="product-quiz-results__header">
+        {%- if block.settings.subheading != blank -%}
+          <p class="product-quiz-results__subheading text-subheading m-0">{{ block.settings.subheading }}</p>
+        {%- endif -%}
+        <h2
+          class="product-quiz-results__heading {{ heading_size }}"
+          tabindex="-1"
+          data-quiz-focus
+          data-quiz-results-heading
+          data-template="{{ block.settings.heading | escape }}"
+          data-fallback-template="{{ block.settings.fallback_heading | escape }}"
+        >
+          {{- block.settings.heading -}}
+        </h2>
+        <div
+          class="product-quiz-results__description rte text-base"
+          data-quiz-results-description
+          data-template="{{ block.settings.description | escape }}"
+          data-fallback-template="{{ block.settings.fallback_description | escape }}"
+        >
+          {{- block.settings.description -}}
+        </div>
+        <p class="product-quiz-results__summary text-base" data-quiz-results-summary hidden></p>
+        <p class="product-quiz-results__success" data-quiz-results-success hidden>
+          {{- 'sections.recommendation_quiz.email_success' | t -}}
+        </p>
+        <p class="product-quiz-results__discount" data-quiz-results-discount hidden></p>
+      </div>
+    {%- endif -%}
+    <p class="product-quiz-results__empty" data-quiz-results-empty hidden>
+      {{- 'sections.recommendation_quiz.no_results' | t -}}
+    </p>
+    <button type="button" class="product-quiz-results__retake btn {{ retake_style }}" data-quiz-action="retake">
+      <span class="btn__text">{{ retake_label }}</span>
+    </button>
+  </div>
+
+  <div class="product-quiz-results__body">
+    <div class="visually-hidden" data-quiz-results-loading hidden>
+      {{- 'sections.recommendation_quiz.loading' | t -}}
+    </div>
+    <div class="product-quiz-results__error" data-quiz-results-error hidden>
+      <p class="product-quiz-results__error-text" role="alert">{{ 'sections.recommendation_quiz.network_error' | t }}</p>
+      <button type="button" class="btn btn--secondary btn--small" data-quiz-action="retry">
+        <span class="btn__text">{{ 'sections.recommendation_quiz.retry' | t }}</span>
+      </button>
+    </div>
+    <div class="product-quiz-results__carousel" data-quiz-carousel>
+      <ul class="product-quiz-results__list list-unstyled m-0" role="list" data-quiz-results-list>
+        {%- if request.design_mode -%}
+          {%- if fallback_products != blank -%}
+            {%- for product in fallback_products limit: results_limit -%}
+              <li class="product-quiz-results__item color-{{ card_scheme }}">
+                {% render 'product-quiz-result', product: product %}
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..results_limit) -%}
+              <li class="product-quiz-results__item color-{{ card_scheme }}">
+                {%- liquid
+                  # Shopify ships product-1 … product-6 placeholders only.
+                  assign placeholder_index = i | minus: 1 | modulo: 6 | plus: 1
+                -%}
+                {% render 'product-quiz-result', index: placeholder_index %}
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endif -%}
+      </ul>
+      <button
+        type="button"
+        class="product-quiz-results__nav swiper-button swiper-button-prev btn swiper-button--drop-shadow"
+        aria-label="{{ 'general.slider.previous_slide' | t }}"
+      >
+        <span class="btn__text">{% render 'icon-caret-left' %}</span>
+      </button>
+      <button
+        type="button"
+        class="product-quiz-results__nav swiper-button swiper-button-next btn swiper-button--drop-shadow"
+        aria-label="{{ 'general.slider.next_slide' | t }}"
+      >
+        <span class="btn__text">{% render 'icon-caret-right' %}</span>
+      </button>
+    </div>
+    <template data-quiz-row-template>
+      <li class="product-quiz-results__item color-{{ card_scheme }}"></li>
+    </template>
+    <template data-quiz-skeleton-template>
+      <li
+        class="product-quiz-results__item product-quiz-results__item--skeleton color-{{ card_scheme }}"
+        aria-hidden="true"
+        data-quiz-skeleton
+      >
+        {% render 'product-quiz-result-skeleton' %}
+      </li>
+    </template>
+  </div>
+</div>
