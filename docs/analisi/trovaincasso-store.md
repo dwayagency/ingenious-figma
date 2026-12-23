@@ -33,3 +33,23 @@ Store di sviluppo `trovaincasso-4v2pimfm.myshopify.com`, letto con l'Admin API i
 5. **Assenti:** recensioni, `icecat.scheda`, `custom.scheda_eprel` e gli altri documenti, prodotti per servizi e Garanzia+, foto della home, pagina Marche.
 6. **Disponibilità:** 23 prodotti hanno scorte che non coincidono con `icecat.filter_pronta_consegna`.
 7. **Marche senza logo nel tema:** CM, Airforce, Hotpoint, Nobili, Hisense, TASCA, Elleci, JURA, Gorenje, Pando (compare il nome).
+
+## Modifiche fatte nello store (2026-12-23)
+
+Script con la richiesta del cliente "correggi tutto questo". Copie e dati in [docs/shopify/trovaincasso-store](../shopify/trovaincasso-store).
+
+| Cosa | Dettaglio | Come tornare indietro |
+|---|---|---|
+| Classificazione | `catalog.*` scritto su 239 prodotti senza categoria e 711 lavelli senza tipologia, dove era vuoto (`classificazione-prodotti.csv`, con il criterio) | Svuotare i campi dei prodotti elencati |
+| Menu `main-menu` | Struttura del Figma, 3 livelli | `menu-backup-2026-12-23.json` |
+| Collezioni | Campi `custom.sottocategorie`, `famiglia`, `reparto`, `foto_ambiente`, `guida_*`, `plc.categoria`; modello `categoria-principale` su 7; 7 foto ambientate | Togliere modello e campi |
+| Nuove collezioni | `novita`, `piu-venduti`, `promo` (si riempie da sola con i prezzi barrati) | Eliminarle |
+| Foto | 22 file `ti-home-*` | Eliminarle da Contenuti › File |
+| Pagina | `marche`, modello `page.marche` | Eliminarla |
+| Servizi | 4 prodotti in **bozza, senza prezzo**: consegna, installazione, ritiro usato, Garanzia+ | Eliminarli |
+
+**Esclusi dalla classificazione (10):** climatizzatori Beko (nessuna categoria nell'albero), detergente, panno, alzata per torte, Smeg CPS615NR, due lavelli
+senza materiale indicato.
+
+**Servono dal cliente:** prezzi di servizi e Garanzia+, prezzi precedenti e prezzo minimo a 30 giorni, testi delle guide, prodotti da collegare a "Lasciati
+ispirare" (quelli delle foto non sono nel catalogo).

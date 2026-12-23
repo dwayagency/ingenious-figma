@@ -1,0 +1,362 @@
+[
+ {
+  "id": "gid://shopify/Menu/326903103835",
+  "handle": "main-menu",
+  "title": "Main menu",
+  "items": [
+   {
+    "id": "gid://shopify/MenuItem/821213331803",
+    "title": "Grandi elettrodomestici",
+    "type": "COLLECTION",
+    "url": "/collections/b2c-grande-elettrodomestico",
+    "resourceId": "gid://shopify/Collection/685943390555",
+    "items": [
+     {
+      "id": "gid://shopify/MenuItem/821213364571",
+      "title": "Cottura",
+      "type": "COLLECTION",
+      "url": "/collections/b2c-cottura",
+      "resourceId": "gid://shopify/Collection/685941555547",
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/821213397339",
+        "title": "Forni",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-forni",
+        "resourceId": "gid://shopify/Collection/685940998491"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821213430107",
+        "title": "Piani cottura",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-piani-cottura",
+        "resourceId": "gid://shopify/Collection/685941195099"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821213462875",
+        "title": "Cucine a libera installazione",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-cucine-a-libera-installazione",
+        "resourceId": "gid://shopify/Collection/685941326171"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821213495643",
+        "title": "Macchine caffè e cassetti da incasso",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-macchine-caffe-e-cassetti-da-incasso",
+        "resourceId": "gid://shopify/Collection/685941522779"
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/MenuItem/821213528411",
+      "title": "Cappe",
+      "type": "COLLECTION",
+      "url": "/collections/b2c-cappe",
+      "resourceId": "gid://shopify/Collection/686533706075",
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/821213561179",
+        "title": "Cappe aspiranti e filtranti",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-cappe-aspiranti-e-filtranti",
+        "resourceId": "gid://shopify/Collection/685941817691"
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/MenuItem/821213593947",
+      "title": "Freddo",
+      "type": "COLLECTION",
+      "url": "/collections/b2c-freddo",
+      "resourceId": "gid://shopify/Collection/685942407515",
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/821213626715",
+        "title": "Frigoriferi",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-frigoriferi",
+        "resourceId": "gid://shopify/Collection/685942047067"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821213659483",
+        "title": "Congelatori",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-congelatori",
+        "resourceId": "gid://shopify/Collection/685942145371"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821213692251",
+        "title": "Cantine vino",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-cantine-vino",
+        "resourceId": "gid://shopify/Collection/685942276443"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821213725019",
+        "title": "Abbattitori e ice maker",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-abbattitori-e-ice-maker",
+        "resourceId": "gid://shopify/Collection/685942374747"
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/MenuItem/821213757787",
+      "title": "Lavaggio",
+      "type": "COLLECTION",
+      "url": "/collections/b2c-lavaggio",
+      "resourceId": "gid://shopify/Collection/685942833499",
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/821213790555",
+        "title": "Lavastoviglie",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-lavastoviglie",
+        "resourceId": "gid://shopify/Collection/685942538587"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821213823323",
+        "title": "Lavatrici",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-lavatrici",
+        "resourceId": "gid://shopify/Collection/685942636891"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821213856091",
+        "title": "Asciugatrici",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-asciugatrici",
+        "resourceId": "gid://shopify/Collection/685942735195"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821213888859",
+        "title": "Lavasciuga",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-lavasciuga",
+        "resourceId": "gid://shopify/Collection/685942800731"
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/MenuItem/821213921627",
+      "title": "Lavelli e miscelatori",
+      "type": "COLLECTION",
+      "url": "/collections/b2c-lavelli-e-miscelatori",
+      "resourceId": "gid://shopify/Collection/685943357787",
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/821213954395",
+        "title": "Lavelli",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-lavelli",
+        "resourceId": "gid://shopify/Collection/685943062875"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821213987163",
+        "title": "Miscelatori",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-miscelatori",
+        "resourceId": "gid://shopify/Collection/685943292251"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/MenuItem/821214019931",
+    "title": "Piccoli elettrodomestici",
+    "type": "COLLECTION",
+    "url": "/collections/b2c-piccolo-elettrodomestico",
+    "resourceId": "gid://shopify/Collection/685944078683",
+    "items": [
+     {
+      "id": "gid://shopify/MenuItem/821214052699",
+      "title": "Preparazione cibi",
+      "type": "COLLECTION",
+      "url": "/collections/b2c-preparazione-cibi",
+      "resourceId": "gid://shopify/Collection/685943685467",
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/821214085467",
+        "title": "Planetarie e robot da cucina",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-planetarie-e-robot-da-cucina",
+        "resourceId": "gid://shopify/Collection/685943488859"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821214118235",
+        "title": "Frullatori e mixer",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-frullatori-e-mixer",
+        "resourceId": "gid://shopify/Collection/685943652699"
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/MenuItem/821214314843",
+      "title": "Colazione e caffè",
+      "type": "COLLECTION",
+      "url": "/collections/b2c-colazione-e-caffe",
+      "resourceId": "gid://shopify/Collection/685943947611",
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/821214347611",
+        "title": "Macchine da caffè",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-macchine-da-caffe",
+        "resourceId": "gid://shopify/Collection/685943816539"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821214380379",
+        "title": "Colazione",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-colazione",
+        "resourceId": "gid://shopify/Collection/685943914843"
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/MenuItem/821215232347",
+      "title": "Cottura da banco",
+      "type": "COLLECTION",
+      "url": "/collections/b2c-cottura-da-banco",
+      "resourceId": "gid://shopify/Collection/685944045915",
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/821215265115",
+        "title": "Friggitrici ad aria",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-friggitrici-ad-aria",
+        "resourceId": "gid://shopify/Collection/686535573851"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821215297883",
+        "title": "Macchine per sottovuoto",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-macchine-per-sottovuoto",
+        "resourceId": "gid://shopify/Collection/686535606619"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gid://shopify/MenuItem/821216182619",
+    "title": "Accessori",
+    "type": "COLLECTION",
+    "url": "/collections/b2c-accessori",
+    "resourceId": "gid://shopify/Collection/685945225563",
+    "items": [
+     {
+      "id": "gid://shopify/MenuItem/821216215387",
+      "title": "Accessori per elettrodomestici",
+      "type": "COLLECTION",
+      "url": "/collections/b2c-accessori-per-elettrodomestici",
+      "resourceId": "gid://shopify/Collection/685944602971",
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/821216248155",
+        "title": "Accessori forni",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-accessori-forni",
+        "resourceId": "gid://shopify/Collection/685944275291"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821216280923",
+        "title": "Accessori piani cottura",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-accessori-piani-cottura",
+        "resourceId": "gid://shopify/Collection/685944406363"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821216313691",
+        "title": "Accessori cappe",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-accessori-cappe",
+        "resourceId": "gid://shopify/Collection/685944570203"
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/MenuItem/821216346459",
+      "title": "Accessori per lavelli e miscelatori",
+      "type": "COLLECTION",
+      "url": "/collections/b2c-accessori-per-lavelli-e-miscelatori",
+      "resourceId": "gid://shopify/Collection/685944930651",
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/821216379227",
+        "title": "Accessori lavelli",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-accessori-lavelli",
+        "resourceId": "gid://shopify/Collection/685944799579"
+       },
+       {
+        "id": "gid://shopify/MenuItem/821216411995",
+        "title": "Accessori miscelatori",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-accessori-miscelatori",
+        "resourceId": "gid://shopify/Collection/685944897883"
+       }
+      ]
+     },
+     {
+      "id": "gid://shopify/MenuItem/821216444763",
+      "title": "Componenti cucina",
+      "type": "COLLECTION",
+      "url": "/collections/b2c-componenti-cucina",
+      "resourceId": "gid://shopify/Collection/685945192795",
+      "items": [
+       {
+        "id": "gid://shopify/MenuItem/821216477531",
+        "title": "Organizzazione",
+        "type": "COLLECTION",
+        "url": "/collections/b2c-organizzazione",
+        "resourceId": "gid://shopify/Collection/685945160027"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gid://shopify/Menu/326903136603",
+  "handle": "footer",
+  "title": "Footer menu",
+  "items": [
+   {
+    "id": "gid://shopify/MenuItem/810142990683",
+    "title": "Search",
+    "type": "SEARCH",
+    "url": "/search",
+    "resourceId": null,
+    "items": []
+   }
+  ]
+ },
+ {
+  "id": "gid://shopify/Menu/326903169371",
+  "handle": "customer-account-main-menu",
+  "title": "Customer account main menu",
+  "items": [
+   {
+    "id": "gid://shopify/MenuItem/810143023451",
+    "title": "Orders",
+    "type": "CUSTOMER_ACCOUNT_PAGE",
+    "url": "https://shopify.com/104152072539/account/orders",
+    "resourceId": "gid://shopify/CustomerAccountPage/165789729115",
+    "items": []
+   },
+   {
+    "id": "gid://shopify/MenuItem/810143056219",
+    "title": "Profile",
+    "type": "CUSTOMER_ACCOUNT_PAGE",
+    "url": "https://shopify.com/104152072539/account/profile",
+    "resourceId": "gid://shopify/CustomerAccountPage/165789761883",
+    "items": []
+   }
+  ]
+ }
+]
