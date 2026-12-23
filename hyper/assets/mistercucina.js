@@ -1042,3 +1042,50 @@ document.addEventListener('mc:wishlist-change', mcWishlistCountText);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { mcWishlistCountText(); mcWishlistPage(); });
 else { mcWishlistCountText(); mcWishlistPage(); }
 document.addEventListener('shopify:section:load', () => mcWishlistPage());
+
+/* Search results (Figma 09): category chips, "Pagine e guide" and tab counts from Shopify predictive search */
+(async function mcSearchExtra() {
+  const box = document.querySelector('[data-mc-search-extra]');
+  if (!(box instanceof HTMLElement)) return;
+  const terms = box.dataset.terms || '';
+  if (!terms) return;
+  try {
+    const url = `${root()}search/suggest.json?q=${encodeURIComponent(terms)}&resources[type]=collection,page,article&resources[limit]=10&resources[options][unavailable_products]=last`;
+    const response = await fetch(url, { headers: { Accept: 'application/json' } });
+    if (!response.ok) return;
+    const data = await response.json();
+    const res = data.resources?.results || {};
+    const cols = (res.collections || []).filter((c) => !/^(all|frontpage)$/.test(c.handle));
+    const pages = [...(res.pages || []), ...(res.articles || [])];
+    const esc = (t) => String(t || '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+    const chips = document.querySelector('[data-mc-search-chips]');
+    const tabC = document.querySelector('[data-mc-tab-categories]');
+    if (cols.length && chips instanceof HTMLElement) {
+      chips.querySelector('ul').innerHTML = cols.map((c) => `<li><a href="${esc(c.url)}">${esc(c.title)}</a></li>`).join('');
+      chips.hidden = false;
+      if (tabC instanceof HTMLElement) {
+        tabC.querySelector('span').textContent = String(cols.length);
+        tabC.hidden = false;
+      }
+    }
+    const pagesBox = document.querySelector('[data-mc-search-pages]');
+    const tabP = document.querySelector('[data-mc-tab-pages]');
+    if (pages.length && pagesBox instanceof HTMLElement) {
+      pagesBox.querySelector('ul').innerHTML = pages.map((p) => `<li><a href="${esc(p.url)}">${esc(p.title)} →</a></li>`).join('');
+      pagesBox.hidden = false;
+      if (tabP instanceof HTMLElement) {
+        tabP.querySelector('span').textContent = String(pages.length);
+        tabP.hidden = false;
+      }
+    }
+    const summary = document.querySelector('[data-mc-search-summary]');
+    if (summary instanceof HTMLElement) {
+      const parts = [`${summary.dataset.products} prodotti`];
+      if (cols.length) parts.push(`${cols.length} ${cols.length === 1 ? 'categoria' : 'categorie'}`);
+      if (pages.length) parts.push(`${pages.length} ${pages.length === 1 ? 'pagina' : 'pagine'}`);
+      summary.textContent = parts.join(' · ');
+    }
+  } catch (e) {
+    /* predictive search unavailable: the product results stay as they are */
+  }
+})();

@@ -5559,3 +5559,106 @@ cart-drawer button[name='checkout'] {
     font-size: 22px;
   }
 }
+
+/* Search results (Figma 09): tabs, category chips, "Pagine e guide" */
+.mc-search-extra {
+  display: grid;
+  gap: 16px;
+}
+
+.mc-search-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  border-bottom: 1px solid var(--mc-border, #e5e5ea);
+}
+
+.mc-search-tabs__tab {
+  margin-bottom: -1px;
+  padding: 10px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--mc-text-2, #5f6275);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mc-search-tabs__tab.is-active {
+  border-color: var(--mc-orange, #ca442e);
+  color: var(--mc-navy, #1b2140);
+}
+
+.mc-search-tabs__tab[hidden],
+.mc-search-chips[hidden],
+.mc-search-pages[hidden] {
+  display: none;
+}
+
+.mc-search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.mc-search-chips__label {
+  color: var(--mc-text-2, #5f6275);
+  font-size: 13px;
+}
+
+.mc-search-chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-search-chips__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 100px;
+  background: #f3f3f5;
+  color: var(--mc-navy, #1b2140);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.mc-search-chips__list a:hover {
+  background: #e7e7ec;
+}
+
+.mc-search-pages {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f3f3f5;
+}
+
+.mc-search-pages__title {
+  margin: 0 0 8px;
+  color: var(--mc-navy, #1b2140);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mc-search-pages__list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-search-pages__list a {
+  color: var(--mc-navy, #1b2140);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.mc-search-pages__list a:hover {
+  text-decoration: underline;
+}
