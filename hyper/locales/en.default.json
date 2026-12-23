@@ -779,7 +779,6 @@
     "wishlist_browse": "Browse products",
     "wishlist_js": "Turn on JavaScript to see your favourites.",
     "delivery_choice": "Delivery and installation",
-    "no_service": "No extra service",
     "compare_title": "Compare products",
     "compare_text": "Open a category, turn on “Compare” above the products and pick the ones you like: here you see them side by side.",
     "compare_open": "Open comparison",
@@ -789,6 +788,17 @@
     "tab_products": "Products",
     "tab_categories": "Categories",
     "tab_pages": "Pages",
-    "search_tabs": "Type of result"
+    "search_tabs": "Type of result",
+    "category": "Category",
+    "specs_more": "Show more ({{ count }} features)",
+    "specs_less": "Show less",
+    "delivery_floor": "Delivery to your floor",
+    "delivery_install": "Delivery to your floor and installation",
+    "excluded_removal": "Removal of the old one excluded",
+    "excluded_gas": "Removal of the old one and gas pipe excluded",
+    "pickup": "Pickup of the old appliance (WEEE)",
+    "pickup_note": "With delivery to your floor. Removal excluded",
+    "included": "Included",
+    "ean": "EAN"
   }
 }

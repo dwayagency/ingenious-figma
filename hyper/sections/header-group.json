@@ -28,11 +28,9 @@
           }
         },
         "ti_feedaty": {
-          "type": "ti_feedaty",
+          "type": "ti_html",
           "settings": {
-            "name": "Feedaty",
-            "score": "4,9",
-            "count": "2.087",
+            "html": "",
             "position": "left"
           }
         }

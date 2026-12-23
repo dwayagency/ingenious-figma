@@ -323,7 +323,7 @@
 
 .ti-highlights {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.6rem;
 }
 
@@ -352,11 +352,12 @@
 }
 
 .ti-document {
+  min-height: 2.8rem;
   display: flex;
   align-items: center;
   gap: 0.6rem;
   color: inherit;
-  font-size: 1.3rem;
+  font-size: 1.4rem;
 }
 
 .ti-document span {
@@ -369,16 +370,21 @@
   height: 1.6rem;
 }
 
-@media (max-width: 1279.98px) {
-  .ti-highlights {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.2rem;
-  }
-}
-
 @media (max-width: 767.98px) {
+  .ti-highlights {
+    gap: 0.8rem;
+  }
+
   .ti-highlight {
-    padding: 1.4rem;
+    padding: 1.2rem;
+  }
+
+  .ti-highlight .ti-highlight__value {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: clamp(1.4rem, 4.2vw, 1.8rem);
+    hyphens: auto;
   }
 
   .ti-warranty {
@@ -527,7 +533,7 @@
   }
 }
 
-/* ---------- Delivery choice by appliance group ---------- */
+/* ---------- Delivery and installation ---------- */
 .ti-delivery {
   margin: 0;
   padding: 0;
@@ -539,10 +545,72 @@
   padding: 0;
 }
 
-.ti-option--line .ti-option__box {
-  border-radius: 50%;
+.ti-delivery > input[data-ti-addon] {
+  display: none;
 }
 
-.ti-option--line .ti-option__name {
-  line-height: 1.35;
+.ti-delivery .ti-options {
+  gap: 0.8rem;
+}
+
+.ti-option__input:disabled + .ti-option__label {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Technical sheet: groups and "Scopri di più" ---------- */
+.js .ti-specs tr[hidden] {
+  display: none;
+}
+
+.no-js .ti-specs__extra {
+  display: table-row;
+}
+
+.no-js .ti-specs__toggle-row {
+  display: none;
+}
+
+.ti-tabs .ti-specs .ti-specs__group th {
+  width: auto;
+  background: var(--ti-on-accent);
+  color: #fff;
+}
+
+.ti-tabs .ti-specs .ti-specs__toggle-row td {
+  padding: 0;
+  border-top: 0.1rem solid rgb(var(--color-border));
+  background: rgb(var(--color-background));
+}
+
+.ti-tabs .ti-specs__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 5.2rem;
+  padding: 1.2rem 2.4rem;
+  border: 0;
+  background: none;
+  color: var(--ti-on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ti-tabs .ti-specs__toggle:hover {
+  background: rgb(var(--color-secondary-background));
+}
+
+.ti-specs__toggle [hidden] {
+  display: none;
+}
+
+.ti-specs__toggle svg {
+  transition: transform 0.2s ease;
+}
+
+.ti-specs__toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
 }

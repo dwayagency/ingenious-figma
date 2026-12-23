@@ -314,10 +314,9 @@
         </div>
       </div>
     {% endif %}
-    {%- if section.settings.ti_contacts != blank or section.settings.ti_feedaty != blank -%}
+    {%- if section.settings.ti_contacts != blank -%}
       <div class="ti-foot page-width lg:hidden">
-        {%- if section.settings.ti_contacts != blank -%}<div class="ti-foot__contacts">{{ section.settings.ti_contacts }}</div>{%- endif -%}
-        {%- if section.settings.ti_feedaty != blank -%}<p class="ti-foot__feedaty"><span aria-hidden="true">★</span> {{ section.settings.ti_feedaty | escape }}</p>{%- endif -%}
+        <div class="ti-foot__contacts">{{ section.settings.ti_contacts }}</div>
       </div>
     {%- endif -%}
     <div class="footer__bottom page-width page-width--{{ section.settings.container }}">
@@ -1498,12 +1497,6 @@
       "id": "ti_contacts",
       "label": "Contatti",
       "info": "Sostituisce la fascia dei contatti sopra il footer"
-    },
-    {
-      "type": "text",
-      "id": "ti_feedaty",
-      "label": "Recensioni",
-      "info": "Aggiornalo insieme a quello della barra superiore"
     },
     {
       "type": "checkbox",

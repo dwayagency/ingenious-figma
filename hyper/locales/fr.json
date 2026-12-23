@@ -780,7 +780,6 @@
     "wishlist_browse": "Découvrir les produits",
     "wishlist_js": "Activez JavaScript pour voir vos favoris.",
     "delivery_choice": "Livraison et installation",
-    "no_service": "Aucun service supplémentaire",
     "compare_title": "Comparer les produits",
     "compare_text": "Ouvrez une catégorie, activez « Comparer » et choisissez les produits : vous les verrez ici côte à côte.",
     "compare_open": "Ouvrir la comparaison",
@@ -790,6 +789,17 @@
     "tab_products": "Produits",
     "tab_categories": "Catégories",
     "tab_pages": "Pages",
-    "search_tabs": "Type de résultat"
+    "search_tabs": "Type de résultat",
+    "category": "Catégorie",
+    "specs_more": "En savoir plus ({{ count }} caractéristiques)",
+    "specs_less": "Voir moins",
+    "delivery_floor": "Livraison à l’étage",
+    "delivery_install": "Livraison à l’étage et installation",
+    "excluded_removal": "Démontage de l’ancien non compris",
+    "excluded_gas": "Démontage de l’ancien et tuyau de gaz non compris",
+    "pickup": "Reprise de l’ancien appareil (DEEE)",
+    "pickup_note": "Avec la livraison à l’étage. Démontage non compris",
+    "included": "Compris",
+    "ean": "EAN"
   }
 }

@@ -13,7 +13,7 @@
 -%}
 {%- capture tiles -%}
   {%- for line in lines -%}
-    {%- if shown == 4 -%}{%- break -%}{%- endif -%}
+    {%- if shown == 3 -%}{%- break -%}{%- endif -%}
     {%- liquid
       assign line_parts = line | split: ':'
       assign label_parts = line_parts[1] | split: '|'
@@ -38,6 +38,19 @@
   {%- endfor -%}
 {%- endcapture -%}
 {%- capture links -%}
+  {%- comment -%} PDFs of the product from Icecat: custom.documenti, [{"nome":"…","url":"…","tipo":"…"}] {%- endcomment -%}
+  {%- for file in product.metafields.custom.documenti.value -%}
+    {%- if file.url != blank and file.nome != blank -%}
+      <li>
+        <a class="ti-document" href="{{ file.url | escape }}" target="_blank" rel="noopener">
+          {%- render 'ti-spec-icon', name: 'file' -%}
+          <span>{{ file.nome | escape }}</span>
+          <span class="visually-hidden"> (PDF) {{ 'ti.new_tab' | t }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if product.metafields.custom.documenti.value != blank -%}{%- assign documents = 'custom.dima_incasso:template' | split: ',' -%}{%- endif -%}
   {%- for document in documents -%}
     {%- liquid
       assign document_parts = document | split: ':'

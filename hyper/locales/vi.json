@@ -779,7 +779,6 @@
     "wishlist_browse": "Xem sản phẩm",
     "wishlist_js": "Bật JavaScript để xem danh sách.",
     "delivery_choice": "Giao hàng và lắp đặt",
-    "no_service": "Không thêm dịch vụ",
     "compare_title": "So sánh sản phẩm",
     "compare_text": "Mở một danh mục, bật «So sánh» và chọn sản phẩm để xem cạnh nhau tại đây.",
     "compare_open": "Mở so sánh",
@@ -789,6 +788,17 @@
     "tab_products": "Sản phẩm",
     "tab_categories": "Danh mục",
     "tab_pages": "Trang",
-    "search_tabs": "Loại kết quả"
+    "search_tabs": "Loại kết quả",
+    "category": "Danh mục",
+    "specs_more": "Xem thêm ({{ count }} thông số)",
+    "specs_less": "Thu gọn",
+    "delivery_floor": "Giao tận tầng",
+    "delivery_install": "Giao tận tầng và lắp đặt",
+    "excluded_removal": "Không gồm tháo thiết bị cũ",
+    "excluded_gas": "Không gồm tháo thiết bị cũ và ống gas",
+    "pickup": "Thu hồi thiết bị cũ (WEEE)",
+    "pickup_note": "Kèm giao tận tầng. Không gồm tháo dỡ",
+    "included": "Đã bao gồm",
+    "ean": "EAN"
   }
 }

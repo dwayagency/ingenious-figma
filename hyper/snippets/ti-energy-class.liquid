@@ -37,6 +37,12 @@
     assign doc = product.metafields.custom.scheda_eprel
   endif
   assign doc_url = ''
+  for file in product.metafields.custom.documenti.value
+    if file.tipo == 'energy_label'
+      assign doc_url = file.url
+      break
+    endif
+  endfor
   if doc.value != blank
     if doc.type == 'file_reference'
       assign doc_url = doc | file_url

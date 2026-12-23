@@ -91,3 +91,13 @@ Finché la lingua principale resta l'inglese, un'app o l'auto-traduzione può ri
 - **Prodotti simili** (`ti-similar-products`): stessa sottocategoria, prezzo più vicino. Usati nel confronto e in "Potrebbe interessarti anche".
 - **Classe energetica:** forni e cappe sulla scala A+++–D (A è gialla), gli altri A–G. Sui piani cottura compare solo con cappa integrata.
 - **Wishlist:** cuore anche sulle card e sotto il titolo della scheda.
+
+## Scheda prodotto come MisterCucina (23/12/2026, sera)
+
+- **Consegna e installazione:** tre caselle (consegna / consegna e installazione, una esclude l'altra / ritiro dell'usato). Prezzi e varianti della tabella del
+  22/12: il ritiro è compreso, quindi si sceglie solo con una consegna. Su MisterCucina il ritiro da solo è un servizio a parte: qui non è stato creato.
+- **Specifiche tecniche:** 10 righe e "Scopri di più" per tutte le altre. Dal campo `icecat.scheda`, altrimenti dai campi filtro e dalla descrizione.
+- **PDF sotto "In evidenza":** campo `custom.documenti` (Icecat, script in `docs/shopify/trovaincasso-store/icecat/`). 564 prodotti su 1.825: le altre
+  marche non sono in Open Icecat e chiedono un account Full Icecat; elenco in `icecat/senza-pdf.csv`. Per annullare: `metafieldsDelete` dei due campi.
+- **In evidenza:** 3 riquadri. **Confronto:** 4 prodotti in tutto, titoli su 2 righe.
+- **Barra verde:** blocco "TI · Widget HTML" per il codice Feedaty; vuoto non mostra nulla. Tolti voto e numero scritti a mano, anche dal footer.

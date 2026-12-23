@@ -68,3 +68,34 @@ class TiTabs extends HTMLElement {
 }
 
 if (!customElements.get('ti-tabs')) customElements.define('ti-tabs', TiTabs);
+
+/* Delivery and installation (snippets/ti-pdp-block.liquid): one of the two, with or without the pickup of the old appliance.
+   The hidden add-on input carries the matching variant of the service product. */
+document.addEventListener('change', ({ target }) => {
+  const box = target.closest('[data-ti-delivery]');
+  if (!box || target.hasAttribute('data-ti-addon')) return;
+  const choices = [...box.querySelectorAll('[data-ti-choice]')];
+  if (target.checked && choices.includes(target)) {
+    choices.forEach((choice) => (choice.checked = choice === target));
+  }
+  const chosen = choices.find((choice) => choice.checked);
+  const pickup = box.querySelector('[data-ti-pickup]');
+  if (pickup) {
+    pickup.disabled = !chosen;
+    if (!chosen) pickup.checked = false;
+  }
+  const line = box.querySelector('[data-ti-addon]');
+  line.checked = Boolean(chosen);
+  line.dataset.variantId = chosen ? (pickup?.checked ? chosen.dataset.withPickup : chosen.dataset.tiChoice) : '';
+});
+
+/* Technical sheet: "Scopri di più" shows the other rows of the table */
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-ti-spec-toggle]');
+  if (!button) return;
+  const open = button.getAttribute('aria-expanded') !== 'true';
+  button.setAttribute('aria-expanded', String(open));
+  button.closest('[data-ti-spec]').querySelectorAll('.ti-specs__extra').forEach((row) => (row.hidden = !open));
+  button.querySelector('.ti-specs__toggle-open').hidden = open;
+  button.querySelector('.ti-specs__toggle-close').hidden = !open;
+});

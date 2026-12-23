@@ -47,7 +47,7 @@
   >
     {%- if recommendations.performed -%}
       {%- comment -%} Trovaincasso: the next similar products after the ones compared above; Shopify's own if there are none {%- endcomment -%}
-      {%- capture ti_similar -%}{%- if product -%}{%- render 'ti-similar-products', product: product, limit: limit, skip: 4 -%}{%- endif -%}{%- endcapture -%}
+      {%- capture ti_similar -%}{%- if product -%}{%- render 'ti-similar-products', product: product, limit: limit, skip: 3 -%}{%- endif -%}{%- endcapture -%}
       {%- liquid
         assign ti_similar = ti_similar | strip | split: ','
         if ti_similar.size > 1

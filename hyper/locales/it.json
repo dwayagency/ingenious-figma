@@ -780,7 +780,6 @@
     "wishlist_browse": "Scopri i prodotti",
     "wishlist_js": "Per vedere i preferiti attiva JavaScript.",
     "delivery_choice": "Consegna e installazione",
-    "no_service": "Nessun servizio aggiuntivo",
     "compare_title": "Confronta i prodotti",
     "compare_text": "Apri una categoria, attiva «Confronta» sopra i prodotti e scegli quelli che ti interessano: qui li rivedi fianco a fianco.",
     "compare_open": "Apri il confronto",
@@ -790,6 +789,17 @@
     "tab_products": "Prodotti",
     "tab_categories": "Categorie",
     "tab_pages": "Pagine",
-    "search_tabs": "Tipo di risultato"
+    "search_tabs": "Tipo di risultato",
+    "category": "Categoria",
+    "specs_more": "Scopri di più ({{ count }} caratteristiche)",
+    "specs_less": "Mostra meno",
+    "delivery_floor": "Consegna al piano",
+    "delivery_install": "Consegna al piano e installazione",
+    "excluded_removal": "Escluso smontaggio del vecchio",
+    "excluded_gas": "Escluso smontaggio del vecchio e tubo gas",
+    "pickup": "Ritiro dell’usato (RAEE)",
+    "pickup_note": "Con la consegna al piano. Escluso smontaggio del vecchio",
+    "included": "Compreso",
+    "ean": "EAN"
   }
 }

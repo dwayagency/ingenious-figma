@@ -551,58 +551,20 @@
   margin-inline-start: 0;
 }
 
-.ti-feedaty {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  color: inherit;
-  font-size: 1.3rem;
-  line-height: 2rem;
-  white-space: nowrap;
-}
-
-.ti-feedaty strong {
-  font-weight: 500;
-}
-
-.ti-feedaty .ti-stars {
-  width: 6.5rem;
-  height: 1.2rem;
-  -webkit-mask-size: 1.3rem 1.2rem;
-  mask-size: 1.3rem 1.2rem;
-}
-
-.ti-feedaty__count {
-  opacity: 0.8;
-  font-size: 1.2rem;
-}
-
-a.ti-feedaty:hover .ti-feedaty__count {
-  text-decoration: underline;
-}
-
 @media (max-width: 1023.98px) {
   .ti-topbar--desktop {
     display: none;
   }
 
-  /* Only the reviews, centred: links and socials are in the menu. */
-  .topbar__column:has(.ti-feedaty) {
+  /* Only the reviews widget, centred: links and socials are in the menu. */
+  .topbar__column:has(.ti-widget) {
     display: flex;
   }
 
-  .topbar__column:has(.ti-feedaty) > :not(.ti-feedaty),
+  .topbar__column:has(.ti-widget) > :not(.ti-widget),
   .topbar__column:empty,
   .topbar__center:not(:has(*)) {
     display: none;
-  }
-
-  .ti-feedaty {
-    font-size: 1.2rem;
-  }
-
-  .ti-feedaty__count {
-    font-size: 1.1rem;
   }
 }
 
@@ -692,20 +654,6 @@ a.ti-feedaty:hover .ti-feedaty__count {
     color: inherit;
   }
 
-  .ti-foot__feedaty {
-    display: inline-block;
-    margin: 1.6rem 0 0;
-    padding: 0.8rem 1.4rem;
-    border-radius: 0.6rem;
-    background: #fff;
-    color: #000;
-    font-size: 1.4rem;
-  }
-
-  .ti-foot__feedaty span {
-    color: var(--ti-on-accent);
-  }
-
   .footer .footer__bottom {
     padding-top: 2.4rem;
   }
@@ -722,4 +670,35 @@ a.ti-feedaty:hover .ti-feedaty__count {
 
 .quick-comparison-table__col-info .btn .btn__text {
   white-space: normal;
+}
+
+/* ---------- Comparison: titles on two lines at most ---------- */
+.quick-comparison-table__col-info h3 a {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ---------- Green bar: outside widget (Feedaty) ---------- */
+.ti-widget {
+  display: flex;
+  align-items: center;
+  max-height: 4rem;
+  overflow: hidden;
+}
+
+.ti-widget--empty {
+  padding: 0.2rem 1rem;
+  border: 0.1rem dashed rgb(255 255 255 / 0.5);
+  border-radius: 0.4rem;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 1023.98px) {
+  .topbar:has([data-ti-widget]:not([data-ready])) {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }

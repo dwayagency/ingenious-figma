@@ -1,37 +1,223 @@
 {%- doc -%}
-  Trovaincasso: "Specifiche tecniche" table. Rows, only when they have a value: brand, code and EAN; then the full sheet in
-  icecat.scheda (JSON `{"gruppi":[{"nome":"…","attributi":[{"nome":"…","valore":"…"}]}]}`) or, without it, the metafields
-  listed in Theme settings › Trovaincasso.
+  Trovaincasso: "Specifiche tecniche", as on MisterCucina. A row is shown only when it has a value:
+    1. brand, product code, EAN, category;
+    2. the full Icecat sheet, metafield icecat.scheda ({"gruppi":[{"nome":"…","attributi":[{"nome":"…","valore":"…"}]}]});
+    3. without it, the metafields listed in Theme settings › Trovaincasso, then the Icecat summary found in the
+       description ("Attribute: value, Attribute: value, …"), without repeating a label or a value.
+  The first 10 rows are visible; "Scopri di più" shows all the others (assets/ti-product.js).
 
   @param {object} product - Product
 {%- enddoc -%}
+
 {%- liquid
-  assign v = product.selected_or_first_available_variant
-  assign sheet = product.metafields.icecat.scheda.value
+  assign p = product
+  assign spec_fields = settings.ti_spec_fields
+  capture spec_rows
+    if p
+      assign basics = 'brand,product_code,ean,category' | split: ','
+      for basic in basics
+        assign basic_key = 'ti.' | append: basic
+        assign basic_label = basic_key | t
+        case basic
+          when 'brand'
+            assign basic_value = p.vendor
+          when 'product_code'
+            assign basic_value = p.selected_or_first_available_variant.sku
+          when 'ean'
+            assign basic_value = p.selected_or_first_available_variant.barcode
+          else
+            assign basic_value = p.metafields.catalog.sottocategoria.value | default: p.metafields.catalog.categoria.value
+        endcase
+        if basic_value != blank
+          echo '<tr><th scope="row">' | append: basic_label | append: '</th><td>'
+          echo basic_value | escape
+          echo '</td></tr>@@R@@'
+        endif
+      endfor
+    endif
+
+    assign full = p.metafields.icecat.scheda.value
+    if full.gruppi != blank
+      for g in full.gruppi
+        assign g_rows = ''
+        for a in g.attributi
+          if a.nome != blank and a.valore != blank
+            assign e_label = a.nome | escape
+            assign e_value = a.valore | escape
+            assign g_rows = g_rows | append: '<tr><th scope="row">' | append: e_label | append: '</th><td>' | append: e_value | append: '</td></tr>@@R@@'
+          endif
+        endfor
+        if g_rows != blank
+          if g.nome != blank
+            assign e_group = g.nome | escape
+            echo '<tr class="ti-specs__group"><th scope="rowgroup" colspan="2">' | append: e_group | append: '</th></tr>@@R@@'
+          endif
+          echo g_rows
+        endif
+      endfor
+      assign spec_fields = ''
+    endif
+    assign seen_labels = '|'
+    assign seen_values = '|'
+
+    assign lines = spec_fields | newline_to_br | replace: '<br />', '|' | split: '|'
+    for line in lines
+      assign parts = line | strip | split: ':'
+      if parts.size < 2
+        continue
+      endif
+      assign path = parts.first | strip
+      assign label = line | strip | remove_first: parts.first | remove_first: ':' | strip
+      assign path_parts = path | split: '.'
+      if path_parts.size != 2
+        continue
+      endif
+      assign mf = p.metafields[path_parts[0]][path_parts[1]]
+      if mf == blank or mf.value == blank
+        continue
+      endif
+
+      assign value = ''
+      if mf.type contains 'metaobject_reference'
+        capture value
+          for item in mf.value
+            unless forloop.first
+              echo ', '
+            endunless
+            assign item_label = item.label.value | default: item.name.value | default: item.title.value | default: item.system.handle
+            echo item_label | escape
+          endfor
+        endcapture
+      else
+        assign value = mf | metafield_text | escape
+      endif
+
+      if value != blank
+        echo '<tr><th scope="row">'
+        echo label | escape
+        echo '</th><td>' | append: value | append: '</td></tr>@@R@@'
+        assign seen_labels = seen_labels | append: label | downcase | append: '|'
+        assign seen_values = seen_values | append: value | downcase | append: '|'
+      endif
+    endfor
+
+    if full.gruppi == blank
+      assign summary = p.description | strip_html | replace: '&nbsp;', ' ' | strip_newlines | strip
+      assign first_sentence = summary | split: '. ' | first
+      assign rest = summary | remove_first: first_sentence | remove_first: '. ' | strip
+      if first_sentence contains ':'
+        assign rest = summary
+      endif
+      assign colon_count = rest | split: ': ' | size
+      if colon_count > 2 and rest.size < 3000
+        assign rest = rest | remove_last: '.' | replace: '. ', ', ' | append: ', '
+        assign segs = rest | split: ', '
+        assign pend_label = ''
+        assign pend_value = ''
+        for seg in segs
+          assign seg = seg | strip
+          if seg == blank
+            continue
+          endif
+          if seg contains ': '
+            assign is_new = true
+          else
+            assign first_char = seg | slice: 0
+            assign lower_char = first_char | downcase
+            if first_char == lower_char and pend_label != blank
+              assign is_new = false
+            else
+              assign is_new = true
+            endif
+          endif
+          if is_new == false
+            assign pend_value = pend_value | append: ', ' | append: seg
+            continue
+          endif
+          # flush the pending row, then start the new one
+          if pend_label != blank and pend_label.size <= 80
+            assign k_label = '|' | append: pend_label | downcase | append: '|'
+            assign v_low = pend_value | downcase
+            assign k_value = '|' | append: v_low | append: '|'
+            assign dup = false
+            if seen_labels contains k_label
+              assign dup = true
+            elsif v_low != 'sì' and v_low != 'si' and v_low != 'no' and seen_values contains k_value
+              assign dup = true
+            endif
+            unless dup
+              assign e_label = pend_label | escape
+              assign e_value = pend_value | escape
+              echo '<tr><th scope="row">' | append: e_label | append: '</th><td>' | append: e_value | append: '</td></tr>@@R@@'
+              assign seen_labels = seen_labels | append: pend_label | downcase | append: '|'
+            endunless
+          endif
+          if seg contains ': '
+            assign pend_label = seg | split: ': ' | first | strip
+            assign pend_value = seg | remove_first: pend_label | remove_first: ':' | strip
+          else
+            assign pend_label = seg
+            assign pend_value = 'Sì'
+          endif
+        endfor
+        if pend_label != blank and pend_label.size <= 80
+          assign k_label = '|' | append: pend_label | downcase | append: '|'
+          assign v_low = pend_value | downcase
+          assign k_value = '|' | append: v_low | append: '|'
+          assign dup = false
+          if seen_labels contains k_label
+            assign dup = true
+          elsif v_low != 'sì' and v_low != 'si' and v_low != 'no' and seen_values contains k_value
+            assign dup = true
+          endif
+          unless dup
+            assign e_label = pend_label | escape
+              assign e_value = pend_value | escape
+              echo '<tr><th scope="row">' | append: e_label | append: '</th><td>' | append: e_value | append: '</td></tr>@@R@@'
+          endunless
+        endif
+      endif
+    endif
+  endcapture
+  assign spec_rows = spec_rows | strip
 -%}
-{%- capture rows -%}
-  {%- if product.vendor != blank -%}<tr><th scope="row">{{ 'ti.brand' | t }}</th><td>{{ product.vendor | escape }}</td></tr>{%- endif -%}
-  {%- if v.sku != blank -%}<tr><th scope="row">{{ 'ti.product_code' | t }}</th><td>{{ v.sku | escape }}</td></tr>{%- endif -%}
-  {%- if v.barcode != blank -%}<tr><th scope="row">EAN</th><td>{{ v.barcode | escape }}</td></tr>{%- endif -%}
-  {%- if sheet.gruppi != blank -%}
-    {%- for group in sheet.gruppi -%}
-      {%- for item in group.attributi -%}
-        {%- if item.nome != blank and item.valore != blank -%}
-          <tr><th scope="row">{{ item.nome | escape }}</th><td>{{ item.valore | escape }}</td></tr>
-        {%- endif -%}
-      {%- endfor -%}
-    {%- endfor -%}
-  {%- else -%}
-    {%- assign lines = settings.ti_spec_fields | newline_to_br | strip_newlines | split: '<br />' -%}
-    {%- for line in lines -%}
-      {%- assign line_parts = line | split: ':' -%}
-      {%- capture value -%}{%- render 'ti-metafield-text', product: product, path: line_parts[0] -%}{%- endcapture -%}
-      {%- assign value = value | strip -%}
-      {%- if value != blank -%}<tr><th scope="row">{{ line_parts[1] | strip | escape }}</th><td>{{ value }}</td></tr>{%- endif -%}
-    {%- endfor -%}
-  {%- endif -%}
-{%- endcapture -%}
-{%- assign rows = rows | strip -%}
-{%- if rows != blank -%}
-  <table class="ti-specs"><tbody>{{ rows }}</tbody></table>
+{%- if spec_rows != blank -%}
+  {%- liquid
+    assign max_rows = 10
+    assign rows = spec_rows | split: '@@R@@'
+    assign shown = ''
+    assign more = ''
+    assign more_count = 0
+    for r in rows
+      assign r = r | strip
+      if r == blank
+        continue
+      endif
+      if forloop.index0 < max_rows
+        assign shown = shown | append: r
+      else
+        assign more = more | append: r
+        unless r contains 'ti-specs__group'
+          assign more_count = more_count | plus: 1
+        endunless
+      endif
+    endfor
+  -%}
+  <table class="ti-specs" data-ti-spec>
+    <tbody>
+      {{- shown -}}
+      {%- if more != blank -%}
+        {{- more | replace: '<tr>', '<tr class="ti-specs__extra" hidden>' | replace: '<tr class="ti-specs__group">', '<tr class="ti-specs__group ti-specs__extra" hidden>' -}}
+        <tr class="ti-specs__toggle-row">
+          <td colspan="2">
+            <button type="button" class="ti-specs__toggle" aria-expanded="false" data-ti-spec-toggle>
+              <span class="ti-specs__toggle-open">{{ 'ti.specs_more' | t: count: more_count }}</span>
+              <span class="ti-specs__toggle-close" hidden>{{ 'ti.specs_less' | t }}</span>
+              {%- render 'icon-caret-down', size: 'small' -%}
+            </button>
+          </td>
+        </tr>
+      {%- endif -%}
+    </tbody>
+  </table>
 {%- endif -%}
