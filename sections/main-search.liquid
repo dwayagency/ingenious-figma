@@ -58,7 +58,22 @@
       </motion-element>
     </{{ section.settings.heading_tag }}>
     {%- if mc_search_head -%}
-      <p class="mc-search-head__count m-0" role="status">{{ 'templates.search.results_with_count' | t: terms: search.terms, count: search.results_count }}</p>
+      <p class="mc-search-head__count m-0" role="status" data-mc-search-summary data-products="{{ search.results_count }}">{{ 'templates.search.results_with_count' | t: terms: search.terms, count: search.results_count }}</p>
+      {%- comment -%}
+        Figma 09: tabs Prodotti / Categorie / Pagine and "Cerchi una categoria?" chips. Categories and pages come from
+        Shopify's predictive search (assets/mistercucina.js, data-mc-search-extra); empty groups stay hidden.
+      {%- endcomment -%}
+      <div class="mc-search-extra" data-mc-search-extra data-terms="{{ search.terms | escape }}">
+        <nav class="mc-search-tabs" aria-label="Tipo di risultato">
+          <a class="mc-search-tabs__tab is-active" href="#ProductGridContainer" aria-current="true">Prodotti ({{ search.results_count }})</a>
+          <a class="mc-search-tabs__tab" href="#McSearchCategories" data-mc-tab-categories hidden>Categorie (<span>0</span>)</a>
+          <a class="mc-search-tabs__tab" href="#McSearchPages" data-mc-tab-pages hidden>Pagine (<span>0</span>)</a>
+        </nav>
+        <div class="mc-search-chips" id="McSearchCategories" data-mc-search-chips hidden>
+          <span class="mc-search-chips__label">Cerchi una categoria?</span>
+          <ul class="mc-search-chips__list" role="list"></ul>
+        </div>
+      </div>
     {%- else -%}
       <div class="template-search__search flex items-center justify-center relative">
         {%- render 'predictive-search', context: 'page' -%}
@@ -157,6 +172,10 @@
         >
           <div class="sticky-element z-8" style="--sticky-offset: 7.2rem;">
             {%- render 'facets', context: 'vertical', results: search, enable_sorting: enable_sorting -%}
+            <div class="mc-search-pages" id="McSearchPages" data-mc-search-pages hidden>
+              <p class="mc-search-pages__title">Pagine e guide</p>
+              <ul class="mc-search-pages__list" role="list"></ul>
+            </div>
           </div>
         </div>
       {%- endif -%}
