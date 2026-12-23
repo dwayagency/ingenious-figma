@@ -1,0 +1,68 @@
+/* Trovaincasso: "Lasciati ispirare" (Figma 1:3384, 118:2848) */
+.ti-looks { --look-height: clamp(38rem, 27vw, 50.8rem); display: block; }
+.ti-looks .ti-looks__title { margin: 0 0 3.2rem; }
+
+/* The row runs to the right edge of the window */
+.shopify-section:has(> .section--padding .ti-looks) { overflow-x: clip; }
+.ti-looks .ti-looks__row { display: flex; gap: 0.8rem; margin: 0; margin-inline-end: calc(50% - 50vw); padding: 0; padding-inline-end: calc(50vw - 50%); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; list-style: none; }
+.ti-looks__row::-webkit-scrollbar { display: none; }
+
+.ti-look { position: relative; flex: none; width: calc(var(--look-height) * 1.909); height: var(--look-height); overflow: hidden; scroll-snap-align: start; container-type: size; }
+.ti-look--narrow { width: calc(var(--look-height) * 0.931); }
+
+/* The scene covers the card and keeps the photo's proportions, so the dots stay on the products however it is cropped */
+.ti-look__scene { position: absolute; top: 50%; left: 50%; width: max(100cqw, 100cqh * var(--ratio)); aspect-ratio: var(--ratio); transform: translate(-50%, -50%); }
+.ti-look__scene > :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.ti-look__dot { display: grid; position: absolute; z-index: 1; top: var(--top); left: var(--left); place-items: center; width: 4.8rem; height: 4.8rem; margin: -2.4rem 0 0 -2.4rem; border-radius: 50%; background: rgb(255 255 255 / 0.35); }
+.ti-look__dot::before { width: 2.6rem; height: 2.6rem; border: 0.8rem solid #fff; border-radius: 50%; background: var(--ti-on-accent); box-shadow: 0 0.2rem 0.8rem rgb(0 0 0 / 0.25); content: ''; }
+.ti-look__dot:hover { background: rgb(255 255 255 / 0.6); }
+.ti-look__dot.is-open { z-index: 2; }
+
+.ti-look__label { display: none; position: absolute; top: 50%; inset-inline-start: calc(100% + 0.6rem); width: max-content; max-width: min(25rem, 100cqw - 1cqw * var(--x) - 4.4rem); padding: 1rem 1.4rem; border-radius: 0.8rem; background: #fff; box-shadow: 0 0.4rem 1.6rem rgb(0 0 0 / 0.15); color: #000; font-size: 1.2rem; line-height: 1.4; transform: translateY(-50%); }
+.ti-look__dot--left .ti-look__label { inset-inline: auto calc(100% + 0.6rem); max-width: min(25rem, 1cqw * var(--x) - 4.4rem); }
+.ti-look__dot.is-open .ti-look__label { display: grid; gap: 0.2rem; }
+.ti-look__label strong { display: -webkit-box; overflow: hidden; font-size: 1.4rem; font-weight: 600; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.ti-look__label > span { color: var(--ti-on-accent); font-weight: 500; }
+
+.ti-look .ti-look__open { display: flex; position: absolute; z-index: 3; right: 1.6rem; bottom: 1.6rem; align-items: center; gap: 0.8rem; height: 4.4rem; padding: 0 0.8rem 0 1.6rem; border: 0; border-radius: 10rem; background: #fff; box-shadow: 0 0.2rem 1rem rgb(0 0 0 / 0.15); color: #000; font: inherit; font-size: 1.5rem; font-weight: 500; cursor: pointer; }
+.ti-look .ti-look__open:hover { background: var(--ti-accent); }
+.ti-look__count { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: var(--ti-on-accent); color: #fff; font-size: 1.3rem; }
+
+/* ---------- Bar and arrows ---------- */
+.ti-looks__controls { display: flex; align-items: center; gap: 1.2rem; margin-top: 2.4rem; }
+.ti-looks__controls[hidden] { display: none; }
+.ti-looks__bar { flex: 1; height: 0.2rem; margin-inline-end: 1.6rem; background: rgb(var(--color-border)); }
+.ti-looks__bar span { display: block; height: 100%; background: rgb(var(--color-foreground)); }
+.ti-looks .ti-looks__controls button { display: grid; place-items: center; width: 4.8rem; height: 4.8rem; padding: 0; border: 0.1rem solid rgb(var(--color-border)); border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.ti-looks .ti-looks__controls button:not(:disabled):hover { border-color: var(--ti-on-accent); background: var(--ti-on-accent); color: #fff; }
+.ti-looks .ti-looks__controls button:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------- Product list ---------- */
+.ti-look-list { width: min(46rem, 100vw - 3.2rem); max-height: calc(100dvh - 3.2rem); margin: auto; padding: 0; border: 0; border-radius: 1rem; background: rgb(var(--color-background)); color: rgb(var(--color-foreground)); }
+.ti-look-list::backdrop { background: rgb(0 0 0 / 0.5); }
+.ti-look-list__head { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.2rem 1.2rem 2rem; border-bottom: 0.1rem solid rgb(var(--color-border)); }
+.ti-look-list .ti-look-list__head h3 { margin: 0; font-size: 2rem; }
+.ti-look-list .ti-look-list__head button { display: grid; place-items: center; width: 4.4rem; height: 4.4rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.ti-look-list ul { margin: 0; padding: 0 2rem; list-style: none; }
+.ti-look-list li + li { border-top: 0.1rem solid rgb(var(--color-border)); }
+.ti-look-list a { display: flex; align-items: center; gap: 1.4rem; padding-block: 1.4rem; color: inherit; }
+.ti-look-list__photo { flex: none; width: 7.2rem; height: 7.2rem; padding: 0.6rem; border-radius: 0.6rem; background: rgb(var(--color-secondary-background)); }
+.ti-look-list__photo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.ti-look-list__name { flex: 1; font-size: 1.5rem; line-height: 1.35; }
+.ti-look-list__name strong { display: block; margin-top: 0.4rem; color: var(--ti-on-accent); font-size: 1.7rem; }
+.ti-look-list a:hover .ti-look-list__name { text-decoration: underline; }
+.ti-look-list__note { margin: 0; padding: 1.2rem 2rem 2rem; color: rgb(var(--color-subtext)); font-size: 1.3rem; }
+
+@media (max-width: 767.98px) {
+  .ti-looks { --look-height: 32rem; }
+  .ti-looks .ti-looks__title { margin-bottom: 1.6rem; }
+  .ti-looks .ti-looks__row { gap: 1.2rem; }
+  .ti-look, .ti-look--narrow { width: 28rem; border-radius: 1.2rem; }
+  .ti-look__dot { width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; background: radial-gradient(circle, rgb(255 255 255 / 0.4) 1.7rem, transparent 1.75rem); }
+  .ti-look__dot::before { width: 2.2rem; height: 2.2rem; border-width: 0.65rem; }
+  .ti-look__dot.is-open .ti-look__label { display: none; }
+  .ti-look .ti-look__open { right: auto; left: 1.2rem; bottom: 1.2rem; height: 3.6rem; font-size: 1.3rem; }
+  .ti-look__count { width: 2.2rem; height: 2.2rem; font-size: 1.2rem; }
+  .ti-looks__controls { display: none; }
+}

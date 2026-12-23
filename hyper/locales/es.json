@@ -801,6 +801,8 @@
     "pickup_note": "Con la entrega en tu piso. Desmontaje no incluido",
     "included": "Incluido",
     "ean": "EAN",
-    "with_code": "con el código"
+    "with_code": "con el código",
+    "shop_look": "Comprar el look",
+    "view_product": "Ver producto"
   }
 }

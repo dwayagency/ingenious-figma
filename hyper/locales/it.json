@@ -801,6 +801,8 @@
     "pickup_note": "Con la consegna al piano. Escluso smontaggio del vecchio",
     "included": "Compreso",
     "ean": "EAN",
-    "with_code": "con il codice"
+    "with_code": "con il codice",
+    "shop_look": "Acquista il look",
+    "view_product": "Vedi prodotto"
   }
 }

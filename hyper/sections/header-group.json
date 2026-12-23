@@ -73,7 +73,8 @@
         "navigation_padding_top": 0,
         "navigation_padding_bottom": 12,
         "menu": "main-menu",
-        "ti_mobile_links": "barra-superiore"
+        "ti_mobile_links": "barra-superiore",
+        "customer_account_style": "icon-only"
       },
       "blocks": {
         "ti_categories": {

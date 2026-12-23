@@ -111,3 +111,11 @@ Finché la lingua principale resta l'inglese, un'app o l'auto-traduzione può ri
 - Nei testi della linguetta `[codice]`, `[sconto]` e `[fine]` prendono i valori della promo.
 - **Notebook (1024-1599 px):** "Novità" banner + 3 prodotti; "Acquista per categoria" 4 per riga, 2 righe.
 - **Ricerca:** a pillola, centrata, larga fino a 900 px.
+
+## Lookbook "Lasciati ispirare" (23/12/2026)
+
+- Sezione `ti-lookbook` al posto dei tre riquadri `custom-content`: slider con foto larghe/strette, punti con nome e prezzo, "Acquista il look".
+- Foto `ti-home-lookbook-1..3.jpg` (originali larghi del Figma) in File. Prodotti nell'editor, fino a 4 per foto, con la posizione in %.
+- Uguali alla foto: Franke FMY 45 (caffè) e Franke FSM 804 (piano). Simili: Whirlpool GOWL 958 e Smeg SFP6401TB (la cucina Smeg non è a catalogo),
+  Whirlpool GWD1ABF (cassetto), Airforce B-OX TSE 90 (cappa Elica). Lo dice la nota nell'elenco dei prodotti.
+- Testata: profilo con la sola icona (`customer_account_style: icon-only`).

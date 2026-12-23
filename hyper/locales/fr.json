@@ -801,6 +801,8 @@
     "pickup_note": "Avec la livraison à l’étage. Démontage non compris",
     "included": "Compris",
     "ean": "EAN",
-    "with_code": "avec le code"
+    "with_code": "avec le code",
+    "shop_look": "Acheter le look",
+    "view_product": "Voir le produit"
   }
 }

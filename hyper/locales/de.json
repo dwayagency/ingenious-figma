@@ -800,6 +800,8 @@
     "pickup_note": "Mit der Lieferung in die Etage. Ohne Ausbau",
     "included": "Inklusive",
     "ean": "EAN",
-    "with_code": "mit dem Code"
+    "with_code": "mit dem Code",
+    "shop_look": "Look kaufen",
+    "view_product": "Produkt ansehen"
   }
 }

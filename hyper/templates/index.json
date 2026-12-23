@@ -1471,50 +1471,45 @@
       }
     },
     "ti_looks": {
-      "type": "custom-content",
+      "type": "ti-lookbook",
       "blocks": {
         "b1": {
-          "type": "lookbook_card_hotspot",
+          "type": "look",
           "settings": {
-            "icon_style": "dot",
-            "icon_color": "light",
-            "image": "shopify://shop_images/ti-home-look-1.jpg",
-            "image_ratio": "adapt",
-            "top_1": 37,
+            "image": "shopify://shop_images/ti-home-lookbook-1.jpg",
+            "narrow": false,
+            "product_1": "whirlpool-gowl-958-nb-nero-da-incasso-86-cm-gas-5-fornelloi",
+            "top_1": 27,
             "left_1": 50,
-            "top_2": 69,
-            "left_2": 50,
-            "width": "33%"
+            "product_2": "smeg-classic-sfp6401tb-forno-70-l-3000-w-nero-made-in-italy",
+            "top_2": 62,
+            "left_2": 50
           }
         },
         "b2": {
-          "type": "lookbook_card_hotspot",
+          "type": "look",
           "settings": {
-            "icon_style": "dot",
-            "icon_color": "light",
-            "image": "shopify://shop_images/ti-home-look-2.jpg",
-            "image_ratio": "adapt",
-            "top_1": 29,
-            "left_1": 41,
-            "top_2": 65,
-            "left_2": 87,
-            "top_3": 79,
-            "left_3": 41,
-            "width": "33%"
+            "image": "shopify://shop_images/ti-home-lookbook-2.jpg",
+            "narrow": true,
+            "product_1": "franke-fmy-45-cm-xs-automatica-macchina-per-espresso-1-8-l",
+            "top_1": 38,
+            "left_1": 42,
+            "product_2": "whirlpool-gwd1abf-cassetti-e-armadi-riscaldati-16-l-400-w-nero",
+            "top_2": 82,
+            "left_2": 42
           }
         },
         "b3": {
-          "type": "lookbook_card_hotspot",
+          "type": "look",
           "settings": {
-            "icon_style": "dot",
-            "icon_color": "light",
-            "image": "shopify://shop_images/ti-home-look-3.jpg",
-            "image_ratio": "adapt",
-            "top_1": 49,
-            "left_1": 50,
-            "top_2": 90,
-            "left_2": 50,
-            "width": "33%"
+            "image": "shopify://shop_images/ti-home-lookbook-3.jpg",
+            "narrow": false,
+            "product_1": "airforce-b-ox-tse-ix-a-90-cappa-aspirante-a-parete-acciaio-inox-495-m-h",
+            "top_1": 47,
+            "left_1": 52,
+            "product_2": "franke-fsm-804-i-b-bk-nero-da-incasso-77-cm-piano-cottura-a-induzione-4-fornelloi",
+            "top_2": 87,
+            "left_2": 52
           }
         }
       },
@@ -1524,18 +1519,8 @@
         "b3"
       ],
       "settings": {
-        "container": "fixed",
-        "color_scheme": "",
-        "section_header_alignment": "left",
-        "section_header_alignment_mobile": "inherit",
         "heading": "Lasciati ispirare: cucine complete",
-        "heading_size": "h2",
-        "heading_tag": "h2",
-        "description": "",
-        "column_gap": "2xs",
-        "row_gap": "inherit",
-        "swipe_on_mobile": true,
-        "columns_mobile": "1",
+        "note": "Prodotti del catalogo uguali o simili a quelli in foto.",
         "padding_top": 40,
         "padding_bottom": 40
       }

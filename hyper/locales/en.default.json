@@ -800,6 +800,8 @@
     "pickup_note": "With delivery to your floor. Removal excluded",
     "included": "Included",
     "ean": "EAN",
-    "with_code": "with the code"
+    "with_code": "with the code",
+    "shop_look": "Shop the look",
+    "view_product": "View product"
   }
 }
