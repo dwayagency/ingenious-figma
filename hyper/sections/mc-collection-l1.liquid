@@ -1,0 +1,126 @@
+{%- comment -%}
+  MisterCucina · L1 category landing (Figma 07 · 151:5431): title and description, a card per sub-category with
+  its types, best sellers, brands, then the guide section of the template. Shown only on L1 collections without
+  sorting / filters / pagination (snippets/mc-is-l1-landing.liquid); otherwise it renders nothing and the normal
+  banner + grid are shown.
+{%- endcomment -%}
+{%- capture mc_l1 -%}{% render 'mc-is-l1-landing' %}{%- endcapture -%}
+{%- if mc_l1 == 'true' -%}
+  {%- liquid
+    assign l1_link = blank
+    for top in linklists['main-menu'].links
+      for l1 in top.links
+        if l1.url == collection.url
+          assign l1_link = l1
+        endif
+      endfor
+    endfor
+    assign all_url = collection.url | append: '?sort_by=' | append: section.settings.all_sort
+  -%}
+  <div class="mc-l1 page-width page-width--{{ section.settings.container }}">
+    <div class="mc-l1__head">
+      <h1 class="mc-l1__title">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="mc-l1__desc rte">{{ collection.description | strip_html | truncatewords: 40 }}</div>
+      {%- endif -%}
+    </div>
+
+    <ul class="mc-l1__cats" role="list">
+      {%- for child in l1_link.links -%}
+        {%- liquid
+          assign c = child.object
+          if child.type != 'collection_link' or c == blank
+            continue
+          endif
+          if c.products_count == 0
+            continue
+          endif
+          assign img = c.image | default: c.featured_image | default: c.products.first.featured_image
+          capture types
+            render 'mc-menu-tree', handle: c.handle
+          endcapture
+          assign types = types | strip | split: ','
+        -%}
+        <li class="mc-l1__cat">
+          <a class="mc-l1__card" href="{{ c.url }}">
+            {%- if img != blank -%}
+              {{ img | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 990px) 25vw, 50vw', class: 'mc-l1__img', alt: '' }}
+            {%- endif -%}
+            <span class="mc-l1__card-text">
+              <span class="mc-l1__card-title">{{ child.title | escape }}</span>
+              <span class="mc-l1__card-count">{{ c.products_count }} prodotti</span>
+            </span>
+          </a>
+          {%- if types.size > 0 -%}
+            <ul class="mc-l1__types" role="list">
+              {%- for h in types limit: 6 -%}
+                {%- assign t = collections[h] -%}
+                {%- if t != blank and t.products_count > 0 -%}
+                  <li><a href="{{ t.url }}">{{ t.title | escape }}</a></li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    <div class="mc-l1__section-head">
+      <h2 class="mc-l1__h2">I più venduti in {{ collection.title | escape }}</h2>
+      <a class="mc-l1__all" href="{{ all_url }}">Vedi tutti i {{ collection.products_count }} prodotti →</a>
+    </div>
+    <div class="mc-l1__products f-grid f-grid--gap-small" style="--f-columns-mobile: 2; --f-columns-md: 3; --f-columns-lg: 5; --f-columns-xl: 5;">
+      {%- assign shown = 0 -%}
+      {%- for product in collection.products -%}
+        {%- if shown >= section.settings.products -%}{%- break -%}{%- endif -%}
+        {%- if product.tags contains 'mc-addon' or product.metafields.mc.fuori_produzione.value == true -%}{%- continue -%}{%- endif -%}
+        <div class="f-column product-column">{% render 'card-product', product: product, section_id: section.id %}</div>
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endfor -%}
+    </div>
+
+    {%- liquid
+      # brands in order of appearance among the first products of the category (best sellers first)
+      assign brand_list = '|'
+      for product in collection.products limit: 50
+        assign key = '|' | append: product.vendor | append: '|'
+        unless brand_list contains key or product.vendor == blank or product.tags contains 'mc-addon'
+          assign brand_list = brand_list | append: product.vendor | append: '|'
+        endunless
+      endfor
+      assign brand_list = brand_list | remove_first: '|' | split: '|'
+    -%}
+    {%- if brand_list.size > 0 -%}
+      <h2 class="mc-l1__h2">Le marche di {{ collection.title | escape }}</h2>
+      <ul class="mc-l1__brands" role="list">
+        {%- for v in brand_list limit: section.settings.brands -%}
+          <li>
+            <a href="{{ collection.url }}?filter.p.vendor={{ v | url_encode }}" aria-label="{{ v | escape }}">
+              {%- capture logo -%}{% render 'mc-brand-logo', vendor: v %}{%- endcapture -%}
+              {%- if logo contains '<img' or logo contains '<svg' -%}{{ logo }}{%- else -%}<span>{{ v | escape }}</span>{%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    <div class="mc-l1__cta">
+      <a class="btn btn--primary" href="{{ all_url }}">Vedi tutti i prodotti {{ collection.title | escape }} con i filtri</a>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MC · Categoria L1",
+  "tag": "section",
+  "class": "section section-mc-l1",
+  "settings": [
+    { "type": "select", "id": "container", "label": "Larghezza", "default": "fixed", "options": [ { "value": "fixed", "label": "Fissa" }, { "value": "full", "label": "Piena" } ] },
+    { "type": "range", "id": "products", "label": "Prodotti «I più venduti»", "min": 3, "max": 10, "step": 1, "default": 5 },
+    { "type": "range", "id": "brands", "label": "Marche mostrate", "min": 3, "max": 12, "step": 1, "default": 6 },
+    { "type": "select", "id": "all_sort", "label": "Ordine della lista completa", "default": "best-selling", "options": [ { "value": "best-selling", "label": "Più venduti" }, { "value": "manual", "label": "In evidenza" }, { "value": "price-ascending", "label": "Prezzo crescente" } ] }
+  ],
+  "presets": [ { "name": "MC · Categoria L1" } ]
+}
+{% endschema %}
