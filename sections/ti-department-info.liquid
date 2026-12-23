@@ -1,0 +1,112 @@
+{{ 'ti-category.css' | asset_url | stylesheet_tag }}
+{{ 'ti-department.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+{%- endstyle -%}
+{%- comment -%} Trovaincasso: brands of the category, buying guide and title of the full product list (Figma 152:4900) {%- endcomment -%}
+{%- liquid
+  assign brand_filter = null
+  for filter in collection.filters
+    if filter.param_name == 'filter.p.vendor'
+      assign brand_filter = filter
+      break
+    endif
+  endfor
+  assign shown = 0
+  assign guide_title = collection.metafields.custom.guida_titolo.value
+  assign guide = collection.metafields.custom.guida_testo
+-%}
+{%- capture brands -%}
+  {%- if brand_filter -%}
+    {%- assign values = brand_filter.values | sort: 'count' | reverse -%}
+    {%- for value in values -%}
+      {%- if value.count == 0 or shown >= section.settings.limit -%}{%- continue -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li><a class="ti-dep__brand" href="{{ collection.url }}?filter.p.vendor={{ value.value | url_encode }}#prodotti">{%- render 'ti-brand-logo', vendor: value.label -%}</a></li>
+    {%- endfor -%}
+  {%- else -%}
+    {%- for vendor in collection.all_vendors limit: section.settings.limit -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li><a class="ti-dep__brand" href="{% render 'ti-brand-url', vendor: vendor %}">{%- render 'ti-brand-logo', vendor: vendor -%}</a></li>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+<div class="section--padding">
+  <div class="page-width page-width--fixed ti-dep">
+    {%- if shown > 1 -%}
+      <h2 class="ti-dep__subtitle">{{ 'ti.brands_of' | t: title: collection.title | escape }}</h2>
+      <ul class="ti-dep__brands" role="list">{{ brands }}</ul>
+    {%- endif -%}
+    {%- if guide.value != blank -%}
+      <div class="ti-dep__guide">
+        {%- if guide_title != blank -%}<h2 class="ti-dep__subtitle">{{ guide_title | escape }}</h2>{%- endif -%}
+        <div class="rte">
+          {%- if guide.type == 'rich_text_field' -%}
+            {{- guide | metafield_tag -}}
+          {%- else -%}
+            <p>{{ guide.value | escape | newline_to_br }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+    <h2 class="ti-best__title ti-dep__products" id="prodotti">{{ 'ti.all_in' | t: title: collection.title | escape }}</h2>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "TI · Marche e guida",
+  "enabled_on": {
+    "templates": [
+      "collection"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Marche con più prodotti nella collezione, dal filtro Marca. Guida dai campi custom.guida_titolo e custom.guida_testo della collezione. Va subito sopra la griglia prodotti."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "label": "Marche",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Spazi"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Sopra",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Sotto",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "TI · Marche e guida"
+    }
+  ]
+}
+{% endschema %}

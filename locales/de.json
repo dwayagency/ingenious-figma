@@ -763,6 +763,9 @@
     "days_left": {
       "one": "noch 1 Tag",
       "other": "noch %n Tage"
-    }
+    },
+    "best_in": "Bestseller in {{ title }}",
+    "brands_of": "{{ title }}: die Marken",
+    "all_in": "Alle Produkte in {{ title }}"
   }
 }

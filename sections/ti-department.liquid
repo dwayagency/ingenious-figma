@@ -1,0 +1,159 @@
+{{ 'ti-category.css' | asset_url | stylesheet_tag }}
+{{ 'ti-department.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+{%- endstyle -%}
+{%- comment -%} Trovaincasso: top of a main category (Figma 152:4900, 164:6912): title, types as chips, tiles with the number of products {%- endcomment -%}
+{%- liquid
+  capture tree
+    render 'ti-department-tree', collection: collection, menu: section.settings.menu
+  endcapture
+  assign groups = tree | strip | split: '|'
+  # With several sub-categories the tiles show them; with only one they show its types.
+  assign tile_handles = ''
+  if groups.size > 1
+    for group in groups
+      assign group_handle = group | split: '>' | first
+      assign tile_handles = tile_handles | append: group_handle | append: ';'
+    endfor
+  else
+    assign tile_handles = groups[0] | split: '>' | last
+    unless groups[0] contains ';'
+      assign tile_handles = ''
+    endunless
+  endif
+  assign tile_handles = tile_handles | split: ';'
+-%}
+<div class="section--padding">
+  <div class="page-width page-width--fixed ti-dep">
+    <div class="ti-dep__head">
+      <h1 class="ti-dep__title">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}<div class="ti-dep__text rte">{{ collection.description }}</div>{%- endif -%}
+    </div>
+
+    {%- capture loose -%}
+      {%- for group in groups -%}
+        {%- liquid
+          assign parts = group | split: '>'
+          assign sub = collections[parts[0]]
+          if parts[1] != blank or groups.size == 1 and tile_handles.size == 0
+            continue
+          endif
+        -%}
+        <li><a class="ti-chip" href="{{ sub.url }}">{{ sub.title | escape }}</a></li>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- assign loose = loose | strip -%}
+    {%- for group in groups -%}
+      {%- liquid
+        assign parts = group | split: '>'
+        if parts[1] == blank
+          continue
+        endif
+        assign sub = collections[parts[0]]
+        assign types = parts[1] | split: ';'
+      -%}
+      <div class="ti-dep__group{% if groups.size == 1 %} ti-dep__group--only{% endif %}">
+        <h2 class="ti-dep__subtitle"><a href="{{ sub.url }}">{{ sub.title | escape }}</a></h2>
+        <ul class="ti-dep__chips" role="list">
+          {%- for type_handle in types -%}
+            {%- assign type = collections[type_handle] -%}
+            <li><a class="ti-chip" href="{{ type.url }}">{{ type.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+    {%- if loose != blank -%}<ul class="ti-dep__chips ti-dep__group" role="list">{{ loose }}</ul>{%- endif -%}
+
+    {%- if tile_handles.size > 0 -%}
+      <ul class="ti-dep__tiles" role="list">
+        {%- for tile_handle in tile_handles limit: section.settings.tiles -%}
+          {%- liquid
+            assign tile = collections[tile_handle]
+            assign room = tile.metafields.custom.foto_ambiente.value
+            assign photo = tile.featured_image | default: tile.products.first.featured_image
+            assign loading = 'lazy'
+            if forloop.first
+              assign loading = 'eager'
+            endif
+          -%}
+          <li>
+            <a class="ti-dep__tile{% if room != blank %} ti-dep__tile--room{% endif %}" href="{{ tile.url }}">
+              {%- if room != blank -%}
+                {{- room | image_url: width: 800 | image_tag: loading: loading, alt: '', widths: '396, 600, 800', sizes: '(max-width: 767px) 100vw, 400px' -}}
+              {%- elsif photo != blank -%}
+                {{- photo | image_url: width: 480 | image_tag: loading: loading, alt: '', widths: '240, 480', sizes: '240px' -}}
+              {%- endif -%}
+              <span class="ti-dep__name">{{ tile.title | escape }}</span>
+              <span class="ti-dep__count">{{ 'products.facets.product_count_simple' | t: count: tile.products_count }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "TI · Categoria principale",
+  "enabled_on": {
+    "templates": [
+      "collection"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Sottocategorie e tipologie vengono dal campo custom.sottocategorie della collezione oppure dal menu. I riquadri usano il campo custom.foto_ambiente (foto a tutto riquadro), altrimenti la foto della collezione o del primo prodotto."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu delle categorie",
+      "default": "main-menu"
+    },
+    {
+      "type": "range",
+      "id": "tiles",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "label": "Riquadri",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Spazi"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Sopra",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Sotto",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "TI · Categoria principale"
+    }
+  ]
+}
+{% endschema %}

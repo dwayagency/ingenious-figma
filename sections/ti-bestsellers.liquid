@@ -1,0 +1,115 @@
+{{ 'ti-category.css' | asset_url | stylesheet_tag }}
+{{ 'ti-department.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+{%- endstyle -%}
+{%- comment -%}
+  Trovaincasso: real best sellers of the category (Figma 152:4900). Liquid cannot sort, so when the page is in another order the
+  section asks for itself again with `sort_by=best-selling` (assets/ti-department.js). The title never tops other products.
+{%- endcomment -%}
+{%- liquid
+  assign order = collection.sort_by | default: collection.default_sort_by
+  assign filtered = false
+  for filter in collection.filters
+    if filter.active_values.size > 0 or filter.min_value.value != null or filter.max_value.value != null
+      assign filtered = true
+    endif
+  endfor
+  assign ready = false
+  if order == 'best-selling' and filtered == false and current_page == 1
+    assign ready = true
+  endif
+-%}
+{%- if collection.all_products_count > 0 -%}
+  <div class="section--padding">
+    <ti-bestsellers class="page-width page-width--fixed ti-best"{% unless ready %} data-url="{{ collection.url }}?sort_by=best-selling&section_id={{ section.id }}"{% endunless %}>
+      <div class="ti-best__head">
+        <h2 class="ti-best__title">{{ 'ti.best_in' | t: title: collection.title | escape }}</h2>
+        <a class="ti-best__all" href="#prodotti">{{ 'ti.see_all_short' | t }} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ti-best__row" data-cards>
+        {%- if ready -%}
+          {%- paginate collection.products by section.settings.limit -%}
+            {%- for product in collection.products -%}
+              <div class="ti-best__card">
+                {%- render 'card-product',
+                  product: product,
+                  parent_color_scheme: section.settings.color_scheme,
+                  section_id: section.id,
+                  index: forloop.index,
+                  loading: 'lazy',
+                  image_sizes: '(max-width: 767px) 45vw, 300px'
+                -%}
+              </div>
+            {%- endfor -%}
+          {%- endpaginate -%}
+        {%- endif -%}
+      </div>
+    </ti-bestsellers>
+  </div>
+  <script src="{{ 'ti-department.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TI · I più venduti",
+  "enabled_on": {
+    "templates": [
+      "collection"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "I prodotti più venduti della collezione, secondo Shopify."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schema colori",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 4,
+      "max": 10,
+      "step": 1,
+      "label": "Prodotti",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Spazi"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Sopra",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Sotto",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "TI · I più venduti"
+    }
+  ]
+}
+{% endschema %}
