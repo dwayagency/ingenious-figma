@@ -1,3 +1,6 @@
+{%- comment -%} MisterCucina: on L1 landings (snippets/mc-is-l1-landing.liquid) the section MC · Categoria L1 replaces this one {%- endcomment -%}
+{%- capture mc_l1 -%}{% render 'mc-is-l1-landing' %}{%- endcapture -%}
+{%- unless mc_l1 == 'true' -%}
 {{ 'collection.css' | asset_url | stylesheet_tag: preload: true }}
 <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
@@ -295,6 +298,8 @@
     </div>
   {%- endpaginate -%}
 </div>
+
+{%- endunless -%}
 
 {% schema %}
 {

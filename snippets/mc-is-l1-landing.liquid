@@ -1,0 +1,28 @@
+{%- doc -%}
+  Prints "true" when the collection page must show the L1 landing (Figma 07 · 151:5431) instead of banner + grid:
+  the collection is a second-level item of the menu "main-menu" with sub-categories (Cottura, Cappe, Freddo…), and the
+  shopper has not asked for the full list (no sorting, no active filter, first page). "Vedi tutti" links add
+  ?sort_by=… and open the full grid with filters.
+{%- enddoc -%}
+{%- liquid
+  assign is_l1 = false
+  for top in linklists['main-menu'].links
+    for l1 in top.links
+      if l1.url == collection.url and l1.links.size > 0
+        assign is_l1 = true
+      endif
+    endfor
+  endfor
+  if is_l1 and collection.sort_by == blank and current_page == 1
+    assign active = 0
+    for f in collection.filters
+      assign active = active | plus: f.active_values.size
+      if f.min_value.value != blank or f.max_value.value != blank
+        assign active = active | plus: 1
+      endif
+    endfor
+    if active == 0
+      echo 'true'
+    endif
+  endif
+-%}
