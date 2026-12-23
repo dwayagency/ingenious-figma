@@ -1,0 +1,42 @@
+# Sync with a validation gate, a branch guard and a 3-way merge that keeps Theme Editor changes.
+name: Sync installable theme
+
+on:
+  push:
+    branches:
+      - template-shopify-trovaincasso
+    paths:
+      - "hyper/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-tema-trovaincasso-installabile
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # workflow_dispatch from any other branch would publish that branch's hyper/ to the live theme.
+    if: github.ref == 'refs/heads/template-shopify-trovaincasso'
+    runs-on: ubuntu-latest
+    environment: shopify-live   # optional: required reviewers / wait timer in Settings > Environments
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate hyper/
+        run: |
+          python3 scripts/theme_preflight.py hyper
+          npm i --no-save --no-audit --no-fund @shopify/theme-check-node@4.2.0
+          node scripts/run-theme-check.cjs hyper --fail-level=error
+      - name: Publish hyper into tema-trovaincasso-installabile (3-way, stops on conflicts)
+        run: ./scripts/sync-hyper-installable.sh
+      - name: Summary
+        if: always()
+        run: |
+          git log -1 --format='%h %s%n%b' origin/tema-trovaincasso-installabile >> "$GITHUB_STEP_SUMMARY" || true
