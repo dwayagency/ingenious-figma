@@ -118,7 +118,8 @@
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "show_image": false
       },
       "disabled": true
     },
@@ -180,7 +181,8 @@
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 40,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "show_image": false
       },
       "disabled": true
     },
