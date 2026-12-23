@@ -55,6 +55,7 @@
     {%- liquid
       render 'meta-tags'
       render 'css-variables'
+      render 'ti-brand-styles'
 
       echo 'vendor.css' | asset_url | stylesheet_tag: preload: true
       echo 'theme.css' | asset_url | stylesheet_tag: preload: true

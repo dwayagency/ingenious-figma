@@ -110,7 +110,7 @@
     {%- endif -%}
     <a
       href="{{ routes.root_url }}"
-      class="h3 relative flex{% unless settings.logo %} header__logo--text{% else %} header__logo--image{% endunless %}"
+      class="h3 relative flex header__logo--image"
     >
       {%- if settings.logo != blank -%}
         {%- liquid
@@ -147,7 +147,15 @@
           class="logo header__logo--desktop md:block hidden"
         >
       {%- else -%}
-        {{ shop.name }}
+        {%- comment -%} Trovaincasso: the theme's own logo until one is uploaded in Theme settings › Logo {%- endcomment -%}
+        <img
+          src="{{ 'ti-logo-verde.svg' | asset_url }}"
+          loading="eager"
+          width="834"
+          height="231"
+          alt="{{ shop.name | escape }}"
+          class="logo header__logo--desktop ti-logo"
+        >
       {%- endif -%}
     </a>
     {%- if request.page_type == 'index' -%}
