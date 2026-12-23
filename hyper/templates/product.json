@@ -20,40 +20,51 @@
           "settings": {
             "show_soldout_badge": true,
             "show_sale_badge": true,
-            "sale_badge_type": "percentage"
+            "sale_badge_type": "percentage",
+            "badges_position": "media"
           }
+        },
+        "ti_brand": {
+          "type": "ti_brand",
+          "settings": {}
         },
         "title": {
           "type": "title",
           "settings": {
-            "heading_size": "h1"
+            "heading_size": "h2"
           }
         },
-        "meta": {
-          "type": "meta",
-          "settings": {
-            "link_color": "#044d3c",
-            "show_vendor": true,
-            "show_product_type": false,
-            "show_sku": true,
-            "show_barcode": true
-          }
-        },
-        "price": {
-          "type": "price",
+        "ti_rating": {
+          "type": "ti_rating",
           "settings": {}
         },
-        "inventory": {
-          "type": "inventory",
+        "ti_price": {
+          "type": "ti_price",
+          "settings": {}
+        },
+        "ti_availability": {
+          "type": "ti_availability",
+          "settings": {}
+        },
+        "ti_alternatives": {
+          "type": "ti_alternatives",
           "settings": {
-            "text_style": "body",
-            "inventory_threshold": 10,
-            "show_inventory_quantity": false
+            "heading": "Altre misure e finiture",
+            "text": "Ogni modello è un prodotto a sé: per un’altra misura o finitura scegli un altro modello."
           }
         },
-        "description": {
-          "type": "description",
-          "settings": {}
+        "ti_services": {
+          "type": "ti_services",
+          "settings": {
+            "heading": "Servizi Trovaincasso"
+          }
+        },
+        "ti_warranty": {
+          "type": "ti_warranty",
+          "settings": {
+            "heading": "Proteggi il tuo acquisto",
+            "show_link": true
+          }
         },
         "buy_buttons": {
           "type": "buy_buttons",
@@ -61,6 +72,27 @@
             "show_quantity_selector": true,
             "show_dynamic_checkout": false,
             "show_gift_card_recipient": false
+          }
+        },
+        "ti_delivery": {
+          "type": "ti_delivery",
+          "settings": {
+            "text": "<p>Consegna solo in Italia, esclusi Livigno e Campione d’Italia. Segnala eventuali danni entro 7 giorni dalla consegna.</p>"
+          }
+        },
+        "payment_info": {
+          "type": "payment_info",
+          "settings": {
+            "color_scheme": "scheme-info",
+            "heading": "Pagamento sicuro",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h5",
+            "description": "<p>I dati di pagamento sono trattati in modo sicuro: non conserviamo i dati della tua carta.</p>",
+            "show_payment_icons": true,
+            "show_below_product_media": false
           }
         },
         "complementary": {
@@ -78,59 +110,12 @@
             "enable_quick_add": true
           }
         },
-        "collapsible-row-1": {
-          "type": "collapsible_tab",
+        "ti_highlights": {
+          "type": "ti_highlights",
           "settings": {
-            "heading": "Consegna e installazione",
-            "heading_size": "h4",
-            "icon": "none",
-            "content": "<p>Spediamo in 24/48h i prodotti disponibili, solo in Italia (esclusi Livigno e Campione d’Italia). Consegna al piano, installazione a domicilio e ritiro dell’usato sono servizi su richiesta. Segnala eventuali danni entro 7 giorni dalla consegna.</p>",
-            "default_open": false,
-            "show_below_product_media": true
-          }
-        },
-        "collapsible-row-2": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Garanzia legale 24 mesi",
-            "heading_size": "h4",
-            "icon": "none",
-            "content": "<p>Tutti i prodotti sono coperti dalla garanzia legale di conformità di 24 mesi.</p>",
-            "default_open": false,
-            "show_below_product_media": true
-          }
-        },
-        "collapsible-row-3": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Resi entro 14 giorni",
-            "heading_size": "h4",
-            "icon": "none",
-            "content": "<p>Hai diritto di recesso entro 14 giorni dalla consegna. Contatta il servizio clienti per avviare la richiesta.</p>",
-            "default_open": false,
-            "show_below_product_media": true
-          }
-        },
-        "payment_info": {
-          "type": "payment_info",
-          "settings": {
-            "color_scheme": "scheme-info",
-            "heading": "Pagamento sicuro",
-            "highlight_style": "none",
-            "highlight_font_style": "italic",
-            "highlight_style_color": "",
-            "highlight_text_color": "",
-            "heading_size": "h5",
-            "description": "<p>I dati di pagamento sono trattati in modo sicuro: non conserviamo i dati della tua carta.</p>",
-            "show_payment_icons": true,
-            "show_below_product_media": true
-          }
-        },
-        "divider_pPz3Kw": {
-          "type": "divider",
-          "disabled": true,
-          "settings": {
-            "show_below_product_media": false
+            "heading": "In evidenza",
+            "show_below_product_media": true,
+            "fields": "icecat.filter_width: Larghezza | ruler\nicecat.filter_cooking_zones: Zone cottura | ring\nicecat.filter_extraction_type: Aspirazione | hood\nicecat.filter_net_capacity: Capacità | snow\nicecat.filter_load_capacity: Carico | weight\nicecat.filter_place_settings: Coperti | drop\nicecat.filter_power: Potenza | bolt\nicecat.filter_placement: Installazione | box"
           }
         },
         "sticky_atc_bar_7HgNgP": {
@@ -147,18 +132,19 @@
       },
       "block_order": [
         "badges",
+        "ti_brand",
         "title",
-        "meta",
-        "price",
-        "inventory",
-        "description",
+        "ti_rating",
+        "ti_price",
+        "ti_availability",
+        "ti_alternatives",
+        "ti_services",
+        "ti_warranty",
         "buy_buttons",
-        "complementary",
-        "collapsible-row-1",
-        "collapsible-row-2",
-        "collapsible-row-3",
+        "ti_delivery",
         "payment_info",
-        "divider_pPz3Kw",
+        "complementary",
+        "ti_highlights",
         "sticky_atc_bar_7HgNgP"
       ],
       "custom_css": [
@@ -175,7 +161,8 @@
         "enable_image_zoom": true,
         "enable_video_looping": true,
         "padding_top": 0,
-        "padding_bottom": 60
+        "padding_bottom": 60,
+        "media_ratio": "1/1"
       }
     },
     "quick_comparison_table_p9rdxW": {
@@ -259,11 +246,27 @@
         "show_section_divider": false,
         "divider_width": "fixed"
       }
+    },
+    "ti_tabs": {
+      "type": "ti-product-tabs",
+      "settings": {
+        "description_title": "Descrizione",
+        "specs_title": "Specifiche tecniche",
+        "delivery_title": "Consegna e installazione",
+        "warranty_title": "Garanzia legale 24 mesi",
+        "returns_title": "Resi entro 14 giorni",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "delivery_text": "<p>Spediamo in 24/48h i prodotti disponibili, solo in Italia (esclusi Livigno e Campione d’Italia). Consegna al piano, installazione a domicilio e ritiro dell’usato sono servizi su richiesta. Segnala eventuali danni entro 7 giorni dalla consegna.</p>",
+        "warranty_text": "<p>Tutti i prodotti sono coperti dalla garanzia legale di conformità di 24 mesi.</p>",
+        "returns_text": "<p>Hai diritto di recesso entro 14 giorni dalla consegna. Contatta il servizio clienti per avviare la richiesta.</p>"
+      }
     }
   },
   "order": [
     "breadcrumbs",
     "main",
+    "ti_tabs",
     "quick_comparison_table_p9rdxW",
     "related-products"
   ]

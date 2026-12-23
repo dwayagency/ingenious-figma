@@ -1,0 +1,34 @@
+{%- doc -%}
+  Trovaincasso: a product metafield as escaped text. Lists are joined with commas, metaobjects show their label or name.
+  Prints nothing when the value is missing or "N/D".
+
+  @param {object} product - Product
+  @param {string} path - "namespace.key"
+{%- enddoc -%}
+{%- liquid
+  assign path_parts = path | strip | split: '.'
+  assign field = product.metafields[path_parts[0]][path_parts[1]]
+  if field.value != blank
+    if field.type contains 'metaobject_reference'
+      if field.type contains 'list'
+        for item in field.value
+          unless forloop.first
+            echo ', '
+          endunless
+          assign item_text = item.label.value | default: item.name.value | default: item.title.value
+          echo item_text | escape
+        endfor
+      else
+        assign item_text = field.value.label.value | default: field.value.name.value | default: field.value.title.value
+        echo item_text | escape
+      endif
+    elsif field.type contains 'reference'
+      assign item_text = ''
+    else
+      assign value_text = field | metafield_text | strip
+      if value_text != 'N/D'
+        echo value_text | escape
+      endif
+    endif
+  endif
+-%}

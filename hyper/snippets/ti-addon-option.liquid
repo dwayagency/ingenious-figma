@@ -1,0 +1,28 @@
+{%- doc -%}
+  Trovaincasso: the input of a paid or free service of the product page (delivery to the floor, installation, pickup,
+  Garanzia+). A service is a real Shopify product chosen in Theme settings › Trovaincasso. When checked, the product form
+  adds it to the cart as a child line of the product (assets/ti-product.js, `AddonService` in assets/theme.js).
+
+  @param {object} service - Service product
+  @param {object} product - Product of the page
+  @param {string} type - `checkbox` or `radio`
+  @param {string} id - Input id
+  @param {string} icon - Icon shown beside the service in the cart
+  @param {string} [name] - Input name, for radios
+{%- enddoc -%}
+{%- assign service_variant = service.selected_or_first_available_variant -%}
+<input
+  type="{{ type }}"
+  id="{{ id }}"
+  {% if name != blank %}
+    name="{{ name }}"
+  {% endif %}
+  class="ti-option__input"
+  autocomplete="off"
+  data-ti-addon
+  data-variant-id="{{ service_variant.id }}"
+  data-product-id="{{ product.id }}"
+  data-for="{{ product.title | escape }}"
+  data-icon="{{ icon }}"
+  data-error="{{ 'products.product.addon.error' | t | escape }}"
+>

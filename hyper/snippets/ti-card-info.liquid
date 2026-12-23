@@ -21,9 +21,6 @@
     assign saving = sale_parts[2] | times: 1
     assign low30 = sale_parts[3] | times: 1
   endif
-
-  assign rating = product.metafields.reviews.rating.value
-  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
 -%}
 <div class="ti-card__main">
   {%- if show_vendor and product.vendor != blank or v.sku != blank -%}
@@ -46,19 +43,7 @@
       <span class="reversed-link__text">{{ product.title | escape }}</span>
     </a>
   </h3>
-  {%- if rating != blank and rating_count > 0 -%}
-    {%- liquid
-      assign rating_max = rating.scale_max | times: 1.0
-      assign rating_percent = rating.rating | times: 100.0 | divided_by: rating_max | round: 1
-      assign rating_text = rating.rating | round: 1 | replace: '.', ','
-      assign rating_max_text = rating.scale_max | round
-    -%}
-    <p class="ti-card__rating">
-      <span class="ti-stars" style="--ti-rating: {{ rating_percent }}%" role="img" aria-label="{{ 'ti.rating' | t: rating: rating_text, max: rating_max_text }}"></span>
-      <span class="ti-card__score" aria-hidden="true">{{ rating_text }}</span>
-      <span class="ti-card__reviews">({{ rating_count }}<span class="ti-desk">&nbsp;{{ 'ti.reviews' | t: count: rating_count }}</span>)</span>
-    </p>
-  {%- endif -%}
+  {%- render 'ti-rating', product: product -%}
   {%- render 'ti-card-specs', product: product -%}
 </div>
 <div class="ti-card__buy">

@@ -333,6 +333,35 @@ elementi nascosti senza dati, nessuno sbordo a 390, 820, 1280 e 1920 px. Da prov
 
 **Correzione alla card:** le foto con fondo bianco mostravano un riquadro bianco quando le animazioni di Hyper erano attive.
 
+### Scheda prodotto (Figma `46:1331`, `119:3037`)
+
+Anteprima (codice, CSS e JavaScript del tema, dati di prova): [trovaincasso-scheda-prodotto.png](../screenshots/theme/trovaincasso-scheda-prodotto.png).
+
+| Blocco | Fonte | Se manca |
+|---|---|---|
+| Marca, tipologia, EAN | `vendor`, `catalog.sottocategoria` o tipo, codice a barre | Nascosto |
+| Prezzo, sconto, disponibilità, energia | Stesse regole della card | — |
+| Altre misure e finiture | `custom.altri_modelli`, `custom.dimensione_colore` | Nascosto |
+| Servizi (fino a 3) | Prodotti scelti in Impostazioni tema › Trovaincasso | Nascosti |
+| Garanzia+ | Prodotto e vantaggi in Impostazioni tema › Trovaincasso | Nascosta |
+| In evidenza | `icecat.filter_*`; le fasce ("251-350 L", "> 60 cm") sono escluse | Nascosto |
+| Documenti | `custom.scheda_tecnica`, `custom.manuale`, `custom.dima_incasso`, `custom.scheda_eprel` | Nascosti |
+| Specifiche | `icecat.scheda` (JSON) oppure l'elenco in Impostazioni tema | Solo marca, codice, EAN |
+
+**Garanzia+:** la scelta iniziale è sempre "Garanzia di legge".
+
+**Servizi nel carrello.** Ogni servizio è un prodotto Shopify con il tag `mc-addon`. Entra come riga figlia dell'elettrodomestico
+(`parent_id`), con la stessa quantità. Hyper ne gestiva uno solo: `assets/theme.js` è stato esteso in 4 punti, segnalati con
+"Trovaincasso", e la logica è in `assets/ti-product.js`. Da ricontrollare a ogni aggiornamento di Hyper. Tag per escluderli:
+`no-servizi`, `no-garanzia`.
+
+**Non inclusi:** rate (servono i blocchi app di Klarna, Scalapay, PagoLight), recensioni (widget Feedaty), pacchetto incasso,
+Wishlist, Preventivo (B2B), "3,61 €/mese" della garanzia (non è una rata reale).
+
+**Verifiche** (browser, server locale, `/cart/add` simulato): scelta iniziale, prodotto da solo, 3 servizi con quantità 2,
+allineamento delle quantità, ritorno alla garanzia di legge, schede e fisarmonica, senza JavaScript, senza dati, nessuno sbordo a
+390, 1280, 1440 e 1920 px. **Da provare su uno store:** aggiunta reale delle righe figlie, ordine ed email di conferma.
+
 ## Fonti esterne
 
 - [Font disponibili in Shopify](https://shopify.dev/docs/storefronts/themes/architecture/settings/fonts)

@@ -15,18 +15,16 @@
         break
       endif
       assign line_parts = line | split: ':'
-      assign key_parts = line_parts[0] | strip | split: '.'
-      assign field = product.metafields[key_parts[0]][key_parts[1]]
-      if field.value == blank or field.type contains 'reference'
-        continue
-      endif
-      assign value = field | metafield_text | strip
-      if value == blank or value == 'N/D'
+      capture value
+        render 'ti-metafield-text', product: product, path: line_parts[0]
+      endcapture
+      assign value = value | strip
+      if value == blank
         continue
       endif
       assign printed = printed | plus: 1
     -%}
-    <li>{{ line_parts[1] | strip | escape }}: {{ value | escape }}</li>
+    <li>{{ line_parts[1] | strip | escape }}: {{ value }}</li>
   {%- endfor -%}
 {%- endcapture -%}
 {%- if printed > 0 -%}

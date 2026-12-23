@@ -1,0 +1,73 @@
+{%- doc -%}
+  Trovaincasso: "In evidenza" tiles and documents, under the gallery on desktop. Tiles come from the block setting, one
+  `namespace.key: Label | icon` per line: the first ones with a value are shown. Filter ranges of Icecat ("> 60 cm",
+  "251-350 L", "6+") are not the product's own value and are skipped.
+
+  @param {object} product - Product
+  @param {object} block - Block `ti_highlights`
+{%- enddoc -%}
+{%- liquid
+  assign shown = 0
+  assign lines = block.settings.fields | newline_to_br | strip_newlines | split: '<br />'
+  assign documents = 'custom.scheda_tecnica:sheet,custom.manuale:manual,custom.dima_incasso:template,custom.scheda_eprel:eprel' | split: ','
+-%}
+{%- capture tiles -%}
+  {%- for line in lines -%}
+    {%- if shown == 4 -%}{%- break -%}{%- endif -%}
+    {%- liquid
+      assign line_parts = line | split: ':'
+      assign label_parts = line_parts[1] | split: '|'
+      capture value
+        render 'ti-metafield-text', product: product, path: line_parts[0]
+      endcapture
+      assign value = value | strip
+      assign first_char = value | slice: 0
+      if value == blank or value contains '&lt;' or value contains '&gt;' or value contains '+'
+        continue
+      endif
+      if value contains '-' and '0123456789' contains first_char
+        continue
+      endif
+      assign shown = shown | plus: 1
+      assign icon_name = label_parts[1] | strip
+    -%}
+    <li class="ti-highlight">
+      <span class="ti-highlight__value">{% render 'ti-spec-icon', name: icon_name %}{{ value }}</span>
+      <span class="ti-pdp__muted">{{ label_parts[0] | strip | escape }}</span>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture links -%}
+  {%- for document in documents -%}
+    {%- liquid
+      assign document_parts = document | split: ':'
+      assign key_parts = document_parts[0] | split: '.'
+      assign field = product.metafields[key_parts[0]][key_parts[1]]
+      if field.value == blank
+        continue
+      endif
+      if field.type == 'file_reference'
+        assign document_url = field | file_url
+      else
+        assign document_url = field.value
+      endif
+      assign label_key = 'ti.document_' | append: document_parts[1]
+    -%}
+    <li>
+      <a class="ti-document" href="{{ document_url }}" target="_blank" rel="noopener">
+        {%- render 'ti-spec-icon', name: 'file' -%}
+        <span>{{ label_key | t }}</span>
+        <span class="visually-hidden"> {{ 'ti.new_tab' | t }}</span>
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- liquid
+  assign tiles = tiles | strip
+  assign links = links | strip
+-%}
+{%- if tiles != blank or links != blank -%}
+  <h2 class="ti-highlights__title">{{ block.settings.heading | escape }}</h2>
+  {%- if tiles != blank -%}<ul class="ti-highlights" role="list">{{ tiles }}</ul>{%- endif -%}
+  {%- if links != blank -%}<ul class="ti-documents" role="list">{{ links }}</ul>{%- endif -%}
+{%- endif -%}

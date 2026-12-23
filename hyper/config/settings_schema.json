@@ -2311,6 +2311,124 @@
         "max": 10,
         "step": 1,
         "default": 6
+      },
+      {
+        "type": "header",
+        "content": "Scheda prodotto"
+      },
+      {
+        "type": "textarea",
+        "id": "ti_spec_fields",
+        "label": "Specifiche tecniche",
+        "default": "icecat.filter_width: Larghezza\nicecat.filter_depth: Profondità\nicecat.filter_placement: Installazione\nicecat.filter_energy_class: Classe di efficienza energetica\nicecat.filter_color: Colore\nicecat.filter_wifi: Wi-Fi\nicecat.filter_power: Potenza (Watt)\nicecat.filter_cooking_zones: Zone cottura o fuochi\nshopify.stove-top-type: Tipo di piano cottura\nicecat.filter_extraction_type: Modalità di aspirazione\nicecat.filter_net_capacity: Capacità totale netta\nicecat.filter_cooling_system: Sistema di raffreddamento\nicecat.filter_freezer_position: Posizione congelatore\nicecat.filter_load_capacity: Capacità di carico\nicecat.filter_spin_speed: Velocità massima centrifuga\nicecat.filter_place_settings: Numero coperti\nicecat.filter_coffee_type: Tipologia macchina da caffè\nicecat.filter_sink_bowls: Numero vasche\nicecat.filter_sink_material: Materiale\nshopify.top-surface-material: Materiale superficie\nshopify.control-type: Tipo di comandi\nshopify.mounting-type: Tipo di montaggio\nshopify.power-source: Alimentazione",
+        "info": "Una per riga: namespace.chiave: Etichetta. Le righe senza valore non compaiono."
+      },
+      {
+        "type": "header",
+        "content": "Servizi e Garanzia+"
+      },
+      {
+        "type": "paragraph",
+        "content": "Ogni servizio è un prodotto Shopify con il suo prezzo e il tag mc-addon. Entra nel carrello collegato all’elettrodomestico."
+      },
+      {
+        "type": "product",
+        "id": "ti_service_1",
+        "label": "Servizio 1",
+        "info": "Per esempio Consegna al piano, Installazione a domicilio, Ritiro dell’usato."
+      },
+      {
+        "type": "select",
+        "id": "ti_service_icon_1",
+        "label": "Icona servizio 1",
+        "options": [
+          {
+            "value": "truck",
+            "label": "Camion"
+          },
+          {
+            "value": "wrench",
+            "label": "Attrezzi"
+          },
+          {
+            "value": "package",
+            "label": "Pacco"
+          },
+          {
+            "value": "none",
+            "label": "Nessuna"
+          }
+        ],
+        "default": "truck"
+      },
+      {
+        "type": "product",
+        "id": "ti_service_2",
+        "label": "Servizio 2"
+      },
+      {
+        "type": "select",
+        "id": "ti_service_icon_2",
+        "label": "Icona servizio 2",
+        "options": [
+          {
+            "value": "truck",
+            "label": "Camion"
+          },
+          {
+            "value": "wrench",
+            "label": "Attrezzi"
+          },
+          {
+            "value": "package",
+            "label": "Pacco"
+          },
+          {
+            "value": "none",
+            "label": "Nessuna"
+          }
+        ],
+        "default": "wrench"
+      },
+      {
+        "type": "product",
+        "id": "ti_service_3",
+        "label": "Servizio 3"
+      },
+      {
+        "type": "select",
+        "id": "ti_service_icon_3",
+        "label": "Icona servizio 3",
+        "options": [
+          {
+            "value": "truck",
+            "label": "Camion"
+          },
+          {
+            "value": "wrench",
+            "label": "Attrezzi"
+          },
+          {
+            "value": "package",
+            "label": "Pacco"
+          },
+          {
+            "value": "none",
+            "label": "Nessuna"
+          }
+        ],
+        "default": "package"
+      },
+      {
+        "type": "product",
+        "id": "ti_warranty",
+        "label": "Garanzia+"
+      },
+      {
+        "type": "textarea",
+        "id": "ti_warranty_benefits",
+        "label": "Vantaggi di Garanzia+",
+        "info": "Uno per riga. Solo quelli previsti dalle condizioni del contratto."
       }
     ]
   }

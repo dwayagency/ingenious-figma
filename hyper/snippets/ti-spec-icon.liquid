@@ -1,0 +1,29 @@
+{%- doc -%}
+  Trovaincasso: line icons of the "In evidenza" tiles.
+
+  @param {string} [name] - ruler, ring, hood, box, snow, drop, weight, bolt, file; anything else is a check mark
+{%- enddoc -%}
+<svg class="ti-spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'ruler' -%}
+      <path d="m3 16 13-13 5 5L8 21zM7 12l2 2m1-5 2 2m1-5 2 2"/>
+    {%- when 'ring' -%}
+      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>
+    {%- when 'hood' -%}
+      <path d="M9 3h6v6l6 6H3l6-6zM8 19v2m4-2v2m4-2v2"/>
+    {%- when 'box' -%}
+      <path d="M4 8h16v12H4zM9 8V4h6v4"/>
+    {%- when 'snow' -%}
+      <path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 4l3 3 3-3M9 20l3-3 3 3"/>
+    {%- when 'drop' -%}
+      <path d="M12 3s7 7.2 7 11.5A7 7 0 0 1 5 14.500C5 10.200 12 3 12 3z"/>
+    {%- when 'weight' -%}
+      <path d="M5 8h14l2 13H3zM9 8a3 3 0 1 1 6 0"/>
+    {%- when 'bolt' -%}
+      <path d="M13 2 4 14h7l-1 8 9-12h-7z"/>
+    {%- when 'file' -%}
+      <path d="M6 2h8l5 5v15H6zM14 2v5h5"/>
+    {%- else -%}
+      <path d="m4 12.500 5 5L20 6.500"/>
+  {%- endcase -%}
+</svg>

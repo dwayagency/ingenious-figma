@@ -86,9 +86,9 @@
       case block.settings.sale_badge_type
         when 'percentage'
           if compare_at_price > price
-            assign amount = compare_at_price | minus: price | times: 100 | divided_by: compare_at_price | append: '%'
+            assign ti_sale_parts = ti_sale | strip | split: '|'
+            assign sale_badge = '-' | append: ti_sale_parts[1] | append: '%'
           endif
-          assign sale_badge = 'products.product.price.save_price_html' | t: amount: amount
         when 'fixed_amount'
           if compare_at_price > price
             assign amount = compare_at_price | minus: price | money
