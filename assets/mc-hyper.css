@@ -5662,3 +5662,53 @@ cart-drawer button[name='checkout'] {
 .mc-search-pages__list a:hover {
   text-decoration: underline;
 }
+
+/* Mini-cart (Figma 04): services as checkboxes under each appliance, compact Garanzia+, no repeated service rows */
+#CartDrawer li.mc-cart-child,
+cart-drawer li.mc-cart-child {
+  display: none !important;
+}
+
+.cart-drawer .mc-cart-services,
+#CartDrawer .mc-cart-services {
+  margin-top: 10px;
+  padding: 10px 12px;
+}
+
+#CartDrawer .mc-cart-services__title {
+  font-size: 13px;
+}
+
+#CartDrawer .mc-cart-services__name,
+#CartDrawer .mc-cart-services__price {
+  font-size: 13px;
+}
+
+#CartDrawer .mc-cart-services__note {
+  display: none;
+}
+
+.mc-drawer-warranty {
+  padding: 0 24px 16px;
+}
+
+.mc-drawer-warranty .mc-warranty {
+  padding: 14px 16px;
+}
+
+.mc-drawer-warranty .mc-warranty__title {
+  margin: 6px 0 8px;
+  font-size: 15px !important;
+}
+
+.mc-drawer-warranty .mc-warranty__benefits {
+  display: none;
+}
+
+.mc-drawer-warranty .mc-warranty__options {
+  gap: 8px;
+}
+
+.mc-drawer-warranty .mc-warranty__option {
+  padding: 10px 12px;
+}

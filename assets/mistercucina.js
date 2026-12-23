@@ -767,7 +767,11 @@ async function mcCartApply(/** @type {HTMLElement[]} */ boxes, /** @type {HTMLEl
   if (status) status.textContent = 'Aggiornamento del carrello…';
   try {
     // one line at a time: each change.js answer is the real cart, the next line key is read from the page
+    // the same line can be shown twice (mini-cart and cart page): write each line once
+    const seen = new Set();
     for (const box of boxes) {
+      if (seen.has(box.dataset.lineKey)) continue;
+      seen.add(box.dataset.lineKey);
       await mcPost('cart/change.js', { id: box.dataset.lineKey, quantity: Number(box.dataset.quantity || 1), properties: mcCartServicesProps(box) });
     }
     await mcReconcile();
