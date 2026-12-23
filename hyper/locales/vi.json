@@ -717,6 +717,11 @@
     "reviews": {
       "one": "đánh giá",
       "other": "đánh giá"
-    }
+    },
+    "shortcut_remove": "bỏ bộ lọc",
+    "subcategories": "Danh mục con",
+    "all": "Tất cả",
+    "progress": "Đang hiển thị {{ shown }} trên {{ total }} sản phẩm",
+    "load_more": "Tải thêm sản phẩm"
   }
 }

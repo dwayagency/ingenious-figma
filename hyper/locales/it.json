@@ -718,6 +718,11 @@
       "one": "recensione",
       "other": "recensioni",
       "many": "recensioni"
-    }
+    },
+    "shortcut_remove": "rimuovi il filtro",
+    "subcategories": "Sottocategorie",
+    "all": "Tutti",
+    "progress": "Stai visualizzando {{ shown }} di {{ total }} prodotti",
+    "load_more": "Carica altri prodotti"
   }
 }

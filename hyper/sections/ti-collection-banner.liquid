@@ -1,0 +1,103 @@
+{{ 'ti-category.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ti-category.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign parents = ''
+  capture parents
+    render 'ti-collection-parents', collection: collection, link_class: 'ti-category__parent', separator: '<span aria-hidden="true">›</span>'
+  endcapture
+  assign parents = parents | strip
+  capture shortcuts
+    render 'ti-filter-shortcuts', collection: collection, names: settings.ti_shortcuts, limit: settings.ti_shortcuts_limit
+  endcapture
+  assign shortcuts = shortcuts | strip
+-%}
+<div
+  class="ti-category section--padding page-width page-width--{{ section.settings.container }}"
+  style="{% render 'section-padding', settings: section.settings %}"
+>
+  <div class="ti-category__banner color-{{ section.settings.color_scheme }}">
+    <div class="ti-category__text">
+      {%- if parents != blank -%}
+        <p class="ti-category__parents">{{ parents }}</p>
+      {%- endif -%}
+      <div class="ti-category__heading">
+        <h1 class="ti-category__title">{{ collection.title | escape }}</h1>
+        {%- if section.settings.show_count and collection.all_products_count > 0 -%}
+          <span class="ti-category__count">
+            {{- 'products.facets.product_count_simple' | t: count: collection.all_products_count -}}
+          </span>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="ti-category__description rte">{{ collection.description }}</div>
+      {%- endif -%}
+      {%- if section.settings.note != blank -%}
+        <p class="ti-category__note">{{ section.settings.note | escape }}</p>
+      {%- endif -%}
+    </div>
+    <ti-shortcuts class="ti-shortcuts"{% if shortcuts == blank %} hidden{% endif %}>
+      <div class="ti-shortcuts__head">
+        <h2 class="ti-shortcuts__title">{{ section.settings.filters_heading | escape }}</h2>
+        {%- if section.settings.guide_link != blank and section.settings.guide_label != blank -%}
+          <a class="ti-shortcuts__guide" href="{{ section.settings.guide_link }}">
+            {{- section.settings.guide_label | escape }}&nbsp;<span aria-hidden="true">→</span></a
+          >
+        {%- endif -%}
+      </div>
+      <div class="ti-shortcuts__body" data-shortcuts>{{ shortcuts }}</div>
+    </ti-shortcuts>
+  </div>
+  {%- if section.settings.show_subcollections -%}
+    {%- render 'ti-subcollections', collection: collection, menu: section.settings.menu -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "TI · Banner categoria",
+  "enabled_on": { "templates": ["collection"] },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Larghezza",
+      "options": [
+        { "value": "full", "label": "Tutta la pagina" },
+        { "value": "fixed", "label": "Contenuto" }
+      ],
+      "default": "fixed"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Schema colori", "default": "scheme-2" },
+    { "type": "checkbox", "id": "show_count", "label": "Mostra il numero di prodotti", "default": true },
+    { "type": "checkbox", "id": "show_description", "label": "Mostra la descrizione della collezione", "default": true },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Nota sotto la descrizione",
+      "info": "Per esempio \"Misure di incasso verificate dai nostri tecnici\", solo se il servizio esiste."
+    },
+    { "type": "header", "content": "Scegli per" },
+    {
+      "type": "paragraph",
+      "content": "Le scorciatoie sono i filtri della collezione, attivati nell'app Search & Discovery. Si scelgono in Impostazioni tema › Trovaincasso. Un filtro assente o senza valori non compare."
+    },
+    { "type": "text", "id": "filters_heading", "label": "Titolo", "default": "Scegli per" },
+    { "type": "text", "id": "guide_label", "label": "Testo della guida", "default": "Guida alle misure d’incasso" },
+    { "type": "url", "id": "guide_link", "label": "Link della guida", "info": "Senza link la guida non si vede." },
+    { "type": "header", "content": "Sottocategorie" },
+    { "type": "checkbox", "id": "show_subcollections", "label": "Mostra le sottocategorie", "default": true },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu delle categorie",
+      "default": "main-menu",
+      "info": "Usato quando la collezione non ha il metafield custom.sottocategorie. Le collezioni senza prodotti sono escluse."
+    },
+    { "type": "header", "content": "Spazi" },
+    { "type": "range", "id": "padding_top", "label": "Sopra", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Sotto", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 24 }
+  ],
+  "presets": [{ "name": "TI · Banner categoria" }]
+}
+{% endschema %}

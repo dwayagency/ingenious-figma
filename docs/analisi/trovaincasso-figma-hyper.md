@@ -308,6 +308,31 @@ lista (mancano i dati o la funzione).
 regola degli sconti; Theme Check 0 errori. Da provare su uno store: aggiunta al carrello e formato valuta
 (Impostazioni › Generali: `{{amount_with_comma_separator}} €`).
 
+### Pagina categoria (Figma `42:989`, `119:2729`)
+
+Anteprima (codice, CSS e JavaScript del tema, dati di prova): [trovaincasso-categoria.png](../screenshots/theme/trovaincasso-categoria.png).
+
+| Parte | File | Condizione |
+|---|---|---|
+| Banner verde | `sections/ti-collection-banner.liquid` | Titolo, numero prodotti e descrizione della collezione |
+| "Scegli per" | `snippets/ti-filter-shortcuts.liquid`, `assets/ti-category.js` | Filtri di Search & Discovery con i nomi in Impostazioni tema › Trovaincasso (predefiniti Larghezza, Alimentazione) |
+| Guida alle misure | Impostazione del banner | Solo con un link |
+| Livelli superiori (percorso e banner) | `snippets/ti-collection-parents.liquid` | `plc.categoria`, `custom.famiglia`, `custom.reparto` |
+| Sottocategorie | `snippets/ti-subcollections.liquid` | `custom.sottocategorie`, altrimenti il menu; escluse le collezioni vuote |
+| Pacchetto incasso | Blocco `ti_bundle` della griglia, `snippets/ti-bundle-box.liquid` | Solo con un link sul pulsante; lo sconto si scrive solo se esiste |
+| Carica altri, avanzamento | `snippets/pagination.liquid` | 24 prodotti alla volta |
+
+File Hyper modificati: `main-collection-product-grid`, `breadcrumbs`, `pagination`.
+
+**Diverso dal Figma:** ordinamento e vista nella barra di Hyper; niente "Mostra 36 · 72 · 108" (Shopify non lo consente così).
+**Non incluso:** la pagina di primo livello (07), con card delle sottocategorie, più venduti, marche e guida.
+
+**Verifiche** (browser, server locale con filtri e pagine simulati): scorciatoia ↔ barra laterale nei due sensi, rimozione,
+senza ricaricare la pagina, focus da tastiera conservato, funzionamento senza JavaScript, 24 → 48 → 61 prodotti, vista lista,
+elementi nascosti senza dati, nessuno sbordo a 390, 820, 1280 e 1920 px. Da provare con i filtri veri di uno store.
+
+**Correzione alla card:** le foto con fondo bianco mostravano un riquadro bianco quando le animazioni di Hyper erano attive.
+
 ## Fonti esterne
 
 - [Font disponibili in Shopify](https://shopify.dev/docs/storefronts/themes/architecture/settings/fonts)

@@ -1,0 +1,60 @@
+{%- doc -%}
+  Trovaincasso: the "Scegli per" shortcuts of the category banner. They are the real filters of the collection
+  (app Search & Discovery): a chip adds its filter, an active chip removes it. `is="facet-remove"` is Hyper's own link
+  that updates the grid without reloading the page; without JavaScript it is a normal link.
+  Rendered twice: in the banner, and in a <template> of the product grid section, the only part Shopify renders again
+  when a filter changes. assets/ti-category.js copies the second into the first, so the two always agree.
+
+  @param {object} collection - Collection
+  @param {string} names - Filter names to show, comma separated, in order (e.g. "Larghezza, Alimentazione")
+  @param {number} [limit] - Chips per filter (default 6)
+{%- enddoc -%}
+{%- liquid
+  assign wanted = names | split: ','
+  assign max = limit | default: 6
+-%}
+{%- for name in wanted -%}
+  {%- assign wanted_name = name | strip | downcase -%}
+  {%- for filter in collection.filters -%}
+    {%- liquid
+      assign filter_name = filter.label | downcase
+      if filter_name != wanted_name or filter.type != 'list'
+        continue
+      endif
+      assign shown = 0
+    -%}
+    {%- capture chips -%}
+      {%- for value in filter.values -%}
+        {%- liquid
+          if shown >= max
+            break
+          endif
+          if value.count == 0 and value.active == false
+            continue
+          endif
+          assign shown = shown | plus: 1
+        -%}
+        <li>
+          {%- if value.active -%}
+            <a class="ti-shortcut ti-shortcut--active" href="{{ value.url_to_remove }}" data-key="{{ filter.param_name }}={{ value.value | escape }}" aria-current="true" is="facet-remove">
+              {{- value.label | escape -}}
+              <span class="visually-hidden">, {{ 'ti.shortcut_remove' | t }}</span>
+              {%- render 'icon-close', size: 'extra-small' -%}
+            </a>
+          {%- else -%}
+            <a class="ti-shortcut" href="{{ value.url_to_add }}" data-key="{{ filter.param_name }}={{ value.value | escape }}" is="facet-remove">
+              {{- value.label | escape -}}
+            </a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if shown > 1 or filter.active_values.size > 0 -%}
+      <div class="ti-shortcuts__group">
+        <h3 class="ti-shortcuts__label" id="TiShortcuts-{{ forloop.index }}">{{ filter.label | escape }}</h3>
+        <ul class="ti-shortcuts__list" role="list" aria-labelledby="TiShortcuts-{{ forloop.index }}">{{ chips }}</ul>
+      </div>
+    {%- endif -%}
+    {%- break -%}
+  {%- endfor -%}
+{%- endfor -%}

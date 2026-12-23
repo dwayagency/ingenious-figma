@@ -1,0 +1,50 @@
+{%- doc -%}
+  Trovaincasso: "Pacchetto incasso" box (Figma 751:37579 desktop, 744:37807 mobile), from the block `ti_bundle` of the
+  product grid. Shown only when the button has a link, so it never leads nowhere.
+
+  @param {object} block - Block `ti_bundle`
+  @param {string} [class] - Extra classes
+{%- enddoc -%}
+{%- assign s = block.settings -%}
+{%- if s.button_link != blank -%}
+  <aside class="ti-bundle{% if class != blank %} {{ class }}{% endif %}" aria-label="{{ s.eyebrow | escape }}" {{ block.shopify_attributes }}>
+    <div class="ti-bundle__head">
+      <p class="ti-bundle__eyebrow">{{ s.eyebrow | escape }}</p>
+      {%- if s.badge != blank -%}<span class="ti-bundle__badge">{{ s.badge | escape }}</span>{%- endif -%}
+    </div>
+    <h2 class="ti-bundle__title">{{ s.heading | escape }}</h2>
+    {%- capture pieces -%}
+      {%- for i in (1..3) -%}
+        {%- liquid
+          assign collection_key = 'collection_' | append: i
+          assign label_key = 'label_' | append: i
+          assign piece = s[collection_key]
+          if piece == blank
+            continue
+          endif
+          assign piece_label = s[label_key] | default: piece.title
+          assign piece_image = piece.featured_image
+        -%}
+        <li class="ti-bundle__piece">
+          <a href="{{ piece.url }}">
+            <span class="ti-bundle__photo">
+              {%- if piece_image != blank -%}
+                {{- piece_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: '', width: 90, height: 90, widths: '90, 180' -}}
+              {%- endif -%}
+            </span>
+            {{ piece_label | escape }}
+          </a>
+        </li>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if pieces != blank -%}<ul class="ti-bundle__pieces" role="list">{{ pieces }}</ul>{%- endif -%}
+    {%- if s.offer != blank -%}
+      <p class="ti-bundle__offer">
+        <strong>{{ s.offer | escape }}</strong>
+        {%- if s.offer_note != blank -%}<span>{{ s.offer_note | escape }}</span>{%- endif -%}
+      </p>
+    {%- endif -%}
+    <a class="btn btn--primary ti-bundle__button" href="{{ s.button_link }}"><span class="btn__text">{{ s.button_label | escape }}</span></a>
+    {%- if s.note != blank -%}<p class="ti-bundle__note">{{ s.note | escape }}</p>{%- endif -%}
+  </aside>
+{%- endif -%}

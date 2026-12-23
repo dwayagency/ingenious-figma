@@ -2291,6 +2291,26 @@
         "label": "Caratteristiche nella vista lista",
         "default": "icecat.filter_width: Larghezza\nicecat.filter_cooking_zones: Zone cottura\nicecat.filter_power: Potenza\nicecat.filter_extraction_type: Aspirazione\nicecat.filter_net_capacity: Capacità netta\nicecat.filter_load_capacity: Capacità di carico\nicecat.filter_spin_speed: Centrifuga\nicecat.filter_place_settings: Coperti\nicecat.filter_sink_bowls: Vasche\nicecat.filter_sink_material: Materiale\nicecat.filter_placement: Installazione\nicecat.filter_color: Colore",
         "info": "Una per riga: namespace.chiave: Etichetta. Si vedono le prime 4 con un valore."
+      },
+      {
+        "type": "header",
+        "content": "Pagina categoria"
+      },
+      {
+        "type": "text",
+        "id": "ti_shortcuts",
+        "label": "Filtri in \"Scegli per\"",
+        "default": "Larghezza, Alimentazione",
+        "info": "I nomi come in Search & Discovery, separati da virgola."
+      },
+      {
+        "type": "range",
+        "id": "ti_shortcuts_limit",
+        "label": "Valori per filtro",
+        "min": 3,
+        "max": 10,
+        "step": 1,
+        "default": 6
       }
     ]
   }

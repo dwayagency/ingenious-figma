@@ -10,42 +10,43 @@
       }
     },
     "banner": {
-      "type": "main-collection-banner",
-      "blocks": {
-        "collection_info_zUNyKV": {
-          "type": "collection_info",
-          "settings": {
-            "heading_size": "h1",
-            "heading_tag": "h1",
-            "show_description": true,
-            "padding_top": 40,
-            "padding_bottom": 40
-          }
-        }
-      },
-      "block_order": [
-        "collection_info_zUNyKV"
-      ],
-      "custom_css": [],
+      "type": "ti-collection-banner",
       "settings": {
         "container": "fixed",
         "color_scheme": "scheme-2",
-        "text_alignment": "left",
-        "show_collection_image": false,
-        "image_overlay_opacity": 0,
-        "image_position": "right",
-        "image_height": "extra-small",
-        "enable_parallax": false,
-        "parallax_direction": "vertical",
-        "image_height_mobile": "auto",
+        "show_count": true,
+        "show_description": true,
+        "note": "",
+        "filters_heading": "Scegli per",
+        "guide_label": "Guida alle misure d’incasso",
+        "show_subcollections": true,
+        "menu": "main-menu",
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 32
       }
     },
     "product-grid": {
       "type": "main-collection-product-grid",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "ti_bundle": {
+          "type": "ti_bundle",
+          "settings": {
+            "eyebrow": "Pacchetto incasso",
+            "badge": "3 in 1",
+            "heading": "Forno + piano + cappa",
+            "label_1": "Forno",
+            "label_2": "Piano",
+            "label_3": "Cappa",
+            "offer": "",
+            "offer_note": "sul totale, calcolato nel carrello",
+            "button_label": "Componi il pacchetto",
+            "note": ""
+          }
+        }
+      },
+      "block_order": [
+        "ti_bundle"
+      ],
       "custom_css": [],
       "settings": {
         "container": "fixed",
@@ -54,7 +55,7 @@
         "columns_desktop": 4,
         "column_gap": "medium",
         "row_gap": "large",
-        "pagination": "number",
+        "pagination": "load_more",
         "enable_filtering": true,
         "enable_color_swatch": false,
         "filter_type": "vertical",
@@ -64,7 +65,7 @@
         "columns_mobile": "2",
         "padding_top": 28,
         "padding_bottom": 60,
-        "show_section_divider": true,
+        "show_section_divider": false,
         "divider_width": "fixed"
       }
     }
