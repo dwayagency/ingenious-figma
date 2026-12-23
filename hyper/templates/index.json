@@ -144,7 +144,7 @@
             "heading_size_custom": 18,
             "description": "",
             "text_size": "text-base",
-            "button_label": "Scopri",
+            "button_label": "Acquista",
             "button_style": "btn--primary",
             "button_icon": "none",
             "banner_image": "shopify://shop_images/ti-home-kit-cucina.jpg",
@@ -173,7 +173,7 @@
             "heading_size_custom": 18,
             "description": "",
             "text_size": "text-base",
-            "button_label": "Scopri",
+            "button_label": "Acquista",
             "button_style": "btn--primary",
             "button_icon": "none",
             "banner_image": "shopify://shop_images/ti-home-kit-cucina.jpg",
@@ -732,7 +732,7 @@
             "highlight_text_color": "",
             "heading_size": "h1",
             "text": "<p>Gas, induzione ed elettrici dei migliori brand.</p>",
-            "button_label": "Scopri",
+            "button_label": "Acquista",
             "button_style": "btn--primary",
             "button_icon": "none",
             "image": "shopify://shop_images/ti-home-piano-gas.jpg",
@@ -754,7 +754,7 @@
             "highlight_text_color": "",
             "heading_size": "h1",
             "text": "<p>Forni, piani e cappe selezionati per qualità, design ed efficienza energetica.</p>",
-            "button_label": "Scopri",
+            "button_label": "Acquista",
             "button_style": "btn--primary",
             "button_icon": "none",
             "image": "shopify://shop_images/ti-home-dettaglio-forno.jpg",
@@ -764,73 +764,73 @@
         "image_card_BXpdq6": {
           "type": "image-card",
           "settings": {
-            "color_scheme": "scheme-inverse",
+            "color_scheme": "",
             "content_alignment": "center",
             "heading": "Forni da incasso",
             "highlight_style": "none",
             "highlight_font_style": "italic",
             "highlight_style_color": "",
             "highlight_text_color": "",
-            "heading_size": "h5",
+            "heading_size": "h3",
             "heading_size_mobile": "inherit",
             "heading_size_custom": 18,
-            "text": "",
+            "text": "<p>Multifunzione e vapore</p>",
             "card_link": "shopify://collections/b2c-forni",
-            "image": "shopify://shop_images/ti-home-forni.jpg"
+            "image": "shopify://shop_images/ti-home-riquadro-forni.jpg"
           }
         },
         "image_card_yb3htw": {
           "type": "image-card",
           "settings": {
-            "color_scheme": "scheme-inverse",
+            "color_scheme": "",
             "content_alignment": "center",
             "heading": "Cappe design",
             "highlight_style": "none",
             "highlight_font_style": "italic",
             "highlight_style_color": "",
             "highlight_text_color": "",
-            "heading_size": "h5",
+            "heading_size": "h3",
             "heading_size_mobile": "inherit",
             "heading_size_custom": 18,
-            "text": "",
+            "text": "<p>Parete, isola, piano</p>",
             "card_link": "shopify://collections/b2c-cappe",
-            "image": "shopify://shop_images/ti-home-cappe.jpg"
+            "image": "shopify://shop_images/ti-home-riquadro-cappe.jpg"
           }
         },
         "image_card_7KqpyL": {
           "type": "image-card",
           "settings": {
-            "color_scheme": "scheme-inverse",
+            "color_scheme": "",
             "content_alignment": "center",
             "heading": "Lavastoviglie",
             "highlight_style": "none",
             "highlight_font_style": "italic",
             "highlight_style_color": "",
             "highlight_text_color": "",
-            "heading_size": "h5",
+            "heading_size": "h3",
             "heading_size_mobile": "inherit",
             "heading_size_custom": 18,
-            "text": "",
+            "text": "<p>Da incasso 45 e 60 cm</p>",
             "card_link": "shopify://collections/b2c-lavastoviglie",
-            "image": "shopify://shop_images/ti-home-lavastoviglie.jpg"
+            "image": "shopify://shop_images/ti-home-riquadro-lavastoviglie.jpg"
           }
         },
         "image_card_ag7Eb3": {
           "type": "image-card",
           "settings": {
-            "color_scheme": "scheme-inverse",
+            "color_scheme": "",
             "content_alignment": "center",
             "heading": "Macchine caffè",
             "highlight_style": "none",
             "highlight_font_style": "italic",
             "highlight_style_color": "",
             "highlight_text_color": "",
-            "heading_size": "h5",
+            "heading_size": "h3",
             "heading_size_mobile": "inherit",
             "heading_size_custom": 18,
-            "text": "",
+            "text": "<p>Da incasso 45 cm</p>",
             "card_link": "shopify://collections/b2c-macchine-da-caffe",
-            "image": "shopify://shop_images/ti-home-instagram-5.jpg"
+            "image": "shopify://shop_images/ti-home-riquadro-caffe.jpg"
           }
         }
       },

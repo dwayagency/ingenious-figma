@@ -171,7 +171,7 @@ a.ti-hero__tile:hover .ti-hero__image {
 .ti-hero__button {
   color: var(--ti-accent);
   font-size: 1.6rem;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .ti-hero__tile--plain .ti-hero__button {
@@ -179,11 +179,12 @@ a.ti-hero__tile:hover .ti-hero__image {
 }
 
 .ti-hero .ti-hero__tile--lead .ti-hero__button {
-  padding: 1.5rem 2.6rem;
-  border-radius: 0.6rem;
+  padding: 1.35rem 2.6rem;
+  border-radius: 10rem;
   background: var(--ti-accent);
   color: var(--ti-on-accent);
   font-size: 1.7rem;
+  font-weight: 700;
 }
 
 .ti-hero__discount {
@@ -293,8 +294,8 @@ a.ti-hero__tile:hover .ti-hero__image {
   }
 
   .ti-hero .ti-hero__tile--lead .ti-hero__button {
-    padding: 1.2rem 2rem;
-    font-size: 1.5rem;
+    padding: 1.05rem 1.8rem;
+    font-size: 1.4rem;
   }
 
   .ti-hero__tile--lead :is(.ti-hero__text, .ti-hero__points) {
@@ -560,7 +561,8 @@ a.ti-hero__tile:hover .ti-hero__image {
 }
 
 .ti-week .ti-week__code button {
-  min-height: 3.6rem;
+  height: 3.3rem;
+  min-height: 0;
   padding: 0 1.4rem;
   border: 0;
   border-radius: 0.4rem;

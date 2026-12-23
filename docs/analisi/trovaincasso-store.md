@@ -119,3 +119,11 @@ Finché la lingua principale resta l'inglese, un'app o l'auto-traduzione può ri
 - Uguali alla foto: Franke FMY 45 (caffè) e Franke FSM 804 (piano). Simili: Whirlpool GOWL 958 e Smeg SFP6401TB (la cucina Smeg non è a catalogo),
   Whirlpool GWD1ABF (cassetto), Airforce B-OX TSE 90 (cappa Elica). Lo dice la nota nell'elenco dei prodotti.
 - Testata: profilo con la sola icona (`customer_account_style: icon-only`).
+
+## Bottoni come nel Figma (23/12/2026)
+
+- Home e footer da computer: pillole nere (bianche sulle foto), alte 48 px; verdi con angolo da 6 px su telefono, nelle card e nelle altre pagine.
+  Misure da `1:2867` e `118:2580`. Tutto in fondo a `assets/ti-theme.css`. Superata la proposta "verde 6 px ovunque" di `trovaincasso-figma-hyper.md`.
+- Riquadri accanto allo slider: prodotto su verde chiaro (`ti-home-riquadro-*.jpg`), senza i testi demo del Figma ("Fino a 100 €", "Da 199 €").
+- **Pubblicazione:** un'impostazione nuova in un file `*-group.json` va persa se arriva a Shopify prima della sua sezione. Serve un secondo invio del JSON:
+  lo mostra `cmp.py`.
