@@ -1,0 +1,324 @@
+/* Trovaincasso: main category page (Figma 152:4900, 164:6912) */
+
+.ti-dep :is(ul, p, h2) {
+  margin: 0;
+}
+
+.ti-dep ul:not(.rte ul) {
+  padding: 0;
+  list-style: none;
+}
+
+.ti-dep__title {
+  margin: 0;
+  font-size: 4.4rem;
+  line-height: 1.1;
+}
+
+.ti-dep__text {
+  max-width: 90rem;
+  margin-top: 1.2rem;
+  color: rgb(var(--color-subtext));
+}
+
+.ti-dep .ti-dep__subtitle {
+  margin-bottom: 1.4rem;
+  font-size: 2.4rem;
+  line-height: 1.2;
+}
+
+.ti-dep__group {
+  margin-top: 2.8rem;
+}
+
+.ti-dep__head + .ti-dep__group {
+  margin-top: 4rem;
+}
+
+.ti-dep__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ti-dep .ti-dep__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.4rem;
+  margin-top: 4rem;
+}
+
+.ti-dep__tile {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 32rem;
+  padding: 2rem;
+  overflow: hidden;
+  border-radius: 1.2rem;
+  background: rgb(var(--color-secondary-background));
+  isolation: isolate;
+}
+
+.ti-dep__tile img {
+  position: absolute;
+  z-index: -1;
+  top: 2rem;
+  right: 2rem;
+  width: 60%;
+  height: 20rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.ti-dep__tile--room {
+  background: var(--ti-on-accent);
+  color: #fff;
+}
+
+.ti-dep__tile--room img {
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+  transition: transform 0.6s ease;
+}
+
+.ti-dep__tile--room:hover img {
+  transform: scale(1.03);
+}
+
+.ti-dep__tile--room::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(transparent 30%, rgb(4 77 60 / 0.92));
+  content: '';
+}
+
+.ti-dep__name {
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ti-dep__count {
+  padding-top: 0.4rem;
+  font-size: 1.3rem;
+}
+
+.ti-dep__tile:not(.ti-dep__tile--room) .ti-dep__count {
+  color: rgb(var(--color-subtext));
+}
+
+/* ---------- Best sellers ---------- */
+.ti-best {
+  display: block;
+}
+
+.ti-best[hidden] {
+  display: none;
+}
+
+.ti-best__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.4rem;
+}
+
+.ti-best__title {
+  margin: 0;
+  font-size: 3.2rem;
+  line-height: 1.15;
+}
+
+.ti-best__all {
+  color: rgb(var(--color-subtext));
+  white-space: nowrap;
+}
+
+.ti-best__row {
+  display: grid;
+  grid-auto-columns: calc((100% - 4 * 2.4rem) / 5);
+  grid-auto-flow: column;
+  gap: 2.4rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.ti-best[data-url] .ti-best__row {
+  min-height: 56rem;
+}
+
+.ti-best__card {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* ---------- Brands and guide ---------- */
+.ti-dep .ti-dep__brands {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.ti-dep__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 7rem;
+  padding: 1rem;
+  border: 0.1rem solid rgb(var(--color-border));
+  border-radius: 1rem;
+  text-align: center;
+}
+
+.ti-dep__brand:hover {
+  border-color: var(--ti-on-accent);
+}
+
+.ti-dep__brand .ti-brand-logo {
+  max-width: 100%;
+  height: auto;
+}
+
+.ti-dep__guide {
+  display: grid;
+  grid-template-columns: 42rem minmax(0, 100rem);
+  gap: 2rem 6.4rem;
+  margin-top: 4rem;
+  padding: 4rem 4.8rem;
+  border-radius: 1.4rem;
+  background: rgb(var(--color-secondary-background));
+  color: rgb(var(--color-subtext));
+}
+
+.ti-dep__guide .ti-dep__subtitle {
+  margin: 0;
+  color: rgb(var(--color-foreground));
+}
+
+.ti-dep .ti-dep__products {
+  padding-top: 5.6rem;
+  scroll-margin-top: var(--header-height, 0px);
+}
+
+.ti-dep > .ti-dep__products:first-child {
+  padding-top: 0;
+}
+
+@media (max-width: 1439.98px) {
+  .ti-best__row {
+    grid-auto-columns: calc((100% - 3 * 2rem) / 4);
+    gap: 2rem;
+  }
+
+  .ti-dep .ti-dep__tiles {
+    gap: 1.6rem;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .ti-dep .ti-dep__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ti-dep__tile {
+    height: 24rem;
+  }
+
+  .ti-dep__tile:not(.ti-dep__tile--room) img {
+    height: 13rem;
+  }
+
+  .ti-dep .ti-dep__brands {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .ti-dep__guide {
+    grid-template-columns: 1fr;
+    padding: 2.4rem;
+  }
+
+  .ti-best__row {
+    grid-auto-columns: calc((100% - 2 * 1.6rem) / 3);
+    gap: 1.6rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ti-dep__title {
+    font-size: 3rem;
+  }
+
+  .ti-dep__head + .ti-dep__group {
+    margin-top: 1.6rem;
+  }
+
+  .ti-dep__group {
+    margin-top: 2rem;
+  }
+
+  .ti-dep .ti-dep__subtitle {
+    font-size: 1.9rem;
+  }
+
+  .ti-dep__group--only .ti-dep__subtitle {
+    display: none;
+  }
+
+  .ti-dep__chips {
+    flex-wrap: nowrap;
+    margin-inline: -1.6rem !important;
+    padding-inline: 1.6rem !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ti-dep__chips .ti-chip {
+    white-space: nowrap;
+  }
+
+  .ti-dep .ti-dep__tiles {
+    grid-template-columns: 1fr;
+    margin-top: 1.6rem;
+  }
+
+  .ti-dep__tile {
+    height: 17rem;
+    padding: 1.6rem;
+  }
+
+  .ti-dep__name {
+    font-size: 1.9rem;
+  }
+
+  .ti-dep__brand {
+    height: 5rem;
+  }
+
+  .ti-dep__guide {
+    margin-inline: -1.6rem;
+    padding: 2.4rem 1.6rem;
+    border-radius: 0;
+  }
+
+  .ti-best__title {
+    font-size: 2.4rem;
+  }
+
+  .ti-best__row {
+    grid-auto-columns: calc((100% - 1.6rem) / 2);
+    margin-inline: -1.6rem;
+    padding-inline: 1.6rem;
+    scroll-padding-inline: 1.6rem;
+    scrollbar-width: none;
+  }
+}

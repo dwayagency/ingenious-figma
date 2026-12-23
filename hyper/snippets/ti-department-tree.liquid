@@ -1,0 +1,62 @@
+{%- doc -%}
+  Trovaincasso: the two levels under a main category, as collection handles: `forni>forni-vapore;forni-gas|piani>`.
+  Source: the collection's custom.sottocategorie, otherwise the category menu. Collections without products are left out.
+
+  @param {object} collection - Main category
+  @param {object} [menu] - Category menu
+{%- enddoc -%}
+{%- liquid
+  assign subs = collection.metafields.custom.sottocategorie.value
+  assign source = null
+  if subs == blank
+    for link in menu.links
+      if link.url == collection.url and link.links != blank
+        assign source = link
+        break
+      endif
+      for child in link.links
+        if child.url == collection.url and child.links != blank
+          assign source = child
+          break
+        endif
+      endfor
+      if source
+        break
+      endif
+    endfor
+  endif
+
+  for sub in subs
+    if sub.products_count == 0
+      continue
+    endif
+    echo sub.handle | append: '>'
+    for type in sub.metafields.custom.sottocategorie.value
+      if type.products_count > 0
+        echo type.handle | append: ';'
+      endif
+    endfor
+    echo '|'
+  endfor
+
+  for link in source.links
+    if link.type != 'collection_link' or link.object.products_count == 0
+      continue
+    endif
+    echo link.object.handle | append: '>'
+    if link.links != blank
+      for type in link.links
+        if type.type == 'collection_link' and type.object.products_count > 0
+          echo type.object.handle | append: ';'
+        endif
+      endfor
+    else
+      for type in link.object.metafields.custom.sottocategorie.value
+        if type.products_count > 0
+          echo type.handle | append: ';'
+        endif
+      endfor
+    endif
+    echo '|'
+  endfor
+-%}

@@ -763,6 +763,9 @@
     "days_left": {
       "one": "còn 1 ngày",
       "other": "còn %n ngày"
-    }
+    },
+    "best_in": "Bán chạy nhất: {{ title }}",
+    "brands_of": "{{ title }}: các thương hiệu",
+    "all_in": "Tất cả sản phẩm: {{ title }}"
   }
 }

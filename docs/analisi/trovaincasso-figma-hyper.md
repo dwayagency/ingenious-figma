@@ -325,7 +325,7 @@ Anteprima (codice, CSS e JavaScript del tema, dati di prova): [trovaincasso-cate
 File Hyper modificati: `main-collection-product-grid`, `breadcrumbs`, `pagination`.
 
 **Diverso dal Figma:** ordinamento e vista nella barra di Hyper; niente "Mostra 36 · 72 · 108" (Shopify non lo consente così).
-**Non incluso:** la pagina di primo livello (07), con card delle sottocategorie, più venduti, marche e guida.
+La pagina di primo livello (07) ha un modello suo: vedi "Categoria principale".
 
 **Verifiche** (browser, server locale con filtri e pagine simulati): scorciatoia ↔ barra laterale nei due sensi, rimozione,
 senza ricaricare la pagina, focus da tastiera conservato, funzionamento senza JavaScript, 24 → 48 → 61 prodotti, vista lista,
@@ -450,6 +450,30 @@ offerte, griglia 2×2 di Instagram su telefono (resta lo scorrimento di Hyper).
 
 **Verifiche** (browser, dati simulati): 390, 1280 e 1920 px, promo scaduta, ultimo giorno, reparto senza sconti, nessuna collezione, copia
 del codice. **Da provare su uno store:** foto caricate, tempi con collezioni grandi.
+
+### Categoria principale, es. Cappe (Figma `152:4900`, `164:6912`)
+
+Anteprima (codice, CSS e JavaScript del tema, dati di prova): [trovaincasso-categoria-principale.png](../screenshots/theme/trovaincasso-categoria-principale.png).
+
+Modello `collection.categoria-principale`, unico per Cappe, Cottura, Freddo, Lavaggio ecc. Si assegna alla collezione da Shopify.
+
+| Parte | Fonte |
+|---|---|
+| Sottocategorie e tipologie | `custom.sottocategorie`, altrimenti il menu principale; le collezioni vuote non compaiono |
+| Riquadri | Con più sottocategorie mostrano quelle, con una sola le sue tipologie. Conteggio reale. Foto a tutto riquadro da `custom.foto_ambiente` (file), altrimenti foto della collezione o del primo prodotto |
+| I più venduti | Ordine "Più venduti" di Shopify, caricato quando ci si avvicina alla sezione |
+| Marche | Filtro Marca di Search & Discovery, dalla più presente; il logo apre la categoria già filtrata |
+| Guida | `custom.guida_titolo` e `custom.guida_testo` della collezione; vuoti: riquadro nascosto |
+
+**In più rispetto al Figma:** la griglia completa con i filtri, in fondo. Senza, "Vedi tutti" e i loghi delle marche non avrebbero dove portare.
+Per toglierla: nascondere la sezione nell'editor.
+
+**Testo proposto per Cappe (da approvare).** Titolo: "Come scegliere la cappa". Testo: "La cappa va scelta in base al piano cottura: deve essere larga
+almeno quanto il piano. Contano anche la posizione (parete, isola o soffitto) e la modalità: aspirante, con uscita all’esterno, o filtrante,
+con filtri a carbone. Controlla portata d’aria e rumorosità in dB."
+
+**Verifiche** (browser, albero B2C del cliente): Cappe, Cottura, Lavaggio, collezione senza sottocategorie, marca filtrata, filtri della griglia,
+errore di rete, 390–1920 px. **Da provare su uno store:** ordine dei più venduti, filtro Marca attivo.
 
 ## Fonti esterne
 
