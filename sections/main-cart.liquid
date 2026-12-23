@@ -6,6 +6,12 @@
 {{ 'cart.css' | asset_url | stylesheet_tag }}
 {{ 'component-custom-card.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+{%- comment -%} Trovaincasso {%- endcomment -%}
+{{ 'ti-cart.css' | asset_url | stylesheet_tag }}
+{{ 'invoice-request.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ti-cart.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'invoice-core.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'invoice-request.js' | asset_url }}" defer="defer"></script>
 
 {%- if linklists['gift-wrapping'].links != blank and linklists['gift-wrapping'].links.first.type == 'product_link' -%}
   <script src="{{ 'gift-wrapping.js' | asset_url }}" defer="defer"></script>
@@ -298,6 +304,7 @@
                                       <a href="{{ item.url }}" class="cart-item__title text-pcard-title reversed-link">{{- item.product.title | escape -}}</a>
                                     </div>
                                   </div>
+                                  {%- render 'ti-cart-line-meta', item: item -%}
                                   {%- if item.product.has_only_default_variant == false or item.properties.size != 0 or item.selling_plan_allocation != null -%}
                                     <div class="cart-item__options">
                                       {%- if item.product.has_only_default_variant == false -%}
@@ -730,6 +737,13 @@
                           </tr>
                         {%- endif -%}
                       {%- endfor -%}
+                      {%- capture ti_addons -%}{%- render 'ti-cart-addons', item: item -%}{%- endcapture -%}
+                      {%- assign ti_addons = ti_addons | strip -%}
+                      {%- if ti_addons != blank -%}
+                        <tr class="cart-item-child-row ti-cart-addons-row">
+                          <td colspan="3">{{ ti_addons }}</td>
+                        </tr>
+                      {%- endif -%}
                     {%- endcapture -%}
 
                   {%- liquid
@@ -749,6 +763,9 @@
             </table>
           </cart-items>
         </form>
+        <div class="ti-cart-invoice{% unless cart.item_count > 0 %} hidden{% endunless %}">
+          {%- render 'invoice-request', form_id: 'cart' -%}
+        </div>
       </div>
       <div class="cart__footer flex flex-col{% unless cart.item_count > 0 %} hidden{% endunless %}">
         <div class="sticky-element">
@@ -765,6 +782,7 @@
             endfor
           -%}
           <div class="cart__footer-wrapper grid gap-6">
+            <h2 class="ti-cart-summary__title">{{ 'ti.order_summary' | t }}</h2>
             {%- render 'gift-wrapping',
               section_id: section.id,
               gift_wrapping: gift_wrapping,
@@ -854,27 +872,7 @@
                           {%- endif -%}
                         </ul>
                       {%- endif -%}
-                      <div class="totals flex justify-between items-center h5">
-                        <span class="totals__subtotal">
-                          {{- 'sections.cart.estimated_total' | t -}}
-                        </span>
-                        <span class="totals__subtotal-value">
-                          {{- cart.total_price | money_with_currency -}}
-                        </span>
-                      </div>
-                      <div class="tax-note text-sm">
-                        {%- liquid
-                          if cart.taxes_included and shop.shipping_policy.body != blank
-                            echo 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url
-                          elsif cart.taxes_included
-                            echo 'sections.cart.taxes_included_but_shipping_at_checkout' | t
-                          elsif shop.shipping_policy.body != blank
-                            echo 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url
-                          else
-                            echo 'sections.cart.taxes_and_shipping_at_checkout' | t
-                          endif
-                        -%}
-                      </div>
+                      {%- render 'ti-cart-totals' -%}
                     </div>
                   </div>
                 {%- when 'buttons' -%}

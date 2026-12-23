@@ -1,0 +1,31 @@
+{%- doc -%}
+  Trovaincasso: totals of the cart and the drawer, in place of Hyper's "Totale stimato" and tax note. Shipping depends on the
+  address, so Shopify works it out at checkout: no amount is invented here.
+{%- enddoc -%}
+<dl class="ti-totals">
+  <div{% if cart.items_subtotal_price == cart.total_price %} class="ti-totals__subtotal"{% endif %}>
+    <dt>{{ 'ti.subtotal' | t }}</dt>
+    <dd>{{ cart.items_subtotal_price | money }}</dd>
+  </div>
+  {%- assign cart_discount = cart.items_subtotal_price | minus: cart.total_price -%}
+  {%- if cart_discount > 0 -%}
+    <div>
+      <dt>{{ 'ti.discounts' | t }}</dt>
+      <dd>−{{ cart_discount | money }}</dd>
+    </div>
+  {%- endif -%}
+  <div>
+    <dt>
+      {%- if shop.shipping_policy.body != blank -%}
+        <a href="{{ shop.shipping_policy.url }}">{{ 'ti.shipping' | t }}</a>
+      {%- else -%}
+        {{- 'ti.shipping' | t -}}
+      {%- endif -%}
+    </dt>
+    <dd>{{ 'ti.at_checkout' | t }}</dd>
+  </div>
+  <div class="ti-totals__total">
+    <dt>{{ 'ti.total' | t }}{% if cart.taxes_included %} <small>({{ 'ti.vat' | t }})</small>{% endif %}</dt>
+    <dd>{{ cart.total_price | money }}</dd>
+  </div>
+</dl>

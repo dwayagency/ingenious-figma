@@ -733,6 +733,14 @@
     "document_manual": "User manual",
     "document_template": "Installation template",
     "document_eprel": "EPREL sheet",
-    "new_tab": "(opens in a new tab)"
+    "new_tab": "(opens in a new tab)",
+    "add": "Add",
+    "cart_services": "Extra services",
+    "subtotal": "Subtotal",
+    "discounts": "Discounts",
+    "shipping": "Shipping",
+    "at_checkout": "Calculated at checkout",
+    "total": "Total",
+    "order_summary": "Order summary"
   }
 }

@@ -1,0 +1,252 @@
+/* Trovaincasso: cart page and drawer (Figma 154:5110, 46:1805, 122:3009, 164:7117) */
+
+.cart-item .ti-availability {
+  font-size: 1.3rem;
+}
+
+.ti-cart-line__sku {
+  margin: 0;
+  color: rgb(var(--color-subtext));
+  font-size: 1.2rem;
+}
+
+.cart-item__media {
+  background: rgb(var(--color-secondary-background));
+}
+
+.cart-item__media img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Services still available ---------- */
+.ti-cart-addons {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.ti-cart-addons p {
+  margin: 0;
+}
+
+.ti-cart-addons__title {
+  color: rgb(var(--color-subtext));
+  font-size: 1.3rem;
+}
+
+.ti-cart-addons ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ti-cart-addons .ti-cart-add {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4rem;
+  padding: 0.6rem 1.2rem;
+  border: 0.1rem solid rgb(var(--color-border));
+  border-radius: 0.6rem;
+  background: none;
+  color: inherit;
+  font-size: 1.3rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ti-cart-addons .ti-cart-add:hover {
+  border-color: var(--ti-on-accent);
+}
+
+.ti-cart-add__plus {
+  color: var(--ti-on-accent);
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.ti-cart-add__price {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ti-cart-warranty {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 0.15rem solid var(--ti-on-accent);
+  border-radius: 1rem;
+  background: rgb(var(--color-secondary-background));
+}
+
+.ti-cart-warranty svg {
+  flex: none;
+}
+
+.ti-cart-warranty__name {
+  flex: 1;
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.ti-cart-warranty__name small {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.ti-cart-addons .ti-cart-warranty__add {
+  min-height: 3.6rem;
+  padding: 0.6rem 1.6rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--ti-on-accent);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ti-cart-addons [aria-disabled='true'] {
+  opacity: 0.5;
+}
+
+.ti-cart-addons :is(button):focus-visible {
+  outline: 0.2rem solid var(--ti-on-accent);
+  outline-offset: 0.2rem;
+}
+
+.ti-cart-addons__error {
+  color: var(--ti-status-unavailable);
+  font-size: 1.3rem;
+}
+
+.cart tbody .ti-cart-addons-row > td {
+  padding-top: 1.2rem;
+}
+
+/* ---------- Totals ---------- */
+.ti-totals {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.ti-totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+
+.ti-totals dd {
+  margin: 0;
+  text-align: end;
+}
+
+.ti-totals a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.ti-totals .ti-totals__total {
+  align-items: baseline;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.ti-totals__total dd {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.ti-totals small {
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+/* ---------- Summary and invoice ---------- */
+.ti-cart-summary__title {
+  margin: 0;
+  font-size: 2.2rem;
+}
+
+.ti-cart-invoice {
+  margin-top: 2.4rem;
+}
+
+@media (min-width: 768px) {
+  .ti-cart-invoice .invoice-request__body > [data-ir-section] {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .ti-cart-invoice .invoice-request__segmented {
+    max-width: 36rem;
+  }
+
+  .ti-cart-invoice :is(.invoice-request__row, .invoice-request__hint, .invoice-request__status) {
+    grid-column: 1 / -1;
+  }
+}
+
+.cart .cart__footer-wrapper {
+  padding: 2.4rem;
+  border-radius: 1rem;
+  background: rgb(var(--color-secondary-background));
+}
+
+.cart__footer-wrapper .cart__addon {
+  background: rgb(var(--color-background));
+}
+
+.cart-item--child {
+  background: rgb(var(--color-secondary-background));
+}
+
+.discounts .discount {
+  white-space: nowrap;
+}
+
+/* ---------- Drawer ---------- */
+.cart-drawer__footer > * {
+  min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+  .cart-drawer .cart-drawer__footer {
+    padding-block: 1.2rem 1.6rem;
+  }
+
+  .cart-drawer__footer .drawer__footer-body > .grid {
+    gap: 1.2rem;
+  }
+
+  .cart-drawer .ti-totals {
+    gap: 0.4rem;
+    font-size: 1.3rem;
+  }
+
+  .cart-drawer .ti-totals__subtotal,
+  .cart-drawer .invoice-request__hint {
+    display: none;
+  }
+
+  .cart-drawer .invoice-request--prompt {
+    padding: 1rem 1.2rem;
+  }
+
+  .cart-drawer .invoice-request__title {
+    font-size: 1.4rem;
+  }
+
+  .cart-drawer .drawer__footer-buttons .btn {
+    padding-inline: 1.2rem;
+  }
+}

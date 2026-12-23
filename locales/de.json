@@ -733,6 +733,14 @@
     "document_manual": "Bedienungsanleitung",
     "document_template": "Einbauschablone",
     "document_eprel": "EPREL-Datenblatt",
-    "new_tab": "(öffnet in neuem Tab)"
+    "new_tab": "(öffnet in neuem Tab)",
+    "add": "Hinzufügen",
+    "cart_services": "Zusätzliche Services",
+    "subtotal": "Zwischensumme",
+    "discounts": "Rabatte",
+    "shipping": "Versand",
+    "at_checkout": "Wird an der Kasse berechnet",
+    "total": "Gesamt",
+    "order_summary": "Bestellübersicht"
   }
 }

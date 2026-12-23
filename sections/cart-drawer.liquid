@@ -11,6 +11,10 @@
     >
   {%- endif -%}
   <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+  {%- comment -%} Trovaincasso {%- endcomment -%}
+  <link rel="stylesheet" href="{{ 'ti-cart.css' | asset_url }}" media="print" fetchpriority="low" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ 'invoice-request.css' | asset_url }}" media="print" fetchpriority="low" onload="this.media='all'">
+  <script src="{{ 'ti-cart.js' | asset_url }}" defer="defer"></script>
   {%- if linklists['gift-wrapping'].links != blank and linklists['gift-wrapping'].links.first.type == 'product_link' -%}
     <script src="{{ 'gift-wrapping.js' | asset_url }}" defer="defer"></script>
   {%- endif -%}
@@ -186,6 +190,7 @@
                         <div class="flex justify-between gap-3">
                           <div class="grid flex-1 gap-1">
                             <div class="block"><a href="{{ item.url }}" class="cart-item__title text-pcard-title reversed-link">{{- item.product.title | escape -}}</a></div>
+                            {%- render 'ti-cart-line-meta', item: item -%}
                             {%- if item.product.has_only_default_variant == false or item.properties.size != 0 or item.selling_plan_allocation != null -%}
                               <div class="cart-item__options">
                                 {%- if item.product.has_only_default_variant == false -%}
@@ -492,6 +497,7 @@
                             {%- render 'cart-item-child', item: child, id: child_id, section_id: section.id -%}
                           {%- endif -%}
                         {%- endfor -%}
+                        {%- render 'ti-cart-addons', item: item -%}
                       </div>
 
                     </div>
@@ -869,28 +875,9 @@
                     {%- endif -%}
                   </ul>
                 {%- endif -%}
-                <div class="totals flex justify-between h5 items-center">
-                  <span class="totals__subtotal">
-                    {{- 'sections.cart.estimated_total' | t -}}
-                  </span>
-                  <span class="totals__subtotal-value">
-                    {{- cart.total_price | money_with_currency -}}
-                  </span>
-                </div>
-                <div class="tax-note text-sm">
-                  {%- liquid
-                    if cart.taxes_included and shop.shipping_policy.body != blank
-                      echo 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url
-                    elsif cart.taxes_included
-                      echo 'sections.cart.taxes_included_but_shipping_at_checkout' | t
-                    elsif shop.shipping_policy.body != blank
-                      echo 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url
-                    else
-                      echo 'sections.cart.taxes_and_shipping_at_checkout' | t
-                    endif
-                  -%}
-                </div>
+                {%- render 'ti-cart-totals' -%}
               </div>
+              {%- render 'invoice-request', placement: 'drawer' -%}
               <form action="{{ routes.cart_url }}" method="POST" novalidate class="drawer__footer-buttons flex gap-2">
                 <a href="{{ routes.cart_url }}" class="btn btn--secondary">
                   <span class="btn__text">{{ 'general.cart.view_empty_cart' | t }}</span>
