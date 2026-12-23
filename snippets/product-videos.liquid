@@ -1,0 +1,157 @@
+{%- doc -%}
+  The Product videos block (B20): the videos of the product's `foxtheme.videos` metafield as a row of cards. A card's
+  play button opens that video in a modal; more videos than columns become a carousel from 768 px.
+
+  @param {object} product - the product
+  @param {object} block - the `product_videos` block of the product information section
+  @param {string} block_classes - classes of the block wrapper
+  @param {string} [additional_attributes] - extra attributes of the block wrapper
+
+  @example
+  {% render 'product-videos', product: product, block: block, block_classes: block_classes, additional_attributes: additional_attributes %}
+{%- enddoc -%}
+{%- liquid
+  # Only Shopify-hosted videos of the list.file_reference metafield (images and other files are skipped)
+  assign product_videos = product.metafields.foxtheme.videos.value | where: 'media_type', 'video'
+  # From 768 px the grid has 4 columns; more videos than that turn the row into a carousel
+  assign videos_columns = 4
+  assign enable_videos_slider = false
+  if product_videos.size > videos_columns
+    assign enable_videos_slider = true
+  endif
+-%}
+{%- if product_videos.size > 0 -%}
+  <script src="{{ 'product-videos.js' | asset_url }}" defer="defer"></script>
+  <div
+    class="{{ block_classes }}"
+    {{ additional_attributes }}
+    {{ block.shopify_attributes }}
+  >
+    <product-videos-slider
+      class="product__videos block"
+      data-enable-slider="{{ enable_videos_slider }}"
+      data-columns="{{ videos_columns }}"
+    >
+      {%- if block.settings.heading != blank or enable_videos_slider -%}
+        {%- comment -%} Without a heading the header holds only the arrows, which show from 768 px: no empty row below it {%- endcomment -%}
+        <div class="product__videos-header flex items-center justify-between{% if block.settings.heading == blank %} hidden md:flex{% endif %}">
+          {%- if block.settings.heading != blank -%}
+            <h2 class="product__videos-heading h4">{{ block.settings.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if enable_videos_slider -%}
+            <div class="swiper-controls swiper-controls--grouped product__videos-controls hidden md:flex">
+              <button
+                class="swiper-button swiper-button-prev swiper-button--blank"
+                type="button"
+                name="previous"
+                aria-label="{{ 'general.slider.previous_slide' | t }}"
+              >
+                <span class="btn__text">
+                  {% render 'icon-caret-left', size: 'small' %}
+                </span>
+              </button>
+              <button
+                class="swiper-button swiper-button-next swiper-button--blank"
+                type="button"
+                name="next"
+                aria-label="{{ 'general.slider.next_slide' | t }}"
+              >
+                <span class="btn__text">
+                  {% render 'icon-caret-right', size: 'small' %}
+                </span>
+              </button>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="product__videos-list swipe-mobile">
+        <ul
+          class="product__videos-grid swipe-mobile__inner list-unstyled"
+          role="list"
+          aria-label="{{ 'products.product.videos' | t | escape }}"
+        >
+          {%- for video in product_videos -%}
+            {%- liquid
+              assign ratio = block.settings.video_ratio
+              assign ratio_mobile = block.settings.video_ratio_mobile
+              assign video_ratio = video.aspect_ratio | default: video.preview_image.aspect_ratio | default: 0.5625
+              if ratio == 'adapt'
+                assign ratio = video_ratio
+              endif
+              if ratio_mobile == 'adapt'
+                assign ratio_mobile = video_ratio
+              endif
+              assign video_name = video.alt
+              if video_name == blank
+                assign video_name = product.title | append: ' ' | append: forloop.index
+              endif
+              assign play_label = 'accessibility.play_video_named' | t: description: video_name
+              assign video_modal_id = 'ProductVideoModal-' | append: block.id | append: '-' | append: forloop.index
+            -%}
+            <li class="product__video blocks-radius" style="--aspect-ratio: {{ ratio }}; --aspect-ratio-mobile: {{ ratio_mobile }};">
+              <div class="media-wrapper">
+                {%- if video.preview_image != blank -%}
+                  {{-
+                    video.preview_image
+                    | image_url: width: video.preview_image.width
+                    | image_tag:
+                      loading: 'lazy',
+                      sizes: '(min-width: 768px) calc((50vw - 3.6rem) / 4), 150px',
+                      widths: '300,400,500,600,800,1000',
+                      is: 'image-lazy',
+                      alt: ''
+                  -}}
+                {%- else -%}
+                  {{- 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' -}}
+                {%- endif -%}
+                <button
+                  type="button"
+                  class="media__poster glass-shine-trigger absolute top-0 left-0 w-full h-full focus-visible--absolute"
+                  aria-controls="{{ video_modal_id }}"
+                  aria-haspopup="dialog"
+                  aria-label="{{ play_label | escape }}"
+                >
+                  <span class="media__play-button glass glass--shine absolute flex items-center justify-center rounded-full pointer-events-auto z-10 motion-reduce">
+                    {%- render 'icon-play', size: '2xl' -%}
+                  </span>
+                </button>
+              </div>
+              <product-video-modal
+                id="{{ video_modal_id }}"
+                class="drawer modal product__video-modal"
+                style="--modal-width: 48rem; --video-ratio: {{ video_ratio }};"
+                hidden
+              >
+                <div class="fixed-overlay" aria-controls="{{ video_modal_id }}"></div>
+                <div
+                  class="drawer__inner color-{{ settings.overlay_color_scheme }}"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="{{ video_name | escape }}"
+                >
+                  <button
+                    class="drawer__close-btn"
+                    type="button"
+                    aria-controls="{{ video_modal_id }}"
+                    aria-label="{{ 'accessibility.close' | t }}"
+                  >
+                    {% render 'icon-close' %}
+                  </button>
+                  <div class="drawer__body product__video-modal-body">
+                    {%- render 'video',
+                      video: video,
+                      description: video_name,
+                      controls: true,
+                      loading: 'lazy',
+                      sizes: '(min-width: 768px) 48rem, 100vw'
+                    -%}
+                  </div>
+                </div>
+              </product-video-modal>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </product-videos-slider>
+  </div>
+{%- endif -%}

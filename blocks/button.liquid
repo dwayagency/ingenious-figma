@@ -1,155 +1,289 @@
+{%- liquid
+  assign s = block.settings
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
 
-{% render 'button', link: block.settings.link %}
+  assign width = 'fit'
+  if s.full_width
+    assign width = 'fill'
+  endif
+  assign width_mobile = 'fit'
+  if s.full_width_mobile
+    assign width_mobile = 'fill'
+  endif
+
+  # An empty link renders the theme's disabled button (D-9, snippets/button.liquid:45)
+  assign button_link = s.button_link
+  if button_link == blank
+    assign button_link = nil
+  endif
+
+  assign button_size = s.button_size
+  if s.button_style == 'btn--underline' or s.button_style == 'btn--plain'
+    assign button_size = nil
+  endif
+-%}
+
+{%- if s.button_label != blank -%}
+  <{{ motion_tag }}
+    class="tb-button tb-w--{{ width }} tb-w-mobile--{{ width_mobile }}"
+    {% if s.motion != 'none' %}
+      data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- render 'button',
+      button_label: s.button_label,
+      button_link: button_link,
+      button_style: s.button_style,
+      button_size: button_size,
+      button_icon: s.button_icon,
+      button_icon_position: s.button_icon_position
+    -%}
+  </{{ motion_tag }}>
+{%- endif -%}
 
 {% schema %}
 {
-  "name": "t:names.button",
+  "name": "t:blocks.button.name",
   "tag": null,
   "settings": [
     {
       "type": "text",
-      "id": "label",
-      "label": "t:settings.label",
-      "default": "t:text_defaults.button_label"
+      "id": "button_label",
+      "label": "t:general.button.button_label.label",
+      "default": "Button label",
+      "info": "t:general.button.button_label.info"
     },
     {
       "type": "url",
-      "id": "link",
-      "label": "t:settings.link"
+      "id": "button_link",
+      "label": "t:general.button.button_link.label"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:general.button.button_style.label",
+      "options": [
+        {
+          "value": "btn--primary",
+          "label": "t:general.button.button_style.options__1.label"
+        },
+        {
+          "value": "btn--secondary",
+          "label": "t:general.button.button_style.options__2.label"
+        },
+        {
+          "value": "btn--underline",
+          "label": "t:general.button.button_style.options__4.label"
+        },
+        {
+          "value": "btn--plain",
+          "label": "t:general.button.button_style.options__7.label"
+        }
+      ],
+      "default": "btn--primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:general.button.button_size.label",
+      "options": [
+        {
+          "value": "btn--small",
+          "label": "t:general.button.button_size.options__sm.label"
+        },
+        {
+          "value": "btn--medium",
+          "label": "t:general.button.button_size.options__md.label"
+        },
+        {
+          "value": "btn--large",
+          "label": "t:general.button.button_size.options__lg.label"
+        }
+      ],
+      "default": "btn--medium",
+      "visible_if": "{{ block.settings.button_style != 'btn--underline' and block.settings.button_style != 'btn--plain' }}"
+    },
+    {
+      "type": "select",
+      "id": "button_icon",
+      "label": "t:general.button.button_icon.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.button.button_icon.options__1.label"
+        },
+        {
+          "value": "caret-right",
+          "label": "t:general.button.button_icon.options__2.label"
+        },
+        {
+          "value": "caret-left",
+          "label": "t:general.button.button_icon.options__22.label"
+        },
+        {
+          "value": "arrow-right",
+          "label": "t:general.button.button_icon.options__3.label"
+        },
+        {
+          "value": "arrow-left",
+          "label": "t:general.button.button_icon.options__23.label"
+        },
+        {
+          "value": "close",
+          "label": "t:general.button.button_icon.options__4.label"
+        },
+        {
+          "value": "home",
+          "label": "t:general.button.button_icon.options__5.label"
+        },
+        {
+          "value": "search",
+          "label": "t:general.button.button_icon.options__6.label"
+        },
+        {
+          "value": "hamburger",
+          "label": "t:general.button.button_icon.options__7.label"
+        },
+        {
+          "value": "pencil",
+          "label": "t:general.button.button_icon.options__8.label"
+        },
+        {
+          "value": "plus",
+          "label": "t:general.button.button_icon.options__9.label"
+        },
+        {
+          "value": "cart",
+          "label": "t:general.button.button_icon.options__10.label"
+        },
+        {
+          "value": "account",
+          "label": "t:general.button.button_icon.options__11.label"
+        },
+        {
+          "value": "sign-in",
+          "label": "t:general.button.button_icon.options__12.label"
+        },
+        {
+          "value": "chat",
+          "label": "t:general.button.button_icon.options__13.label"
+        },
+        {
+          "value": "download",
+          "label": "t:general.button.button_icon.options__14.label"
+        },
+        {
+          "value": "upload",
+          "label": "t:general.button.button_icon.options__15.label"
+        },
+        {
+          "value": "heart",
+          "label": "t:general.button.button_icon.options__16.label"
+        },
+        {
+          "value": "play-outline",
+          "label": "t:general.button.button_icon.options__17.label"
+        },
+        {
+          "value": "pause",
+          "label": "t:general.button.button_icon.options__18.label"
+        },
+        {
+          "value": "stop",
+          "label": "t:general.button.button_icon.options__19.label"
+        },
+        {
+          "value": "speaker",
+          "label": "t:general.button.button_icon.options__20.label"
+        },
+        {
+          "value": "setting",
+          "label": "t:general.button.button_icon.options__21.label"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "button_icon_position",
+      "label": "t:general.button.button_icon_position.label",
+      "default": "last",
+      "options": [
+        {
+          "value": "first",
+          "label": "t:general.button.button_icon_position.options__first.label"
+        },
+        {
+          "value": "last",
+          "label": "t:general.button.button_icon_position.options__last.label"
+        }
+      ],
+      "visible_if": "{{ block.settings.button_icon != 'none' }}"
     },
     {
       "type": "checkbox",
-      "id": "open_in_new_tab",
-      "label": "t:settings.open_new_tab",
+      "id": "full_width",
+      "label": "t:general.button.full_width.label",
       "default": false
     },
     {
-      "type": "select",
-      "id": "style_class",
-      "label": "t:settings.style",
-      "options": [
-        {
-          "value": "button",
-          "label": "t:options.primary"
-        },
-        {
-          "value": "button-secondary",
-          "label": "t:options.secondary"
-        },
-        {
-          "value": "button-unstyled",
-          "label": "t:options.link"
-        },
-        {
-          "value": "button-custom",
-          "label": "t:options.custom"
-        }
-      ],
-      "default": "button",
-      "info": "t:info.edit_button_style_in_theme_settings"
+      "type": "checkbox",
+      "id": "full_width_mobile",
+      "label": "t:general.button.full_width_mobile.label",
+      "default": false
     },
     {
       "type": "header",
-      "content": "t:content.button_colors",
-      "visible_if": "{{ block.settings.style_class == \"button-custom\" }}"
-    },
-    {
-      "type": "color",
-      "id": "custom_button_background",
-      "label": "t:settings.background",
-      "default": "{{ settings.color_palette.foreground }}",
-      "alpha": true,
-      "visible_if": "{{ block.settings.style_class == 'button-custom' }}"
-    },
-    {
-      "type": "color",
-      "id": "custom_button_text",
-      "label": "t:settings.text",
-      "default": "{{ settings.color_palette.background }}",
-      "alpha": true,
-      "visible_if": "{{ block.settings.style_class == 'button-custom' }}"
-    },
-    {
-      "type": "color",
-      "id": "custom_button_border",
-      "label": "t:settings.borders",
-      "default": "{{ settings.color_palette.background }}",
-      "alpha": true,
-      "visible_if": "{{ block.settings.style_class == 'button-custom' }}"
-    },
-    {
-      "type": "color",
-      "id": "link_text_color",
-      "label": "t:settings.link_text_color",
-      "placeholder": "t:settings.default",
-      "visible_if": "{{ block.settings.style_class == 'button-unstyled' }}"
-    },
-    {
-      "type": "header",
-      "content": "t:content.size"
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
     },
     {
       "type": "select",
-      "id": "width",
-      "label": "t:settings.width_desktop",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
       "options": [
         {
-          "value": "fit-content",
-          "label": "t:options.fit_content"
+          "value": "none",
+          "label": "t:general.motion.options__none.label"
         },
         {
-          "value": "custom",
-          "label": "t:options.custom"
+          "value": "fade-in",
+          "label": "t:general.motion.options__fade_in.label"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:general.motion.options__fade_up.label"
+        },
+        {
+          "value": "zoom-in",
+          "label": "t:general.motion.options__zoom_in.label"
+        },
+        {
+          "value": "zoom-out",
+          "label": "t:general.motion.options__zoom_out.label"
         }
       ],
-      "default": "fit-content"
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
     },
     {
       "type": "range",
-      "id": "custom_width",
-      "label": "t:settings.custom_width",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
       "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "default": 100,
-      "visible_if": "{{ block.settings.width == \"custom\" }}"
-    },
-    {
-      "type": "select",
-      "id": "width_mobile",
-      "label": "t:settings.width_mobile",
-      "options": [
-        {
-          "value": "fit-content",
-          "label": "t:options.fit_content"
-        },
-        {
-          "value": "custom",
-          "label": "t:options.custom"
-        }
-      ],
-      "default": "fit-content"
-    },
-    {
-      "type": "range",
-      "id": "custom_width_mobile",
-      "label": "t:settings.custom_width",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "default": 100,
-      "visible_if": "{{ block.settings.width_mobile == \"custom\" }}"
+      "max": 1000,
+      "step": 50,
+      "default": 0,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
     }
   ],
   "presets": [
     {
-      "name": "t:names.button",
-      "category": "t:categories.basic",
-      "settings": {
-        "link": "shopify://collections/all"
-      }
+      "name": "t:blocks.button.name"
     }
   ]
 }

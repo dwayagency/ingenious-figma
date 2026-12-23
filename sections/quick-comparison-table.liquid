@@ -1,0 +1,671 @@
+{%- liquid
+  assign custom_id = section.settings.custom_id | handleize
+  assign limit = section.settings.limit
+-%}
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+<script src="{{ 'quick-comparison-table.js' | asset_url }}" defer="defer"></script>
+{{ 'section-quick-comparison-table.css' | asset_url | stylesheet_tag }}
+<div
+  {% if custom_id != blank %}id="{{ custom_id }}" tabindex="-1"{% endif %}
+  class="section section--padding page-width page-width--{{ section.settings.container }} color-{{ section.settings.color_scheme }}{% if custom_id != blank %} focus-none{% endif %}"
+  style="{% render 'section-padding', settings: section.settings %}"
+>
+  <quick-comparison-table
+    class="quick-comparison-table"
+    data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ limit }}"
+  >
+    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+      {%- liquid
+        assign products_to_display = recommendations.products_count
+        if products_to_display > limit
+          assign products_to_display = limit
+        endif
+
+        # The product image's width in the info row (section-quick-comparison-table.scss): the
+        # product column less the info cell's side padding (64 a column; from 1280 to 1439 it is
+        # (100vw - 960px) / 15 a side). Product columns share the width after the 180 label
+        # column: up to 4 of them below xl, floored at 190 (126 image), up to 5 from xl; fewer
+        # products share it all. Page padding: 16 below 1200 and on a full container, 50 from
+        # 1200, and from xxl the content is min(100vw - 270, page width).
+        assign columns = recommendations.products.size | plus: 1
+        assign columns_xl = columns | at_most: 5
+        assign columns_lg = columns | at_most: 4
+        assign floor_from = columns_lg | times: 190 | plus: 212
+        capture sizes_md
+          if floor_from > 768
+            echo '(min-width: ' | append: floor_from | append: 'px) calc((100vw - 212px) / ' | append: columns_lg | append: ' - 64px), (min-width: 768px) 126px, 106px'
+          else
+            echo '(min-width: 768px) calc((100vw - 212px) / ' | append: columns_lg | append: ' - 64px), 106px'
+          endif
+        endcapture
+        if section.settings.container == 'full'
+          capture image_sizes
+            echo '(min-width: 1440px) calc((100vw - 212px) / ' | append: columns_xl | append: ' - 64px), '
+            echo '(min-width: 1280px) calc((100vw - 212px) / ' | append: columns_xl | append: ' - (100vw - 960px) * 2 / 15), '
+            echo sizes_md
+          endcapture
+        else
+          assign capped_from = settings.page_width | plus: 270 | at_least: 1536
+          assign capped_size = settings.page_width | minus: 180 | divided_by: columns_xl | minus: 64
+          capture image_sizes
+            echo '(min-width: ' | append: capped_from | append: 'px) ' | append: capped_size | append: 'px, '
+            echo '(min-width: 1536px) calc((100vw - 450px) / ' | append: columns_xl | append: ' - 64px), '
+            echo '(min-width: 1440px) calc((100vw - 280px) / ' | append: columns_xl | append: ' - 64px), '
+            echo '(min-width: 1280px) calc((100vw - 280px) / ' | append: columns_xl | append: ' - (100vw - 960px) * 2 / 15), '
+            echo '(min-width: 1200px) calc((100vw - 280px) / ' | append: columns_lg | append: ' - 64px), '
+            echo sizes_md
+          endcapture
+        endif
+      -%}
+      {% render 'section-heading',
+        section_settings: section.settings,
+        description_size: section.settings.description_size
+      %}
+      <div class="quick-comparison-table-container quick-comparison-table-container--bleed h-scrollable relative z-0">
+        <table
+          class="quick-comparison-table quick-comparison-table--fluid text-subtext"
+          style="--compare-columns: {{ columns }};"
+        >
+          {%- for block in section.blocks -%}
+            {%- liquid
+              if block.type == 'metafield' and block.settings.metafield_key == blank
+                continue
+              endif
+
+              # Name of the option the variants row is limited to, as the products write it; blank shows every option
+              assign row_option_name = ''
+              if block.type == 'variants' and block.settings.option_name != blank
+                assign wanted_option = block.settings.option_name | strip | downcase
+                for option in product.options_with_values
+                  assign current_option = option.name | downcase
+                  if current_option == wanted_option
+                    assign row_option_name = option.name
+                    break
+                  endif
+                endfor
+                if row_option_name == blank
+                  for recommendation in recommendations.products
+                    for option in recommendation.options_with_values
+                      assign current_option = option.name | downcase
+                      if current_option == wanted_option
+                        assign row_option_name = option.name
+                        break
+                      endif
+                    endfor
+                    if row_option_name != blank
+                      break
+                    endif
+                  endfor
+                endif
+              endif
+            -%}
+            <tr data-compare-key="{{ block.type }}" {{ block.shopify_attributes }}>
+              <td class="td-label background-1 text-body" role="rowheader">
+                {%- case block.type -%}
+                  {%- when 'price' -%}
+                    {{ 'products.product.price.label' | t }}
+                  {%- when 'description' -%}
+                    {{ 'products.product.description' | t }}
+                  {%- when 'vendor' -%}
+                    {{ 'products.product.vendor' | t }}
+                  {%- when 'type' -%}
+                    {{ 'products.product.type' | t }}
+                  {%- when 'variants' -%}
+                    {%- if row_option_name != blank -%}
+                      {{ row_option_name | escape }}
+                    {%- else -%}
+                      {{ 'products.product.product_variants' | t }}
+                    {%- endif -%}
+                  {%- when 'metafield' -%}
+                    {{ block.settings.row_label | escape }}
+                {%- endcase -%}
+              </td>
+              {% render 'quick-comparison-table-col',
+                product: product,
+                block: block,
+                option_name: row_option_name,
+                image_sizes: image_sizes
+              %}
+              {%- for recommendation in recommendations.products -%}
+                {% render 'quick-comparison-table-col',
+                  product: recommendation,
+                  block: block,
+                  option_name: row_option_name,
+                  image_sizes: image_sizes
+                %}
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </table>
+      </div>
+    {%- endif -%}
+  </quick-comparison-table>
+</div>
+{% schema %}
+{
+  "name": "t:sections.quick-comparison-table.name",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "blocks": [
+    {
+      "type": "info",
+      "limit": 1,
+      "name": "t:sections.product-compare.blocks.info.name",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_view_details_button",
+          "label": "t:sections.product-compare.blocks.info.settings.show_view_details_button.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "limit": 1,
+      "name": "t:sections.product-compare.blocks.description.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "text_line_limit",
+          "label": "t:general.text_line_limit.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:general.text_line_limit.options__none.label"
+            },
+            {
+              "value": "1-line",
+              "label": "t:general.text_line_limit.options__1.label"
+            },
+            {
+              "value": "2-lines",
+              "label": "t:general.text_line_limit.options__2.label"
+            },
+            {
+              "value": "3-lines",
+              "label": "t:general.text_line_limit.options__3.label"
+            },
+            {
+              "value": "4-lines",
+              "label": "t:general.text_line_limit.options__4.label"
+            },
+            {
+              "value": "5-lines",
+              "label": "t:general.text_line_limit.options__5.label"
+            }
+          ],
+          "default": "3-lines"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_view_more_button",
+          "label": "t:general.show_view_more_button.label",
+          "info": "t:general.show_view_more_button.info",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "limit": 1,
+      "name": "t:sections.product-compare.blocks.price.name"
+    },
+    {
+      "type": "vendor",
+      "limit": 1,
+      "name": "t:sections.product-compare.blocks.vendor.name"
+    },
+    {
+      "type": "type",
+      "limit": 1,
+      "name": "t:sections.product-compare.blocks.type.name"
+    },
+    {
+      "type": "variants",
+      "name": "t:sections.product-compare.blocks.variants.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "option_name",
+          "label": "t:sections.product-compare.blocks.variants.settings.option_name.label",
+          "info": "t:sections.product-compare.blocks.variants.settings.option_name.info"
+        }
+      ]
+    },
+    {
+      "type": "metafield",
+      "name": "t:sections.product-compare.blocks.metafield.name",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.product-compare.blocks.metafield.settings.paragraph.content"
+        },
+        {
+          "type": "text",
+          "id": "metafield_key",
+          "label": "t:sections.product-compare.blocks.metafield.settings.metafield_key.label",
+          "info": "t:sections.product-compare.blocks.metafield.settings.metafield_key.info"
+        },
+        {
+          "type": "text",
+          "id": "row_label",
+          "label": "t:sections.product-compare.blocks.metafield.settings.row_label.label"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "[Read How-to](https://go.foxecom.com/1FvneRF)"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.quick-comparison-table.settings.paragraph__1.content"
+    },
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "options": [
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        },
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        }
+      ],
+      "default": "fixed",
+      "label": "t:general.container.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:general.section_header.content"
+    },
+    {
+      "id": "section_header_alignment",
+      "type": "select",
+      "label": "t:general.text_alignment.label",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:general.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:general.text_alignment.options__3.label"
+        }
+      ]
+    },
+    {
+      "id": "section_header_alignment_mobile",
+      "type": "select",
+      "label": "t:general.text_alignment.mobile.label",
+      "default": "inherit",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "t:general.text_alignment.options__4.label"
+        },
+        {
+          "value": "left",
+          "label": "t:general.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:general.text_alignment.options__3.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_width",
+      "label": "t:general.heading_max_width.label",
+      "info": "t:general.width_type.info",
+      "default": "fill",
+      "options": [
+        {
+          "value": "fill",
+          "label": "t:general.width_type.options__fill.label"
+        },
+        {
+          "value": "px",
+          "label": "t:general.width_type.options__px.label"
+        },
+        {
+          "value": "percent",
+          "label": "t:general.width_type.options__percent.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "heading_width_px",
+      "label": "t:general.heading_max_width.max.label",
+      "min": 400,
+      "max": 1400,
+      "step": 10,
+      "unit": "px",
+      "default": 880,
+      "visible_if": "{{ section.settings.heading_width == 'px' }}"
+    },
+    {
+      "type": "range",
+      "id": "heading_width_percent",
+      "label": "t:general.heading_max_width.max.label",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.heading_width == 'percent' }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:general.heading.label",
+      "default": "Quick comparison table",
+      "info": "t:general.heading.info"
+    },
+    {
+      "type": "select",
+      "id": "highlight_style",
+      "label": "t:general.highlight_text.highlight_style.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.highlight_text.highlight_style.options.option__1.label"
+        },
+        {
+          "value": "hand_drawn_circle",
+          "label": "t:general.highlight_text.highlight_style.options.option__2.label"
+        },
+        {
+          "value": "thick_underline",
+          "label": "t:general.highlight_text.highlight_style.options.option__3.label"
+        },
+        {
+          "value": "wave_underline",
+          "label": "t:general.highlight_text.highlight_style.options.option__4.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "highlight_font_style",
+      "label": "t:general.highlight_text.highlight_font_style.label",
+      "options": [
+        {
+          "value": "italic",
+          "label": "t:general.highlight_text.highlight_font_style.options.option__1.label"
+        },
+        {
+          "value": "normal",
+          "label": "t:general.highlight_text.highlight_font_style.options.option__2.label"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "highlight_style_color",
+      "label": "t:general.highlight_text.highlight_style_color.label"
+    },
+    {
+      "type": "color",
+      "id": "highlight_text_color",
+      "label": "t:general.highlight_text.highlight_text_color.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.text_size.heading.label",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h5",
+          "label": "t:general.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:general.text_size.options__h1.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:general.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:general.text_size.options__hd1.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:general.heading_tag.label",
+      "info": "t:general.heading_tag.info",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:general.heading_tag.options__h1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.heading_tag.options__h2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.heading_tag.options__h3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.heading_tag.options__h4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:general.heading_tag.options__h5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:general.heading_tag.options__h6.label"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:general.text.label",
+      "default": "<p>Displays a quick comparison table for the current product and its related products</p>"
+    },
+    {
+      "type": "select",
+      "id": "description_size",
+      "label": "t:general.text_size.text.label",
+      "default": "text-base",
+      "options": [
+        {
+          "value": "text-sm",
+          "label": "t:general.text_size.options__small.label"
+        },
+        {
+          "value": "text-base",
+          "label": "t:general.text_size.options__base.label"
+        },
+        {
+          "value": "text-lg",
+          "label": "t:general.text_size.options__large.label"
+        },
+        {
+          "value": "text-inherit",
+          "label": "t:general.text_size.options__inherit.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:general.grid.product_limit.label",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:general.padding.top.label",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:general.padding.bottom.label",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.divider.section_heading.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:general.divider.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        }
+      ],
+      "default": "fixed",
+      "label": "t:general.divider.width.label",
+      "visible_if": "{{ section.settings.show_section_divider }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.custom_attr.header"
+    },
+    {
+      "type": "text",
+      "id": "custom_id",
+      "label": "t:general.custom_attr.custom_id.label",
+      "info": "t:general.custom_attr.custom_id.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.quick-comparison-table.name",
+      "blocks": [
+        {
+          "type": "info"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "price"
+        },
+        {
+          "type": "variants"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

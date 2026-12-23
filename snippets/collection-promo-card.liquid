@@ -1,0 +1,82 @@
+{%- doc -%}
+  Renders a promo_card block of main-collection-product-grid: a grid tile (the full row below 768, 2 × 2 cells from 768)
+  with a lookbook image whose tag opens a "Shop N items" product popover, and a heading and text below the image.
+
+  @param {object} block - The promo_card block
+  @param {string} image_sizes - The image `sizes` of a 2-column tile
+  @param {string} [loading] - The image's `loading` ('eager' in the grid's first row), lazy when left out
+  @param {string} [fetchpriority] - The image's `fetchpriority`, low when left out
+
+  @example
+  {% render 'collection-promo-card', block: block, image_sizes: promo_image_sizes %}
+{%- enddoc -%}
+
+{%- liquid
+  assign promo_image = block.settings.image
+  assign promo_ratio = block.settings.image_ratio_mobile | default: '3/4'
+  if promo_ratio == 'adapt'
+    if promo_image != blank
+      assign promo_ratio = promo_image.aspect_ratio
+    else
+      assign promo_ratio = '1/1'
+    endif
+  endif
+
+  # The editor shows 2 placeholder products when the list is empty (lookbook-card).
+  assign promo_count = 2
+  if block.settings.product_list != blank
+    assign promo_count = block.settings.product_list.count
+  endif
+  assign promo_popup_heading = 'collections.promo_card.shop_items' | t: count: promo_count
+
+  assign heading = block.settings.heading
+  assign description = block.settings.description
+  assign heading_tag = block.settings.heading_tag | default: 'div'
+  assign motion_delay = 50
+-%}
+<div class="f-column image-column promo-column" {{ block.shopify_attributes }}>
+  {%- render 'lookbook-card',
+    block_id: block.id,
+    product_list: block.settings.product_list,
+    image: promo_image,
+    image_ratio: promo_ratio,
+    image_sizes: image_sizes,
+    image_overlay_opacity: block.settings.image_overlay_opacity,
+    heading: promo_popup_heading,
+    align: 'start',
+    loading: loading,
+    fetchpriority: fetchpriority
+  -%}
+  {%- if heading != blank or description != blank -%}
+    <div class="promo-column__content flex flex-col gap-3">
+      {%- if heading != blank -%}
+        <{{ heading_tag }}
+          class="promo-column__heading {{ block.settings.heading_size }}"
+          {% if block.settings.heading_size_mobile == 'custom' %}
+            style="--promo-heading-size: {{ block.settings.heading_size_custom | divided_by: 10.0 }}rem;"
+          {% endif %}
+        >
+          <motion-element class="block" data-motion="fade-up" data-motion-delay="{{ motion_delay }}">
+            {% render 'highlight-text',
+              hl_text: heading,
+              hl_style: block.settings.highlight_style,
+              hl_font_style: block.settings.highlight_font_style,
+              hl_style_color: block.settings.highlight_style_color,
+              hl_text_color: block.settings.highlight_text_color
+            %}
+          </motion-element>
+        </{{ heading_tag }}>
+        {%- assign motion_delay = motion_delay | plus: 50 -%}
+      {%- endif -%}
+      {%- if description != blank -%}
+        <motion-element
+          class="block promo-column__description rte text-subtext {{ block.settings.text_size }}"
+          data-motion="fade-up"
+          data-motion-delay="{{ motion_delay }}"
+        >
+          {{- description -}}
+        </motion-element>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

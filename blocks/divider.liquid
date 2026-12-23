@@ -1,0 +1,78 @@
+{%- assign s = block.settings -%}
+<div
+  class="tb-divider tb-padding tb-w--fill tb-w-mobile--fill{% if s.hide_on_desktop %} tb-divider--hide-desktop{% endif %}{% if s.hide_on_mobile %} tb-divider--hide-mobile{% endif %}"
+  style="--tb-padding-top: {{ s.padding_top }}px; --tb-padding-bottom: {{ s.padding_bottom }}px; --tb-padding-inline: 0px; --tb-divider-thickness: {{ s.thickness }}px; --tb-divider-width: {{ s.width_percent }}%;"
+  {{ block.shopify_attributes }}
+>
+  <div class="tb-divider__line border-top no-empty"></div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.divider.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "thickness",
+      "label": "t:blocks.divider.settings.thickness.label",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "width_percent",
+      "label": "t:general.width.label",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:general.padding.top.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:general.padding.bottom.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:blocks.divider.settings.hide_on_desktop.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:blocks.divider.settings.hide_on_mobile.label",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.divider.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,162 @@
+{%- doc -%}
+  The size drawing of the Product measurements section. It shows the image setting, else the drawing the section
+  passes from the product's measurements; with neither, the placeholder image when the product has no measurements,
+  else nothing (the table then takes the full width).
+
+  @param {object} [fallback_image] - The product's drawing (an image from the metafield), shown when the image
+    setting is empty.
+  @param {boolean} [placeholder] - The product has no measurements: with no image, the placeholder image shows.
+  @param {boolean} [single] - There is no table: the drawing takes the full width, for its image sizes.
+
+  @example
+  {% content_for 'block', type: '_measurements-drawing', id: 'drawing', fallback_image: m.drawing.value, placeholder: placeholder %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  assign image = s.image | default: fallback_image
+
+  assign show_placeholder = false
+  if image == blank and placeholder
+    assign show_placeholder = true
+  endif
+
+  # "adapt" follows the image; without one (the placeholder) 16/9, close to the design's drawing (670 × 380).
+  assign ratio = s.image_ratio
+  if ratio == 'adapt'
+    assign ratio = image.aspect_ratio | default: '16/9'
+  endif
+  assign ratio_mobile = s.image_ratio_mobile
+  if ratio_mobile == 'adapt'
+    assign ratio_mobile = image.aspect_ratio | default: '16/9'
+  endif
+
+  assign loading = 'lazy'
+  if section.location == 'template' and section.index < 2
+    assign loading = 'eager'
+  endif
+
+  # The image's width (src/scss/sections/section-product-measurements.scss): the page width less the page padding
+  # of each breakpoint (src/scss/global/_layout.scss); beside the table, less its 300px column from 768px and half
+  # from 1024px. Without the table, the full width.
+  capture sizes
+    if single
+      if section.settings.container == 'full'
+        echo 'calc(100vw - 32px)'
+      else
+        echo '(min-width: 1536px) min(100vw - 270px, ' | append: settings.page_width | append: 'px), (min-width: 1200px) calc(100vw - 100px), calc(100vw - 32px)'
+      endif
+    elsif section.settings.container == 'full'
+      echo '(min-width: 1024px) calc(50vw - 16px), (min-width: 768px) calc(100vw - 332px), calc(100vw - 32px)'
+    else
+      echo '(min-width: 1536px) calc(min(100vw - 270px, ' | append: settings.page_width | append: 'px) / 2), (min-width: 1200px) calc(50vw - 50px), (min-width: 1024px) calc(50vw - 16px), (min-width: 768px) calc(100vw - 332px), calc(100vw - 32px)'
+    endif
+  endcapture
+
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
+-%}
+
+{%- if image != blank or show_placeholder -%}
+  <{{ motion_tag }}
+    class="measurements__drawing block"
+    {% if s.motion != 'none' %}
+      data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    <div
+      class="measurements__media media-wrapper blocks-radius{% if show_placeholder %} bg-none{% endif %}"
+      style="--aspect-ratio: {{ ratio }}; --aspect-ratio-mobile: {{ ratio_mobile }};"
+    >
+      {%- if image != blank -%}
+        {{
+          image
+          | image_url: width: 1650
+          | image_tag:
+            loading: loading,
+            class: 'measurements__image absolute inset-0 w-full h-full',
+            widths: '400, 600, 800, 1000, 1200, 1400, 1600, 2000, 2400, 2800',
+            sizes: sizes,
+            is: 'image-lazy',
+            alt: image.alt
+        }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'placeholder-svg w-full h-full' }}
+      {%- endif -%}
+    </div>
+  </{{ motion_tag }}>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks._measurements-drawing.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks._measurements-drawing.settings.paragraph.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:general.image.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:general.image_ratio.label",
+      "default": "adapt",
+      "options": [
+        { "value": "adapt", "label": "t:general.image_ratio.options__1.label" },
+        { "value": "1/1", "label": "t:general.image_ratio.options__2.label" },
+        { "value": "3/4", "label": "t:general.image_ratio.options__3.label" },
+        { "value": "4/3", "label": "t:general.image_ratio.options__4.label" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_ratio_mobile",
+      "label": "t:blocks._measurements-drawing.settings.image_ratio_mobile.label",
+      "default": "adapt",
+      "options": [
+        { "value": "adapt", "label": "t:general.image_ratio.options__1.label" },
+        { "value": "1/1", "label": "t:general.image_ratio.options__2.label" },
+        { "value": "3/4", "label": "t:general.image_ratio.options__3.label" },
+        { "value": "4/3", "label": "t:general.image_ratio.options__4.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
+      "options": [
+        { "value": "none", "label": "t:general.motion.options__none.label" },
+        { "value": "fade-in", "label": "t:general.motion.options__fade_in.label" },
+        { "value": "fade-up", "label": "t:general.motion.options__fade_up.label" },
+        { "value": "zoom-in", "label": "t:general.motion.options__zoom_in.label" },
+        { "value": "zoom-out", "label": "t:general.motion.options__zoom_out.label" }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 150,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
+    }
+  ]
+}
+{% endschema %}

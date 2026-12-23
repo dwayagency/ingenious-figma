@@ -1,0 +1,240 @@
+{%- liquid
+  assign s = block.settings
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
+
+  # D-7 (F3 D-12): the first two template sections load eagerly, never with high priority
+  assign loading = 'lazy'
+  if section.location == 'template' and section.index < 2
+    assign loading = 'eager'
+  endif
+
+  # Image mobile is a variant of Image below 768 px; with no Image it is the image below md and the placeholder from md up, so the cards of a row keep their height
+  assign image = s.image
+  assign image_mobile = s.image_mobile
+  assign has_both_images = false
+  assign mobile_only = false
+  assign image_hide_class = ''
+  if image != blank and image_mobile != blank
+    assign has_both_images = true
+  endif
+  if image == blank and image_mobile != blank
+    assign image = image_mobile
+    assign mobile_only = true
+    assign image_hide_class = ' md:hidden'
+  endif
+  assign image_class = 'absolute inset-0 w-full h-full' | append: image_hide_class
+  assign image_ratio = section.settings.image_ratio
+  if image_ratio == 'adapt'
+    assign image_ratio = image.aspect_ratio | default: 1
+  endif
+  assign image_ratio_mobile = section.settings.image_ratio_mobile
+  if image_ratio_mobile == 'inherit' or image_ratio_mobile == blank
+    assign image_ratio_mobile = section.settings.image_ratio
+  endif
+  if image_ratio_mobile == 'adapt'
+    assign image_ratio_mobile = image_mobile.aspect_ratio | default: image.aspect_ratio | default: 1
+  endif
+
+  # Column counts decide the image sizes (D-4: above 3 columns the tablet shows half, rounded up)
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_tablet = columns_desktop
+  if columns_desktop > 3
+    assign columns_tablet = columns_desktop | divided_by: 2.0 | ceil
+  endif
+  assign gaps_desktop = columns_desktop | minus: 1 | times: 30
+  assign gaps_tablet = columns_tablet | minus: 1 | times: 30
+
+  if section.settings.swipe_on_mobile
+    if section.settings.columns_mobile == '2'
+      assign sizes_mobile = '42vw'
+    else
+      assign sizes_mobile = '68vw'
+    endif
+  else
+    if section.settings.columns_mobile == '2'
+      assign sizes_mobile = '50vw'
+    else
+      assign sizes_mobile = '100vw'
+    endif
+  endif
+
+  assign alt = image.alt | escape
+  assign content_alignment = section.settings.content_alignment | default: 'left'
+-%}
+{%- capture sizes -%}
+  (min-width: 1024px) calc((100vw - 100px - {{ gaps_desktop }}px) / {{ columns_desktop }}),
+  (min-width: 768px) calc((100vw - 32px - {{ gaps_tablet }}px) / {{ columns_tablet }}),
+  {{ sizes_mobile }}
+{%- endcapture -%}
+{%- if mobile_only -%}
+  {%- assign sizes = sizes_mobile -%}
+{%- endif -%}
+
+<{{ motion_tag }}
+  class="feature-card feature-card--align-{{ content_alignment }} f-column flex flex-col"
+  {% if s.motion != 'none' %}
+    data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  <div
+    class="feature-card__media media-wrapper blocks-radius{% if image == blank %} bg-none{% endif %}"
+    style="--aspect-ratio: {{ image_ratio }}; --aspect-ratio-mobile: {{ image_ratio_mobile }};"
+  >
+    {%- if image != blank -%}
+      {%- if has_both_images -%}
+        <picture class="contents">
+          <source
+            media="(max-width: 767px)"
+            srcset="{{ image_mobile | image_url: width: '400x' }} 400w, {{ image_mobile | image_url: width: '600x' }} 600w, {{ image_mobile | image_url: width: '800x' }} 800w, {{ image_mobile | image_url: width: '1000x' }} 1000w"
+            sizes="{{ sizes_mobile }}"
+            width="{{ image_mobile.width }}"
+            height="{{ image_mobile.height }}"
+          >
+      {%- endif -%}
+      {{
+        image
+        | image_url: width: image.width
+        | image_tag:
+          loading: loading,
+          fetchpriority: 'auto',
+          class: image_class,
+          widths: '300, 400, 500, 600, 750, 900, 1100, 1300, 1500',
+          sizes: sizes,
+          is: 'image-lazy',
+          alt: alt
+      }}
+      {%- if has_both_images -%}
+        </picture>
+      {%- endif -%}
+      {%- if mobile_only -%}
+        {{ 'image' | placeholder_svg_tag: 'placeholder-svg absolute inset-0 w-full h-full hidden md:block' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg w-full h-full' }}
+    {%- endif -%}
+  </div>
+
+  {%- if s.heading != blank or s.text != blank or s.button_label != blank -%}
+    <div class="feature-card__content flex flex-col">
+      {%- if s.heading != blank -%}
+        <h3 class="feature-card__heading {{ section.settings.card_heading_size | default: 'h4' }} m-0">
+          {{- s.heading -}}
+        </h3>
+      {%- endif -%}
+      {%- if s.text != blank -%}
+        <div class="feature-card__text rte text-subtext {{ section.settings.card_text_size }}">{{ s.text }}</div>
+      {%- endif -%}
+      {%- if s.button_label != blank -%}
+        {% render 'button',
+          button_style: section.settings.button_style,
+          button_link: s.button_link,
+          button_label: s.button_label,
+          button_icon: section.settings.button_icon
+        %}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</{{ motion_tag }}>
+
+{% schema %}
+{
+  "name": "t:blocks._feature-card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.image.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:general.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:general.image_mobile.label"
+    },
+    {
+      "type": "header",
+      "content": "t:general.header__content_settings.content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:general.heading.label",
+      "default": "Feature title"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:general.text.label",
+      "default": "<p>Share a short description of this feature.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:general.button.button_label.label",
+      "info": "t:general.button.button_label.info"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:general.button.button_link.label"
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.motion.options__none.label"
+        },
+        {
+          "value": "fade-in",
+          "label": "t:general.motion.options__fade_in.label"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:general.motion.options__fade_up.label"
+        },
+        {
+          "value": "zoom-in",
+          "label": "t:general.motion.options__zoom_in.label"
+        },
+        {
+          "value": "zoom-out",
+          "label": "t:general.motion.options__zoom_out.label"
+        }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 0,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks._feature-card.name"
+    }
+  ]
+}
+{% endschema %}

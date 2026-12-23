@@ -1,191 +1,193 @@
-
-
-{% liquid
-  assign block_settings = block.settings
-  assign ratio = 1
-
-  case block_settings.image_ratio
-    when 'landscape'
-      assign ratio = '16 / 9'
-    when 'portrait'
-      assign ratio = '4 / 5'
-    when 'adapt'
-      assign ratio = block_settings.image.aspect_ratio
-  endcase
-
-  if ratio == 0 or ratio == null
-    assign ratio = 1
+{%- liquid
+  assign s = block.settings
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
   endif
-%}
 
-{% capture class %}
-  image-block image-block--{{ block.id }} image-block--height-{{ block_settings.height }} spacing-style size-style
-{% endcapture %}
+  # D-12: the first two sections load eagerly; only the merchant's pick gets high priority
+  assign loading = 'lazy'
+  assign fetchpriority = 'auto'
+  if section.location == 'template' and section.index < 2
+    assign loading = 'eager'
+  endif
+  if s.enable_preload_image
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
 
-{% capture style %}
-  --ratio: {{ ratio }};
-  {% render 'size-style', settings: block_settings %}
-  {% render 'spacing-style', settings: block_settings %}
-{% endcapture %}
+  assign image = s.image
+  assign image_mobile = s.image_mobile | default: image
 
-{% capture image_border_style %}
-  --ratio: {{ ratio }};
-  {% render 'border-override', settings: block_settings %}
-{% endcapture %}
+  assign image_ratio = s.image_ratio
+  if image_ratio == 'adapt'
+    assign image_ratio = image.aspect_ratio | default: 1
+  endif
+  assign image_ratio_mobile = s.image_ratio_mobile
+  if image_ratio_mobile == 'adapt'
+    assign image_ratio_mobile = image_mobile.aspect_ratio | default: 1
+  endif
 
-{% liquid
-  assign media_width_desktop = '100vw'
-  assign media_width_mobile = '100vw'
-  assign sizes = 'auto, (min-width: 750px) ' | append: media_width_desktop | append: ', ' | append: media_width_mobile
-  assign widths = '240, 352, 832, 1200, 1600, 1920, 2560, 3840'
-%}
+  assign alt = image.alt | escape
+  assign link_name = s.link_label | default: image.alt | escape
+  assign has_link = false
+  if s.link != blank and link_name != blank
+    assign has_link = true
+  endif
+-%}
 
-{% capture image %}
-  {%- if block_settings.image -%}
-    {{
-      block_settings.image
-      | image_url: width: 3840
-      | image_tag:
-        width: block_settings.image.width,
-        widths: widths,
-        height: block_settings.image.height,
-        class: 'image-block__image border-style',
-        style: image_border_style,
-        sizes: sizes
-    }}
-  {%- else -%}
-    <div class="placeholder-image border-style size-style" style="{{ image_border_style }}">
-      {{ 'detailed-apparel-1' | placeholder_svg_tag: 'image-block__placeholder' }}
-    </div>
+<{{ motion_tag }}
+  class="tb-image tb-w--{{ s.width }} tb-w-mobile--{{ s.width_mobile }}"
+  style="--tb-custom-width: {{ s.custom_width }}%; --tb-custom-width-mobile: {{ s.custom_width_mobile }}%;{% if image != blank %} --tb-image-width: {{ image.width }}px;{% endif %}"
+  {% if s.motion != 'none' %}
+    data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  {%- if has_link -%}
+    <a href="{{ s.link }}" class="tb-image__link block" aria-label="{{ link_name }}">
   {%- endif -%}
-{% endcapture %}
-
-{% if block_settings.link == blank %}
-  <div
-    class="{{ class }}"
-    style="{{ style }}"
-    {{ block.shopify_attributes }}
+  <picture
+    class="tb-image__media media-wrapper{% if s.rounded %} blocks-radius{% endif %}{% if image == blank %} bg-none{% endif %}"
+    style="--aspect-ratio: {{ image_ratio }}; --aspect-ratio-mobile: {{ image_ratio_mobile }};"
   >
-    {{ image }}
-  </div>
-{% else %}
-  {% capture link_label %}{% render 'link-label', url: block_settings.link %}{% endcapture %}
-  <a
-    href="{{ block_settings.link }}"
-    class="{{ class }}"
-    style="{{ style }}"
-    {% if link_label != blank %}
-      aria-label="{{ link_label }}"
-    {% endif %}
-    {{ block.shopify_attributes }}
-  >
-    {{ image }}
-  </a>
-{% endif %}
-
-{% stylesheet %}
-  .image-block__placeholder {
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    object-position: center center;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .placeholder-image {
-    position: relative;
-    aspect-ratio: var(--ratio);
-    overflow: hidden;
-  }
-
-  .image-block {
-    display: flex;
-
-    /* When the image is nested in a group, section, etc, respect the parent's horizontal alignment */
-    justify-content: var(--horizontal-alignment, 'inline-start');
-  }
-
-  .image-block--height-fill .image-block__image {
-    height: 100%;
-  }
-
-  .image-block__image {
-    object-fit: cover;
-    aspect-ratio: var(--ratio);
-  }
-{% endstylesheet %}
+    {%- if image != blank -%}
+      {%- if s.image_mobile != blank -%}
+        <source
+          media="(max-width: 767px)"
+          srcset="{{ s.image_mobile | image_url: width: 400 }} 400w, {{ s.image_mobile | image_url: width: 600 }} 600w, {{ s.image_mobile | image_url: width: 800 }} 800w, {{ s.image_mobile | image_url: width: 1000 }} 1000w"
+          sizes="100vw"
+          width="{{ s.image_mobile.width }}"
+          height="{{ s.image_mobile.height }}"
+        >
+      {%- endif -%}
+      {{
+        image
+        | image_url: width: image.width
+        | image_tag:
+          loading: loading,
+          fetchpriority: fetchpriority,
+          class: 'absolute inset-0 w-full h-full',
+          widths: '300, 400, 500, 600, 750, 900, 1100, 1300, 1500, 1800, 2000, 2400',
+          sizes: '(min-width: 768px) min(100vw, var(--page-width)), 100vw',
+          is: 'image-lazy',
+          alt: alt
+      }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg w-full h-full' }}
+    {%- endif -%}
+  </picture>
+  {%- if has_link -%}
+    </a>
+  {%- endif -%}
+</{{ motion_tag }}>
 
 {% schema %}
 {
-  "name": "t:names.image",
+  "name": "t:blocks.image.name",
   "tag": null,
   "settings": [
     {
       "type": "image_picker",
       "id": "image",
-      "label": "t:settings.image"
+      "label": "t:general.image.label"
     },
     {
-      "type": "url",
-      "id": "link",
-      "label": "t:settings.link"
-    },
-    {
-      "type": "header",
-      "content": "t:content.size"
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:general.image_mobile.label"
     },
     {
       "type": "select",
       "id": "image_ratio",
-      "label": "t:settings.aspect_ratio",
+      "label": "t:general.image_ratio.label",
+      "default": "adapt",
       "options": [
         {
           "value": "adapt",
-          "label": "t:options.auto"
+          "label": "t:general.image_ratio.options__1.label"
         },
         {
-          "value": "portrait",
-          "label": "t:options.portrait"
+          "value": "1/1",
+          "label": "t:general.image_ratio.options__2.label"
         },
         {
-          "value": "square",
-          "label": "t:options.square"
+          "value": "3/4",
+          "label": "t:general.image_ratio.options__3.label"
         },
         {
-          "value": "landscape",
-          "label": "t:options.landscape"
+          "value": "4/3",
+          "label": "t:general.image_ratio.options__4.label"
         }
-      ],
-      "default": "adapt"
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_ratio_mobile",
+      "label": "t:general.image_ratio.mobile.label",
+      "default": "adapt",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:general.image_ratio.options__1.label"
+        },
+        {
+          "value": "1/1",
+          "label": "t:general.image_ratio.options__2.label"
+        },
+        {
+          "value": "3/4",
+          "label": "t:general.image_ratio.options__3.label"
+        },
+        {
+          "value": "4/3",
+          "label": "t:general.image_ratio.options__4.label"
+        }
+      ]
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:general.link.label"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:general.link_label.label",
+      "info": "t:general.link_label.info",
+      "visible_if": "{{ block.settings.link != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.size_width.header.content"
     },
     {
       "type": "select",
       "id": "width",
-      "label": "t:settings.width_desktop",
+      "label": "t:general.size_width.label",
+      "default": "fill",
       "options": [
         {
           "value": "fit-content",
-          "label": "t:options.fit_content"
+          "label": "t:general.size_width.options__fit.label"
         },
         {
           "value": "fill",
-          "label": "t:options.fill"
+          "label": "t:general.size_width.options__fill.label"
         },
         {
           "value": "custom",
-          "label": "t:options.custom"
+          "label": "t:general.size_width.options__custom.label"
         }
-      ],
-      "default": "fill"
+      ]
     },
     {
       "type": "range",
       "id": "custom_width",
-      "label": "t:settings.custom_width",
-      "min": 0,
+      "label": "t:general.size_width.custom_width.label",
+      "min": 10,
       "max": 100,
-      "step": 1,
+      "step": 5,
       "unit": "%",
       "default": 100,
       "visible_if": "{{ block.settings.width == 'custom' }}"
@@ -193,159 +195,103 @@
     {
       "type": "select",
       "id": "width_mobile",
-      "label": "t:settings.width_mobile",
+      "label": "t:general.size_width.mobile.label",
+      "default": "fill",
       "options": [
         {
           "value": "fit-content",
-          "label": "t:options.fit_content"
+          "label": "t:general.size_width.options__fit.label"
         },
         {
           "value": "fill",
-          "label": "t:options.fill"
+          "label": "t:general.size_width.options__fill.label"
         },
         {
           "value": "custom",
-          "label": "t:options.custom"
+          "label": "t:general.size_width.options__custom.label"
         }
-      ],
-      "default": "fill"
+      ]
     },
     {
       "type": "range",
       "id": "custom_width_mobile",
-      "label": "t:settings.custom_width",
-      "min": 0,
+      "label": "t:general.size_width.custom_width_mobile.label",
+      "min": 10,
       "max": 100,
-      "step": 1,
+      "step": 5,
       "unit": "%",
       "default": 100,
       "visible_if": "{{ block.settings.width_mobile == 'custom' }}"
     },
     {
-      "type": "select",
-      "id": "height",
-      "label": "t:settings.height",
-      "options": [
-        {
-          "value": "fit",
-          "label": "t:options.fit_content"
-        },
-        {
-          "value": "fill",
-          "label": "t:options.fill"
-        }
-      ],
-      "default": "fit",
-      "visible_if": "{{ block.settings.image_ratio == 'adapt' }}"
+      "type": "header",
+      "content": "t:general.header__appearance.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "rounded",
+      "label": "t:general.rounded.label",
+      "default": false
     },
     {
       "type": "header",
-      "content": "t:content.borders"
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
     },
     {
       "type": "select",
-      "id": "border",
-      "label": "t:settings.style",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
       "options": [
         {
           "value": "none",
-          "label": "t:options.none"
+          "label": "t:general.motion.options__none.label"
         },
         {
-          "value": "solid",
-          "label": "t:options.solid"
+          "value": "fade-in",
+          "label": "t:general.motion.options__fade_in.label"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:general.motion.options__fade_up.label"
+        },
+        {
+          "value": "zoom-in",
+          "label": "t:general.motion.options__zoom_in.label"
+        },
+        {
+          "value": "zoom-out",
+          "label": "t:general.motion.options__zoom_out.label"
         }
       ],
-      "default": "none"
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
     },
     {
       "type": "range",
-      "id": "border_width",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
       "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "label": "t:settings.thickness",
-      "default": 1,
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "range",
-      "id": "border_opacity",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "label": "t:settings.opacity",
-      "default": 100,
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "color",
-      "id": "border_color",
-      "label": "t:settings.color",
-      "placeholder": "t:settings.default",
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "range",
-      "id": "border_radius",
-      "label": "t:settings.border_radius",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "max": 1000,
+      "step": 50,
+      "default": 0,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
     },
     {
       "type": "header",
-      "content": "t:content.padding"
+      "content": "t:general.header__advanced.content"
     },
     {
-      "type": "range",
-      "id": "padding-block-start",
-      "label": "t:settings.top",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding-block-end",
-      "label": "t:settings.bottom",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding-inline-start",
-      "label": "t:settings.left",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding-inline-end",
-      "label": "t:settings.right",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "checkbox",
+      "id": "enable_preload_image",
+      "label": "t:general.enable_preload_image.label",
+      "info": "t:general.enable_preload_image.info",
+      "default": false
     }
   ],
   "presets": [
     {
-      "name": "t:names.image",
-      "category": "t:categories.basic"
+      "name": "t:blocks.image.name"
     }
   ]
 }

@@ -1,0 +1,289 @@
+{%- doc -%}
+  One answer card of a style quiz question (whitelisted by `_recommendation-quiz-question`). Port of Motrix
+  `_recommendation-quiz-option` (product-list mode only), with the Hyper visuals.
+
+  A `<label>` holding a visually hidden, stretched radio, then ONE visual as a direct child, then the body.
+  The visual follows one priority (D-3): image, then colour swatches (`swatch_1`…`swatch_4`, only the set colours),
+  then the symbol text, then the icon (inside the body). With none of them the card shows a placeholder where the
+  image would be; the question's Text only style hides the visuals and the placeholder.
+  The option cannot see its question's settings, so `_recommendation-quiz-question` rewrites tokens in the
+  captured markup: `__PQ_RADIO__` (the radio `name`), `__PQ_CARD_SCHEME__` (the card's scheme class),
+  `__PQ_TITLE_SIZE__` (the title's type class), `__PQ_ICON_SIZE__` (the icon size) and `__PQ_IMG_SIZES__` (the
+  image `sizes`). Never render the option outside a question.
+
+  The visual is `aria-hidden`: the card is the radio's `<label>`, so an image alt would leak into the option's
+  name; the title and subtitle name it. Everything the runtime needs travels on the radio as `data-*`: the
+  strong / partial / exclude product ids, the branching list and the no-preference flag.
+
+  @example
+  {% content_for 'blocks' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  assign strong_ids = s.strong_products | map: 'id' | join: ','
+  assign partial_ids = s.partial_products | map: 'id' | join: ','
+  assign exclude_ids = s.exclude_products | map: 'id' | join: ','
+
+  # Skip questions, handleized the way the question block handleizes its `question_id`, so the two always match.
+  assign skip_ids = ''
+  assign skip_list = s.skip_questions | split: ','
+  for skip_item in skip_list
+    assign skip_id = skip_item | strip | handleize
+    if skip_id != blank
+      assign skip_ids = skip_ids | append: ',' | append: skip_id
+    endif
+  endfor
+  assign skip_ids = skip_ids | remove_first: ','
+
+  # The whole card is the radio's <label>, so a link inside the title must not act as one:
+  # `tabindex="-1"` takes it out of the tab order and the CSS sets `pointer-events: none` on it.
+  assign title_html = s.title | replace: '<a ', '<a tabindex="-1" '
+  assign subtitle_text = s.subtitle | strip_html | replace: '&nbsp;', ' ' | strip
+  assign subtitle_html = ''
+  if subtitle_text != blank
+    assign subtitle_html = s.subtitle | replace: '<a ', '<a tabindex="-1" '
+  endif
+  assign title_text = s.title | strip_html | replace: '&nbsp;', ' ' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' | strip
+
+  # Visual by priority: image > swatches > symbol > icon.
+  assign visual = ''
+  assign card_style = ''
+  assign symbol = s.symbol | strip
+  assign has_icon = false
+  if s.icon != blank and s.icon != 'none'
+    assign has_icon = true
+  endif
+
+  assign swatches = ''
+  assign swatch_ids = 'swatch_1,swatch_2,swatch_3,swatch_4' | split: ','
+  for swatch_id in swatch_ids
+    assign swatch_color = s[swatch_id]
+    if swatch_color != blank
+      assign swatches = swatches | append: swatch_color | append: '|'
+    endif
+  endfor
+  assign swatch_list = swatches | split: '|'
+
+  if s.image != blank
+    assign visual = 'image'
+    assign card_style = '--product-quiz-image-natural-ratio: ' | append: s.image.aspect_ratio | append: ';'
+  elsif swatch_list.size > 0
+    assign visual = 'swatches'
+  elsif symbol != blank
+    assign visual = 'symbol'
+  elsif has_icon
+    assign visual = 'icon'
+  endif
+-%}
+<label
+  class="product-quiz-card color-__PQ_CARD_SCHEME__"
+  data-quiz-option
+  {% if card_style != blank %}
+    style="{{ card_style }}"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  <input
+    class="product-quiz-card__input"
+    type="radio"
+    name="__PQ_RADIO__"
+    value="{{ block.id }}"
+    data-label="{{ title_text | escape }}"
+    data-strong="{{ strong_ids }}"
+    data-partial="{{ partial_ids }}"
+    data-exclude="{{ exclude_ids }}"
+    data-skip-questions="{{ skip_ids | escape }}"
+    data-no-preference="{{ s.no_preference }}"
+  >
+  {%- case visual -%}
+    {%- when 'image' -%}
+      <span class="product-quiz-card__media media-wrapper" aria-hidden="true">
+        {%- assign media_widths = '120, 240, 360, 480, 600, 800, 1000, 1200, ' | append: s.image.width -%}
+        {{-
+          s.image
+          | image_url: width: s.image.width
+          | image_tag:
+            loading: 'lazy',
+            class: 'product-quiz-card__image',
+            widths: media_widths,
+            sizes: '__PQ_IMG_SIZES__',
+            alt: title_text,
+            is: 'image-lazy'
+        -}}
+      </span>
+    {%- when 'swatches' -%}
+      <span class="product-quiz-card__swatches" aria-hidden="true">
+        {%- for swatch_color in swatch_list -%}
+          <span class="product-quiz-card__swatch" style="--swatch-color: {{ swatch_color | escape }};"></span>
+        {%- endfor -%}
+      </span>
+    {%- when 'symbol' -%}
+      <span class="product-quiz-card__symbol h1" aria-hidden="true">{{ symbol | escape }}</span>
+    {%- when '' -%}
+      {%- comment -%}
+        No image, swatch, symbol or icon: the placeholder holds the picture's place (onboarding). The question's
+        Text only style hides it with the other visuals, so a text-only quiz shows none.
+      {%- endcomment -%}
+      <span class="product-quiz-card__media product-quiz-card__media--placeholder" aria-hidden="true">
+        {{- 'image' | placeholder_svg_tag: 'placeholder-svg' -}}
+      </span>
+  {%- endcase -%}
+  <span class="product-quiz-card__body">
+    {%- if visual == 'icon' -%}
+      <span class="product-quiz-card__icons" aria-hidden="true">
+        <span class="product-quiz-card__icon">
+          {%- render 'icons', icon: s.icon, size: '__PQ_ICON_SIZE__' -%}
+        </span>
+      </span>
+    {%- endif -%}
+    <span class="product-quiz-card__title __PQ_TITLE_SIZE__">
+      {{- title_html -}}
+    </span>
+    {%- if subtitle_html != blank -%}
+      <span class="product-quiz-card__subtitle text-subtext font-body">{{ subtitle_html }}</span>
+    {%- endif -%}
+  </span>
+</label>
+
+{% schema %}
+{
+  "name": "t:blocks.recommendation_quiz_option.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.content.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:general.image.label",
+      "info": "t:blocks.recommendation_quiz_option.settings.image.info"
+    },
+    {
+      "type": "color",
+      "id": "swatch_1",
+      "label": "t:blocks.recommendation_quiz_option.settings.swatch_1.label"
+    },
+    {
+      "type": "color",
+      "id": "swatch_2",
+      "label": "t:blocks.recommendation_quiz_option.settings.swatch_2.label"
+    },
+    {
+      "type": "color",
+      "id": "swatch_3",
+      "label": "t:blocks.recommendation_quiz_option.settings.swatch_3.label"
+    },
+    {
+      "type": "color",
+      "id": "swatch_4",
+      "label": "t:blocks.recommendation_quiz_option.settings.swatch_4.label"
+    },
+    {
+      "type": "text",
+      "id": "symbol",
+      "label": "t:blocks.recommendation_quiz_option.settings.symbol.label"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:general.icon.label",
+      "options": [
+        { "value": "none", "label": "t:general.icon.options__1.label" },
+        { "value": "car-simple", "label": "t:general.icon.options__2.label" },
+        { "value": "truck", "label": "t:general.icon.options__3.label" },
+        { "value": "package", "label": "t:general.icon.options__4.label" },
+        { "value": "currency-circle-dollar", "label": "t:general.icon.options__5.label" },
+        { "value": "gift", "label": "t:general.icon.options__6.label" },
+        { "value": "heart", "label": "t:general.icon.options__7.label" },
+        { "value": "globe", "label": "t:general.icon.options__8.label" },
+        { "value": "check", "label": "t:general.icon.options__9.label" },
+        { "value": "arrow-up-left", "label": "t:general.icon.options__10.label" },
+        { "value": "lightning", "label": "t:general.icon.options__11.label" },
+        { "value": "calendar-blank", "label": "t:general.icon.options__12.label" },
+        { "value": "bell-ringing", "label": "t:general.icon.options__13.label" },
+        { "value": "location", "label": "t:general.icon.options__14.label" },
+        { "value": "tag", "label": "t:general.icon.options__15.label" },
+        { "value": "map-pin", "label": "t:general.icon.options__16.label" },
+        { "value": "smiley", "label": "t:general.icon.options__17.label" },
+        { "value": "stool", "label": "t:general.icon.options__18.label" },
+        { "value": "clock", "label": "t:general.icon.options__19.label" },
+        { "value": "phone", "label": "t:general.icon.options__20.label" },
+        { "value": "chat", "label": "t:general.icon.options__21.label" },
+        { "value": "paperplane", "label": "t:general.icon.options__22.label" },
+        { "value": "sliders", "label": "t:general.icon.options__23.label" },
+        { "value": "sound", "label": "t:general.icon.options__24.label" },
+        { "value": "music", "label": "t:general.icon.options__25.label" },
+        { "value": "airplane", "label": "t:general.icon.options__26.label" },
+        { "value": "alarm", "label": "t:general.icon.options__27.label" },
+        { "value": "play-list", "label": "t:general.icon.options__28.label" },
+        { "value": "drop-slash", "label": "t:general.icon.options__29.label" },
+        { "value": "pause-circle", "label": "t:general.icon.options__30.label" },
+        { "value": "acorn", "label": "t:general.icon.options__34.label" },
+        { "value": "leaf", "label": "t:general.icon.options__35.label" },
+        { "value": "credit-card", "label": "t:general.icon.options__43.label" },
+        { "value": "shield-check", "label": "t:general.icon.options__40.label" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:blocks.recommendation_quiz_option.settings.title.label",
+      "default": "Option"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subtitle",
+      "label": "t:blocks.recommendation_quiz_option.settings.subtitle.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "no_preference",
+      "label": "t:blocks.recommendation_quiz_option.settings.no_preference.label",
+      "info": "t:blocks.recommendation_quiz_option.settings.no_preference.info",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.recommendation_quiz_option.settings.matching.content"
+    },
+    {
+      "type": "product_list",
+      "id": "strong_products",
+      "label": "t:blocks.recommendation_quiz_option.settings.strong_products.label",
+      "info": "t:blocks.recommendation_quiz_option.settings.strong_products.info",
+      "limit": 12
+    },
+    {
+      "type": "product_list",
+      "id": "partial_products",
+      "label": "t:blocks.recommendation_quiz_option.settings.partial_products.label",
+      "limit": 12
+    },
+    {
+      "type": "product_list",
+      "id": "exclude_products",
+      "label": "t:blocks.recommendation_quiz_option.settings.exclude_products.label",
+      "limit": 12
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.recommendation_quiz_option.settings.branching.content"
+    },
+    {
+      "type": "text",
+      "id": "skip_questions",
+      "label": "t:blocks.recommendation_quiz_option.settings.skip_questions.label",
+      "info": "t:blocks.recommendation_quiz_option.settings.skip_questions.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.recommendation_quiz_option.name"
+    }
+  ]
+}
+{% endschema %}

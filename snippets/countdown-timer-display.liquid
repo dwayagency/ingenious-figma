@@ -1,0 +1,62 @@
+{%- doc -%}
+  A 4-unit countdown (days : hours : minutes : seconds) in one of two looks, built on the `countdown-timer`
+  snippet (its markup and `countdown-timer.js` are not changed). Unit names are printed for screen readers
+  and hidden visually in both looks.
+
+  Prints nothing when the timer can never start: a blank fixed time, or one Liquid cannot read as a date.
+
+  @param {string} id - Unique id for the timer element, e.g. a block id
+  @param {string} [type] - 'evergreen' (default) or 'fixed_time'
+  @param {string} [duration] - Evergreen cycle, e.g. 'every_month' (default)
+  @param {string} [time] - Fixed due date as typed by the merchant, e.g. '2025/08/20 03:45 PM'
+  @param {string} [number_size] - Heading class of the numbers, e.g. 'h2' (default)
+  @param {string} [style] - 'box' (each number in a cell, default) or 'default' (numbers only)
+  @param {string} [color_scheme] - Colour scheme of the cells in the 'box' look, e.g. 'scheme-1' (default)
+  @param {string} [custom_class] - Extra classes on the countdown-timer element
+
+  @example
+  {% render 'countdown-timer-display', id: block.id, type: 'evergreen', duration: 'every_week', style: 'box' %}
+{%- enddoc -%}
+{%- liquid
+  assign type = type | default: 'evergreen'
+  assign style = style | default: 'box'
+  assign number_size = number_size | default: 'h2'
+
+  assign can_start = true
+  if type == 'fixed_time'
+    if time == blank
+      assign can_start = false
+    else
+      # `date` returns the input unchanged when it cannot parse it ('abc'), so the timer would never start
+      assign due_seconds = time | date: '%s'
+      assign due_seconds_check = due_seconds | plus: 0 | append: ''
+      if due_seconds_check != due_seconds
+        assign can_start = false
+      endif
+    endif
+  endif
+
+  assign cell_class = 'countdown-timer-display__number'
+  if style == 'box'
+    assign color_scheme = color_scheme | default: 'scheme-1'
+    assign cell_class = cell_class | append: ' color-' | append: color_scheme
+  endif
+
+  assign timer_class = 'countdown-timer-display countdown-timer-display--' | append: style
+  if custom_class != blank
+    assign timer_class = timer_class | append: ' ' | append: custom_class
+  endif
+-%}
+{%- if can_start -%}
+  {{ 'component-countdown-timer-display.css' | asset_url | stylesheet_tag }}
+  {% render 'countdown-timer',
+    id: id,
+    type: type,
+    duration: duration,
+    time: time,
+    number_size: number_size,
+    style: 'with_text',
+    block_class: cell_class,
+    custom_class: timer_class
+  %}
+{%- endif -%}

@@ -1,0 +1,103 @@
+{%- liquid
+  assign s = block.settings
+
+  assign loading = 'lazy'
+  if section.location == 'template' and section.index < 2
+    assign loading = 'eager'
+  endif
+
+  assign poster = s.cover_image | default: s.video.preview_image
+  assign video_ratio = s.video_ratio
+  if video_ratio == 'adapt'
+    assign video_ratio = poster.aspect_ratio | default: '9/16'
+  endif
+-%}
+
+<div class="testimonial-video f-column" {{ block.shopify_attributes }}>
+  <div
+    class="testimonial-video__media media media--adapt blocks-radius"
+    style="--media-ratio: {{ video_ratio }};"
+  >
+    {%- comment -%}
+      Without the section's "Enable video autoplay" the video loads only when the shopper presses play. With it,
+      `video-element` loads and plays the video muted and looped while the tile is on screen and pauses it off screen;
+      not for visitors who prefer reduced motion (poster and play button stay). Controls stay to pause it (WCAG 2.2.2).
+    {%- endcomment -%}
+    {%- assign autoplay = section.settings.enable_video_autoplay -%}
+    {%- render 'video',
+      video: s.video,
+      video_url: s.video_url,
+      autoplay: autoplay,
+      muted: autoplay,
+      loop: autoplay,
+      controls: true,
+      description: s.description,
+      cover_image: s.cover_image,
+      loading: loading,
+      sizes: '(min-width: 1024px) 25vw, 50vw',
+      show_play_button: true,
+      play_button_class: 'glass glass--shine'
+    -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks._testimonial-video.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.video.header__hosted_video.content"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:general.video.label"
+    },
+    {
+      "type": "header",
+      "content": "t:general.video.header__external_video.content",
+      "info": "t:general.video.header__external_video.info"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": ["vimeo", "youtube"],
+      "label": "t:general.video.video_url.label",
+      "info": "t:general.video.video_url.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "cover_image",
+      "label": "t:general.video.cover_image.label"
+    },
+    {
+      "type": "select",
+      "id": "video_ratio",
+      "label": "t:general.video.video_ratio.label",
+      "default": "9/16",
+      "options": [
+        { "value": "adapt", "label": "t:general.video.video_ratio.options__1.label" },
+        { "value": "1/1", "label": "t:general.video.video_ratio.options__2.label" },
+        { "value": "4/3", "label": "t:general.video.video_ratio.options__3.label" },
+        { "value": "3/4", "label": "t:general.image_ratio.options__3.label" },
+        { "value": "4/5", "label": "t:general.video.video_ratio.options__4.label" },
+        { "value": "16/9", "label": "t:general.video.video_ratio.options__5.label" },
+        { "value": "9/16", "label": "t:general.video.video_ratio.options__6.label" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "t:general.video.description.label",
+      "info": "t:general.video.description.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks._testimonial-video.name"
+    }
+  ]
+}
+{% endschema %}

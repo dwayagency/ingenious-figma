@@ -1,0 +1,9 @@
+.box-contents__header .tb-heading + .tb-text {
+  margin-top: var(--text-margin-top);
+}
+.box-contents__text {
+  margin-top: 2rem;
+}
+.box-contents__description {
+  margin-top: 0.6rem;
+}

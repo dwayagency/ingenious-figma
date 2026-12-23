@@ -1,0 +1,82 @@
+.pill-group {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--buttons-radius);
+  background-color: rgb(var(--color-secondary-background));
+}
+.pill-group::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: var(--indicator-offset, 0);
+  right: calc(100% - var(--indicator-offset, 0px) - var(--indicator-width, 0px));
+  z-index: -1;
+  height: 4rem;
+  border-radius: var(--buttons-radius);
+  background-color: rgb(var(--color-foreground));
+  opacity: 0;
+  pointer-events: none;
+}
+.pill-group.is-ready::before {
+  opacity: 1;
+}
+.pill-group.is-animated::before {
+  transition: left 0.3s cubic-bezier(0.3, 1, 0.3, 1), right 0.3s cubic-bezier(0.3, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill-group.is-animated::before {
+    transition: none;
+  }
+}
+.pill-group.is-animated[data-direction=forward]::before {
+  transition: right 0.3s cubic-bezier(0.3, 1, 0.3, 1), left 0.3s cubic-bezier(0.3, 1, 0.3, 1) var(--pill-lag, 0.08s);
+}
+.pill-group.is-animated[data-direction=back]::before {
+  transition: left 0.3s cubic-bezier(0.3, 1, 0.3, 1), right 0.3s cubic-bezier(0.3, 1, 0.3, 1) var(--pill-lag, 0.08s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill-group.is-animated[data-direction]::before {
+    transition: none;
+  }
+}
+.pill-group__item {
+  height: 4.4rem;
+  padding: 0 1.6rem;
+  text-transform: none;
+  letter-spacing: 0;
+  border: 0;
+  border-radius: var(--buttons-radius);
+  background: none;
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-navigation-family);
+  font-weight: var(--font-navigation-weight);
+  font-size: var(--font-body-size);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  transition: color 0.3s cubic-bezier(0.3, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill-group__item {
+    transition: none;
+  }
+}
+.pill-group__item[aria-pressed=true], .pill-group__item[aria-current=true] {
+  background-color: rgb(var(--color-foreground));
+  box-shadow: inset 0 0.2rem 0 rgb(var(--color-secondary-background)), inset 0 -0.2rem 0 rgb(var(--color-secondary-background));
+  color: rgb(var(--color-background));
+}
+.pill-group.is-ready .pill-group__item {
+  background-color: transparent;
+  box-shadow: none;
+}
+.pill-group__item:focus-visible, .pill-group.is-ready .pill-group__item:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-keyboard-focus));
+  outline-offset: -0.2rem;
+  box-shadow: inset 0 0 0 0.3rem Canvas;
+}

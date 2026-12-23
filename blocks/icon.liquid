@@ -1,340 +1,354 @@
+{%- liquid
+  assign s = block.settings
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
 
+  # The link's accessible name: Link label, else the uploaded icon's alt, else the library icon's name
+  # (QA HYPER-181 L4: a link set without a label still works)
+  assign icon_name = ''
+  if s.icon != 'none'
+    assign icon_name = s.icon | replace: '-', ' ' | capitalize
+  endif
+  assign link_name = s.link_label | default: s.custom_icon.alt | default: icon_name | escape
+  assign has_link = false
+  if s.link != blank and link_name != blank
+    assign has_link = true
+  endif
 
-{% assign block_settings = block.settings %}
-{% assign icon_block_class = 'icon-block__media icon-block-' | append: block.id %}
+  assign icon_class = 'icon icon--' | append: s.icon_size
 
-{% if block_settings.icon_color != blank %}
-  {% style %}
-    .icon-block-{{ block.id }} {
-      color: {{ block_settings.icon_color }};
-    }
-  {% endstyle %}
-{% endif %}
+  # Icon colour on a background (library icons only; an uploaded icon keeps its own colours). Blank: black or white,
+  # whichever reads on the chosen background colour; with no background colour the icon keeps the scheme's text
+  # colour, which is made to read on the scheme's secondary background.
+  assign icon_color = blank
+  if s.show_background and s.custom_icon == blank
+    assign icon_color = s.icon_color
+    if icon_color == blank and s.background_color != blank
+      assign background_brightness = s.background_color | color_brightness
+      if background_brightness > 128
+        assign icon_color = '#000000'
+      else
+        assign icon_color = '#ffffff'
+      endif
+    endif
+  endif
+-%}
 
-{% capture icon %}
-  {% render 'icon-or-image',
-    icon: block_settings.icon,
-    image_upload: block_settings.image_upload,
-    width: block_settings.width,
-    class_name: icon_block_class,
-    attributes: block.shopify_attributes
-  %}
-{% endcapture %}
-
-{%- if block_settings.link != blank -%}
-  <a
-    href="{{ block_settings.link }}"
-    class="text-inherit"
-    {% if block_settings.open_in_new_tab %}
-      target="_blank" rel="noopener"
+{%- if s.custom_icon != blank or s.icon != 'none' -%}
+  <{{ motion_tag }}
+    class="tb-icon tb-w--fit tb-w-mobile--fit"
+    {% if s.motion != 'none' %}
+      data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
     {% endif %}
+    {{ block.shopify_attributes }}
   >
-    {{ icon }}
-  </a>
-{%- else -%}
-  {{ icon }}
+    {%- if has_link -%}
+      <a href="{{ s.link }}" class="tb-icon__link inline-flex" aria-label="{{ link_name }}">
+    {%- endif -%}
+    <span
+      class="tb-icon__inner inline-flex items-center justify-center{% if s.show_background %} tb-icon__inner--background blocks-radius-circle{% endif %}"
+      {% if s.show_background %}
+        style="--tb-icon-padding: {{ s.background_padding }}px; --tb-icon-padding-mobile: {{ s.background_padding_mobile }}px;{% if s.background_color != blank %} --tb-icon-background: {{ s.background_color }};{% endif %}{% if icon_color != blank %} --tb-icon-color: {{ icon_color }};{% endif %}"
+      {% endif %}
+    >
+      {%- if s.custom_icon != blank -%}
+        {{
+          s.custom_icon
+          | image_url: width: 200
+          | image_tag: class: icon_class, widths: '50, 100, 150, 200', sizes: '48px', loading: 'lazy', alt: ''
+        }}
+      {%- else -%}
+        {%- render 'icons', icon: s.icon, size: s.icon_size -%}
+      {%- endif -%}
+    </span>
+    {%- if has_link -%}
+      </a>
+    {%- endif -%}
+  </{{ motion_tag }}>
 {%- endif -%}
-
-{% stylesheet %}
-  .icon-block {
-    display: flex;
-    flex-shrink: 0;
-  }
-
-  .icon-block__media {
-    height: auto;
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:names.icon",
-  "class": "icon-block",
+  "name": "t:blocks.icon.name",
+  "tag": null,
   "settings": [
     {
       "type": "select",
       "id": "icon",
-      "label": "t:settings.icon",
+      "label": "t:general.icon.label",
       "options": [
         {
           "value": "none",
-          "label": "t:options.none"
+          "label": "t:general.icon.options__1.label"
         },
         {
-          "value": "apple",
-          "label": "t:options.apple"
-        },
-        {
-          "value": "arrow",
-          "label": "t:options.arrow"
-        },
-        {
-          "value": "banana",
-          "label": "t:options.banana"
-        },
-        {
-          "value": "bottle",
-          "label": "t:options.bottle"
-        },
-        {
-          "value": "box",
-          "label": "t:options.box"
-        },
-        {
-          "value": "carrot",
-          "label": "t:options.carrot"
-        },
-        {
-          "value": "chat_bubble",
-          "label": "t:options.chat_bubble"
-        },
-        {
-          "value": "check_box",
-          "label": "t:options.check_box"
-        },
-        {
-          "value": "clipboard",
-          "label": "t:options.clipboard"
-        },
-        {
-          "value": "dairy",
-          "label": "t:options.dairy"
-        },
-        {
-          "value": "dairy_free",
-          "label": "t:options.dairy_free"
-        },
-        {
-          "value": "dryer",
-          "label": "t:options.dryer"
-        },
-        {
-          "value": "eye",
-          "label": "t:options.eye"
-        },
-        {
-          "value": "fire",
-          "label": "t:options.fire"
-        },
-        {
-          "value": "gluten_free",
-          "label": "t:options.gluten_free"
-        },
-        {
-          "value": "heart",
-          "label": "t:options.heart"
-        },
-        {
-          "value": "iron",
-          "label": "t:options.iron"
-        },
-        {
-          "value": "leaf",
-          "label": "t:options.leaf"
-        },
-        {
-          "value": "leather",
-          "label": "t:options.leather"
-        },
-        {
-          "value": "lightning_bolt",
-          "label": "t:options.lightning_bolt"
-        },
-        {
-          "value": "lipstick",
-          "label": "t:options.lipstick"
-        },
-        {
-          "value": "lock",
-          "label": "t:options.lock"
-        },
-        {
-          "value": "map_pin",
-          "label": "t:options.map_pin"
-        },
-        {
-          "value": "nut_free",
-          "label": "t:options.nut_free"
-        },
-        {
-          "value": "pants",
-          "label": "t:options.pants"
-        },
-        {
-          "value": "paw_print",
-          "label": "t:options.paw_print"
-        },
-        {
-          "value": "pepper",
-          "label": "t:options.pepper"
-        },
-        {
-          "value": "perfume",
-          "label": "t:options.perfume"
-        },
-        {
-          "value": "plane",
-          "label": "t:options.plane"
-        },
-        {
-          "value": "plant",
-          "label": "t:options.plant"
-        },
-        {
-          "value": "price_tag",
-          "label": "t:options.price_tag"
-        },
-        {
-          "value": "question_mark",
-          "label": "t:options.question_mark"
-        },
-        {
-          "value": "recycle",
-          "label": "t:options.recycle"
-        },
-        {
-          "value": "return",
-          "label": "t:options.return"
-        },
-        {
-          "value": "ruler",
-          "label": "t:options.ruler"
-        },
-        {
-          "value": "serving_dish",
-          "label": "t:options.serving_dish"
-        },
-        {
-          "value": "shirt",
-          "label": "t:options.shirt"
-        },
-        {
-          "value": "shoe",
-          "label": "t:options.shoe"
-        },
-        {
-          "value": "silhouette",
-          "label": "t:options.silhouette"
-        },
-        {
-          "value": "bluesky",
-          "label": "t:options.social_bluesky"
-        },
-        {
-          "value": "facebook",
-          "label": "t:options.social_facebook"
-        },
-        {
-          "value": "instagram",
-          "label": "t:options.social_instagram"
-        },
-        {
-          "value": "linkedin",
-          "label": "t:options.social_linkedin"
-        },
-        {
-          "value": "pinterest",
-          "label": "t:options.social_pinterest"
-        },
-        {
-          "value": "snapchat",
-          "label": "t:options.social_snapchat"
-        },
-        {
-          "value": "spotify",
-          "label": "t:options.social_spotify"
-        },
-        {
-          "value": "threads",
-          "label": "t:options.social_threads"
-        },
-        {
-          "value": "tiktok",
-          "label": "t:options.social_tiktok"
-        },
-        {
-          "value": "tumblr",
-          "label": "t:options.social_tumblr"
-        },
-        {
-          "value": "twitter",
-          "label": "t:options.social_twitter"
-        },
-        {
-          "value": "vimeo",
-          "label": "t:options.social_vimeo"
-        },
-        {
-          "value": "youtube",
-          "label": "t:options.social_youtube"
-        },
-        {
-          "value": "whatsapp",
-          "label": "t:options.social_whatsapp"
-        },
-        {
-          "value": "snowflake",
-          "label": "t:options.snowflake"
-        },
-        {
-          "value": "star",
-          "label": "t:options.star"
-        },
-        {
-          "value": "stopwatch",
-          "label": "t:options.stopwatch"
+          "value": "car-simple",
+          "label": "t:general.icon.options__2.label"
         },
         {
           "value": "truck",
-          "label": "t:options.truck"
+          "label": "t:general.icon.options__3.label"
         },
         {
-          "value": "washing",
-          "label": "t:options.washing"
+          "value": "package",
+          "label": "t:general.icon.options__4.label"
+        },
+        {
+          "value": "currency-circle-dollar",
+          "label": "t:general.icon.options__5.label"
+        },
+        {
+          "value": "gift",
+          "label": "t:general.icon.options__6.label"
+        },
+        {
+          "value": "heart",
+          "label": "t:general.icon.options__7.label"
+        },
+        {
+          "value": "globe",
+          "label": "t:general.icon.options__8.label"
+        },
+        {
+          "value": "check",
+          "label": "t:general.icon.options__9.label"
+        },
+        {
+          "value": "arrow-up-left",
+          "label": "t:general.icon.options__10.label"
+        },
+        {
+          "value": "lightning",
+          "label": "t:general.icon.options__11.label"
+        },
+        {
+          "value": "calendar-blank",
+          "label": "t:general.icon.options__12.label"
+        },
+        {
+          "value": "bell-ringing",
+          "label": "t:general.icon.options__13.label"
+        },
+        {
+          "value": "location",
+          "label": "t:general.icon.options__14.label"
+        },
+        {
+          "value": "tag",
+          "label": "t:general.icon.options__15.label"
+        },
+        {
+          "value": "map-pin",
+          "label": "t:general.icon.options__16.label"
+        },
+        {
+          "value": "smiley",
+          "label": "t:general.icon.options__17.label"
+        },
+        {
+          "value": "stool",
+          "label": "t:general.icon.options__18.label"
+        },
+        {
+          "value": "clock",
+          "label": "t:general.icon.options__19.label"
+        },
+        {
+          "value": "phone",
+          "label": "t:general.icon.options__20.label"
+        },
+        {
+          "value": "chat",
+          "label": "t:general.icon.options__21.label"
+        },
+        {
+          "value": "paperplane",
+          "label": "t:general.icon.options__22.label"
+        },
+        {
+          "value": "sliders",
+          "label": "t:general.icon.options__23.label"
+        },
+        {
+          "value": "sound",
+          "label": "t:general.icon.options__24.label"
+        },
+        {
+          "value": "music",
+          "label": "t:general.icon.options__25.label"
+        },
+        {
+          "value": "airplane",
+          "label": "t:general.icon.options__26.label"
+        },
+        {
+          "value": "alarm",
+          "label": "t:general.icon.options__27.label"
+        },
+        {
+          "value": "play-list",
+          "label": "t:general.icon.options__28.label"
+        },
+        {
+          "value": "drop-slash",
+          "label": "t:general.icon.options__29.label"
+        },
+        {
+          "value": "pause-circle",
+          "label": "t:general.icon.options__30.label"
+        },
+        {
+          "value": "acorn",
+          "label": "t:general.icon.options__34.label"
+        },
+        {
+          "value": "leaf",
+          "label": "t:general.icon.options__35.label"
+        },
+        {
+          "value": "credit-card",
+          "label": "t:general.icon.options__43.label"
+        },
+        {
+          "value": "shield-check",
+          "label": "t:general.icon.options__40.label"
         }
       ],
-      "default": "apple"
+      "default": "check"
     },
     {
       "type": "image_picker",
-      "id": "image_upload",
-      "label": "t:settings.image_icon"
+      "id": "custom_icon",
+      "label": "t:general.custom_icon.label"
     },
     {
-      "type": "range",
-      "id": "width",
-      "label": "t:settings.width",
-      "min": 12,
-      "max": 200,
-      "step": 2,
-      "unit": "px",
-      "default": 24
+      "type": "select",
+      "id": "icon_size",
+      "label": "t:general.icon_size.label",
+      "default": "large",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:general.icon_size.options__sm.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:general.icon_size.options__md.label"
+        },
+        {
+          "value": "large",
+          "label": "t:general.icon_size.options__lg.label"
+        },
+        {
+          "value": "2xl",
+          "label": "t:general.icon_size.options__xl.label"
+        }
+      ]
     },
     {
       "type": "url",
       "id": "link",
-      "label": "t:settings.link"
+      "label": "t:general.link.label"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:general.link_label.label",
+      "info": "t:blocks.icon.settings.link_label.info",
+      "visible_if": "{{ block.settings.link != blank }}"
     },
     {
       "type": "checkbox",
-      "id": "open_in_new_tab",
-      "label": "t:settings.open_new_tab",
+      "id": "show_background",
+      "label": "t:general.icon_background.show_background.label",
       "default": false
     },
     {
       "type": "color",
+      "id": "background_color",
+      "label": "t:general.icon_background.background_color.label",
+      "info": "t:general.icon_background.background_color.info",
+      "visible_if": "{{ block.settings.show_background }}"
+    },
+    {
+      "type": "color",
       "id": "icon_color",
-      "label": "t:settings.color",
-      "placeholder": "t:settings.default"
+      "label": "t:general.icon_background.icon_color.label",
+      "info": "t:general.icon_background.icon_color.info",
+      "visible_if": "{{ block.settings.show_background and block.settings.custom_icon == blank }}"
+    },
+    {
+      "type": "range",
+      "id": "background_padding",
+      "label": "t:general.icon_background.padding.label",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ block.settings.show_background }}"
+    },
+    {
+      "type": "range",
+      "id": "background_padding_mobile",
+      "label": "t:general.icon_background.padding_mobile.label",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 12,
+      "visible_if": "{{ block.settings.show_background }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.motion.options__none.label"
+        },
+        {
+          "value": "fade-in",
+          "label": "t:general.motion.options__fade_in.label"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:general.motion.options__fade_up.label"
+        },
+        {
+          "value": "zoom-in",
+          "label": "t:general.motion.options__zoom_in.label"
+        },
+        {
+          "value": "zoom-out",
+          "label": "t:general.motion.options__zoom_out.label"
+        }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 0,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
     }
   ],
   "presets": [
     {
-      "name": "t:names.icon",
-      "category": "t:categories.basic",
-      "settings": {
-        "icon": "price_tag"
-      }
+      "name": "t:blocks.icon.name"
     }
   ]
 }

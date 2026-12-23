@@ -1,0 +1,37 @@
+{%- doc -%}
+  Renders the product page service row: a round icon, a short text and a "Details ›" label,
+  as one button that opens the modal or drawer named by `controls`. Shared by the Info modal
+  block (B19) and the Product samples block (B17).
+
+  @param {string} controls - Id of the basic-modal or drawer the row opens
+  @param {string} text - Row text
+  @param {string} [icon] - Icon name from the `icons` snippet; `none` or blank shows no icon
+  @param {string} [link_label] - Label next to the caret, defaults to "Details"
+
+  @example
+  {% render 'product-service-row', icon: 'shield-check', text: block.settings.row_text, controls: modal_id %}
+{%- enddoc -%}
+{%- liquid
+  if link_label != blank
+    assign row_link_label = link_label
+  else
+    assign row_link_label = 'products.product.info_modal.details' | t
+  endif
+-%}
+<button
+  type="button"
+  class="product-service-row text-base flex items-center w-full"
+  aria-controls="{{ controls }}"
+  aria-haspopup="dialog"
+>
+  {%- if icon != blank and icon != 'none' -%}
+    <span class="product-service-row__icon flex items-center justify-center shrink-0">
+      {%- render 'icons', icon: icon, size: 'medium' -%}
+    </span>
+  {%- endif -%}
+  <span class="product-service-row__text font-body-bolder flex-1">{{ text | escape }}</span>
+  <span class="product-service-row__link font-body-bold inline-flex items-center shrink-0">
+    <span class="product-service-row__label">{{ row_link_label | escape }}</span>
+    {%- render 'icon-caret-right', size: '2xs' -%}
+  </span>
+</button>

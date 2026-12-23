@@ -1,0 +1,493 @@
+{%- comment -%}
+  Product quiz (brief B11): one question per screen → optional email step → recommended products in a carousel,
+  where each answer carries strong / partial / exclude product lists (results = strong ids in question order,
+  then partial ids, minus excluded ids). No request is made before the results screen. Port of Motrix
+  `sections/recommendation-quiz.liquid` + `snippets/product-quiz-shell.liquid` (product-list mode only).
+
+  `content_for` cannot run inside a snippet, so the static screens and the question blocks are captured here.
+  Each question emits its panel after a `<!-- @product-quiz/split -->` marker and the section splits on it: that
+  is how it counts the questions, leaves out a question without answers (`data-pq-empty`), flags a duplicated
+  question ID in the theme editor and resolves the question's tokens: `__PQ_INDEX__` / `__PQ_TOTAL__` (two-digit
+  counter) and `__PQ_SLOT_HIDDEN__` (nothing for the first question, `hidden` for the others). The runtime
+  recomputes the counter as the shopper answers.
+
+  The email and results are STATIC blocks the merchant hides with the editor's eye toggle, and a hidden static
+  block renders nothing. So an EMPTY capture tells them apart: no email → the last question goes straight to
+  results; no results → the bare results screen of `product-quiz-results-markup`, so the quiz never dead-ends.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+
+  capture questions_html
+    content_for 'blocks'
+  endcapture
+
+  capture email_html
+    content_for 'block', type: '_product-quiz-email', id: 'product-quiz-email'
+  endcapture
+
+  capture results_html
+    content_for 'block', type: '_product-quiz-results', id: 'product-quiz-results'
+  endcapture
+
+  assign email_html = email_html | strip
+  assign results_html = results_html | strip
+
+  # "Use color scheme in container": the scheme and the radius move from the section onto the box.
+  # Gated on the real container too: a hidden setting keeps its value.
+  assign use_color_scheme_in_container = false
+  if s.use_color_scheme_in_container and s.container == 'fixed'
+    assign use_color_scheme_in_container = true
+  endif
+
+  # Split-marker fan-out. The captured string starts with a marker, so Liquid's split gives a leading '' that
+  # is skipped; a question without answers is left out (brief §5).
+  assign parts = questions_html | strip | split: '<!-- @product-quiz/split -->'
+  assign question_panels = ''
+  assign question_count = 0
+  assign seen_ids = '|'
+
+  for part in parts
+    assign part_check = part | strip
+    if part_check == blank
+      continue
+    endif
+    if part contains 'data-pq-empty'
+      continue
+    endif
+    assign question_count = question_count | plus: 1
+    assign index_text = question_count
+    if question_count < 10
+      assign index_text = question_count | prepend: '0'
+    endif
+    assign panel = part | replace: '__PQ_INDEX__', index_text
+
+    if question_count == 1
+      assign panel = panel | replace_first: '__PQ_SLOT_HIDDEN__', ''
+    else
+      assign panel = panel | replace_first: '__PQ_SLOT_HIDDEN__', 'hidden'
+    endif
+
+    # Theme editor: "Duplicate block" copies the Question ID, and answers, skips and tags are keyed by it:
+    # flag every question whose ID an earlier one already uses (brief §5).
+    assign panel_id = panel | split: 'data-question-id="' | last | split: '"' | first
+    assign id_marker = '|' | append: panel_id | append: '|'
+    if seen_ids contains id_marker and request.design_mode
+      assign duplicate_text = 'sections.recommendation_quiz.editor_duplicate_id' | t: id: panel_id
+      assign duplicate_notice = '<div class="product-quiz__notice text-sm" role="status"><p>' | append: duplicate_text | append: '</p></div><fieldset'
+      assign panel = panel | replace_first: '<fieldset', duplicate_notice
+    endif
+    assign seen_ids = seen_ids | append: id_marker
+    assign question_panels = question_panels | append: panel
+  endfor
+
+  assign total_text = question_count
+  if question_count < 10
+    assign total_text = question_count | prepend: '0'
+  endif
+  assign question_panels = question_panels | replace: '__PQ_TOTAL__', total_text
+
+  assign counter_template = 'sections.recommendation_quiz.counter' | t: current: '[current]', total: '[total]'
+  assign question_of_template = 'sections.recommendation_quiz.question_of' | t: current: '[current]', total: '[total]'
+  assign next_label = 'sections.recommendation_quiz.next' | t
+  assign results_label = 'sections.recommendation_quiz.show_matches' | t
+  if s.results_button_label != blank
+    assign results_label = s.results_button_label
+  endif
+
+  assign box_classes = 'product-quiz__box'
+  assign root_classes = 'section section--padding page-width page-width--' | append: s.container
+  if use_color_scheme_in_container
+    assign box_classes = box_classes | append: ' blocks-radius color-' | append: s.color_scheme
+  else
+    assign root_classes = root_classes | append: ' color-' | append: s.color_scheme
+  endif
+-%}
+{%- if question_count > 0 or request.design_mode -%}
+  {{ 'section-recommendation-quiz.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'recommendation-quiz.js' | asset_url }}" defer="defer"></script>
+
+  {% render 'divider',
+    show_divider: s.show_section_divider,
+    divider_width: s.divider_width
+  %}
+
+  {%- style -%}
+    .section-{{ section.id }} {
+      {% render 'section-padding', settings: section.settings %}
+    }
+  {%- endstyle -%}
+
+  <div class="{{ root_classes }} section-{{ section.id }}">
+    <div class="{{ box_classes }}">
+      {%- if question_count > 0 -%}
+        <fx-recommendation-quiz
+          class="product-quiz"
+          data-section-id="{{ section.id }}"
+          data-advance-mode="{{ s.advance_mode }}"
+          data-results-limit="{{ s.results_limit }}"
+          data-search-url="{{ routes.search_url }}"
+          data-next-label="{{ next_label | escape }}"
+          data-results-label="{{ results_label | escape }}"
+          data-counter-template="{{ counter_template | escape }}"
+          data-question-of-template="{{ question_of_template | escape }}"
+        >
+          <div class="product-quiz__live visually-hidden" aria-live="polite" data-quiz-live></div>
+
+          {{ question_panels }}
+
+          {{ email_html }}
+
+          {%- if results_html != blank -%}
+            {{ results_html }}
+          {%- else -%}
+            {% render 'product-quiz-results-markup', section: section %}
+          {%- endif -%}
+        </fx-recommendation-quiz>
+      {%- else -%}
+        {%- comment -%}
+          Theme editor only (the outer gate renders a question-less quiz only in design mode): the
+          "Add a question" notice, server-rendered, no runtime (brief §5).
+        {%- endcomment -%}
+        <div class="product-quiz">
+          <div class="product-quiz__notice text-sm" role="status">
+            <p>{{ 'sections.recommendation_quiz.editor_add_question' | t }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.recommendation_quiz.name",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["footer", "header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:general.container.label",
+      "options": [
+        { "value": "full", "label": "t:general.container.options__full.label" },
+        { "value": "fixed", "label": "t:general.container.options__fixed.label" }
+      ],
+      "default": "fixed"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_color_scheme_in_container",
+      "label": "t:general.use_color_scheme_in_container.label",
+      "default": false,
+      "visible_if": "{{ section.settings.container == 'fixed' }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.recommendation_quiz.settings.quiz.content"
+    },
+    {
+      "type": "range",
+      "id": "results_limit",
+      "label": "t:sections.recommendation_quiz.settings.results_limit.label",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "advance_mode",
+      "label": "t:sections.recommendation_quiz.settings.advance_mode.label",
+      "options": [
+        {
+          "value": "button",
+          "label": "t:sections.recommendation_quiz.settings.advance_mode.options__button.label"
+        },
+        {
+          "value": "auto",
+          "label": "t:sections.recommendation_quiz.settings.advance_mode.options__auto.label"
+        }
+      ],
+      "default": "button"
+    },
+    {
+      "type": "text",
+      "id": "results_button_label",
+      "label": "t:sections.recommendation_quiz.settings.results_button_label.label",
+      "info": "t:sections.recommendation_quiz.settings.results_button_label.info"
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:general.padding.top.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:general.padding.bottom.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.divider.section_heading.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "label": "t:general.divider.show_divider.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "label": "t:general.divider.width.label",
+      "options": [
+        { "value": "fixed", "label": "t:general.container.options__fixed.label" },
+        { "value": "full", "label": "t:general.container.options__full.label" }
+      ],
+      "default": "fixed",
+      "visible_if": "{{ section.settings.show_section_divider }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_recommendation-quiz-question"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.recommendation_quiz.presets.name",
+      "settings": {
+        "results_limit": 3,
+        "use_color_scheme_in_container": true,
+        "color_scheme": "scheme-7"
+      },
+      "blocks": {
+        "question_type": {
+          "type": "_recommendation-quiz-question",
+          "settings": {
+            "question_id": "type",
+            "subheading": "Product Quiz",
+            "heading": "What are you shopping for?",
+            "subtext": "4 questions · About 60 seconds · No sign-up needed"
+          },
+          "blocks": {
+            "option_type_1": { "type": "_recommendation-quiz-option", "settings": { "title": "For myself" } },
+            "option_type_2": { "type": "_recommendation-quiz-option", "settings": { "title": "For a gift" } },
+            "option_type_3": { "type": "_recommendation-quiz-option", "settings": { "title": "For my family" } },
+            "option_type_4": { "type": "_recommendation-quiz-option", "settings": { "title": "For work" } },
+            "option_type_5": { "type": "_recommendation-quiz-option", "settings": { "title": "Something else" } }
+          },
+          "block_order": ["option_type_1", "option_type_2", "option_type_3", "option_type_4", "option_type_5"]
+        },
+        "question_style": {
+          "type": "_recommendation-quiz-question",
+          "settings": {
+            "question_id": "style",
+            "subheading": "Product Quiz",
+            "heading": "Which colours do you prefer?"
+          },
+          "blocks": {
+            "option_style_1": {
+              "type": "_recommendation-quiz-option",
+              "settings": {
+                "title": "Warm Minimal",
+                "subtitle": "Soft, calm, natural",
+                "swatch_1": "#e8dcc8",
+                "swatch_2": "#c9b79c",
+                "swatch_3": "#a58f73",
+                "swatch_4": "#6f5d49"
+              }
+            },
+            "option_style_2": {
+              "type": "_recommendation-quiz-option",
+              "settings": {
+                "title": "Light and Airy",
+                "subtitle": "Light, airy, simple",
+                "swatch_1": "#f4f1ea",
+                "swatch_2": "#d9d4c7",
+                "swatch_3": "#9aa7a0",
+                "swatch_4": "#4d5b57"
+              }
+            },
+            "option_style_3": {
+              "type": "_recommendation-quiz-option",
+              "settings": {
+                "title": "Dark and Bold",
+                "subtitle": "Raw, bold, urban",
+                "swatch_1": "#d3d3d3",
+                "swatch_2": "#8c8c8c",
+                "swatch_3": "#4a4a4a",
+                "swatch_4": "#1f1f1f"
+              }
+            },
+            "option_style_4": {
+              "type": "_recommendation-quiz-option",
+              "settings": {
+                "title": "Earthy",
+                "subtitle": "Warm wood, clean lines",
+                "swatch_1": "#e3b778",
+                "swatch_2": "#b5651d",
+                "swatch_3": "#5f7a61",
+                "swatch_4": "#2f3e46"
+              }
+            },
+            "option_style_5": {
+              "type": "_recommendation-quiz-option",
+              "settings": {
+                "title": "Cool and Fresh",
+                "subtitle": "Breezy, bright, relaxed",
+                "swatch_1": "#f6f1e7",
+                "swatch_2": "#bcd4e6",
+                "swatch_3": "#6b9ac4",
+                "swatch_4": "#2f5d8a"
+              }
+            }
+          },
+          "block_order": ["option_style_1", "option_style_2", "option_style_3", "option_style_4", "option_style_5"]
+        },
+        "question_budget": {
+          "type": "_recommendation-quiz-question",
+          "settings": {
+            "question_id": "budget",
+            "subheading": "Product Quiz",
+            "heading": "What's your budget?"
+          },
+          "blocks": {
+            "option_budget_1": { "type": "_recommendation-quiz-option", "settings": { "title": "Under $50", "subtitle": "Smart starter picks", "symbol": "$" } },
+            "option_budget_2": { "type": "_recommendation-quiz-option", "settings": { "title": "$50–100", "subtitle": "Our most popular range", "symbol": "$$" } },
+            "option_budget_3": { "type": "_recommendation-quiz-option", "settings": { "title": "$100–250", "subtitle": "Premium quality", "symbol": "$$$" } },
+            "option_budget_4": { "type": "_recommendation-quiz-option", "settings": { "title": "$250+", "subtitle": "Top of the range", "symbol": "$$$$" } },
+            "option_budget_5": { "type": "_recommendation-quiz-option", "settings": { "title": "Not sure yet", "subtitle": "Show me a mix", "symbol": "?", "no_preference": true } }
+          },
+          "block_order": ["option_budget_1", "option_budget_2", "option_budget_3", "option_budget_4", "option_budget_5"]
+        },
+        "question_usage": {
+          "type": "_recommendation-quiz-question",
+          "settings": {
+            "question_id": "usage",
+            "subheading": "Product Quiz",
+            "heading": "How often will you use it?"
+          },
+          "blocks": {
+            "option_usage_1": { "type": "_recommendation-quiz-option", "settings": { "title": "Every day", "subtitle": "Part of my routine" } },
+            "option_usage_2": { "type": "_recommendation-quiz-option", "settings": { "title": "Every week", "subtitle": "A regular favourite" } },
+            "option_usage_3": { "type": "_recommendation-quiz-option", "settings": { "title": "Now and then", "subtitle": "When the moment comes" } },
+            "option_usage_4": { "type": "_recommendation-quiz-option", "settings": { "title": "Special occasions", "subtitle": "Saved for the big days" } },
+            "option_usage_5": { "type": "_recommendation-quiz-option", "settings": { "title": "Not sure yet", "subtitle": "Show me a mix" } }
+          },
+          "block_order": ["option_usage_1", "option_usage_2", "option_usage_3", "option_usage_4", "option_usage_5"]
+        },
+        "product-quiz-email": {
+          "type": "_product-quiz-email",
+          "static": true,
+          "settings": {
+            "skip_button_style": "btn--plain",
+            "tag_prefix": "quiz"
+          },
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "static": true,
+              "settings": {
+                "heading": "Take 10% OFF your first order.",
+                "heading_size": "h1",
+                "text_alignment": "center",
+                "text_alignment_mobile": "center",
+                "motion": "none"
+              }
+            },
+            "text": {
+              "type": "text",
+              "static": true,
+              "settings": {
+                "text": "<p>Sign up for 10% off your first order, plus fresh finds and inspiration, straight to your inbox.</p>",
+                "text_color": "text",
+                "text_alignment": "center",
+                "text_alignment_mobile": "center",
+                "motion": "none"
+              }
+            }
+          }
+        },
+        "product-quiz-results": {
+          "type": "_product-quiz-results",
+          "static": true,
+          "settings": {
+            "subheading": "We Found Your Matches",
+            "heading": "Picked for you",
+            "description": "<p>Three products chosen from your answers.</p>",
+            "show_summary": false,
+            "retake_button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": ["question_type", "question_style", "question_budget", "question_usage"]
+    }
+  ]
+}
+{% endschema %}

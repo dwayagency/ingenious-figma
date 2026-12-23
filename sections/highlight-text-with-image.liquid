@@ -1,0 +1,477 @@
+{{ 'section-highlight-text-image.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'highlight-text-image.js' | asset_url }}" defer="defer"></script>
+{% liquid
+  for i in (1..3)
+    capture current
+      cycle 1, 2
+    endcapture
+  endfor
+  assign placeholder_image = 'lifestyle-' | append: current
+  assign text_animation = section.settings.text_animation | default: 'fade_up'
+  assign image_style = section.settings.image_style | default: 'default'
+%}
+
+{%- comment -%}
+  Every line of the heading is as tall as the tallest image that is in the text plus the row gap, so the space between
+  lines is the same with or without an image. Width / height of an image: 2 for a pill, the picture's own ratio, or 2.63 for
+  the placeholder (its viewBox is 1052 x 400).
+{%- endcomment -%}
+{%- liquid
+  assign image_max_height = 0
+  assign image_max_height_mobile = 0
+  for block in section.blocks
+    assign marker = '[img' | append: forloop.index | append: ']'
+    if section.settings.text contains marker
+      assign ratio = 2.63
+      if image_style == 'pill'
+        assign ratio = 2.0
+      elsif block.settings.image != blank
+        assign ratio = block.settings.image.aspect_ratio
+      endif
+      assign height = block.settings.image_width | divided_by: ratio | ceil
+      assign height_mobile = block.settings.image_width_mobile | divided_by: ratio | ceil
+      if height > image_max_height
+        assign image_max_height = height
+      endif
+      if height_mobile > image_max_height_mobile
+        assign image_max_height_mobile = height_mobile
+      endif
+    endif
+  endfor
+  assign custom_gap = false
+  if section.settings.image_gap != blank and section.settings.image_gap != 12
+    assign custom_gap = true
+  endif
+  assign custom_container = false
+  if section.settings.container == 'custom'
+    assign custom_container = true
+  endif
+-%}
+
+{%- if image_max_height > 0 or custom_gap or custom_container -%}
+  {% style %}
+    .section-{{ section.id }} {
+      {%- if custom_gap -%}
+        --image-gap: {{ section.settings.image_gap }}px;
+      {%- endif -%}
+      {%- if image_max_height > 0 -%}
+        --image-max-height: {{ image_max_height }}px;
+        --image-max-height-mobile: {{ image_max_height_mobile }}px;
+      {%- endif -%}
+    }
+    {%- if custom_container -%}
+      .section-{{ section.id }} .page-width {
+        --page-padding: max(var(--hl-min-padding), calc(50vw - var(--scrollbar-width, 0px) / 2 - {{ section.settings.container_custom_width }}px / 2));
+      }
+    {%- endif -%}
+  {% endstyle %}
+{%- endif -%}
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+<div
+  class="section section-{{ section.id }} section--padding highlight-text-with-image color-{{ section.settings.color_scheme }}{% if image_style == 'pill' %} highlight-text-with-image--pill{% endif %}"
+  style="{% render 'section-padding', settings: section.settings %}"
+>
+  <div class="page-width page-width--{{ section.settings.container }}">
+    {%- capture heading_html -%}
+      <{{ section.settings.heading_tag }} class="text {{ section.settings.heading_size }} text-{{ section.settings.alignment }}">
+        <highlight-text-image data-section-id="{{ section.id }}" data-text-animation="{{ text_animation }}">
+          {{- section.settings.text -}}
+        </highlight-text-image>
+      </{{ section.settings.heading_tag }}>
+    {%- endcapture -%}
+
+    {%- comment -%}
+      scroll_fill fills the words as the page scrolls, so it replaces the fade-up of the whole heading.
+      Without a motion-element the images still zoom in on their own.
+    {%- endcomment -%}
+    {%- if text_animation == 'scroll_fill' -%}
+      <div class="block">{{ heading_html }}</div>
+    {%- else -%}
+      <motion-element class="block" data-motion="fade-up">{{ heading_html }}</motion-element>
+    {%- endif -%}
+  </div>
+  <template>
+    {%- for block in section.blocks -%}
+      <div data-id="img{{ forloop.index }}">
+        {% liquid
+          assign alt_image = block.settings.image.alt | default: section.settings.text | escape
+        %}
+        <a
+          {% if block.settings.image_link != blank %}
+            href="{{ block.settings.image_link }}"
+          {% else %}
+            role="link"
+            aria-disabled="true"
+          {% endif %}
+          style="--image-width:{{ block.settings.image_width }}px; --image-width-mobile:{{ block.settings.image_width_mobile }}px;"
+          class="media-wrapper blocks-radius focus-visible--absolute overflow-hidden hover-wrapper"
+          aria-label="{{ alt_image }}"
+          {{ block.shopify_attributes }}
+        >
+          <motion-element class="flex h-full w-full" data-motion="zoom-out">
+            {% if block.settings.image != blank %}
+              {{
+                block.settings.image
+                | image_url: width: 300
+                | image_tag:
+                  loading: 'lazy',
+                  class: 'motion-reduce hover-scale-up blocks-radius',
+                  widths: '100,200,300,400',
+                  is: 'image-lazy'
+              }}
+            {% else %}
+              {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+          </motion-element>
+        </a>
+      </div>
+    {%- endfor -%}
+  </template>
+</div>
+{% schema %}
+{
+  "name": "t:sections.highlight-text-with-image.name",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["footer", "header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "[Read How-to](https://go.foxecom.com/fctASWx)"
+    },
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:general.container.label",
+      "default": "fixed",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.size_width.options__custom.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "container_custom_width",
+      "label": "t:general.size_width.custom_width.label",
+      "min": 800,
+      "max": 1800,
+      "step": 10,
+      "unit": "px",
+      "default": 1240,
+      "visible_if": "{{ section.settings.container == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.text.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:general.heading.label",
+      "default": "Highlight products, [img1] a collection, or [img2] images alongside a brand message [img3]",
+      "info": "t:sections.highlight-text-with-image.settings.text.info"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:general.text_size.options__h6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:general.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:general.text_size.options__h1.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:general.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:general.text_size.options__hd1.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:general.heading_tag.label",
+      "info": "t:general.heading_tag.info",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:general.heading_tag.options__h1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.heading_tag.options__h2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.heading_tag.options__h3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.heading_tag.options__h4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:general.heading_tag.options__h5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:general.heading_tag.options__h6.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:general.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:general.text_alignment.options__3.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:general.text_alignment.label"
+    },
+    {
+      "type": "select",
+      "id": "text_animation",
+      "label": "t:sections.highlight-text-with-image.settings.text_animation.label",
+      "info": "t:sections.highlight-text-with-image.settings.text_animation.info",
+      "default": "fade_up",
+      "options": [
+        {
+          "value": "fade_up",
+          "label": "t:sections.highlight-text-with-image.settings.text_animation.options__1.label"
+        },
+        {
+          "value": "scroll_fill",
+          "label": "t:sections.highlight-text-with-image.settings.text_animation.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_style",
+      "label": "t:sections.highlight-text-with-image.settings.image_style.label",
+      "default": "default",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.highlight-text-with-image.settings.image_style.options__1.label"
+        },
+        {
+          "value": "pill",
+          "label": "t:sections.highlight-text-with-image.settings.image_style.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "image_gap",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.highlight-text-with-image.settings.image_gap.label",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:general.padding.top.label",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:general.padding.bottom.label",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.divider.section_heading.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "default": false,
+      "label": "t:general.divider.show_divider.label"
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        }
+      ],
+      "default": "fixed",
+      "label": "t:general.divider.width.label",
+      "visible_if": "{{ section.settings.show_section_divider }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "t:general.image.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:general.image.label"
+        },
+        {
+          "type": "url",
+          "id": "image_link",
+          "label": "t:general.link.label"
+        },
+        {
+          "type": "range",
+          "id": "image_width",
+          "min": 50,
+          "max": 250,
+          "step": 2,
+          "unit": "px",
+          "label": "t:general.image_width.desktop.label",
+          "default": 220
+        },
+        {
+          "type": "range",
+          "id": "image_width_mobile",
+          "min": 50,
+          "max": 150,
+          "step": 2,
+          "unit": "px",
+          "label": "t:general.image_width.mobile.label",
+          "default": 110
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.highlight-text-with-image.name",
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

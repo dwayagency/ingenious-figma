@@ -1,374 +1,708 @@
 {
-  "blocks": {
-    "load_video": "Tải video: {{ description }}",
-    "sold_out": "Hết hàng",
-    "email_signup": {
-      "label": "Email",
-      "placeholder": "Địa chỉ email",
-      "success": "Cảm ơn bạn đã đăng ký!"
+  "general": {
+    "password_page": {
+      "login_form_heading": "Vào cửa hàng bằng mật khẩu",
+      "login_password_button": "Nhập bằng mật khẩu",
+      "login_form_password_label": "Mật khẩu",
+      "login_form_password_placeholder": "Mật khẩu của bạn",
+      "login_form_error": "Sai mật khẩu!",
+      "login_form_submit": "Vào cửa hàng",
+      "admin_link_html": "Bạn là chủ cửa hàng? Đăng nhập <a href=\"/admin\" class=\"btn--link\">tại đây</a>",
+      "powered_by_shopify_html": "Cửa hàng này được vận hành bởi {{ shopify }}"
     },
-    "filter": "Bộ lọc",
-    "payment_methods": "Phương thức thanh toán",
-    "contact_form": {
-      "name": "Tên",
-      "email": "Email",
-      "phone": "Điện thoại",
-      "comment": "Nhận xét",
-      "post_success": "Cảm ơn bạn đã liên hệ với chúng tôi. Chúng tôi sẽ liên hệ lại với bạn trong thời gian sớm nhất.",
-      "error_heading": "Vui lòng điều chỉnh các mục sau:"
+    "social": {
+      "links": {
+        "twitter": "X (Twitter)",
+        "facebook": "Facebook",
+        "pinterest": "Pinterest",
+        "instagram": "Instagram",
+        "tumblr": "Tumblr",
+        "snapchat": "Snapchat",
+        "youtube": "YouTube",
+        "vimeo": "Vimeo",
+        "tiktok": "TikTok"
+      }
     },
-    "slider_label": "Thanh trượt"
-  },
-  "accessibility": {
-    "play_model": "Phát mô hình 3D",
-    "play_video": "Phát video",
-    "unit_price": "Đơn giá",
-    "country_results_count": "{{ count }} kết quả",
-    "slideshow_pause": "Tạm dừng bản trình chiếu",
-    "slideshow_play": "Phát bản trình chiếu",
-    "remove_item": "Xóa {{ title}}",
-    "skip_to_text": "Chuyển đến nội dung",
-    "skip_to_product_info": "Chuyển đến thông tin sản phẩm",
-    "skip_to_results_list": "Chuyển đến danh sách kết quả",
-    "new_window": "Mở trong cửa sổ mới.",
-    "close_dialog": "Đóng hộp thoại",
-    "reset_search": "Đặt lại tìm kiếm",
-    "search_results_count": "Đã tìm thấy {{ count }} kết quả cho \"{{ query }}\"",
-    "search_results_no_results": "Không tìm thấy kết quả cho \"{{ query }}\"",
-    "slideshow_next": "Trang chiếu sau",
-    "slideshow_previous": "Trang chiếu trước",
-    "filters": "Bộ lọc",
-    "filter_count": {
-      "one": "Đã áp dụng {{ count }} bộ lọc",
-      "other": "Đã áp dụng {{ count }} bộ lọc"
+    "share": {
+      "title": "Chia sẻ:",
+      "share_on_facebook": "Chia sẻ trên Facebook",
+      "share_on_x": "Chia sẻ trên X",
+      "share_on_pinterest": "Ghim trên Pinterest",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép"
     },
-    "account": "Tài khoản",
-    "cart": "Giỏ hàng",
-    "cart_count": "Tổng mặt hàng trong giỏ hàng",
-    "menu": "Menu",
-    "country_region": "Quốc gia/Khu vực",
-    "slide_status": "Trang chiếu {{ index }}/{{ length }}",
-    "scroll_to": "Cuộn đến {{ title }}",
-    "loading_product_recommendations": "Đang tải đề xuất sản phẩm",
-    "discount": "Áp dụng một mã giảm giá",
-    "discount_applied": "Đã áp dụng mã giảm giá: {{ code }}",
-    "inventory_status": "Trạng thái hàng trong kho",
-    "pause_video": "Tạm dừng video",
-    "find_country": "Tìm quốc gia",
-    "localization_region_and_language": "Bộ chọn vùng và ngôn ngữ",
-    "decrease_quantity": "Giảm số lượng",
-    "increase_quantity": "Tăng số lượng",
-    "rating": "Sản phẩm này được đánh giá {{ rating }}/5",
-    "quantity": "Số lượng",
-    "nested_product": "{{ product_title }} cho {{ parent_title }}",
-    "discount_menu": "Mã giảm giá",
-    "remove": "Xóa",
-    "view_pricing_info": "Xem thông tin về giá",
-    "slideshow": "Bản trình chiếu",
-    "header_navigation_label": "Chính",
-    "home_logo_alt": "{{ store_name }} – Trang chủ",
-    "active_filters": "Bộ lọc đang hoạt động:",
-    "product_details": "Chi tiết sản phẩm",
-    "show_product_details": "Hiển thị chi tiết sản phẩm {{ product_name }}",
-    "featured_product": "Sản phẩm nổi bật",
-    "search_suggestions_available": "Gợi ý tìm kiếm dành cho \"{{ query }}\"",
-    "price_filter_low": "Giá thấp",
-    "price_filter_high": "Giá cao",
-    "view_disclosure_information_for_product": "Xem thông tin công bố của {{ product_title }}",
-    "show_submenu": "Hiển thị menu phụ {{ title }}",
-    "link_to_product": "Sản phẩm: {{ title }}",
-    "link_to_blog": "Blog: {{ title }}",
-    "link_to_page": "Trang: {{ title }}",
-    "link_to_article": "Bài viết: {{ title }}",
-    "link_to_policy": "Chính sách: {{ title }}",
-    "link_to_home": "Trang chủ",
-    "link_to_catalog": "Tất cả sản phẩm",
-    "link_to_collections": "Tất cả bộ sưu tập",
-    "link_to_collection": "Bộ sưu tập: {{ title }}"
-  },
-  "actions": {
-    "add_to_cart": "Thêm vào giỏ hàng",
-    "clear_all": "Xóa tất cả",
-    "remove": "Xóa",
-    "view_in_your_space": "Xem trong không gian của bạn",
-    "show_filters": "Bộ lọc",
-    "clear": "Xóa",
     "continue_shopping": "Tiếp tục mua sắm",
-    "log_in_html": "Bạn đã có tài khoản? <a href=\"{{ link }}\">Đăng nhập</a> để thanh toán nhanh hơn.",
-    "see_items": {
-      "one": "Xem {{ count }} mặt hàng",
-      "other": "Xem {{ count }} mặt hàng"
-    },
-    "view_all": "Xem tất cả",
-    "add": "Thêm",
-    "choose": "Chọn",
-    "added": "Đã thêm",
-    "show_less": "Ẩn bớt",
-    "show_more": "Hiển thị thêm",
-    "close": "Đóng",
-    "more": "Thêm",
-    "reset": "Thiết lập lại",
-    "zoom": "Thu phóng",
-    "close_dialog": "Đóng hộp thoại",
-    "back": "Quay lại",
-    "log_in": "Đăng nhập",
-    "log_out": "Đăng xuất",
-    "remove_discount": "Xóa mã giảm giá {{ code }}",
-    "enter_using_password": "Vào bằng mật khẩu",
-    "submit": "Gửi",
-    "enter_password": "Nhập mật khẩu",
-    "view_store_information": "Xem thông tin cửa hàng",
-    "apply": "Áp dụng",
-    "sign_in_options": "Các tùy chọn đăng nhập khác",
-    "sign_up": "Đăng ký",
-    "open_image_in_full_screen": "Mở hình ảnh ở chế độ toàn màn hình",
-    "sort": "Sắp xếp",
-    "show_all_options": "Hiển thị tất cả tùy chọn",
-    "open": "Mở",
-    "back_to": "Quay lại {{ title }}",
-    "zoom_media": "Thu phóng nội dung {{ index }}",
-    "back_to_main_menu": "Quay lại menu chính"
-  },
-  "content": {
-    "reviews": "đánh giá",
-    "language": "Ngôn ngữ",
-    "localization_region_and_language": "Khu vực và ngôn ngữ",
-    "no_results_found": "Không tìm thấy kết quả nào",
-    "cart_total": "Tổng số tiền trong giỏ hàng",
-    "your_cart_is_empty": "Giỏ hàng của bạn đang trống",
-    "product_image": "Hình ảnh sản phẩm",
-    "product_information": "Thông tin sản phẩm",
-    "quantity": "Số lượng",
-    "product_total": "Tổng sản phẩm",
-    "cart_estimated_total": "Tổng số tiền ước tính",
-    "seller_note": "Hướng dẫn đặc biệt",
-    "cart_subtotal": "Tổng phụ",
-    "discounts": "Giảm giá",
-    "discount": "Giảm giá",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Đã bao gồm thuế và thuế nhập khẩu. Ưu đãi giảm giá và <a href=\"{{ link }}\">phí vận chuyển</a> được tính khi thanh toán.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy": "Đã bao gồm thuế và thuế nhập khẩu. Ưu đãi giảm giá và phí vận chuyển được tính khi thanh toán.",
-    "taxes_included_shipping_at_checkout_with_policy_html": "Đã bao gồm thuế. Ưu đãi giảm giá và <a href=\"{{ link }}\">phí vận chuyển</a> được tính khi thanh toán.",
-    "taxes_included_shipping_at_checkout_without_policy": "Đã bao gồm thuế. Ưu đãi giảm giá và phí vận chuyển được tính khi thanh toán.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Đã bao gồm thuế nhập khẩu. Thuế, ưu đãi giảm giá và <a href=\"{{ link }}\">phí vận chuyển</a> được tính khi thanh toán.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Đã bao gồm thuế nhập khẩu. Thuế, ưu đãi giảm giá và phí vận chuyển được tính khi thanh toán.",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Thuế, ưu đãi giảm giá và <a href=\"{{ link }}\">phí vận chuyển</a> được tính khi thanh toán.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy": "Thuế, ưu đãi giảm giá và phí vận chuyển được tính khi thanh toán.",
-    "checkout": "Thanh toán",
-    "cart_title": "Giỏ hàng",
-    "price": "Giá",
-    "price_regular": "Giá thông thường",
-    "price_compare_at": "Giá gốc",
-    "price_sale": "Giá ưu đãi",
-    "duties_and_taxes_included": "Đã bao gồm thuế và thuế nhập khẩu.",
-    "duties_included": "Đã bao gồm thuế nhập khẩu.",
-    "shipping_policy_html": "<a href=\"{{ link }}\">Phí vận chuyển</a> được tính khi thanh toán.",
-    "taxes_included": "Đã bao gồm thuế.",
-    "product_badge_sold_out": "Đã bán hết",
-    "product_badge_sale": "Giảm giá",
-    "search_input_label": "Tìm kiếm",
-    "search_input_placeholder": "Tìm kiếm",
-    "search_results": "Kết quả tìm kiếm",
-    "search_results_label": "Kết quả tìm kiếm",
-    "search_results_no_results": "Không tìm thấy kết quả cho \"{{ terms }}\". Hãy thử cụm từ tìm kiếm khác.",
-    "search_results_resource_articles": "Bài viết blog",
-    "search_results_resource_collections": "Bộ sưu tập",
-    "search_results_resource_pages": "Trang",
-    "search_results_resource_products": "Sản phẩm",
-    "search_results_resource_queries": "Gợi ý tìm kiếm",
-    "search_results_view_all": "Xem tất cả",
-    "search_results_view_all_button": "Xem tất cả",
-    "search_results_resource_products_count": {
-      "one": "{{ count }} sản phẩm",
-      "other": "{{ count }} sản phẩm"
-    },
-    "grid_view": {
-      "default_view": "Mặc định",
-      "grid_fieldset": "Lưới cột",
-      "single_item": "Đơn",
-      "zoom_out": "Thu nhỏ"
-    },
-    "recently_viewed_products": "Đã xem gần đây",
-    "unavailable": "Không có sẵn",
-    "collection_placeholder": "Tiêu đề bộ sưu tập",
-    "product_card_placeholder": "Tiêu đề sản phẩm",
-    "product_count": "Số lượng sản phẩm",
-    "item_count": {
-      "one": "{{ count }} mặt hàng",
-      "other": "{{ count }} mặt hàng"
-    },
-    "errors": "Lỗi",
-    "featured_products": "Sản phẩm nổi bật",
-    "price_from": "Từ {{ price }}",
-    "search": "Tìm kiếm",
-    "search_results_no_results_check_spelling": "Không tìm thấy kết quả cho \"{{ terms }}\". Hãy kiểm tra chính tả hoặc sử dụng một từ hoặc cụm từ khác.",
-    "filters": "Bộ lọc",
-    "no_products_found": "Không tìm thấy sản phẩm nào.",
-    "price_filter_html": "Giá cao nhất là {{ price }}",
-    "use_fewer_filters_html": "Hãy thử sử dụng ít bộ lọc hơn hoặc <a class=\"{{ class }}\" href=\"{{ link }}\">xóa tất cả bộ lọc</a>.",
-    "blog_details_separator": "|",
-    "account_title": "Tài khoản",
-    "account_title_personalized": "Xin chào {{ first_name }}",
-    "account_orders": "Đơn hàng",
-    "account_profile": "Hồ sơ",
-    "discount_code": "Mã giảm giá",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Đã bao gồm thuế và thuế nhập khẩu. Phí vận chuyển được tính khi thanh toán.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts": "Đã bao gồm thuế và thuế nhập khẩu. Phí vận chuyển được tính khi thanh toán.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Đã bao gồm thuế nhập khẩu. Phí vận chuyển được tính khi thanh toán.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Đã bao gồm thuế nhập khẩu. Phí vận chuyển được tính khi thanh toán.",
-    "pickup_available_at_html": "Có thể nhận hàng tại <b>{{ location }}</b>",
-    "pickup_available_in": "Có thể nhận hàng tại chỗ, {{ pickup_time }}",
-    "pickup_not_available": "Hiện không có sẵn dịch vụ nhận hàng tại chỗ",
-    "pickup_ready_in": "{{ pickup_time }}",
-    "read_more": "Đọc thêm...",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Thuế và <a href=\"{{ link }}\">phí vận chuyển</a> được tính khi thanh toán.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Thuế và phí vận chuyển được tính khi thanh toán.",
-    "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Đã bao gồm thuế. Phí vận chuyển được tính khi thanh toán.",
-    "taxes_included_shipping_at_checkout_without_policy_without_discounts": "Đã bao gồm thuế. Phí vận chuyển được tính khi thanh toán.",
-    "wrong_password": "Sai mật khẩu!",
-    "view_more_details": "Xem thêm chi tiết",
-    "inventory_low_stock": "Sắp hết hàng",
-    "inventory_in_stock": "Còn hàng",
-    "inventory_out_of_stock": "Hết hàng",
-    "page_placeholder_title": "Tiêu đề trang",
-    "page_placeholder_content": "Chọn một trang để hiển thị nội dung.",
-    "placeholder_image": "Hình ảnh phần giữ chỗ",
-    "inventory_low_stock_show_count": {
-      "one": "Còn {{ count }}",
-      "other": "Còn {{ count }}"
-    },
-    "powered_by": "Cửa hàng này sẽ được cung cấp bởi",
-    "store_owner_link_html": "Bạn có phải chủ cửa hàng không? <a href=\"{{ link }}\">Đăng nhập tại đây</a>",
-    "shipping_discount_error": "Ưu đãi giảm giá vận chuyển được hiển thị tại trang thanh toán sau khi thêm địa chỉ",
-    "discount_code_error": "Không thể áp dụng mã giảm giá cho giỏ hàng của bạn",
-    "shipping_policy": "Phí vận chuyển được tính khi thanh toán.",
-    "recipient_form_send_to": "Gửi đến",
-    "recipient_form_email_label": "Email của người nhận",
-    "recipient_form_email_label_my_email": "Email của tôi",
-    "recipient_form_email_address": "Địa chỉ email người nhận",
-    "recipient_form_name_label": "Tên người nhận (không bắt buộc)",
-    "recipient_form_message": "Tin nhắn (không bắt buộc)",
-    "recipient_form_characters_used": "Đã sử dụng {{ used_chars }}/{{ max_chars }} ký tự",
-    "recipient_form_send_on": "DD-MM-YYYY",
-    "recipient_form_send_on_label": "Ngày gửi (tùy chọn)",
-    "recipient_form_fields_visible": "Các trường biểu mẫu cho người nhận hiện đã được hiển thị",
-    "recipient_form_fields_hidden": "Các trường biểu mẫu cho người nhận hiện đã được ẩn",
-    "recipient_form_error": "Đã xảy ra lỗi khi gửi biểu mẫu",
-    "product_custom_property_character_count": "Đã sử dụng {{ used_chars }}/{{ max_chars }} ký tự",
-    "terms_and_policies": "Điều khoản và chính sách",
     "pagination": {
-      "nav_label": "Phân trang",
-      "previous": "Trước",
+      "label": "Phân trang",
+      "page": "Trang {{ number }}",
       "next": "Tiếp",
+      "previous": "Trước",
+      "show_more": "Xem thêm"
+    },
+    "breadcrumbs": {
+      "home": "Trang chủ",
+      "collections": "Bộ sưu tập"
+    },
+    "search": {
+      "search": "Tìm kiếm",
+      "reset": "Xóa từ khóa tìm kiếm",
+      "placeholder": "Bạn đang tìm gì?",
+      "all_products": "Tất cả danh mục",
+      "search_type": "Loại tìm kiếm",
+      "close_search": "Đóng tìm kiếm"
+    },
+    "cart": {
+      "title": "Giỏ hàng",
+      "view_empty_cart": "Xem giỏ hàng",
+      "remove": "Xóa",
+      "continue_shopping": "Tiếp tục mua sắm",
+      "note": {
+        "title": "Ghi chú đơn hàng",
+        "caption": "Ghi chú cho đơn hàng",
+        "button": "Áp dụng"
+      },
+      "coupon": {
+        "title": "Mã giảm giá",
+        "remove": "Xóa {{ code }}",
+        "caption": "Nhập mã giảm giá",
+        "button": "Áp dụng",
+        "duplicate_error_message": "Mã giảm giá này đã được áp dụng cho giỏ hàng.",
+        "apply_error_message": "Không thể áp dụng mã giảm giá cho giỏ hàng."
+      },
+      "free_shipping": {
+        "remaining_html": "Mua thêm {{ remaining_amount }} để được miễn phí vận chuyển!",
+        "congratulations_html": "Bạn đã đủ điều kiện miễn phí vận chuyển."
+      },
+      "shipping_calculator": {
+        "title": "Ước tính phí giao hàng",
+        "button": "Tính phí",
+        "error": "Đã xảy ra lỗi khi lấy phí vận chuyển:",
+        "not_found": "Rất tiếc, chúng tôi chưa giao hàng đến địa chỉ này.",
+        "one_result": "Có một mức phí vận chuyển cho địa chỉ của bạn:",
+        "multiple_results": "Có nhiều mức phí vận chuyển cho địa chỉ của bạn:"
+      },
+      "cart_count": {
+        "one": "{{ count }} sản phẩm",
+        "other": "{{ count }} sản phẩm"
+      },
+      "product_added": "Đã thêm {{ product }} vào giỏ hàng",
+      "added": "Đã thêm vào giỏ hàng",
+      "gift_wrapping": {
+        "message_html": "Với {{ price }}, hãy đóng gói quà cho đơn hàng này.",
+        "note_placeholder": "Lời nhắn quà tặng (miễn phí, tùy chọn)",
+        "note": "Ghi chú"
+      }
+    },
+    "slider": {
+      "next_slide": "Slide tiếp theo",
+      "previous_slide": "Slide trước"
+    },
+    "meta": {
+      "tags": "Thẻ \"{{ tags }}\"",
       "page": "Trang {{ page }}"
     },
-    "volume_pricing_available": "Có thể áp dụng giảm giá theo số lượng",
-    "volume_pricing": "Giảm giá theo số lượng",
-    "at_price_each": "với giá {{ price }}/sản phẩm",
-    "each": "{{ price }}/sản phẩm",
-    "each_abbreviation": "sản phẩm",
-    "price_at": "với giá",
-    "price_range": "Khoảng giá",
-    "cancel": "Hủy",
-    "product_subtotal": "Tổng phụ sản phẩm",
-    "quantity_per_item": "/sản phẩm",
-    "remove_all": "Xóa tất cả",
-    "remove_all_items_confirmation": "Xóa tất cả {{ count }} mặt hàng khỏi giỏ hàng của bạn?",
-    "remove_one_item_confirmation": "Xóa 1 mặt hàng khỏi giỏ hàng?",
-    "total_items": "Tổng số mặt hàng",
-    "variant": "Mẫu mã",
-    "variant_total": "Tổng số mẫu mã",
-    "view_cart": "Xem giỏ hàng",
-    "your_cart": "Giỏ hàng của bạn",
-    "items_added_to_cart": {
-      "one": "Đã thêm 1 mặt hàng vào giỏ hàng",
-      "other": "Đã thêm {{ count }} mặt hàng vào giỏ hàng"
+    "payment": {
+      "methods": "Phương thức thanh toán"
     },
-    "item_count_cutoff": "Hơn {{ count }} mặt hàng",
-    "quick_order_list": "Danh sách đặt hàng nhanh",
-    "product_disclosures": "Thông tin công bố sản phẩm",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Đã bao gồm thuế quan và thuế. Giảm giá, phí và <a href=\"{{ link }}\">phí vận chuyển</a> được tính tại trang thanh toán.",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Đã bao gồm thuế quan và thuế. Phí và phí vận chuyển được tính tại trang thanh toán.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Đã bao gồm thuế quan và thuế. Giảm giá, phí và phí vận chuyển được tính tại trang thanh toán.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Đã bao gồm thuế quan và thuế. Phí và phí vận chuyển được tính tại trang thanh toán.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Đã bao gồm thuế quan. Thuế, giảm giá, phí và <a href=\"{{ link }}\">phí vận chuyển</a> được tính tại trang thanh toán.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Đã bao gồm thuế quan. Phí và phí vận chuyển được tính tại trang thanh toán.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Đã bao gồm thuế quan. Thuế, giảm giá, phí và phí vận chuyển được tính tại trang thanh toán.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Đã bao gồm thuế quan. Phí và phí vận chuyển được tính tại trang thanh toán.",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Thuế, giảm giá, phí và <a href=\"{{ link }}\">phí vận chuyển</a> được tính tại trang thanh toán.",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Thuế, phí và <a href=\"{{ link }}\">phí vận chuyển</a> được tính tại trang thanh toán.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Thuế, giảm giá, phí và phí vận chuyển được tính tại trang thanh toán.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Thuế, phí và phí vận chuyển được tính tại trang thanh toán.",
-    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Đã bao gồm thuế. Giảm giá, phí và <a href=\"{{ link }}\">phí vận chuyển</a> được tính tại trang thanh toán.",
-    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Đã bao gồm thuế. Giảm giá, phí và phí vận chuyển được tính tại trang thanh toán.",
-    "in_store_available": "Còn hàng tại cửa hàng",
-    "in_store_also_available": "Cũng có bán tại cửa hàng – bạn có thể mua trực tiếp tại đây",
-    "in_store_only": "Mua trực tiếp tại cửa hàng này. Không hỗ trợ lấy hàng tại đây.",
-    "in_store_available_at_html": "Còn hàng tại <b>{{ location }}</b>"
-  },
-  "gift_cards": {
-    "issued": {
-      "how_to_use_gift_card": "Sử dụng mã thẻ quà tặng trực tuyến hoặc mã QR tại cửa hàng",
-      "title": "Đây là số dư thẻ quà tặng trị giá {{ value }} của bạn cho {{ shop }}!",
-      "subtext": "Thẻ quà tặng của bạn",
-      "shop_link": "Truy cập cửa hàng trực tuyến",
-      "add_to_apple_wallet": "Thêm vào Apple Wallet",
-      "qr_image_alt": "Mã QR — quét để đổi thẻ quà tặng",
-      "copy_code": "Sao chép mã thẻ quà tặng",
-      "copy_code_success": "Đã sao chép mã thành công",
-      "expired": "Đã hết hạn",
-      "expiration_date_html": "Hết hạn vào <bdi>{{ expires_on }}</bdi>"
+    "discount_code": {
+      "label": "Mã giảm giá"
     }
+  },
+  "newsletter": {
+    "label": "Email",
+    "success": "Cảm ơn bạn đã đăng ký",
+    "already_subscribed": "Bạn đã đăng ký rồi!",
+    "button_label": "Đăng ký",
+    "placeholder": "Nhập email của bạn"
+  },
+  "accessibility": {
+    "add_to_cart_product": "Thêm {{ product }} vào giỏ hàng",
+    "play_video_by": "Phát video của {{ handle }}",
+    "pause_video": "Tạm dừng video của {{ handle }}",
+    "mute_video": "Tắt tiếng video của {{ handle }}",
+    "skip_to_text": "Chuyển đến nội dung",
+    "skip_to_product_info": "Chuyển đến thông tin sản phẩm",
+    "close": "Đóng",
+    "unit_price_separator": "/",
+    "vendor": "Thương hiệu:",
+    "product_type": "Loại:",
+    "error": "Lỗi",
+    "refresh_page": "Chọn một tùy chọn sẽ tải lại toàn bộ trang.",
+    "link_messages": {
+      "new_window": "Mở trong cửa sổ mới."
+    },
+    "complementary_products": "Sản phẩm mua kèm",
+    "menu_drawer": "Mở/đóng menu",
+    "menu": "Menu",
+    "newsletter_popup": "Bản tin",
+    "layout_switcher": {
+      "view_as": "Hiển thị dạng",
+      "list": "Danh sách",
+      "grid": "Lưới"
+    },
+    "view_more": "Xem thêm",
+    "view_less": "Thu gọn",
+    "show_more": "Xem thêm",
+    "show_less": "Thu gọn",
+    "play_video": "Phát video",
+    "play_video_named": "Phát video: {{ description }}",
+    "load_video": "Tải video: {{ description }}",
+    "select_variant": "Chọn biến thể"
   },
   "blogs": {
     "article": {
-      "comment_author_separator": "•",
-      "comments_heading": {
-        "one": "{{ count }} nhận xét",
-        "other": "{{ count }} nhận xét"
-      }
-    },
-    "comment_form": {
-      "email": "Email",
-      "error": "Không thể đăng nhận xét, vui lòng xử lý các vấn đề sau:",
-      "heading": "Để lại nhận xét",
-      "message": "Thông báo",
-      "moderated": "Xin lưu ý, nhận xét cần được phê duyệt trước khi được đăng.",
+      "comments": {
+        "one": "{{ count }} bình luận",
+        "other": "{{ count }} bình luận"
+      },
+      "moderated": "Bình luận sẽ được duyệt trước khi hiển thị.",
+      "comment_form_title": "Viết bình luận",
       "name": "Tên",
-      "post": "Gửi nhận xét",
-      "success_moderated": "Nhận xét đã được đăng, đang chờ kiểm duyệt",
-      "success": "Nhận xét đã được đăng"
+      "email": "Email",
+      "message": "Bình luận",
+      "post": "Gửi",
+      "success": "Bình luận của bạn đã được đăng. Cảm ơn bạn!",
+      "success_moderated": "Bình luận của bạn đã được gửi và sẽ hiển thị sau khi được duyệt.",
+      "article_button_label": "Đọc thêm",
+      "tags": "Thẻ:",
+      "previous_post": "Bài trước",
+      "next_post": "Bài sau",
+      "related_posts_title": "Bài viết liên quan"
     }
   },
-  "fields": {
-    "separator": "đến"
-  },
-  "placeholders": {
-    "password": "Mật khẩu",
-    "search": "Tìm kiếm",
-    "product_title": "Tiêu đề sản phẩm",
-    "collection_title": "Tiêu đề bộ sưu tập",
-    "blog_posts": "Bài viết blog",
-    "blog_post_title": "Tiêu đề",
-    "blog_post_author": "Tác giả",
-    "blog_post_date": "Ngày",
-    "blog_post_description": "Một đoạn trích nội dung bài viết blog của bạn"
+  "onboarding": {
+    "article_title": "Bài viết blog",
+    "article_date": "27/05/2024",
+    "article_content": "Tóm tắt nội dung bài viết cho khách hàng",
+    "product_title": "Tên sản phẩm mẫu",
+    "product_description": "Mô tả chi tiết sản phẩm: hình dáng, chất liệu, màu sắc, kích thước và xuất xứ.",
+    "collection_title": "Tên bộ sưu tập",
+    "collection_description": "Mô tả bộ sưu tập giúp khách hàng hiểu rõ hơn về nhóm sản phẩm này.",
+    "no_script_alert": "Vui lòng bật JavaScript để sử dụng tính năng này."
   },
   "products": {
+    "anchor_tabs": {
+      "label": "Các phần của sản phẩm"
+    },
+    "measurements": {
+      "units_label": "Đơn vị đo",
+      "toggle_metric": "cm",
+      "toggle_imperial": "inch",
+      "cm": "cm",
+      "in": "in",
+      "kg": "kg",
+      "lb": "lb",
+      "placeholder_label": "Kích thước"
+    },
     "product": {
+      "product_samples": {
+        "order": "Đặt mẫu",
+        "progress": "Đã chọn {{ count }}/{{ max }}",
+        "add_to_cart": {
+          "one": "Thêm {{ count }} mẫu vào giỏ · Miễn phí",
+          "other": "Thêm {{ count }} mẫu vào giỏ · Miễn phí"
+        },
+        "add_none": "Chọn mẫu",
+        "limit_reached": {
+          "one": "Bạn chỉ có thể chọn tối đa {{ max }} mẫu",
+          "other": "Bạn chỉ có thể chọn tối đa {{ max }} mẫu"
+        },
+        "in_cart": "{{ count }} mẫu đã có trong giỏ hàng",
+        "placeholder_name": "Mẫu"
+      },
+      "info_modal": {
+        "details": "Chi tiết",
+        "close_button": "Đã hiểu"
+      },
       "add_to_cart": "Thêm vào giỏ hàng",
-      "adding_to_cart": "Đang thêm...",
-      "added_to_cart": "Đã thêm vào giỏ hàng",
-      "add_to_cart_error": "Lỗi khi thêm vào giỏ hàng",
-      "quantity_error_max": "Mặt hàng này có tối đa {{ maximum }}",
+      "add_to_cart_short": "Thêm",
+      "add_all_to_cart": "Thêm tất cả vào giỏ hàng",
+      "buy_it_now": "Mua ngay",
+      "choose_options": "Chọn tùy chọn",
+      "choose_options_short": "Xem",
+      "quick_view": "Xem nhanh",
+      "quick_view_title": "Chọn tùy chọn",
+      "shop": "Mua sắm",
+      "view_product_list": "Xem danh sách sản phẩm",
+      "description": "Mô tả",
+      "inventory_in_stock": "Còn hàng",
+      "inventory_in_stock_show_count_html": "Còn hàng <strong>({{ quantity }})</strong>",
+      "inventory_low_stock": "Sắp hết hàng",
+      "inventory_low_stock_one_item_html": "Nhanh tay lên, chỉ còn <strong>{{ quantity }}</strong> sản phẩm.",
+      "inventory_low_stock_many_items_html": "Nhanh tay lên, chỉ còn <strong>{{ quantity }}</strong> sản phẩm.",
+      "inventory_out_of_stock": "Hết hàng",
+      "inventory_out_of_stock_continue_selling": "Còn hàng",
+      "on_sale": "Giảm giá",
+      "product_variants": "Biến thể sản phẩm",
+      "open_size_chart": "Bảng size",
+      "media": {
+        "gallery_viewer": "Thư viện ảnh",
+        "image_available": "Ảnh {{ index }} đã hiển thị trong thư viện",
+        "open_media": "Mở media {{ index }}",
+        "play_model": "Xem mô hình 3D"
+      },
+      "videos": "Video sản phẩm",
+      "quantity": {
+        "label": "Số lượng",
+        "input_label": "Số lượng {{ product }}",
+        "increase": "Tăng số lượng {{ product }}",
+        "decrease": "Giảm số lượng {{ product }}",
+        "minimum_of": "Tối thiểu {{ quantity }}",
+        "maximum_of": "Tối đa {{ quantity }}",
+        "multiples_of": "Bội số của {{ quantity }}",
+        "min_of": "Tối thiểu {{ quantity }}",
+        "max_of": "Tối đa {{ quantity }}",
+        "in_cart_html": "Đã có <span class=\"quantity-cart\">{{ quantity }}</span> trong giỏ hàng",
+        "note": "Xem quy tắc số lượng"
+      },
+      "volume_pricing": {
+        "title": "Giá theo số lượng",
+        "note": "Có giá ưu đãi theo số lượng",
+        "minimum": "{{ quantity }}+",
+        "price_at_each": "{{ price }}/sp",
+        "price_range": "{{ minimum }} - {{ maximum }}",
+        "each": "{{ money }}/sp"
+      },
+      "pickup_availability": {
+        "view_store_info": "Xem thông tin cửa hàng",
+        "check_other_stores": "Kiểm tra tồn kho tại cửa hàng khác",
+        "pick_up_available": "Có thể nhận tại cửa hàng",
+        "pick_up_available_at_html": "Có thể nhận tại <span class=\"color-foreground\">{{ location_name }}</span>",
+        "pick_up_unavailable_at_html": "Hiện chưa nhận tại <span class=\"color-foreground\">{{ location_name }}</span>",
+        "unavailable": "Không thể tải thông tin nhận tại cửa hàng",
+        "refresh": "Làm mới",
+        "check_stores": "Xem cửa hàng"
+      },
+      "price": {
+        "label": "Giá",
+        "from_price_html": "Từ {{ price }}",
+        "regular_price": "Giá gốc",
+        "sale_price": "Giá khuyến mãi",
+        "unit_price": "Đơn giá",
+        "save_price_html": "Tiết kiệm <span data-sale-value>{{ amount }}</span>"
+      },
+      "share": "Chia sẻ sản phẩm này",
+      "share_label": "Chia sẻ",
+      "question_form": {
+        "label": "Đặt câu hỏi",
+        "form_title": "Đặt câu hỏi",
+        "field_name": "Họ tên",
+        "field_email": "Email",
+        "field_phone": "Số điện thoại",
+        "field_message": "Nội dung",
+        "submit_button": "Gửi câu hỏi",
+        "note": "Các trường có dấu * là bắt buộc.",
+        "success_message": "Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi sớm nhất có thể."
+      },
       "sold_out": "Hết hàng",
       "unavailable": "Không khả dụng",
+      "sku": "SKU",
+      "barcode": "Mã vạch",
+      "vendor": "Thương hiệu",
+      "type": "Loại",
+      "value_unavailable": "{{ option_value }} — không khả dụng",
+      "variant_sold_out_or_unavailable": "Hết hàng hoặc không khả dụng",
+      "view_details": "Xem chi tiết",
+      "view_full_details": "Xem đầy đủ chi tiết",
+      "compare": "So sánh",
+      "xr_button": "Xem trong không gian của bạn",
+      "xr_button_label": "Xem sản phẩm trong không gian thực tế ảo (AR)",
+      "include_taxes": "Đã bao gồm thuế.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Phí vận chuyển</a> được tính khi thanh toán.",
+      "addon": {
+        "price": "+{{ price }}",
+        "buy_now_note": "Thêm vào giỏ để kèm dịch vụ",
+        "error": "Không thêm được dịch vụ"
+      },
+      "vendor_by_html": "bởi {{ vendor }}",
+      "highlights": "Điểm nổi bật"
+    },
+    "compare": {
+      "alert_message": "Bạn chỉ có thể so sánh tối đa {{ maximum }} sản phẩm.",
+      "modal_title": "So sánh sản phẩm",
+      "remove": "Xóa",
+      "toggle_compare_list": "Bật/tắt danh sách so sánh"
+    },
+    "facets": {
+      "filter_and_operator_subtitle": "Khớp tất cả",
+      "apply": "Áp dụng",
+      "clear": "Xóa",
+      "clear_all": "Xóa tất cả",
+      "from": "Từ",
+      "filter_button": "Lọc",
+      "hide_filters": "Ẩn bộ lọc",
+      "show_filters": "Hiện bộ lọc",
+      "filter_and_sort": "Lọc & sắp xếp",
+      "filters_selected": {
+        "one": "Đã chọn {{ count }}",
+        "other": "Đã chọn {{ count }}"
+      },
+      "show_more": "Xem thêm",
+      "show_less": "Thu gọn",
+      "max_price": "Giá tối đa {{ price }}",
+      "product_count": {
+        "one": "{{ product_count }}/{{ count }} sản phẩm",
+        "other": "{{ product_count }}/{{ count }} sản phẩm"
+      },
+      "product_count_simple": {
+        "one": "{{ count }} sản phẩm",
+        "other": "{{ count }} sản phẩm"
+      },
+      "sort_by_label": "Sắp xếp",
+      "to": "Đến"
+    },
+    "metafield_section": {
+      "empty": "Thêm metafield {{ key }} cho sản phẩm này để hiện section."
+    },
+    "overview": {
+      "placeholder_feature_title": "Tiêu đề tính năng",
+      "placeholder_feature_text": "Mô tả tính năng tại đây",
+      "placeholder_caption": "Thêm chú thích ngắn cho ảnh này"
+    },
+    "box_contents": {
+      "item_quantity": "{{ quantity }} × {{ name }}",
+      "placeholder_name": "Tên món",
+      "placeholder_description": "Mô tả món này tại đây",
+      "placeholder_note": "Mô tả trong hộp có gì và hàng được giao thế nào. Thêm lưu ý lắp đặt khách cần biết."
+    },
+    "details": {
+      "placeholder_group_title": "Nhóm chi tiết",
+      "placeholder_row_label": "Tên thông số",
+      "placeholder_row_value": "Thêm giá trị hiển thị cho thông số này",
+      "placeholder_text": "Dùng khoảng này để mô tả sản phẩm làm từ chất liệu gì và điều gì khiến nó thoải mái, bền hoặc dễ dùng hằng ngày. Nêu chất liệu, cảm giác khi dùng và độ bền theo thời gian, để khách hàng biết rõ mình mua gì trước khi thêm vào giỏ.",
+      "placeholder_text_more": "Thêm hướng dẫn bảo quản hoặc thông tin đáng biết khác, như cách vệ sinh, những gì đi kèm hoặc cách làm mới sau này."
+    }
+  },
+  "collections": {
+    "general": {
+      "empty": "Chưa có sản phẩm trong bộ sưu tập này.",
+      "continue_shopping": "Tiếp tục mua sắm",
+      "no_results": "Không có sản phẩm phù hợp với bộ lọc.",
+      "use_fewer_filters": "Thử bớt bộ lọc hoặc",
+      "items": "Sản phẩm"
+    },
+    "promo_card": {
+      "shop_items": {
+        "one": "Mua {{ count }} sản phẩm",
+        "other": "Mua {{ count }} sản phẩm"
+      }
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "404 — Không tìm thấy trang",
+      "subtext": "Trang bạn tìm không tồn tại."
+    },
+    "collections": {
+      "title": "Bộ sưu tập"
+    },
+    "search": {
+      "no_results_text": "Không tìm thấy kết quả cho “{{ terms }}”.",
+      "no_results_message": "Kiểm tra chính tả hoặc thử từ khóa khác.",
+      "products": "Sản phẩm liên quan",
+      "results_with_count": {
+        "one": "{{ count }} kết quả",
+        "other": "{{ count }} kết quả"
+      },
+      "results_with_count_and_term": {
+        "one": "{{ count }} kết quả cho “{{ terms }}”",
+        "other": "{{ count }} kết quả cho “{{ terms }}”"
+      },
+      "title": "Kết quả tìm kiếm",
+      "search_for": "Xem tất cả kết quả cho “{{ terms }}”",
+      "suggestions": "Gợi ý",
+      "articles_pages": "Bài viết & trang",
+      "collections": "Bộ sưu tập",
+      "clear": "Xóa",
+      "most_searched_keywords": "Từ khóa tìm kiếm nhiều",
+      "most_searched_products": "Sản phẩm tìm kiếm nhiều"
+    },
+    "cart": {
+      "cart": "Giỏ hàng"
+    },
+    "contact": {
+      "form": {
+        "title": "Liên hệ",
+        "name": "Họ tên",
+        "email": "Email",
+        "phone": "Số điện thoại",
+        "comment": "Nội dung",
+        "send": "Gửi",
+        "post_success": "Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi sớm nhất có thể.",
+        "error_heading": "Vui lòng sửa các lỗi sau:"
+      }
+    }
+  },
+  "sections": {
+    "cart": {
+      "title": "Giỏ hàng",
+      "remove_title": "Xóa {{ title }}",
+      "estimated_total": "Tạm tính",
+      "checkout": "Thanh toán",
+      "empty": "Giỏ hàng của bạn đang trống.",
+      "taxes_and_shipping_policy_at_checkout_html": "Thuế và <a href=\"{{ link }}\" class=\"btn--link text-sm-extra\">phí vận chuyển</a> tính khi thanh toán",
+      "taxes_included_but_shipping_at_checkout": "Đã gồm thuế. Phí vận chuyển tính khi thanh toán.",
+      "taxes_included_and_shipping_policy_html": "Đã gồm thuế. <a href=\"{{ link }}\" class=\"btn--link text-sm-extra\">Phí vận chuyển</a> và giảm giá tính khi thanh toán.",
+      "taxes_and_shipping_at_checkout": "Thuế và phí vận chuyển tính khi thanh toán",
+      "headings": {
+        "product": "Sản phẩm",
+        "total": "Tổng",
+        "quantity": "Số lượng"
+      },
+      "update": "Cập nhật",
+      "cart_error": "Không thể cập nhật giỏ hàng. Vui lòng thử lại.",
+      "cart_quantity_error_html": "Bạn chỉ có thể thêm tối đa {{ quantity }} sản phẩm này vào giỏ hàng."
+    },
+    "collection_template": {
+      "title": "Bộ sưu tập"
+    },
+    "slideshow": {
+      "pause_slideshow": "Tạm dừng",
+      "play_slideshow": "Phát",
+      "carousel": "Trình chiếu",
+      "slide": "Slide",
+      "of": "trên"
+    },
+    "main-blog": {
+      "all_posts": "Tất cả bài viết"
+    },
+    "mobile-sticky-bar": {
+      "home": "Trang chủ",
+      "products": "Sản phẩm",
+      "cart": "Giỏ hàng"
+    },
+    "countdown-timer": {
+      "days": "ngày",
+      "hours": "giờ",
+      "minutes": "phút",
+      "seconds": "giây"
+    },
+    "products-bundle-selection": {
+      "heading": "Combo của bạn",
+      "help": "Ưu đãi sẽ được áp dụng khi thanh toán.",
+      "total": "Tổng",
+      "remove": "Xóa",
+      "add_one_more": "Thêm %%count%% sản phẩm nữa",
+      "add_few_more": "Thêm %%count%% sản phẩm nữa",
+      "add": "Thêm combo vào giỏ hàng",
+      "limit_message": "Bạn chỉ có thể thêm tối đa {{ maximum }} sản phẩm vào combo.",
+      "duplicate_message": "Sản phẩm này đã có trong combo."
+    },
+    "quick_order_list": {
+      "product_total": "Tạm tính sản phẩm",
+      "view_cart": "Xem giỏ hàng",
+      "each": "{{ money }}/sp",
+      "product": "Sản phẩm",
+      "variant": "Biến thể",
+      "variant_total": "Tổng biến thể",
+      "items_added": {
+        "one": "Đã thêm {{ quantity }} sản phẩm",
+        "other": "Đã thêm {{ quantity }} sản phẩm"
+      },
+      "items_removed": {
+        "one": "Đã xóa {{ quantity }} sản phẩm",
+        "other": "Đã xóa {{ quantity }} sản phẩm"
+      },
+      "product_variants": "Biến thể sản phẩm",
+      "total_items": "Tổng sản phẩm",
+      "remove_all_single_item_confirmation": "Xóa 1 sản phẩm khỏi giỏ hàng?",
+      "remove_all_items_confirmation": "Xóa tất cả {{ quantity }} sản phẩm khỏi giỏ hàng?",
+      "remove_all": "Xóa tất cả",
+      "cancel": "Hủy",
+      "min_error": "Số lượng tối thiểu là {{ min }}",
+      "max_error": "Số lượng tối đa là {{ max }}",
+      "step_error": "Chỉ có thể thêm theo bội số {{ step }}"
+    },
+    "shop_the_look": {
+      "explore": "Khám phá",
+      "selected_count": "Đã chọn {{ count }} / {{ total }}",
+      "your_total": "Tổng của bạn",
+      "select_product": "Chọn {{ title }}",
+      "hotspot": "Sản phẩm {{ index }}: {{ title }}"
+    },
+    "feature_tabs": {
+      "tab_fallback": "Tab {{ number }}"
+    },
+    "product_showcase_3d": {
+      "open_gallery": "Mở thư viện ảnh",
+      "image_count": "{{ index }} / {{ count }}",
+      "model_error": "Không xem được chế độ 3D",
+      "load_model": "Xem dạng 3D",
+      "loading_model": "Đang tải mô hình 3D",
+      "placeholder": {
+        "color": "Màu sắc",
+        "size": "Kích thước",
+        "black": "Đen",
+        "red": "Đỏ",
+        "small": "Nhỏ",
+        "large": "Lớn"
+      }
+    },
+    "recommendation_quiz": {
+      "back": "Quay lại",
+      "next": "Tiếp",
+      "show_matches": "Xem kết quả của tôi",
+      "submit": "Gửi",
+      "skip_email": "Chỉ xem kết quả của tôi",
+      "retake": "Làm lại bài trắc nghiệm",
+      "counter": "{{ current }} / {{ total }}",
+      "question_of": "Câu hỏi {{ current }} trên {{ total }}",
+      "email_invalid": "Vui lòng nhập địa chỉ email hợp lệ.",
+      "email_error": "Không thể đăng ký cho bạn. Vui lòng thử lại.",
+      "email_success": "Bạn đã đăng ký. Đây là kết quả của bạn.",
+      "no_results": "Chúng tôi không tìm thấy kết quả phù hợp. Hãy làm lại bài trắc nghiệm.",
+      "loading": "Đang tải kết quả của bạn",
+      "network_error": "Đã xảy ra lỗi. Kiểm tra kết nối và thử lại.",
+      "editor_add_question": "Thêm một khối câu hỏi để bắt đầu bài trắc nghiệm.",
+      "editor_duplicate_id": "Một câu hỏi khác đã dùng ID \"{{ id }}\". Hãy đặt ID riêng cho câu hỏi này.",
+      "retry": "Thử lại",
+      "results_label": "Kết quả của bạn",
+      "skip_question": "Bỏ qua"
+    }
+  },
+  "localization": {
+    "country_label": "Quốc gia/vùng",
+    "language_label": "Ngôn ngữ",
+    "language_currency": "{{ language }} / {{ currency }}",
+    "country_results_count": "{{ count }} quốc gia/vùng"
+  },
+  "customer": {
+    "account": {
+      "title": "Tài khoản",
+      "details": "Thông tin tài khoản",
+      "view_addresses": "Địa chỉ",
+      "return": "Quay lại tài khoản"
+    },
+    "account_fallback": "Tài khoản",
+    "activate_account": {
+      "title": "Kích hoạt tài khoản",
+      "subtext": "Tạo mật khẩu để kích hoạt tài khoản.",
+      "password": "Mật khẩu",
+      "password_confirm": "Xác nhận mật khẩu",
+      "submit": "Kích hoạt",
+      "cancel": "Từ chối"
+    },
+    "addresses": {
+      "title": "Địa chỉ",
+      "default": "Mặc định",
+      "add_new": "Thêm địa chỉ",
+      "edit_address": "Sửa địa chỉ",
+      "first_name": "Tên",
+      "last_name": "Họ",
+      "company": "Công ty",
+      "address1": "Địa chỉ",
+      "address2": "Địa chỉ (bổ sung)",
+      "city": "Thành phố",
+      "country": "Quốc gia/vùng",
+      "province": "Tỉnh/Thành",
+      "zip": "Mã bưu điện",
+      "phone": "Số điện thoại",
+      "set_default": "Đặt làm địa chỉ mặc định",
+      "add": "Thêm địa chỉ",
+      "update": "Cập nhật",
+      "cancel": "Hủy",
+      "edit": "Sửa",
+      "delete": "Xóa",
+      "delete_confirm": "Bạn có chắc muốn xóa địa chỉ này?"
+    },
+    "log_out": "Đăng xuất",
+    "account_action": "Đăng nhập/Đăng ký",
+    "login_page": {
+      "cancel": "Hủy",
+      "create_account": "Tạo tài khoản",
+      "email": "Email",
+      "forgot_password": "Quên mật khẩu?",
+      "guest_continue": "Tiếp tục",
+      "guest_title": "Tiếp tục với tư cách khách",
+      "password": "Mật khẩu",
+      "title": "Đăng nhập",
+      "sign_in": "Đăng nhập",
+      "submit": "Đăng nhập",
+      "alternate_provider_separator": "hoặc"
+    },
+    "order": {
+      "title": "Đơn hàng {{ name }}",
+      "date_html": "Đặt ngày {{ date }}",
+      "cancelled_html": "Đã hủy ngày {{ date }}",
+      "cancelled_reason": "Lý do: {{ reason }}",
+      "billing_address": "Địa chỉ thanh toán",
+      "payment_status": "Trạng thái thanh toán",
+      "shipping_address": "Địa chỉ giao hàng",
+      "fulfillment_status": "Trạng thái giao hàng",
+      "discount": "Giảm giá",
+      "shipping": "Phí vận chuyển",
+      "tax": "Thuế",
+      "product": "Sản phẩm",
+      "sku": "SKU",
+      "price": "Giá",
       "quantity": "Số lượng",
-      "quantity_increments": "Mức gia tăng {{ increment }}",
-      "quantity_minimum": "Tối thiểu {{ minimum }}",
-      "quantity_maximum": "Tối đa {{ maximum }}",
-      "in_cart": "trong giỏ hàng",
-      "default_title": "Tiêu đề mặc định",
-      "sticky_add_to_cart": "Thanh thêm nhanh vào giỏ hàng"
+      "total": "Tổng",
+      "total_refunded": "Đã hoàn tiền",
+      "fulfilled_at_html": "Đã giao {{ date }}",
+      "track_shipment": "Theo dõi vận đơn",
+      "subtotal": "Tạm tính",
+      "total_duties": "Thuế nhập khẩu"
+    },
+    "orders": {
+      "title": "Lịch sử đơn hàng",
+      "order_number": "Đơn hàng",
+      "order_number_link": "Đơn hàng {{ number }}",
+      "date": "Ngày",
+      "payment_status": "Thanh toán",
+      "fulfillment_status": "Giao hàng",
+      "total": "Tổng",
+      "none": "Bạn chưa có đơn hàng nào."
+    },
+    "recover_password": {
+      "title": "Đặt lại mật khẩu",
+      "subtext": "Chúng tôi sẽ gửi email hướng dẫn đặt lại mật khẩu.",
+      "success": "Chúng tôi đã gửi email đặt lại mật khẩu cho bạn."
+    },
+    "register": {
+      "title": "Tạo tài khoản",
+      "first_name": "Tên",
+      "last_name": "Họ",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "submit": "Đăng ký"
+    },
+    "reset_password": {
+      "title": "Đặt lại mật khẩu",
+      "subtext": "Nhập mật khẩu mới",
+      "password": "Mật khẩu",
+      "password_confirm": "Xác nhận mật khẩu",
+      "submit": "Đặt lại mật khẩu"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "how_to_use_gift_card": "Dùng mã hoặc quét QR để thanh toán tại cửa hàng hoặc online",
+      "title": "Thẻ quà tặng {{ value }} của bạn tại {{ shop }}",
+      "subtext": "Thẻ quà tặng của bạn",
+      "shop_link": "Tiếp tục mua sắm",
+      "add_to_apple_wallet": "Thêm vào Apple Wallet",
+      "qr_image_alt": "Mã QR — quét để sử dụng thẻ quà tặng",
+      "copy_code": "Sao chép mã thẻ",
+      "expired": "Đã hết hạn",
+      "copy_code_success": "Đã sao chép mã",
+      "expiration_date": "Hết hạn {{ expires_on }}"
+    }
+  },
+  "recipient": {
+    "form": {
+      "checkbox": "Gửi làm quà tặng",
+      "expanded": "Đã mở form người nhận",
+      "collapsed": "Đã thu gọn form người nhận",
+      "email_label": "Email người nhận",
+      "email_label_optional_for_no_js_behavior": "Email người nhận (tùy chọn)",
+      "email": "Email",
+      "name_label": "Tên người nhận (tùy chọn)",
+      "name": "Tên",
+      "message_label": "Lời nhắn (tùy chọn)",
+      "message": "Lời nhắn",
+      "max_characters": "Tối đa {{ max_chars }} ký tự",
+      "send_on": "YYYY-MM-DD",
+      "send_on_label": "Gửi vào ngày (tùy chọn)"
     }
   }
 }

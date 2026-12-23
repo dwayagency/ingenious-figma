@@ -1,0 +1,170 @@
+{%- doc -%}
+  Renders the drawer of the product page Product samples block (B17): a grid of product samples
+  (image, name, detail line) the buyer ticks, up to a maximum, and adds to the cart for free.
+  The `fx-product-samples` element sits inside the drawer, because the drawer is moved to `body`
+  when it opens.
+
+  @param {object} block - The `product_samples` block of the main-product section
+  @param {object} variants - The sample variants (the product's `foxtheme.product_samples` metafield, nil entries removed). Empty only in the theme editor: the grid then shows placeholder cells
+  @param {string} drawer_id - Id of the drawer; the row button opens it with `aria-controls`
+
+  @example
+  {% render 'product-samples', block: block, variants: sample_variants, drawer_id: drawer_id %}
+{%- enddoc -%}
+{%- liquid
+  assign title_id = drawer_id | append: '-Title'
+  assign progress_id = drawer_id | append: '-Progress'
+  assign error_id = drawer_id | append: '-Error'
+  assign heading = block.settings.heading | default: block.settings.row_label
+
+  # The order limit. The script lowers it by the samples already in the cart (all products listed below)
+  # and by the number of samples in stock.
+  assign max_samples = block.settings.max_samples | default: 5
+  assign sample_product_ids = variants | map: 'product' | map: 'id' | uniq | join: ','
+
+  # The script fills the numbers in; the sentences (and their plural forms) come from the locales.
+  assign count_marker = 99999
+  assign max_marker = 99998
+  assign progress_text = 'products.product.product_samples.progress' | t: count: count_marker, max: max_marker
+  assign add_one_text = 'products.product.product_samples.add_to_cart.one' | t: count: 1
+  assign add_other_text = 'products.product.product_samples.add_to_cart.other' | t: count: count_marker
+  assign limit_one_text = 'products.product.product_samples.limit_reached' | t: count: 1, max: max_marker
+  assign limit_other_text = 'products.product.product_samples.limit_reached' | t: count: 2, max: max_marker
+  assign in_cart_text = 'products.product.product_samples.in_cart' | t: count: count_marker
+-%}
+<drawer-component
+  id="{{ drawer_id }}"
+  class="drawer drawer--right product-samples-drawer"
+  style="--modal-width: 48rem;"
+  hidden
+>
+  <div class="fixed-overlay" aria-controls="{{ drawer_id }}"></div>
+  <div
+    class="drawer__inner color-{{ settings.overlay_color_scheme }}"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="{{ title_id }}"
+  >
+    <fx-product-samples
+      class="product-samples flex flex-col"
+      data-max="{{ max_samples }}"
+      data-sample-product-ids="{{ sample_product_ids }}"
+      data-text-progress="{{ progress_text | replace: count_marker, '__count__' | replace: max_marker, '__max__' | escape }}"
+      data-text-add-one="{{ add_one_text | escape }}"
+      data-text-add-other="{{ add_other_text | replace: count_marker, '__count__' | escape }}"
+      data-text-add-none="{{ 'products.product.product_samples.add_none' | t | escape }}"
+      data-text-limit-one="{{ limit_one_text | replace: max_marker, '__max__' | escape }}"
+      data-text-limit-other="{{ limit_other_text | replace: max_marker, '__max__' | escape }}"
+      data-text-in-cart="{{ in_cart_text | replace: count_marker, '__count__' | escape }}"
+    >
+      <div class="product-samples__header flex justify-between">
+        <h2 id="{{ title_id }}" class="product-samples__title h3 m-0">{{ heading | escape }}</h2>
+        <button
+          type="button"
+          class="drawer__close-btn"
+          aria-controls="{{ drawer_id }}"
+          aria-label="{{ 'accessibility.close' | t }}"
+        >
+          {% render 'icon-close', size: 'large' %}
+        </button>
+      </div>
+      <div class="product-samples__body v-scrollable flex-1">
+        {%- if block.settings.description != blank -%}
+          <p class="product-samples__description text-subtext m-0">{{ block.settings.description }}</p>
+        {%- endif -%}
+        <p id="{{ progress_id }}" class="product-samples__progress m-0" aria-live="polite" data-progress></p>
+        <fieldset class="product-samples__fieldset">
+          <legend class="visually-hidden">{{ heading | escape }}</legend>
+          <ul class="product-samples__grid list-unstyled m-0" role="list">
+            {%- for variant in variants -%}
+              {%- liquid
+                assign sample_id = drawer_id | append: '-' | append: variant.id
+                assign sample_image = variant.featured_image | default: variant.product.featured_image
+                assign detail = variant.metafields.foxtheme.sample_detail.value
+              -%}
+              <li class="product-samples__item">
+                <input
+                  type="checkbox"
+                  id="{{ sample_id }}"
+                  class="product-samples__input visually-hidden"
+                  value="{{ variant.id }}"
+                  data-sample
+                  {% unless variant.available %}
+                    disabled
+                    data-sold-out
+                  {% endunless %}
+                >
+                <label for="{{ sample_id }}" class="product-samples__label flex flex-col">
+                  <span class="product-samples__media theme-radius relative block">
+                    <span class="product-samples__image media-wrapper blocks-radius">
+                      {%- if sample_image != blank -%}
+                        {{
+                          sample_image
+                          | image_url: width: 400
+                          | image_tag:
+                            widths: '130, 200, 260, 400',
+                            sizes: '(min-width: 768px) 130px, 33vw',
+                            loading: 'lazy',
+                            draggable: 'false',
+                            alt: ''
+                        }}
+                      {%- else -%}
+                        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                      {%- endif -%}
+                    </span>
+                    <span class="product-samples__check flex items-center justify-center" aria-hidden="true">
+                      {%- comment -%} The design's tick (a 22 px viewBox, stroke 1.4), which the Phosphor `check` is not {%- endcomment -%}
+                      <svg class="product-samples__tick" viewBox="0 0 22 22" fill="none" focusable="false">
+                        <path
+                          d="M6.91667 11L9.83333 13.9167L15.0833 8.08333"
+                          stroke="currentColor"
+                          stroke-width="1.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="product-samples__name font-body-bolder">{{ variant.title | escape }}</span>
+                  {%- if detail != blank -%}
+                    <span class="product-samples__detail text-subtext text-sm-extra">{{ detail | escape }}</span>
+                  {%- endif -%}
+                  {%- unless variant.available -%}
+                    <span class="product-samples__detail text-subtext text-sm-extra">
+                      {{- 'products.product.sold_out' | t -}}
+                    </span>
+                  {%- endunless -%}
+                </label>
+              </li>
+            {%- endfor -%}
+            {%- comment -%} Theme editor, product without samples: four inert cells (no input) so the block can be styled. {%- endcomment -%}
+            {%- if variants.size == 0 -%}
+              {%- for i in (1..4) -%}
+                <li class="product-samples__item">
+                  <span class="product-samples__label flex flex-col">
+                    <span class="product-samples__media theme-radius relative block">
+                      <span class="product-samples__image media-wrapper blocks-radius">
+                        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                      </span>
+                    </span>
+                    <span class="product-samples__name font-body-bolder">{{ 'products.product.product_samples.placeholder_name' | t }}</span>
+                  </span>
+                </li>
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        </fieldset>
+      </div>
+      <div class="product-samples__footer flex flex-col">
+        <button type="button" class="btn btn--primary w-full product-samples__submit" data-submit disabled>
+          <span class="btn__text">{{ 'products.product.product_samples.add_none' | t }}</span>
+          {%- render 'loading-spinner' -%}
+        </button>
+        {%- if block.settings.footnote != blank -%}
+          <p class="product-samples__footnote text-subtext text-sm-extra m-0">{{ block.settings.footnote | escape }}</p>
+        {%- endif -%}
+        <p id="{{ error_id }}" class="product-samples__error text-md m-0" role="alert" data-error hidden></p>
+      </div>
+    </fx-product-samples>
+  </div>
+</drawer-component>

@@ -1,0 +1,222 @@
+{%- comment -%}
+  The countdown of the Countdown promo banner (B4). Its markup and looks come from the `countdown-timer-display`
+  snippet; this block only maps its settings to the snippet's parameters.
+  A fixed-time timer marks its due date with `data-promo-due-date` on the storefront: the section hides itself
+  once that time has passed (D-1), never in the theme editor.
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
+-%}
+{%- capture timer -%}
+  {% render 'countdown-timer-display',
+    id: block.id,
+    type: s.type,
+    duration: s.duration,
+    time: s.time,
+    number_size: s.number_size,
+    style: s.style,
+    color_scheme: s.color_scheme
+  %}
+{%- endcapture -%}
+{%- if timer != blank -%}
+  <{{ motion_tag }}
+    class="countdown-promo__timer flex"
+    role="timer"
+    {% if s.type == 'fixed_time' and request.design_mode == false %}
+      data-promo-due-date="{{ s.time | escape }}"
+    {% endif %}
+    {% if s.motion != 'none' %}
+      data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {{- timer -}}
+  </{{ motion_tag }}>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:general.timer.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "type",
+      "label": "t:general.timer.type.label",
+      "options": [
+        {
+          "value": "evergreen",
+          "label": "t:general.timer.type.options__1.label"
+        },
+        {
+          "value": "fixed_time",
+          "label": "t:general.timer.type.options__2.label"
+        }
+      ],
+      "default": "evergreen"
+    },
+    {
+      "type": "select",
+      "id": "number_size",
+      "label": "t:general.timer.number_size.label",
+      "options": [
+        {
+          "value": "h5",
+          "label": "t:general.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:general.text_size.options__h1.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:general.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:general.text_size.options__hd1.label"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:blocks.countdown-promo-timer.settings.style.label",
+      "options": [
+        {
+          "value": "box",
+          "label": "t:blocks.countdown-promo-timer.settings.style.options__box.label"
+        },
+        {
+          "value": "default",
+          "label": "t:blocks.countdown-promo-timer.settings.style.options__default.label"
+        }
+      ],
+      "default": "box"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:blocks.countdown-promo-timer.settings.color_scheme.label",
+      "default": "scheme-1",
+      "visible_if": "{{ block.settings.style == 'box' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.timer.header__evergreen.content",
+      "visible_if": "{{ block.settings.type == 'evergreen' }}"
+    },
+    {
+      "type": "select",
+      "id": "duration",
+      "label": "t:general.timer.evergreen_duration.label",
+      "visible_if": "{{ block.settings.type == 'evergreen' }}",
+      "options": [
+        {
+          "value": "every_2_hrs",
+          "label": "t:general.timer.evergreen_duration.options__every_2_hrs.label"
+        },
+        {
+          "value": "every_6_hrs",
+          "label": "t:general.timer.evergreen_duration.options__every_6_hrs.label"
+        },
+        {
+          "value": "every_12_hrs",
+          "label": "t:general.timer.evergreen_duration.options__every_12_hrs.label"
+        },
+        {
+          "value": "every_24_hrs",
+          "label": "t:general.timer.evergreen_duration.options__every_24_hrs.label"
+        },
+        {
+          "value": "every_week",
+          "label": "t:general.timer.evergreen_duration.options__every_week.label"
+        },
+        {
+          "value": "every_month",
+          "label": "t:general.timer.evergreen_duration.options__every_month.label"
+        }
+      ],
+      "default": "every_month"
+    },
+    {
+      "type": "header",
+      "content": "t:general.timer.header__fixed_time.content",
+      "visible_if": "{{ block.settings.type == 'fixed_time' }}"
+    },
+    {
+      "type": "text",
+      "id": "time",
+      "label": "t:general.timer.time.label",
+      "info": "t:general.timer.time.info",
+      "visible_if": "{{ block.settings.type == 'fixed_time' }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:general.timer.time.paragraph",
+      "visible_if": "{{ block.settings.type == 'fixed_time' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.motion.options__none.label"
+        },
+        {
+          "value": "fade-in",
+          "label": "t:general.motion.options__fade_in.label"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:general.motion.options__fade_up.label"
+        },
+        {
+          "value": "zoom-in",
+          "label": "t:general.motion.options__zoom_in.label"
+        },
+        {
+          "value": "zoom-out",
+          "label": "t:general.motion.options__zoom_out.label"
+        }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 100,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
+    }
+  ]
+}
+{% endschema %}

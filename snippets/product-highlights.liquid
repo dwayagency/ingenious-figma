@@ -1,0 +1,25 @@
+{%- doc -%}
+  Renders the Highlights block (B16): the tag pills of the product's `foxtheme.highlights` metafield. Prints nothing
+  when the metafield is empty.
+
+  @param {object} product - the product
+  @param {object} block - the highlights block
+  @param {string} block_classes - classes of the block wrapper
+  @param {string} additional_attributes - extra attributes of the block wrapper (data-block-id ...)
+
+  @example
+  {% render 'product-highlights', product: product, block: block, block_classes: block_classes, additional_attributes: additional_attributes %}
+{%- enddoc -%}
+{%- assign highlights = product.metafields.foxtheme.highlights.value -%}
+{%- if highlights.size > 0 -%}
+  <div class="{{ block_classes }}" {{ additional_attributes }} {{ block.shopify_attributes }}>
+    <ul
+      class="product__highlights list-unstyled flex flex-wrap gap-2 m-0"
+      aria-label="{{ 'products.product.highlights' | t | escape }}"
+    >
+      {%- for highlight in highlights -%}
+        <li class="product__highlight f-badge">{{ highlight | escape }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

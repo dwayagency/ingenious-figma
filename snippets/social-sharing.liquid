@@ -1,0 +1,51 @@
+{%- liquid
+  # Every URL put inside another URL's query goes through `url_param_escape`: unescaped, the
+  # first `&` of `image_url`'s `?crop=…&height=…&width=…` ends Pinterest's `media` param.
+  # `image_url` on a blank image prints a Liquid error, so `media` is left out without one;
+  # on the store it prints a protocol-relative `//…` URL, and Pinterest needs an absolute one.
+  assign share_url = shop.url | append: url | url_param_escape
+  assign share_image_url = ''
+  if share_image != blank
+    assign share_image_url = share_image | image_url: width: 1024, height: 1024
+    assign share_image_url_start = share_image_url | slice: 0, 2
+    if share_image_url_start == '//'
+      assign share_image_url = share_image_url | prepend: 'https:'
+    endif
+    assign share_image_url = share_image_url | url_param_escape
+  endif
+-%}
+<div class="sharing__links flex flex-wrap items-center gap-3">
+  {%- if settings.share_facebook -%}
+    <a
+      target="_blank"
+      rel="noopener"
+      href="//www.facebook.com/sharer.php?u={{ share_url }}"
+      data-tooltip
+    >
+      <span class="tooltip pointer-events-none">{{ 'general.share.share_on_facebook' | t }}</span>
+      <span class="btn btn--icon btn--icon-circle">{% render 'icon-facebook', size: 'large' %}</span>
+    </a>
+  {%- endif -%}
+  {%- if settings.share_x -%}
+    <a
+      target="_blank"
+      rel="noopener"
+      href="//twitter.com/share?text={{ share_title | url_param_escape }}&amp;url={{ share_url }}"
+      data-tooltip
+    >
+      <span class="tooltip pointer-events-none">{{ 'general.share.share_on_x' | t }}</span>
+      <span class="btn btn--icon btn--icon-circle">{% render 'icon-twitter', size: 'large' %}</span>
+    </a>
+  {%- endif -%}
+  {%- if settings.share_pinterest -%}
+    <a
+      target="_blank"
+      rel="noopener"
+      href="//pinterest.com/pin/create/button/?url={{ share_url }}{% if share_image_url != blank %}&amp;media={{ share_image_url }}{% endif %}&amp;description={{ share_title | url_param_escape }}"
+      data-tooltip
+    >
+      <span class="tooltip pointer-events-none">{{ 'general.share.share_on_pinterest' | t }}</span>
+      <span class="btn btn--icon btn--icon-circle">{% render 'icon-pinterest', size: 'large' %}</span>
+    </a>
+  {%- endif -%}
+</div>

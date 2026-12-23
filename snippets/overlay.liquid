@@ -1,38 +1,35 @@
-{%- doc -%}
-  Renders a full-bleed overlay.
+{% doc %}
+  A full-bleed overlay over an image: a flat colour or a gradient.
 
-  @param {object} settings - Block or section settings, expecting `overlay_color`, `overlay_style`, and `gradient_direction`.
-  @param {string} [layer] - The z-index layer for the overlay, defaults to `var(--layer-flat)`.
+  Both types paint through the same `--overlay-color` custom property, because `background`
+  accepts a gradient wherever it accepts a colour (the `.overlay` rule is in `_helper.scss`).
+  The element is empty, so it carries `no-empty`: the theme hides every other empty `div`.
+
+  @param {string} [overlay_type] - `'gradient'` uses `overlay_gradient`; anything else uses `overlay_color`.
+  @param {string} [overlay_color] - Overlay colour. Defaults to a 25% black scrim.
+  @param {string} [overlay_gradient] - CSS gradient, used only when `overlay_type` is `'gradient'`.
+    Defaults to a transparent to 60% black vertical scrim.
+  @param {string} [classes] - Extra classes for the element.
 
   @example
-  {% render 'overlay', settings: section.settings, layer: 'var(--layer-raised)' %}
-{%- enddoc -%}
+  {% render 'overlay',
+    overlay_type: block.settings.overlay_type,
+    overlay_color: block.settings.overlay_color,
+    overlay_gradient: block.settings.overlay_gradient,
+    classes: 'card__overlay'
+  %}
+{% enddoc %}
+
+{%- liquid
+  if overlay_type == 'gradient'
+    assign overlay_bg = overlay_gradient | default: 'linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 100%)'
+  else
+    assign overlay_bg = overlay_color | default: 'rgba(0, 0, 0, 0.25)'
+  endif
+-%}
 
 <div
-  class="overlay overlay--{{ settings.overlay_style | default: 'gradient' }}"
-  style="
-    --overlay-layer: {{ layer | default: 'var(--layer-flat)' }};
-    --overlay-color: {{ settings.overlay_color | default: 'rgb(0 0 0 / var(--opacity-25))' }};
-    --overlay-color--end: {{ settings.overlay_color | color_modify: 'alpha', 0 | default: 'rgb(0 0 0 / 0)' }};
-    --overlay-direction: {{ settings.gradient_direction | default: 'to top' }};
-    {%- if settings.border_radius %} --overlay-border-radius: {{ settings.border_radius | default: '0' }}px;{% endif -%}
-  "
+  class="overlay no-empty{% if classes != blank %} {{ classes }}{% endif %}"
+  style="--overlay-color: {{ overlay_bg }};"
+  aria-hidden="true"
 ></div>
-
-{% stylesheet %}
-  .overlay {
-    position: absolute;
-    inset: 0;
-    z-index: var(--overlay-layer);
-    pointer-events: none;
-    border-radius: var(--overlay-border-radius, 0);
-  }
-
-  .overlay--solid {
-    background: var(--overlay-color);
-  }
-
-  .overlay--gradient {
-    background: linear-gradient(var(--overlay-direction), var(--overlay-color), var(--overlay-color--end));
-  }
-{% endstylesheet %}

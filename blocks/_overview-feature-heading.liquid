@@ -1,0 +1,52 @@
+{%- doc -%}
+  The heading of a Product overview feature.
+
+  @param {string} [fallback_text] - The feature's title, shown when the title setting is empty (escaped here).
+  @param {boolean} [placeholder] - The product has no overview: an empty heading shows the neutral placeholder.
+
+  @example
+  {% content_for 'block', type: '_overview-feature-heading', id: 'heading', fallback_text: feature.title.value, placeholder: false %}
+{%- enddoc -%}
+
+{%- liquid
+  assign title = block.settings.title | default: fallback_text
+  if title == blank and placeholder
+    assign title = 'products.overview.placeholder_feature_title' | t
+  endif
+-%}
+
+{%- if title != blank -%}
+  <h3 class="product-overview__item-title {{ block.settings.heading_size }} m-0" {{ block.shopify_attributes }}>
+    {{- title | escape -}}
+  </h3>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks._overview-feature-heading.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:general.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.text_size.heading.label",
+      "default": "h6",
+      "options": [
+        {
+          "value": "h5",
+          "label": "t:general.text_size.options__h5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:general.text_size.options__h6.label"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,129 @@
+{%- liquid
+  assign s = block.settings
+  assign author = s.author | strip
+  assign bio = s.bio | strip
+  assign text_plain = s.text | strip_html | strip
+  assign avatar = s.avatar
+  assign product = s.product
+  assign author_html_tag = s.author_html_tag | default: 'h3'
+
+  assign has_card = false
+  if author != blank or text_plain != blank
+    assign has_card = true
+  endif
+-%}
+{%- if has_card -%}
+  <div class="testimonial-card f-column" {{ block.shopify_attributes }}>
+    <div class="testimonial-card__inner blocks-radius glass glass--shine">
+      {%- if author != blank or bio != blank or avatar != blank -%}
+        <div class="testimonial-card__info flex items-center">
+          {%- if avatar != blank -%}
+            <span class="testimonial-card__avatar media-wrapper shrink-0">
+              {{
+                avatar
+                | image_url: width: 120
+                | image_tag: loading: 'lazy', widths: '40, 80, 120', sizes: '40px', is: 'image-lazy', alt: avatar.alt
+              }}
+            </span>
+          {%- endif -%}
+          <div class="testimonial-card__author-text">
+            {%- if author != blank -%}
+              <{{ author_html_tag }} class="testimonial-card__author h6 m-0">{{ author | escape }}</{{ author_html_tag }}>
+            {%- endif -%}
+            {%- if bio != blank -%}
+              <p class="testimonial-card__bio text-sm-extra text-subtext m-0">{{ bio | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if s.text != blank -%}
+        <div class="testimonial-card__text rte">{{ s.text }}</div>
+      {%- endif -%}
+
+      {%- if product != blank -%}
+        <a href="{{ product.url }}" class="testimonial-card__product flex items-center">
+          <span class="testimonial-card__product-image media-wrapper shrink-0">
+            {%- if product.featured_image != blank -%}
+              {{
+                product.featured_image
+                | image_url: width: 120
+                | image_tag: loading: 'lazy', widths: '40, 80, 120', sizes: '40px', is: 'image-lazy', alt: ''
+              }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </span>
+          <span class="testimonial-card__product-title">{{ product.title | escape }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks._testimonial-card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:general.content.label",
+      "default": "t:blocks._testimonial-card.settings.text.default"
+    },
+    {
+      "type": "header",
+      "content": "t:general.testimonial.author.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar",
+      "label": "t:general.testimonial.author.avatar.label"
+    },
+    {
+      "type": "text",
+      "id": "author",
+      "label": "t:general.testimonial.author.name.label",
+      "default": "t:blocks._testimonial-card.settings.author.default"
+    },
+    {
+      "type": "select",
+      "id": "author_html_tag",
+      "label": "t:general.html_tag.label",
+      "info": "t:general.html_tag.info",
+      "default": "h3",
+      "options": [
+        { "value": "h1", "label": "t:general.html_tag.options__1.label" },
+        { "value": "h2", "label": "t:general.html_tag.options__2.label" },
+        { "value": "h3", "label": "t:general.html_tag.options__3.label" },
+        { "value": "h4", "label": "t:general.html_tag.options__4.label" },
+        { "value": "h5", "label": "t:general.html_tag.options__5.label" },
+        { "value": "h6", "label": "t:general.html_tag.options__6.label" },
+        { "value": "div", "label": "t:general.html_tag.options__7.label" },
+        { "value": "p", "label": "t:general.html_tag.options__8.label" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "bio",
+      "label": "t:general.testimonial.author.bio.label",
+      "default": "t:blocks._testimonial-card.settings.bio.default"
+    },
+    {
+      "type": "header",
+      "content": "t:general.product.label"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:general.product.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks._testimonial-card.name"
+    }
+  ]
+}
+{% endschema %}
