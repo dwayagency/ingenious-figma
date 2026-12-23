@@ -748,3 +748,122 @@
 .toggle-spotlight-drawer.btn .badge .badge-count {
   color: var(--ti-on-accent);
 }
+
+/* ---------- Buttons as in the Figma: black and white pills on the desktop home and footer, green on phones (1:2867, 118:2580) ---------- */
+.index-template :is(.card-media, .slide__content, .pr-img-card) .btn--primary {
+  --color-button: 255, 255, 255;
+  --color-button-text: 0, 0, 0;
+  --color-button-hover: 4, 77, 60;
+  --color-button-hover-text: 255, 255, 255;
+}
+
+.ti-week__code button::before {
+  content: '';
+  position: absolute;
+  inset: -0.6rem 0;
+}
+
+.ti-week .ti-week__code button {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .index-template :is(.collection-tab__button, .ti-discount, .image-with-text) .btn--primary,
+  .footer .newsletter-form__button {
+    --color-button: 0, 0, 0;
+    --color-button-text: 255, 255, 255;
+    --color-button-hover: 4, 77, 60;
+    --color-button-hover-text: 255, 255, 255;
+  }
+
+  .index-template :is(.card-media, .slide__content, .pr-img-card, .collection-tab__button, .ti-discount, .image-with-text) .btn--primary,
+  .footer .newsletter-form .newsletter-form__button {
+    --buttons-padding: 3.55rem;
+    border-radius: 10rem;
+  }
+
+  .index-template .collection-tab__button .btn--primary {
+    --buttons-padding: 2.45rem;
+  }
+
+  .index-template .pr-img-card .btn--primary {
+    --buttons-padding: 1.85rem;
+    height: 3.8rem;
+  }
+
+  .footer .newsletter-form input[type='email'] {
+    border: 0;
+    border-radius: 10rem;
+    background: #ededed;
+  }
+
+  .footer .newsletter-form .newsletter-form__button {
+    --buttons-padding: 2.8rem;
+  }
+
+  /* "Kit cucina" banner: the button follows the title, at two thirds of the height */
+  .index-template .featured-collection__items .card-media__button {
+    position: absolute;
+    top: 64.7%;
+    flex: none;
+  }
+
+  /* Slider arrows */
+  .index-template :is(.section--padding):not(:has(.multicolumn-slider)) .swiper-controls--grouped .swiper-button {
+    width: 4.8rem;
+    height: 4.8rem;
+  }
+
+  /* Shortcuts and reasons to buy */
+  .index-template .button-item--icon .button-item__inner {
+    border-radius: 10rem;
+  }
+
+  .index-template [id$='buttons_with_icon_7zH9F3'] .button-item__inner {
+    height: 6.6rem;
+    padding-inline: 2rem 3rem;
+    border-color: #e5e5e5;
+  }
+
+  .index-template [id$='buttons_with_icon_c8CzHV'] .button-item__inner {
+    border-color: #aed8c2;
+    background: #aed8c2;
+    color: #000;
+  }
+
+  .index-template .image-with-text .btn--primary {
+    --buttons-padding: 3.35rem;
+  }
+
+  .index-template .ti-discount {
+    border-radius: 0;
+  }
+
+  /* Photos with square corners */
+  .index-template :is(.featured-collection__items .card-media, .pr-img-card > div, .custom__block .theme-radius, .image-with-text__media, .multicolumn-slider),
+  .index-template :is(.image-with-text__media, .multicolumn-slider, .custom-content-block--image_card_with_product, .collection-tabs) .blocks-radius,
+  .index-template .multicolumn-slider .theme-radius {
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .index-template :is(.card-media, .slide__content, .pr-img-card) .btn--primary {
+    border: 0.1rem solid var(--ti-on-accent);
+  }
+
+  .index-template .featured-collection__items .card-media__button {
+    flex: none;
+    margin-top: 1rem;
+  }
+}
+
+/* Tiles beside the slider: product on light green, dark title and a line of text */
+.multicolumn-slider .card-media {
+  --color-foreground: 0, 0, 0;
+  background: #eef6f1;
+}
+
+.multicolumn-slider .card-media__content .rte {
+  color: rgb(var(--color-subtext));
+}
