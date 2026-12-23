@@ -104,6 +104,10 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
   [docs/analisi/trovaincasso-figma-hyper.md](docs/analisi/trovaincasso-figma-hyper.md).
   The theme source is in `hyper/` (brand layer: `snippets/ti-brand-styles.liquid`, `assets/ti-logo-*.svg`; Trovaincasso files use the `ti-` prefix).
   Pushing `hyper/**` to `template-shopify-trovaincasso` publishes it to `tema-trovaincasso-installabile` (3-way sync).
+- **Trovaincasso store (2026-12-23):** `trovaincasso-4v2pimfm.myshopify.com`. The theme on `tema-trovaincasso-installabile` is the **live** one, so every
+  publish goes online. State, changes made and open data: [docs/analisi/trovaincasso-store.md](docs/analisi/trovaincasso-store.md). After a publish,
+  compare the store's files with the branch: Shopify refuses files silently. **Next step:** live check with
+  `docs/shopify/trovaincasso-store/controllo-dal-vivo.cjs` (storefront password in `TI_STORE_PASSWORD`).
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`).
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is
