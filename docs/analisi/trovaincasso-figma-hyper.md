@@ -1,0 +1,235 @@
+# Trovaincasso: design Figma e tema Hyper a confronto
+
+Data: 23/12/2026. Analisi in sola lettura: né il file Figma né il tema sono stati modificati.
+
+- **Figma:** file `jvPNNsPKD8nbvPFUqfd2WH`, pagina `TROVINCASSO` (`1:3`), letta oggi.
+- **Tema:** branch `template-shopify-trovaincasso`, commit `73ea07e`, cartella `hyper/`.
+- **Confronto:** tema MisterCucina, branch `template-shopify-mistercucina`.
+- **Metodo:** lettura delle tavole e del codice. Il tema non è stato avviato su uno store: il comportamento a schermo è da verificare.
+- **Tavole guardate oggi in Figma:** 01, 02, 03, 04, 08, M01. Le tavole 06, 06b, 07 e 12 sono state guardate nei render del repo (precedenti alla testata a tre righe) e controllate in Figma solo nei testi. M03 e M10 sono state controllate solo nei testi, 09 e M11 anche per i caratteri.
+
+## 1. Conclusioni
+
+1. **Design e tema sono compatibili.** La home Figma nasce dal preset "Hyper", lo stesso caricato nel branch. Quasi tutte le sezioni della home hanno già la sezione corrispondente nel tema.
+2. **Il tema è ancora quello di fabbrica.** Font, colori, testi e sezioni sono quelli della demo di arredamento. Non c'è niente di Trovaincasso e manca anche il blocco fattura.
+3. **Il lavoro vero non è la home.** È in card prodotto, scheda prodotto, carrello, banner categoria e megamenu, e soprattutto nei dati di catalogo che li alimentano.
+4. **MisterCucina è un'ottima base di logica, non un tema da copiare.** È su Hyper 1.5.0, Trovaincasso su 2.0.0.
+5. **Prima dello sviluppo vanno corretti alcuni punti del design:** sconti e garanzia (rischio legale), promozioni incoerenti, residui della demo e del B2B.
+
+## 2. Stato del template
+
+| Voce | Stato |
+|---|---|
+| Versione | Hyper 2.0.0 (FoxEcom), preset attivo "Hyper" |
+| Contenuto | 115 sezioni, 42 blocchi, 176 snippet, 31 template |
+| Personalizzazioni Trovaincasso | Nessuna: né nome, né `#044D3C`, né Space Grotesk |
+| Home | 19 sezioni con testi demo in inglese ("Spoke Sofa", "Flash Sale now on!") |
+| Collezioni e prodotti collegati in home | Nessuno |
+| Italiano | 514 chiavi su 514 presenti in `it.json`; i testi demo nei template restano in inglese |
+| Theme Check | 2 errori, entrambi `CdnPreconnect` (prestazioni, non bloccanti), e 26 avvisi |
+| Sincronizzazione | `tema-trovaincasso-installabile` è identico a `hyper/` |
+| Blocco fattura | Presente in `shopify/invoice-request/`, **non** inserito nel tema |
+
+**Rischio nella sincronizzazione.** `scripts/sync-horizon-installable.sh` sostituisce tutto il branch installabile con `hyper/`. Se il branch è collegato allo store, le modifiche fatte nell'editor del tema vengono sovrascritte al push successivo. MisterCucina ha già una versione che le conserva (`scripts/sync-hyper-installable.sh`, unione a 3 vie): va adottata prima di usare l'editor.
+
+## 3. Impostazioni globali
+
+| Voce | Figma | Tema oggi | Da impostare |
+|---|---|---|---|
+| Font | Space Grotesk | Instrument Sans | Space Grotesk, disponibile nella libreria Shopify nei pesi 300–700 |
+| Peso titoli | Bold in Figma, Semibold nel manuale | 700 | Decidere: Shopify offre anche il 600, quindi si può rispettare il manuale |
+| Testo | 15 px | 15 px | Già corretto |
+| Larghezza | 1650 px su tela da 1920 | `page_width` 1700 | Già corretta: a 1920 px il tema lascia 135 px per lato, quindi 1650 |
+| Primario | `#044D3C` | nero | Pulsante principale |
+| Accento | `#FCBE28`, testo `#044D3C` | rosso `#C4301C` | Badge sconto e marquee |
+| Sfondo tenue | `#EEF6F1` | `#EDEDED` | Sfondi secondari |
+| Verde chiaro | `#AED8C2` | giallo lime `#F4F691` | Fasce promo e recensioni |
+| Bordi | `#DDE7E2` | `#E5E5E5` | Bordi |
+| Raggio pulsanti | 6 px nelle tavole, pillola in home | pillola | "slightly" = 5 px, il più vicino a 6 |
+| Raggio card | 6 px | 10 px | Il tema offre 0, 10 o 20 px: 6 px richiede una riga di CSS |
+| Soglia spedizione gratuita | Mai gratuita | 500 | Togliere il blocco `free_shipping_goal` |
+
+I 14 schemi colore demo si possono ridurre a circa 6: bianco, verde tenue, verde scuro, verde chiaro, giallo, foto scura.
+
+## 4. Home, sezione per sezione
+
+**Nativa** = basta configurarla. **Adattare** = sezione nativa più codice o CSS. **Nuova** = da sviluppare.
+
+| # | Sezione Figma | Sezione Hyper | Esito |
+|---|---|---|---|
+| – | Marquee promo | `scrolling-promotion` nel gruppo header | Nativa |
+| – | Pre-header con Feedaty | `topbar` | Adattare: manca lo spazio per il widget |
+| – | Header con ricerca e menu | `header` | Adattare: megamenu (vedi §5) |
+| 1 | Cerchi categoria | `collection-list-slider` | Nativa |
+| 2 | Hero a blocchi `761:24909` | `grid-banner` | Quasi nativa: ha già `column_span` / `row_span`. Il tema demo usa `slideshow`, quindi va sostituita. Il grande "-25%" e la riga "Da 899 €" chiedono CSS |
+| 3 | Feedaty + marchi `294:31549` | `brand-logos` | Adattare: il riquadro Feedaty non c'è |
+| 4 | Novità / Più venduti | `featured-collection` | Nativa, più la card (§5) |
+| 5 | Promo della settimana `748:37734` | `promotion-banner` | **Nuova**: 3 reparti, barra di scadenza e codice. Il nativo ha solo timer e codice |
+| 6 | 4 card con prodotto | `custom-content` › `image_card_with_product` | Nativa |
+| 7 | Acquista per categoria | `collection-list` | Nativa, sottotitoli da verificare |
+| 8 | Collezioni in evidenza | `collection-tabs` | Nativa; le 4 miniature sono da aggiungere |
+| 9 | I preferiti dai clienti | `favorite-products` | Nativa |
+| 10 | Lasciati ispirare | `lookbook-slider` | Adattare: la sezione elenca i prodotti ma non ha coordinate per gli hotspot. `custom-content` › `lookbook_card_hotspot` le ha, fino a 4 |
+| 11 | 2 banner promo | `custom-content` › `image_card` | Nativa, CSS per il numero grande |
+| 12 | Pillole di ricerca | `buttons-with-icon` | Nativa |
+| 13 | Le nostre offerte | `featured-collection` | Nativa |
+| 14 | Chi siamo con badge | `image-with-text` | Nativa |
+| 15 | Cosa dicono i clienti | `testimonials` | Nativa, ma solo con recensioni reali |
+| 16 | Offerte top | `slider-with-multicolumn` | Nativa |
+| 17 | Marquee categorie | `scrolling-promotion` | Nativa |
+| 18 | Perché scegliere Trovaincasso | `buttons-with-icon` + `multicolumn` | Nativa |
+| 19 | Instagram | `scrolling-gallery-image` | Nativa, foto statiche. Su mobile il Figma ha una griglia 2×2 |
+| – | Linguetta "Offerte per te" e popup | `spotlight-picks`, `popup` | Native |
+| – | Contatti e footer | `multicolumn-icon`, `footer` | Native; su mobile il Figma è verde scuro con newsletter gialla: CSS |
+
+## 5. Le altre pagine
+
+### Card prodotto: adattare molto
+La card compare in home, categoria, ricerca e scheda prodotto: va fatta per prima. Hyper mostra immagine, badge, marca in testo, prezzo e una riga di specifiche. Mancano logo marca, codice, stelle, disponibilità, "Risparmi X €", prezzo dei 30 giorni e classe energetica.
+
+### Categoria (02, 02b, 07)
+
+| Elemento | Hyper | Esito |
+|---|---|---|
+| Banner verde "Scegli per" | `main-collection-banner` ha solo titolo, testo e immagine | **Nuovo**. Le scelte devono aprire filtri reali (larghezza, alimentazione) |
+| Sottocategorie | `collection-list-slider` | Adattare |
+| Filtri laterali, ordinamento | Nativi | Servono i metafield e l'app Search & Discovery |
+| Griglia / lista | Nativa (`enable_layout_switching`) | Adattare la card lista |
+| "Carica altri" con avanzamento | Paginazione nativa | Adattare |
+| "Mostra 36 · 72 · 108" | Massimo **36** per pagina, valore fisso | Togliere dal Figma |
+| Pacchetto nella barra laterale | I blocchi promo nativi stanno nella griglia | **Nuovo** |
+| Pagina di primo livello (07) | Assente | Template dedicato con sezioni native, più marche e guida |
+
+### Scheda prodotto (03)
+
+| Elemento | Hyper 2.0 | Esito |
+|---|---|---|
+| Galleria, zoom, marca, codice, EAN, barra fissa | Nativi | Configurare |
+| In evidenza | `grid-icon-box`, testi uguali per tutti i prodotti | Adattare ai metafield |
+| Altre misure e finiture | Assente | **Nuovo**: link a prodotti distinti |
+| Consegna, installazione, ritiro | `addon_service` | Adattare: **un solo servizio per prodotto**, il design ne chiede tre |
+| Garanzia+ | Assente | **Nuovo**, sulla stessa logica di `addon_service` |
+| Rate | Assente | Meglio i blocchi app dei fornitori, che conoscono importi e soglie |
+| Apple Pay / Amazon Pay | Pulsanti dinamici Shopify | Ordine e aspetto non si scelgono |
+| Pacchetto incasso | `products-bundle` | Adattare; lo sconto va creato in Shopify |
+| Schede tecniche | `tabs-content` | Adattare ai metafield |
+| Recensioni | Assente | Widget Feedaty |
+| Selettore varianti | Attivo | Togliere: i prodotti non hanno varianti |
+
+### Carrello e drawer (04, 08)
+- **Vantaggio della 2.0:** il servizio entra nel carrello come riga figlia del prodotto (`parent_id`), con quantità allineata. Shopify documenta che la riga figlia viene rimossa insieme alla principale. È più solido della soluzione costruita per MisterCucina.
+- **Codice sconto e nota:** nativi. **Fattura:** da inserire il blocco esistente.
+- **"Acquista ora"** e i pagamenti rapidi in scheda prodotto saltano il carrello, quindi anche la richiesta di fattura. Raccomandazione: spegnerli.
+- **"Spedizione 50,00 €"** nel riepilogo non è realizzabile così: il costo si conosce al checkout, o con il calcolatore nativo dopo l'indirizzo. Usare "Calcolata al checkout", come già nel drawer.
+
+### Menu, ricerca, pagine informative
+- **Tutte le categorie (06):** il pannello a tre colonne non è nativo; `sidebar` è il punto di partenza più vicino.
+- **Marche (06b):** loghi, ricerca e A–Z sono da sviluppare. La logica esiste in MisterCucina.
+- **Ricerca (09):** nativa, da adattare.
+- **Spedizioni (12):** componibile con sezioni native; tabella tariffe e legenda disponibilità da adattare.
+- **Account (10, 11):** le tavole sono già state tolte dal documento di approvazione. Con i nuovi account cliente la pagina è di Shopify.
+
+## 6. Problemi nel design da correggere
+
+### Bloccanti: legali o di fiducia
+
+1. **Sconto calcolato sul listino.** La scheda Samsung mostra -17% su 2.699,86 €, ma indica 2.299,00 € come prezzo più basso dei 30 giorni. Rispetto a quel prezzo lo sconto è circa **-2,5%**. La Corte di giustizia UE (C-330/23, Aldi Süd) richiede che la riduzione annunciata sia calcolata sul prezzo più basso dei 30 giorni. Inoltre le card in sconto non mostrano quel prezzo, mentre lo mostrano quelle senza sconto: è il contrario di ciò che serve.
+2. **Garanzia+ a pagamento già selezionata** in scheda prodotto (129,99 €) e nel carrello. Il predefinito deve essere "Garanzia di legge": i costi aggiuntivi richiedono il consenso espresso (art. 65 Codice del consumo). Punto da far confermare al legale.
+3. **Totali che non tornano.** Nel drawer il totale include 129,99 € di garanzia ancora da aggiungere (2.371,13 € invece di 2.241,14 €). Nella pagina carrello la garanzia risulta selezionata ma non è nel totale.
+4. **Promozioni in contraddizione:**
+   - forni: -40% nell'hero e nel banner, -30% nella promo della settimana, "fino a 100 €" in Offerte top;
+   - lavastoviglie: -30% nel banner, -20% nella promo della settimana;
+   - pacchetto: -25% in home e categoria, -5% nella scheda prodotto;
+   - cappe: "Da 199 €" su desktop, "Da 189 €" su mobile.
+5. **Promo scadute:** "Termina domenica 20/12" e "Black Week".
+6. **Recensioni e voti di esempio** su card, scheda prodotto e testimonianze: non devono arrivare online.
+
+### Incoerenze
+
+7. **Tre stili di pulsante:** neri a pillola in home e footer desktop, verdi con angolo da 6 px nelle altre tavole, gialli a pillola nell'hero. Su mobile gli stessi pulsanti sono già verdi. Proposta: primario verde 6 px ovunque, giallo solo nell'hero.
+8. **Colori della disponibilità:** nel carrello e nella pagina Spedizioni "Su ordinazione" è grigio; nelle card è giallo.
+9. **Residui del B2B:** "per privati e professionisti" e "Richiedi preventivo". Il B2B è fuori dall'MVP.
+10. **"Libera installazione" e "Bagno"** sono nel footer ma non nel menu. "Garanzia GR3V" è un nome superato: ora è Garanzia+.
+11. **Tre messaggi di garanzia:** "1 anno gratuita" nel marquee, "3 anni" nell'hero senza dire che si paga, Garanzia+ 3 anni a 129,99 €.
+12. **Due tempi di consegna:** "2/5 giorni lavorativi" in scheda prodotto e pagina Spedizioni, "3/5 giorni" nelle regole di progetto.
+13. **Metodi di pagamento diversi** tra footer (Diners, Discover), scheda prodotto (Klarna, Amazon Pay) e carrello (Bonifico).
+
+### Rifiniture
+
+14. Logo attaccato alla barra di ricerca, icona attaccata ad "Accedi / Registrati".
+15. L'etichetta sopra "Lavastoviglie" dice "Cottura": deve essere "Lavaggio".
+16. "Le nostre offerte" ha il sottotitolo di "Novità" e un prodotto non scontato (Plados ON3322).
+17. La prima testimonianza è tagliata ("due giorn").
+18. In categoria tre conteggi diversi: "1 a 36", "9 di 431" e 8 card visibili.
+19. Mobile: le pillole di "Perché scegliere" hanno due dimensioni diverse e il testo sopra la foto di Offerte top si legge male.
+20. Scheda prodotto: grande vuoto sotto "In evidenza". Si risolve con la colonna fissa durante lo scorrimento.
+21. "Accessori" e "Promo" usano foto di altre categorie (microonde o lavello, piano cottura).
+
+### Accessibilità
+
+- **Verde `#32AF80` su bianco:** contrasto **2,77:1**, sotto il minimo di 4,5:1. È usato per "Promo", "Disponibile" e "verificata". Usare `#044D3C` (9,85:1) o un verde più scuro.
+- **Verde scuro su giallo:** 5,88:1, corretto. Giallo su bianco (1,68:1): mai per il testo.
+- **Testi troppo piccoli:** nella home mobile 113 testi su 277 sono sotto i 12 px, spesso in peso Light. Portare il minimo a 12–13 px Regular.
+- **Stili non applicati:** 147 testi su 490 della home desktop usano uno stile Figma. Nel tema fanno fede i 12 stili `Trovaincasso/*`, non i singoli testi.
+
+## 7. Cosa riusare da MisterCucina
+
+| Riusare la logica | Rifare |
+|---|---|
+| Disponibilità, classe energetica, loghi marca | `mc-hyper.css` (5.774 righe, colori e misure MisterCucina) |
+| Garanzia+, altre misure, specifiche | Hero, confronto, coupon: su Trovaincasso sono diversi |
+| Megamenu, Marche A–Z, sottocategorie | Collegamento servizi–prodotto: usare le righe figlie della 2.0 |
+| Promo con scadenza automatica, blocco fattura | |
+| Script di sync, Theme Check, test | |
+
+Perché non copiare il tema: tra le due versioni sono cambiati 187 file di codice su 391. Una prova di unione a 3 vie delle modifiche di MisterCucina ai file originali dà **37 file puliti e 12 in conflitto**, tra cui card, scheda prodotto, carrello, drawer, griglia e footer. La stima è ottimistica: la base usata conteneva già alcune personalizzazioni.
+
+**Regola consigliata:** file nuovi con prefisso `ti-`, modifiche minime e segnalate ai file Hyper, colori solo tramite variabili.
+
+## 8. Dati necessari
+
+Senza questi dati il tema può essere pronto, ma le parti restano nascoste.
+
+| Dato | Serve a |
+|---|---|
+| Larghezza, alimentazione, tipologia | Filtri, "Scegli per", specifiche |
+| Classe energetica, etichetta UE, scheda EPREL | Card e scheda prodotto (obbligo informativo) |
+| Prezzo più basso dei 30 giorni | Ogni prodotto in sconto |
+| Stato di disponibilità e tempi | Semaforo |
+| Modelli collegati | Altre misure e finiture |
+| Schede PDF, manuali, dime di incasso | Scheda prodotto |
+| Prodotti servizio e Garanzia+ con i prezzi | Scheda prodotto e carrello |
+| Collezioni secondo l'albero B2C | Menu e home |
+| Tariffe per categoria | Checkout e pagina Spedizioni |
+| Accesso al widget Feedaty | Testata, card, scheda prodotto |
+
+Conviene usare gli stessi metafield di MisterCucina, se il middleware che carica il catalogo è lo stesso.
+
+## 9. Ordine di lavoro proposto
+
+1. **Correzioni al Figma:** punti 1–13, poi rifiniture.
+2. **Fondamenta:** sync sicura, font, colori, raggi, loghi, pulizia dei testi e dei template demo.
+3. **Card prodotto e dati:** metafield, disponibilità, prezzi, energia.
+4. **Testata, megamenu, Marche, footer.**
+5. **Home:** prima le sezioni native, poi hero e Promo della settimana.
+6. **Categoria e ricerca.**
+7. **Scheda prodotto, carrello, fattura, servizi, Garanzia+.**
+8. **Pagine informative, accessibilità, prestazioni, prove d'ordine.**
+
+## 10. Decisioni aperte
+
+1. Con quale prezzo si calcolano gli sconti: listino o minimo dei 30 giorni?
+2. Quali promozioni sono reali, con quali percentuali e scadenze?
+3. Pulsanti verdi con angolo da 6 px ovunque?
+4. "Lasciati ispirare" resta, o lo "shop the look" è esclusivo di TamTam?
+5. "Acquista ora" e pagamenti rapidi in scheda prodotto: spenti, per non perdere la richiesta di fattura?
+6. Il pacchetto Forno + Piano + Cappa entra nell'MVP? Con quale sconto? Hyper ha una sezione adatta (`products-bundle-selection`), ma lo sconto va configurato in Shopify.
+7. "Misure verificate dai nostri tecnici": è un servizio reale?
+
+## Fonti esterne
+
+- [Font disponibili in Shopify](https://shopify.dev/docs/storefronts/themes/architecture/settings/fonts)
+- [Righe carrello annidate](https://shopify.dev/docs/apps/build/product-merchandising/nested-cart-lines)
+- [Personalizzazione del checkout per piano](https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations)
+- [Comunicato stampa CGUE, C-330/23 Aldi Süd](https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240152en.pdf) (letto tramite i risultati di ricerca)
+- [Art. 65 Codice del consumo](https://brocardi.it/codice-del-consumo/parte-iii/titolo-iii/capo-i/sezione-iv/art65.html) (letto tramite i risultati di ricerca)

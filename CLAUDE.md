@@ -99,6 +99,9 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
     hidden ("BACKUP 17/12 · …") and the page moved up 91 px.
   - Backups "BACKUP 15/12 · …"; Trovaincasso's "Lasciati ispirare" with hotspots is still to be decided. Ids and details:
     [docs/figma/home-hero-shop-confronta.md](docs/figma/home-hero-shop-confronta.md).
+- **Trovaincasso, Figma vs Hyper theme (2026-12-23):** gap analysis of the design against the stock Hyper 2.0.0 theme in
+  branch `template-shopify-trovaincasso` (section map, design defects to fix first, data needed, open decisions):
+  [docs/analisi/trovaincasso-figma-hyper.md](docs/analisi/trovaincasso-figma-hyper.md).
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
   tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is
