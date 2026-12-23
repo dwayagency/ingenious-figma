@@ -1,0 +1,33 @@
+# Trovaincasso: controllo dello store (2026-12-23)
+
+Store di sviluppo `trovaincasso-4v2pimfm.myshopify.com`, letto con l'Admin API in sola lettura.
+
+## Tema
+
+- Il tema collegato al branch `tema-trovaincasso-installabile` è quello **attivo**: ogni pubblicazione va subito in linea (store protetto da password).
+- 654 file su 656 aggiornati. **Rifiutati da Shopify** `sections/main-product.liquid` e `templates/product.json`: il blocco "TI · Disponibilità ed
+  energia" superava i 25 caratteri. Il sync su GitHub risultava riuscito. Nome accorciato; `scripts/theme_preflight.py` ora controlla la lunghezza.
+- Dopo ogni pubblicazione confrontare i file dello store con il branch (`theme.files.checksumMd5`). `templates/index.json` risulta diverso solo per
+  l'ordine delle chiavi.
+
+## Catalogo
+
+| | |
+|---|---|
+| Prodotti | 1.962: 1.825 attivi, 137 bozze (tutte a prezzo 0) |
+| Collezioni | 130, handle `b2c-*`; 43 con prodotti; nessuna con foto, descrizione, modello o campi |
+| Campi prodotto | `icecat.filter_*` e `catalog.*`, con i nomi che il tema si aspetta |
+| Varianti, foto, codici | Una variante ciascuno; foto, SKU ed EAN sempre presenti |
+| Disponibilità | Scorte > 0: 616; su ordinazione: 1.346 (vendita consentita a scorte finite) |
+| Classe energetica | 660 prodotti |
+
+## Da decidere o completare
+
+1. **Menu:** ha 3 voci (Grandi elettrodomestici, Piccoli elettrodomestici, Accessori) e 3 livelli. Il Figma ha le categorie al primo livello e un quarto
+   livello con le tipologie.
+2. **247 prodotti senza categoria** (238 attivi): soprattutto Franke, CM e Nobili, cioè miscelatori e accessori. Miscelatori e Accessori risultano vuoti.
+3. **713 lavelli senza tipologia:** il materiale c'è (`icecat.filter_sink_material`), le collezioni per materiale sono vuote.
+4. **Nessuno sconto:** nessun prezzo barrato né prezzo minimo a 30 giorni. Promo della settimana, banner e "-X%" restano nascosti.
+5. **Assenti:** recensioni, `icecat.scheda`, `custom.scheda_eprel` e gli altri documenti, prodotti per servizi e Garanzia+, foto della home, pagina Marche.
+6. **Disponibilità:** 23 prodotti hanno scorte che non coincidono con `icecat.filter_pronta_consegna`.
+7. **Marche senza logo nel tema:** CM, Airforce, Hotpoint, Nobili, Hisense, TASCA, Elleci, JURA, Gorenje, Pando (compare il nome).

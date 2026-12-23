@@ -99,13 +99,22 @@ RENDER = re.compile(r"{%-?\s*(?:render|include)\s+['\"]([^'\"]+)['\"]")
 RENDER_TAG = re.compile(r"^\s*(?:render|include)\s+['\"]([^'\"]+)['\"]", re.M)  # inside {% liquid %}
 
 
+def check_names(rel, schema):
+    """Shopify refuses the whole file when a section, block or preset name is over 25 characters."""
+    items = [schema] + schema.get("blocks", []) + schema.get("presets", [])
+    for item in items:
+        name = item.get("name")
+        if isinstance(name, str) and not name.startswith("t:") and len(name) > 25:
+            errors.append(f"{rel}: name over 25 characters, Shopify refuses the file: '{name}'")
+
+
 def check_liquid(rel, path, root):
     src = open(path, encoding="utf-8", errors="replace").read()
     if rel.startswith("sections" + os.sep) or rel.startswith("blocks" + os.sep):
         m = SCHEMA.search(src)
         if m:
             try:
-                json.loads(m.group(1))
+                check_names(rel, json.loads(m.group(1)))
             except Exception as e:  # noqa
                 errors.append(f"invalid {{% schema %}} JSON: {rel}: {e}")
     code = COMMENT.sub("", src)
