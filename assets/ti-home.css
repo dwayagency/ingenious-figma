@@ -574,7 +574,55 @@ a.ti-hero__tile:hover .ti-hero__image {
   cursor: pointer;
 }
 
-@media (max-width: 1799.98px) {
+/* One row as in the Figma down to small notebooks, then the departments on a row of their own */
+@media (min-width: 1280px) and (max-width: 1649.98px) {
+  .ti-week {
+    gap: 2rem;
+    padding: 2.4rem;
+  }
+
+  .ti-week__head {
+    flex: 0 0 clamp(23rem, 18vw, 30rem);
+  }
+
+  .ti-week__title {
+    font-size: clamp(2rem, 1.6vw, 2.6rem);
+  }
+
+  .ti-week .ti-week__list {
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .ti-week__card {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .ti-week__photo {
+    width: 5.2rem;
+    height: 5.2rem;
+  }
+
+  .ti-week__name {
+    font-size: 1.4rem;
+  }
+
+  .ti-week__side {
+    flex: 0 0 27rem;
+  }
+
+  .ti-week__code {
+    gap: 0.8rem;
+  }
+
+  .ti-week__code strong {
+    padding-inline: 1rem;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 1279.98px) {
   .ti-week {
     flex-wrap: wrap;
   }

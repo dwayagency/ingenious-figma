@@ -49,7 +49,7 @@
           <span class="ti-week__photo">
             {%- if photo != blank -%}{{- photo | image_url: width: 128 | image_tag: loading: 'lazy', alt: '', width: 64, height: 64, widths: '64, 128' -}}{%- endif -%}
           </span>
-          <span class="ti-week__name">{{ block.settings.title | default: department.title | escape }}<strong>{% if percent > 0 %}-{{ discount }}% {{ 'ti.with_code' | t }}{% else %}{{ 'ti.up_to' | t }} -{{ discount }}%{% endif %}</strong></span>
+          <span class="ti-week__name">{{ block.settings.title | default: department.title | escape }}<strong>{% if percent > 0 %}-{{ discount }}%<span class="visually-hidden"> {{ 'ti.with_code' | t }} {{ code | escape }}</span>{% else %}{{ 'ti.up_to' | t }} -{{ discount }}%{% endif %}</strong></span>
         </a>
       </li>
     {%- endfor -%}
