@@ -69,3 +69,23 @@ class TiBrands extends HTMLElement {
   }
 }
 customElements.define('ti-brands', TiBrands);
+
+/* "Confronta" in the green bar and in the phone menu: with products selected it opens Hyper's comparison window. */
+(() => {
+  const selected = () => {
+    try {
+      return JSON.parse(localStorage.getItem('hypertheme:compare-products') || '[]').length;
+    } catch {
+      return 0;
+    }
+  };
+  document.querySelectorAll('[data-ti-compare]').forEach((button) => (button.hidden = !selected()));
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-ti-compare], a[href$="/pages/confronta"]');
+    const drawer = document.getElementById('CompareDrawer');
+    if (!trigger || !selected() || !drawer?.show || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    document.getElementById('MenuDrawer')?.hide?.();
+    drawer.show(trigger);
+  });
+})();

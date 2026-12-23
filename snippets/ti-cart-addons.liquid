@@ -15,7 +15,42 @@
   endfor
 -%}
 {%- unless tags contains 'mc-addon' -%}
+  {%- capture group_handle -%}{%- render 'ti-delivery-group', product: item.product -%}{%- endcapture -%}
+  {%- liquid
+    assign group_handle = group_handle | strip
+    assign group = null
+    if group_handle != blank
+      assign group = all_products[group_handle]
+      for service_variant in group.variants
+        assign variant_key = ',' | append: service_variant.id | append: ','
+        if added contains variant_key
+          assign group = null
+          break
+        endif
+      endfor
+    endif
+  -%}
   {%- capture services -%}
+    {%- if group.available -%}
+      {%- for service_variant in group.variants -%}
+        {%- unless service_variant.available -%}{%- continue -%}{%- endunless -%}
+        <li>
+          <button
+            type="button"
+            class="ti-cart-add"
+            data-ti-cart-add="{{ service_variant.id }}"
+            data-parent-key="{{ item.key }}"
+            data-quantity="{{ item.quantity }}"
+            data-for="{{ item.product.title | escape }}"
+            data-icon="truck"
+          >
+            <span class="ti-cart-add__plus" aria-hidden="true">+</span>
+            <span class="ti-cart-add__name"><span class="visually-hidden">{{ 'ti.add' | t }} </span>{{ service_variant.title | escape }}</span>
+            <span class="ti-cart-add__price">{{ service_variant.price | money }}</span>
+          </button>
+        </li>
+      {%- endfor -%}
+    {%- endif -%}
     {%- unless tags contains 'no-servizi' -%}
       {%- for i in (1..3) -%}
         {%- liquid

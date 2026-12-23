@@ -526,3 +526,23 @@
     width: 42%;
   }
 }
+
+/* ---------- Delivery choice by appliance group ---------- */
+.ti-delivery {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ti-delivery legend {
+  margin-bottom: 1rem;
+  padding: 0;
+}
+
+.ti-option--line .ti-option__box {
+  border-radius: 50%;
+}
+
+.ti-option--line .ti-option__name {
+  line-height: 1.35;
+}

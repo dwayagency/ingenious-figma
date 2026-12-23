@@ -1,0 +1,19 @@
+{%- comment -%}
+  Trovaincasso: one saved product, drawn with the collection card. In no template: assets/ti-wishlist.js asks for it with
+  /products/<handle>?section_id=ti-wishlist-card, so price and availability are the current ones.
+{%- endcomment -%}
+{%- if product -%}
+  <div class="ti-wish-page__item" data-handle="{{ product.handle }}">
+    {%- render 'card-product', product: product, section_id: 'ti-wishlist', image_sizes: '(max-width: 767px) 45vw, 400px' -%}
+    <button type="button" class="ti-wish-page__remove" data-ti-wish-remove="{{ product.handle }}" aria-label="{{ 'ti.wishlist_remove' | t: title: product.title | escape }}">
+      {%- render 'ti-heart', size: 20 -%}
+    </button>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TI · Card preferiti",
+  "settings": []
+}
+{% endschema %}

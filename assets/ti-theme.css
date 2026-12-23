@@ -516,3 +516,124 @@
   width: auto;
   margin-inline: -1.6rem;
 }
+
+/* ---------- Green bar above the header (Figma 42:985, 118:2483) ---------- */
+.topbar {
+  --topbar-menu-gap: 2.8rem;
+  --topbar-columns-gap: 3.2rem;
+  font-size: 1.5rem;
+  line-height: 2.4rem;
+}
+
+.topbar__menu {
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .topbar .topbar__inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .topbar .topbar__column,
+  .topbar .topbar__menu {
+    flex-wrap: nowrap;
+  }
+}
+
+.topbar__social .social__link + .social__link,
+.topbar__social li + li {
+  margin-inline-start: 0;
+}
+
+.ti-feedaty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: inherit;
+  font-size: 1.3rem;
+  line-height: 2rem;
+  white-space: nowrap;
+}
+
+.ti-feedaty strong {
+  font-weight: 500;
+}
+
+.ti-feedaty .ti-stars {
+  width: 6.5rem;
+  height: 1.2rem;
+  -webkit-mask-size: 1.3rem 1.2rem;
+  mask-size: 1.3rem 1.2rem;
+}
+
+.ti-feedaty__count {
+  opacity: 0.8;
+  font-size: 1.2rem;
+}
+
+a.ti-feedaty:hover .ti-feedaty__count {
+  text-decoration: underline;
+}
+
+@media (max-width: 1023.98px) {
+  .ti-topbar--desktop {
+    display: none;
+  }
+
+  /* Only the reviews, centred: links and socials are in the menu. */
+  .topbar__column:has(.ti-feedaty) {
+    display: flex;
+  }
+
+  .topbar__column:has(.ti-feedaty) > :not(.ti-feedaty),
+  .topbar__column:empty,
+  .topbar__center:not(:has(*)) {
+    display: none;
+  }
+
+  .ti-feedaty {
+    font-size: 1.2rem;
+  }
+
+  .ti-feedaty__count {
+    font-size: 1.1rem;
+  }
+}
+
+/* Search: on the phone the type list is cut to three letters, the field needs all the room */
+.header .search__types select {
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 767.98px) {
+  .header .search__types {
+    display: none;
+  }
+
+  .header .search__types + .search__input {
+    padding-inline-start: 2rem;
+  }
+}
+
+/* ---------- Product grid: 4 per row on large screens, 3 on notebooks, 2 on tablets, 1 on phones ---------- */
+#ProductsList:not([data-layout='list']) {
+  --f-grid-columns: 1;
+}
+
+@media (min-width: 768px) {
+  #ProductsList:not([data-layout='list']) {
+    --f-grid-columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  #ProductsList:not([data-layout='list']) {
+    --f-grid-columns: 3;
+  }
+}
+
+@media (min-width: 1600px) {
+  #ProductsList:not([data-layout='list']) {
+    --f-grid-columns: 4;
+  }
+}

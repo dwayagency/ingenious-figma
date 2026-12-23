@@ -101,6 +101,9 @@
 
   assign image_sizes = '(min-width: 1536px) calc((' | append: grid_xxl | append: ' - ' | append: gaps_xl | append: 'px) / ' | append: columns_desktop | append: '), (min-width: 1280px) calc((' | append: grid_xl | append: ' - ' | append: gaps_xl | append: 'px) / ' | append: columns_desktop | append: '), (min-width: 1200px) calc((' | append: content_xl | append: ' - ' | append: gaps_lg | append: 'px) / ' | append: columns_laptop | append: '), (min-width: 1024px) calc((100vw - 32px - ' | append: gaps_lg | append: 'px) / ' | append: columns_laptop | append: '), (min-width: 768px) calc((100vw - 32px - ' | append: gaps_md | append: 'px) / ' | append: columns_tablet | append: '), calc((100vw - 32px - ' | append: gaps_mobile | append: 'px) / ' | append: columns_mobile | append: ')'
 
+  # Trovaincasso: 4 / 3 / 2 / 1 cards per row (assets/ti-theme.css)
+  assign image_sizes = '(min-width: 1600px) 320px, (min-width: 1024px) 30vw, (min-width: 768px) 48vw, 92vw'
+
   # Promo tile (B30): 2 columns + 1 column gap from 768, the full row below.
   assign promo_image_sizes = '(min-width: 1536px) calc((' | append: grid_xxl | append: ' - ' | append: gaps_xl | append: 'px) / ' | append: columns_desktop | append: ' * 2 + ' | append: gaps[3] | append: 'px), (min-width: 1280px) calc((' | append: grid_xl | append: ' - ' | append: gaps_xl | append: 'px) / ' | append: columns_desktop | append: ' * 2 + ' | append: gaps[3] | append: 'px), (min-width: 1200px) calc((' | append: content_xl | append: ' - ' | append: gaps_lg | append: 'px) / ' | append: columns_laptop | append: ' * 2 + ' | append: gaps[2] | append: 'px), (min-width: 1024px) calc((100vw - 32px - ' | append: gaps_lg | append: 'px) / ' | append: columns_laptop | append: ' * 2 + ' | append: gaps[2] | append: 'px), (min-width: 768px) calc((100vw - 32px - ' | append: gaps_md | append: 'px) / ' | append: columns_tablet | append: ' * 2 + ' | append: gaps[1] | append: 'px), calc(100vw - 32px)'
 -%}

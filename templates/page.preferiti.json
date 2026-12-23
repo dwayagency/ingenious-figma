@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "container": "fixed",
+        "text_alignment": "start",
+        "padding_top": 16,
+        "padding_bottom": 8
+      }
+    },
+    "main": {
+      "type": "ti-wishlist",
+      "settings": {}
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main"
+  ]
+}

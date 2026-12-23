@@ -83,6 +83,42 @@
 
     {%- when 'ti_services' -%}
       {%- if v.available -%}
+        {%- capture group_handle -%}{%- render 'ti-delivery-group', product: product -%}{%- endcapture -%}
+        {%- liquid
+          assign group_handle = group_handle | strip
+          assign group = null
+          if group_handle != blank
+            assign group = all_products[group_handle]
+          endif
+          assign group_input = 'ti-delivery-' | append: section_id
+          assign none_id = 'TiDelivery-' | append: section_id | append: '-0'
+        -%}
+        {%- if group.available -%}
+          <fieldset class="ti-delivery">
+            <legend class="ti-pdp__label">{{ 'ti.delivery_choice' | t }}</legend>
+            <ul class="ti-options" role="list">
+              <li class="ti-option ti-option--line">
+                <input type="radio" class="ti-option__input" id="{{ none_id }}" name="{{ group_input }}" autocomplete="off" checked>
+                <label class="ti-option__label" for="{{ none_id }}">
+                  <span class="ti-option__box" aria-hidden="true"></span>
+                  <span class="ti-option__name">{{ 'ti.no_service' | t }}</span>
+                </label>
+              </li>
+              {%- for service_variant in group.variants -%}
+                {%- unless service_variant.available -%}{%- continue -%}{%- endunless -%}
+                {%- assign option_id = 'TiDelivery-' | append: section_id | append: '-' | append: forloop.index -%}
+                <li class="ti-option ti-option--line">
+                  {%- render 'ti-addon-option', service: group, variant: service_variant, product: product, type: 'radio', name: group_input, id: option_id, icon: 'truck' -%}
+                  <label class="ti-option__label" for="{{ option_id }}">
+                    <span class="ti-option__box" aria-hidden="true"></span>
+                    <span class="ti-option__name">{{ service_variant.title | escape }}</span>
+                    <span class="ti-option__price">+{{ service_variant.price | money }}</span>
+                  </label>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </fieldset>
+        {%- endif -%}
         {%- capture options -%}
           {%- unless product.tags contains 'no-servizi' or product.tags contains 'mc-addon' -%}
             {%- for i in (1..3) -%}
@@ -115,6 +151,25 @@
           <ul class="ti-options" role="list" aria-labelledby="TiServices-{{ section_id }}">{{ options }}</ul>
         {%- endif -%}
       {%- endif -%}
+
+    {%- when 'ti_wishlist' -%}
+      {%- unless product.tags contains 'mc-addon' -%}
+        <button
+          type="button"
+          class="ti-wish-toggle no-js-hidden"
+          data-ti-wish
+          data-handle="{{ product.handle }}"
+          data-title="{{ product.title | escape }}"
+          data-url="{{ product.url | split: '?' | first }}"
+          data-image="{{ product.featured_image | image_url: width: 160 }}"
+          data-on="{{ 'ti.wishlist_added' | t }}"
+          data-off="{{ 'ti.wishlist_add' | t }}"
+          aria-pressed="false"
+        >
+          {%- render 'ti-heart', size: 20 -%}
+          <span data-label>{{ 'ti.wishlist_add' | t }}</span>
+        </button>
+      {%- endunless -%}
 
     {%- when 'ti_warranty' -%}
       {%- liquid

@@ -8,6 +8,7 @@
         "link_list_En8dpz": {
           "type": "link_list",
           "settings": {
+            "menu": "barra-superiore",
             "position": "right"
           }
         },
@@ -16,8 +17,8 @@
           "settings": {
             "show_facebook": true,
             "show_instagram": true,
-            "show_twitter": true,
-            "show_tiktok": true,
+            "show_twitter": false,
+            "show_tiktok": false,
             "show_pinterest": false,
             "show_snapchat": false,
             "show_tumblr": false,
@@ -25,9 +26,19 @@
             "show_vimeo": false,
             "position": "right"
           }
+        },
+        "ti_feedaty": {
+          "type": "ti_feedaty",
+          "settings": {
+            "name": "Feedaty",
+            "score": "4,9",
+            "count": "2.087",
+            "position": "left"
+          }
         }
       },
       "block_order": [
+        "ti_feedaty",
         "link_list_En8dpz",
         "social_links_BcFqP9"
       ],
@@ -36,8 +47,11 @@
         "container": "fixed",
         "color_scheme": "scheme-2",
         "show_separator_line": false,
-        "padding_top": 12,
-        "padding_bottom": 12
+        "padding_top": 10,
+        "padding_bottom": 10,
+        "mobile_padding": "custom",
+        "padding_top_mobile": 6,
+        "padding_bottom_mobile": 6
       }
     },
     "header": {
@@ -45,13 +59,13 @@
       "settings": {
         "container": "fixed",
         "color_scheme": "scheme-1",
-        "menu_mobile": "",
+        "menu_mobile": "main-menu",
         "header_layout": "logo-left",
         "menu_trigger": "hover",
         "sticky_header": "always",
         "enable_collapse_on_scroll": true,
         "show_sperator_line": true,
-        "show_social_media_icons": false,
+        "show_social_media_icons": true,
         "enable_language_selector": false,
         "enable_country_selector": false,
         "header_top_padding_top": 20,
@@ -59,7 +73,9 @@
         "navigation_color_scheme": "",
         "navigation_content_alignment": "start",
         "navigation_padding_top": 0,
-        "navigation_padding_bottom": 12
+        "navigation_padding_bottom": 12,
+        "menu": "main-menu",
+        "ti_mobile_links": "barra-superiore"
       },
       "blocks": {
         "ti_categories": {

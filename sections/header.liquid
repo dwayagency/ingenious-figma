@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="{{ 'ti-menu.css' | asset_url }}" media="print" fetchpriority="low" onload="this.media='all'">
 <noscript>{{ 'ti-menu.css' | asset_url | stylesheet_tag }}</noscript>
 <script src="{{ 'ti-menu.js' | asset_url }}" defer="defer"></script>
+{{ 'ti-wishlist.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ti-wishlist.js' | asset_url }}" defer="defer"></script>
 {%- assign ti_brands_block = section.blocks | where: 'type', 'ti_brands' | first -%}
 {%- capture ti_brand_list -%}{%- if ti_brands_block -%}{%- render 'ti-brands-list' -%}{%- endif -%}{%- endcapture -%}
 {%- if request.page_type != 'search' -%}
@@ -270,6 +272,12 @@
             {%- render 'icon-search', size: 'large' -%}
           </button>
         {%- endif -%}
+        {%- comment -%} Trovaincasso: wishlist, saved in the browser (assets/ti-wishlist.js) {%- endcomment -%}
+        <button type="button" class="ti-wish-button no-js-hidden" data-ti-wish-open aria-haspopup="dialog" aria-controls="TiWishlist">
+          {%- render 'ti-heart', size: 26 -%}
+          <span class="visually-hidden">{{ 'ti.wishlist' | t }}</span>
+          <span class="ti-wish-button__count" data-ti-wish-count hidden>0</span>
+        </button>
         {%- liquid
           assign cart_icon_inline_css = ''
           if settings.cart_icon_color != blank and settings.cart_icon_color != 'rgba(0,0,0,0)'
@@ -350,6 +358,7 @@
     </drawer-component>
   {%- endif -%}
 </header>
+{%- render 'ti-wishlist-dialog' -%}
 <div class="fixed-overlay fixed-overlay--header-section z-10"></div>
 
 <script type="application/ld+json">

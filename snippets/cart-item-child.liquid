@@ -36,8 +36,13 @@
   {%- render 'icons', icon: child_icon, size: 'medium' -%}
   <div class="cart-item--child__info flex flex-col items-start flex-1">
     <span class="cart-item--child__title font-body-bolder">
-      {{- item.product.title | escape -}}
-      {%- unless item.product.has_only_default_variant %} – {{ item.variant.title | escape }}{% endunless -%}
+      {%- comment -%} Trovaincasso: delivery services are named by their option {%- endcomment -%}
+      {%- if item.product.tags contains 'consegna-installazione' -%}
+        {{- item.variant.title | escape -}}
+      {%- else -%}
+        {{- item.product.title | escape -}}
+        {%- unless item.product.has_only_default_variant %} – {{ item.variant.title | escape }}{% endunless -%}
+      {%- endif -%}
     </span>
     <a
       id="Loader-{{ section_id }}-{{ line }}"
