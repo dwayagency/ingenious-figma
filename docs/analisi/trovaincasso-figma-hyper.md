@@ -1,6 +1,10 @@
 # Trovaincasso: design Figma e tema Hyper a confronto
 
-Data: 23/12/2026. Analisi in sola lettura: né il file Figma né il tema sono stati modificati.
+Data: 23/12/2026. L'analisi è stata fatta in sola lettura; gli interventi successivi sono in §11.
+
+**Dati demo.** Prezzi, sconti, percentuali, date, voti, recensioni e testi promozionali nelle tavole sono dati di esempio: non sono
+un riferimento e non contano come difetti. Nel tema ogni valore arriva dalla fonte reale (§8); se il dato manca, l'elemento
+non si mostra.
 
 - **Figma:** file `jvPNNsPKD8nbvPFUqfd2WH`, pagina `TROVINCASSO` (`1:3`), letta oggi.
 - **Tema:** branch `template-shopify-trovaincasso`, commit `73ea07e`, cartella `hyper/`.
@@ -14,7 +18,7 @@ Data: 23/12/2026. Analisi in sola lettura: né il file Figma né il tema sono st
 2. **Il tema è ancora quello di fabbrica.** Font, colori, testi e sezioni sono quelli della demo di arredamento. Non c'è niente di Trovaincasso e manca anche il blocco fattura.
 3. **Il lavoro vero non è la home.** È in card prodotto, scheda prodotto, carrello, banner categoria e megamenu, e soprattutto nei dati di catalogo che li alimentano.
 4. **MisterCucina è un'ottima base di logica, non un tema da copiare.** È su Hyper 1.5.0, Trovaincasso su 2.0.0.
-5. **Prima dello sviluppo vanno corretti alcuni punti del design:** sconti e garanzia (rischio legale), promozioni incoerenti, residui della demo e del B2B.
+5. **Prima dello sviluppo vanno corretti alcuni punti del design:** stili di pulsante, contrasto, residui della demo e del B2B.
 
 ## 2. Stato del template
 
@@ -26,11 +30,11 @@ Data: 23/12/2026. Analisi in sola lettura: né il file Figma né il tema sono st
 | Home | 19 sezioni con testi demo in inglese ("Spoke Sofa", "Flash Sale now on!") |
 | Collezioni e prodotti collegati in home | Nessuno |
 | Italiano | 514 chiavi su 514 presenti in `it.json`; i testi demo nei template restano in inglese |
-| Theme Check | 2 errori, entrambi `CdnPreconnect` (prestazioni, non bloccanti), e 26 avvisi |
+| Theme Check | 2 errori (corretti, §11), entrambi `CdnPreconnect` (prestazioni, non bloccanti), e 26 avvisi |
 | Sincronizzazione | `tema-trovaincasso-installabile` è identico a `hyper/` |
 | Blocco fattura | Presente in `shopify/invoice-request/`, **non** inserito nel tema |
 
-**Rischio nella sincronizzazione.** `scripts/sync-horizon-installable.sh` sostituisce tutto il branch installabile con `hyper/`. Se il branch è collegato allo store, le modifiche fatte nell'editor del tema vengono sovrascritte al push successivo. MisterCucina ha già una versione che le conserva (`scripts/sync-hyper-installable.sh`, unione a 3 vie): va adottata prima di usare l'editor.
+**Rischio nella sincronizzazione.** `scripts/sync-horizon-installable.sh` sostituisce tutto il branch installabile con `hyper/`. Se il branch è collegato allo store, le modifiche fatte nell'editor del tema vengono sovrascritte al push successivo. La versione di MisterCucina, che le conserva, è stata adattata a Trovaincasso: vedi §11.
 
 ## 3. Impostazioni globali
 
@@ -131,18 +135,20 @@ La card compare in home, categoria, ricerca e scheda prodotto: va fatta per prim
 
 ## 6. Problemi nel design da correggere
 
-### Bloccanti: legali o di fiducia
+### Regole per i dati reali
 
-1. **Sconto calcolato sul listino.** La scheda Samsung mostra -17% su 2.699,86 €, ma indica 2.299,00 € come prezzo più basso dei 30 giorni. Rispetto a quel prezzo lo sconto è circa **-2,5%**. La Corte di giustizia UE (C-330/23, Aldi Süd) richiede che la riduzione annunciata sia calcolata sul prezzo più basso dei 30 giorni. Inoltre le card in sconto non mostrano quel prezzo, mentre lo mostrano quelle senza sconto: è il contrario di ciò che serve.
-2. **Garanzia+ a pagamento già selezionata** in scheda prodotto (129,99 €) e nel carrello. Il predefinito deve essere "Garanzia di legge": i costi aggiuntivi richiedono il consenso espresso (art. 65 Codice del consumo). Punto da far confermare al legale.
-3. **Totali che non tornano.** Nel drawer il totale include 129,99 € di garanzia ancora da aggiungere (2.371,13 € invece di 2.241,14 €). Nella pagina carrello la garanzia risulta selezionata ma non è nel totale.
-4. **Promozioni in contraddizione:**
-   - forni: -40% nell'hero e nel banner, -30% nella promo della settimana, "fino a 100 €" in Offerte top;
-   - lavastoviglie: -30% nel banner, -20% nella promo della settimana;
-   - pacchetto: -25% in home e categoria, -5% nella scheda prodotto;
-   - cappe: "Da 199 €" su desktop, "Da 189 €" su mobile.
-5. **Promo scadute:** "Termina domenica 20/12" e "Black Week".
-6. **Recensioni e voti di esempio** su card, scheda prodotto e testimonianze: non devono arrivare online.
+I valori nelle tavole sono demo. Queste regole valgono per il tema, qualunque sia il dato:
+
+1. **Sconti:** percentuale e risparmio si calcolano dai prezzi del prodotto in Shopify, mai da testi scritti a mano. Il
+   prezzo di riferimento è il più basso dei 30 giorni (Corte UE, C-330/23), e va mostrato sui prodotti **in sconto**: nelle
+   card del Figma compare solo su quelli non scontati.
+2. **Garanzia+:** parte da "Garanzia di legge"; la garanzia a pagamento la sceglie il cliente. **Corretto in Figma** (§11).
+   Il testo dell'offerta va confermato dal legale.
+3. **Totali:** sono quelli del carrello Shopify; un servizio entra nel totale solo dopo che il cliente lo ha aggiunto.
+4. **Promozioni:** percentuali, codici e scadenze si inseriscono una volta sola e solo se la promozione esiste. Una promozione
+   scaduta si nasconde da sola.
+5. **Recensioni:** solo da Feedaty. Senza dati la sezione resta nascosta.
+6. **Prezzi "Da …":** calcolati dalla collezione.
 
 ### Incoerenze
 
@@ -207,8 +213,8 @@ Conviene usare gli stessi metafield di MisterCucina, se il middleware che carica
 
 ## 9. Ordine di lavoro proposto
 
-1. **Correzioni al Figma:** punti 1–13, poi rifiniture.
-2. **Fondamenta:** sync sicura, font, colori, raggi, loghi, pulizia dei testi e dei template demo.
+1. **Correzioni al Figma:** incoerenze e rifiniture (§6).
+2. **Fondamenta:** font, colori, raggi, loghi, pulizia dei testi e dei template demo.
 3. **Card prodotto e dati:** metafield, disponibilità, prezzi, energia.
 4. **Testata, megamenu, Marche, footer.**
 5. **Home:** prima le sezioni native, poi hero e Promo della settimana.
@@ -218,13 +224,40 @@ Conviene usare gli stessi metafield di MisterCucina, se il middleware che carica
 
 ## 10. Decisioni aperte
 
-1. Con quale prezzo si calcolano gli sconti: listino o minimo dei 30 giorni?
-2. Quali promozioni sono reali, con quali percentuali e scadenze?
+1. Da dove arriva il prezzo più basso dei 30 giorni: middleware o app?
+2. Quali promozioni reali vanno caricate al lancio?
 3. Pulsanti verdi con angolo da 6 px ovunque?
 4. "Lasciati ispirare" resta, o lo "shop the look" è esclusivo di TamTam?
 5. "Acquista ora" e pagamenti rapidi in scheda prodotto: spenti, per non perdere la richiesta di fattura?
 6. Il pacchetto Forno + Piano + Cappa entra nell'MVP? Con quale sconto? Hyper ha una sezione adatta (`products-bundle-selection`), ma lo sconto va configurato in Shopify.
 7. "Misure verificate dai nostri tecnici": è un servizio reale?
+
+## 11. Interventi fatti dopo l'analisi (23/12/2026)
+
+### Garanzia+ in Figma
+- Componente `Garanzia+ · box` (`494:24438`): ora è selezionata "Garanzia di legge · 2 anni · inclusa". La modifica è arrivata
+  da sola a scheda prodotto (03) e pagina carrello (08).
+- `Garanzia+ · compatto` (M03, 04, M04, M10) era già corretto: si aggiunge con "+ Aggiungi".
+- Drawer 04 e M04: subtotale e totale non includono più la garanzia non ancora aggiunta.
+- Riguarda solo Trovaincasso. Le altre due pagine usano lo stesso modello e non sono state modificate.
+
+### Sincronizzazione del tema
+Il nuovo flusso sostituisce `scripts/sync-horizon-installable.sh`:
+
+| Situazione | Risultato |
+|---|---|
+| Modifica nell'editor di Shopify | Conservata a ogni sync |
+| Editor e repo cambiano impostazioni diverse dello stesso file | Unite |
+| Editor e repo cambiano la stessa impostazione | Il sync si ferma e indica la chiave; il branch installabile resta intatto |
+| Codice cambiato in Shopify fuori da Git | Il sync si ferma e chiede di riportarlo in `hyper/` |
+| JSON, schema o snippet non validi, errori di Theme Check | Il sync si ferma prima di pubblicare |
+
+- Tutti i casi, tranne l'ultimo, sono stati simulati su una copia locale dei branch. Per l'ultimo i controlli sono stati eseguiti sul tema e passano.
+- Per superare Theme Check è stata tolta da `layout/theme.liquid` e `layout/password.liquid` la riga `preconnect` verso
+  `cdn.shopify.com`, segnalata come non necessaria.
+- Prima di modificare un JSON già toccato dall'editor: `./scripts/check-editor-drift.sh`.
+- **Stato:** commit pronto, **non ancora** su `template-shopify-trovaincasso`. La copia è in
+  `shopify/sync-trovaincasso/sync-3-vie.patch` (`git am` su quel branch).
 
 ## Fonti esterne
 

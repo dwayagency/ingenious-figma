@@ -8,7 +8,7 @@ own small logo, show the payment options on the product page, and add the energy
 | Component | What it is |
 |---|---|
 | `Logo garanzia estesa` (Taglia M / S) | Shield with a check mark + "Garanzia+" and "3 ANNI IN PIÙ" (M) or "3 anni" (S). TamTam red shield, MisterCucina orange-red, Trovaincasso dark green with a yellow check |
-| `Garanzia+ · box` (696 px) | Product page and desktop cart page: brand-tint card with brand border, logo, "CONSIGLIATO" tag, title (override `Titolo`), three benefits with checks (riparazione o sostituzione, tecnico a domicilio, zero franchigia) and two selectable options: "Garanzia di legge · 2 anni · inclusa" / "Garanzia+ 3 anni · +price · price per month" (selected) |
+| `Garanzia+ · box` (696 px) | Product page and desktop cart page: brand-tint card with brand border, logo, "CONSIGLIATO" tag, title (override `Titolo`), three benefits with checks (riparazione o sostituzione, tecnico a domicilio, zero franchigia) and two selectable options: "Garanzia di legge · 2 anni · inclusa" / "Garanzia+ 3 anni · +price · price per month". Trovaincasso: "Garanzia di legge" is selected by default (2026-12-23), the paid warranty is the customer's choice; TamTam and MisterCucina still show Garanzia+ selected |
 | `Garanzia+ · compatto` | Minicart and mobile: logo S, tag, one-line offer, price and "+ Aggiungi" button |
 | `Pagamento a rate` | "Oppure 3 rate da X senza interessi con [Klarna.] [scalapay] [PagoLight]" (wraps on mobile) |
 | `Pagamento rapido` | Apple Pay (black) and Amazon Pay (yellow) express buttons |
