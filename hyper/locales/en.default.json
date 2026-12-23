@@ -799,6 +799,7 @@
     "pickup": "Pickup of the old appliance (WEEE)",
     "pickup_note": "With delivery to your floor. Removal excluded",
     "included": "Included",
-    "ean": "EAN"
+    "ean": "EAN",
+    "with_code": "with the code"
   }
 }

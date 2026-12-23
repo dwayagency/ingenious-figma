@@ -101,3 +101,13 @@ Finché la lingua principale resta l'inglese, un'app o l'auto-traduzione può ri
   marche non sono in Open Icecat e chiedono un account Full Icecat; elenco in `icecat/senza-pdf.csv`. Per annullare: `metafieldsDelete` dei due campi.
 - **In evidenza:** 3 riquadri. **Confronto:** 4 prodotti in tutto, titoli su 2 righe.
 - **Barra verde:** blocco "TI · Widget HTML" per il codice Feedaty; vuoto non mostra nulla. Tolti voto e numero scritti a mano, anche dal footer.
+
+## Promo della settimana e linguetta "Offerte per te" (23/12/2026)
+
+- **Codice INCASSO30:** -30% (percentuale dedotta dal nome e dal Figma) su `b2c-forni`, `b2c-piani-cottura`, `b2c-lavastoviglie`, dal 23/12 al 31/12/2026
+  ore 23:59, non cumulabile, senza limite di utilizzi. Servizi esclusi. Script: `promo.py`.
+- **Elenco delle promo:** metaobject `ti_promo` (codice, sconto, inizio, fine). Nell'editor la sezione e la linguetta hanno la scelta "Promo e codice sconto".
+  Un codice nuovo va creato in Sconti **e** aggiunto qui, con le stesse date. Alla scadenza sezione e linguetta spariscono.
+- Nei testi della linguetta `[codice]`, `[sconto]` e `[fine]` prendono i valori della promo.
+- **Notebook (1024-1599 px):** "Novità" banner + 3 prodotti; "Acquista per categoria" 4 per riga, 2 righe.
+- **Ricerca:** a pillola, centrata, larga fino a 900 px.

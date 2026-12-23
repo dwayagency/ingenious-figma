@@ -800,6 +800,7 @@
     "pickup": "Retirada del aparato usado (RAEE)",
     "pickup_note": "Con la entrega en tu piso. Desmontaje no incluido",
     "included": "Incluido",
-    "ean": "EAN"
+    "ean": "EAN",
+    "with_code": "con el código"
   }
 }

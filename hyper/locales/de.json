@@ -799,6 +799,7 @@
     "pickup": "Mitnahme des Altgeräts (WEEE)",
     "pickup_note": "Mit der Lieferung in die Etage. Ohne Ausbau",
     "included": "Inklusive",
-    "ean": "EAN"
+    "ean": "EAN",
+    "with_code": "mit dem Code"
   }
 }

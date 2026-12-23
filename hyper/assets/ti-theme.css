@@ -702,3 +702,49 @@
     pointer-events: none;
   }
 }
+
+/* ---------- Header search: grey pill (Figma 1:4261), wide and centred on the page ---------- */
+.header .search__field .search__input {
+  height: 4.8rem;
+  border: 0;
+  border-radius: 10rem;
+  background-color: #ededed;
+}
+
+.header .search__types select {
+  border: 0;
+  border-radius: 10rem 0 0 10rem;
+  background-color: transparent;
+}
+
+.header :is(.predictive-search-open, .search__form[results]) .search__input,
+.header .search__input:focus {
+  background-color: rgb(var(--color-background));
+}
+
+@media (min-width: 1024px) {
+  .header__top--logo-left {
+    --search-form-width: min(90rem, 100vw - 56rem);
+    --header-grid-template: 'logo search icons' / minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .header__top--logo-left .header__search {
+    justify-content: center;
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .header .search__field .search__input {
+    background-color: rgb(var(--color-secondary-background));
+  }
+}
+
+/* ---------- "Offerte per te" tab: white badge (Figma 1:4303) ---------- */
+.toggle-spotlight-drawer.btn .badge {
+  background-color: #fff;
+}
+
+.toggle-spotlight-drawer.btn .badge .badge-count {
+  color: var(--ti-on-accent);
+}

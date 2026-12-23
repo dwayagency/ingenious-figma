@@ -69,8 +69,10 @@ if (!customElements.get('featured-collection')) {
             1024: {
               slidesPerView: this.laptopItems,
             },
+            // Trovaincasso: with a banner, notebooks keep the laptop columns
+            ...(this.hasAttribute('data-ti-notebook') && { 1600: { slidesPerView: this.items } }),
             1280: {
-              slidesPerView: this.items,
+              slidesPerView: this.hasAttribute('data-ti-notebook') ? this.laptopItems : this.items,
             },
           },
           loop: false,

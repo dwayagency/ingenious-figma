@@ -800,6 +800,7 @@
     "pickup": "Ritiro dell’usato (RAEE)",
     "pickup_note": "Con la consegna al piano. Escluso smontaggio del vecchio",
     "included": "Compreso",
-    "ean": "EAN"
+    "ean": "EAN",
+    "with_code": "con il codice"
   }
 }

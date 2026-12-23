@@ -800,6 +800,7 @@
     "pickup": "Reprise de l’ancien appareil (DEEE)",
     "pickup_note": "Avec la livraison à l’étage. Démontage non compris",
     "included": "Compris",
-    "ean": "EAN"
+    "ean": "EAN",
+    "with_code": "avec le code"
   }
 }

@@ -799,6 +799,7 @@
     "pickup": "Thu hồi thiết bị cũ (WEEE)",
     "pickup_note": "Kèm giao tận tầng. Không gồm tháo dỡ",
     "included": "Đã bao gồm",
-    "ean": "EAN"
+    "ean": "EAN",
+    "with_code": "với mã"
   }
 }

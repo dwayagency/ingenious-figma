@@ -1310,7 +1310,8 @@
         "eyebrow": "Promo della settimana",
         "heading": "Sconti sull’incasso, reparto per reparto",
         "padding_top": 24,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "promo": "incasso30"
       }
     },
     "ti_categories": {
