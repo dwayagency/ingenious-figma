@@ -5772,3 +5772,18 @@ cart-drawer button[name='checkout']::before,
     color: var(--mc-orange, #ca442e) !important;
   }
 }
+
+/* "Acquista per reparto": the card ends right under the title row (the slider used to stretch it, leaving up to
+   ~70 px of empty space at the bottom on mobile); all cards share the same content, so they stay equal */
+section[id$='__reparti'] .swiper-wrapper {
+  align-items: flex-start;
+}
+
+section[id$='__reparti'] .swiper-slide,
+section[id$='__reparti'] .collection-item {
+  height: auto !important;
+}
+
+section[id$='__reparti'] .collection-item__wrapper {
+  padding-bottom: 16px;
+}
