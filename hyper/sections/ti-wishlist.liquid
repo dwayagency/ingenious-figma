@@ -1,0 +1,36 @@
+{%- comment -%} Trovaincasso: "I tuoi preferiti" page (template page.preferiti). Cards are drawn live by ti-wishlist-card. {%- endcomment -%}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+{%- endstyle -%}
+<div class="section--padding">
+  <div class="page-width page-width--fixed" data-ti-wish-page>
+    <div class="ti-wish-page__head">
+      <h1 class="h2">{{ 'ti.wishlist' | t }} <span data-ti-wish-total></span></h1>
+      <button type="button" data-ti-wish-clear hidden>{{ 'ti.wishlist_clear' | t }}</button>
+    </div>
+    <div class="ti-wish-page__grid" data-ti-wish-grid aria-live="polite"></div>
+    <div class="ti-wish__empty" data-ti-wish-page-empty hidden>
+      {%- render 'ti-heart', size: 44 -%}
+      <p><strong>{{ 'ti.wishlist_empty' | t }}</strong></p>
+      <p>{{ 'ti.wishlist_empty_text' | t }}</p>
+      <a class="btn btn--primary" href="{{ routes.collections_url }}"><span class="btn__text">{{ 'ti.wishlist_browse' | t }}</span></a>
+    </div>
+    <p class="ti-wish__note">{{ 'ti.wishlist_note' | t }}</p>
+    <noscript><p>{{ 'ti.wishlist_js' | t }}</p></noscript>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "TI · Preferiti",
+  "enabled_on": { "templates": ["page"] },
+  "limit": 1,
+  "settings": [
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Spazio sopra", "default": 16 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Spazio sotto", "default": 64 }
+  ],
+  "presets": [{ "name": "TI · Preferiti" }]
+}
+{% endschema %}

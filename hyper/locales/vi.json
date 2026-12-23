@@ -766,6 +766,22 @@
     },
     "best_in": "Bán chạy nhất: {{ title }}",
     "brands_of": "{{ title }}: các thương hiệu",
-    "all_in": "Tất cả sản phẩm: {{ title }}"
+    "all_in": "Tất cả sản phẩm: {{ title }}",
+    "wishlist": "Sản phẩm yêu thích",
+    "wishlist_add": "Thêm vào yêu thích",
+    "wishlist_added": "Đã yêu thích",
+    "wishlist_remove": "Xóa {{ title }} khỏi yêu thích",
+    "wishlist_empty": "Bạn chưa có sản phẩm yêu thích",
+    "wishlist_empty_text": "Chạm «Thêm vào yêu thích» ở trang sản phẩm để xem lại tại đây.",
+    "wishlist_all": "Xem tất cả yêu thích",
+    "wishlist_note": "Danh sách được lưu trong trình duyệt này, không gắn với tài khoản.",
+    "wishlist_clear": "Xóa danh sách",
+    "wishlist_browse": "Xem sản phẩm",
+    "wishlist_js": "Bật JavaScript để xem danh sách.",
+    "delivery_choice": "Giao hàng và lắp đặt",
+    "no_service": "Không thêm dịch vụ",
+    "compare_title": "So sánh sản phẩm",
+    "compare_text": "Mở một danh mục, bật «So sánh» và chọn sản phẩm để xem cạnh nhau tại đây.",
+    "compare_open": "Mở so sánh"
   }
 }

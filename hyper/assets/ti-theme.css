@@ -529,6 +529,17 @@
   margin: 0;
 }
 
+@media (min-width: 1024px) {
+  .topbar .topbar__inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .topbar .topbar__column,
+  .topbar .topbar__menu {
+    flex-wrap: nowrap;
+  }
+}
+
 .topbar__social .social__link + .social__link,
 .topbar__social li + li {
   margin-inline-start: 0;
@@ -586,5 +597,20 @@ a.ti-feedaty:hover .ti-feedaty__count {
 
   .ti-feedaty__count {
     font-size: 1.1rem;
+  }
+}
+
+/* Search: on the phone the type list is cut to three letters, the field needs all the room */
+.header .search__types select {
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 767.98px) {
+  .header .search__types {
+    display: none;
+  }
+
+  .header .search__types + .search__input {
+    padding-inline-start: 2rem;
   }
 }

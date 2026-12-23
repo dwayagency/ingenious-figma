@@ -56,8 +56,21 @@ ispirare" (quelli delle foto non sono nel catalogo).
 
 ## Barra verde sopra la testata (Figma `42:985`, `118:2483`)
 
-- **Causa:** il blocco link non aveva un menu, quindi mostrava tutto `main-menu`. Ora usa il menu `barra-superiore` (creato nello store): Aiuto, Contattaci.
+- **Causa:** il blocco link non aveva un menu, quindi mostrava tutto `main-menu`. Ora usa il menu `barra-superiore` (creato nello store): Aiuto, Confronta, Contattaci.
 - **Recensioni:** blocco "TI · Recensioni negozio", 4,9/5 e 2.087, letti il 2026-12-23 nel footer di trovaincasso.it. Si aggiornano a mano dall'editor.
-- **Diverso dal Figma:** niente X e TikTok (il negozio non ha questi profili) e niente "Confronta" (nel tema nuovo non ha una pagina sua, si usa nelle categorie).
+- **Diverso dal Figma:** niente X e TikTok (il negozio non ha questi profili).
 - **Telefono:** solo le recensioni, centrate; link e social sono nel menu.
 - Nello store: pagina `aiuto` (modello `page.faq`), pagina `contact` rinominata "Contattaci".
+- **Confronta:** con prodotti già scelti apre la finestra di confronto di Hyper, altrimenti la pagina `confronta` che spiega come fare.
+
+## Wishlist (come MisterCucina)
+
+Cuore in testata con contatore, finestra, pulsante "Aggiungi ai preferiti" nella scheda, pagina `preferiti` con le card aggiornate. Lista nel browser
+(`localStorage` `ti-wishlist`), non legata all'account. A differenza di MisterCucina la finestra non mostra il prezzo, che sarebbe quello del giorno del
+salvataggio.
+
+## Servizi (tabella cliente del 22/12/2026, scelta il 2026-12-23)
+
+6 prodotti `servizio-consegna-*`, 4 opzioni ciascuno, più Garanzia+ 3 anni a 25 €. Tag `mc-addon`, inventario non tracciato, `seo.hidden`. Il gruppo viene dai
+campi `catalog.*` (`snippets/ti-delivery-group.liquid`); eccezioni con `mc.gruppo_consegna`. Nessun servizio per cappe, lavelli, congelatori, microonde a libera
+installazione. Il servizio segue la quantità dell'elettrodomestico. Le 3 bozze generiche senza prezzo sono state eliminate.

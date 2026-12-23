@@ -1,0 +1,43 @@
+{%- doc -%}
+  Trovaincasso: handle of the delivery / installation product of an appliance (client table of 22/12/2026, the same as
+  MisterCucina), or nothing. Read from catalog.categoria, catalog.sottocategoria and icecat.filter_placement.
+  The metafield mc.gruppo_consegna overrides it: the handle's last part, or "nessuno".
+
+  @param {object} product - Product
+{%- enddoc -%}
+{%- liquid
+  assign category = product.metafields.catalog.categoria.value
+  assign type = product.metafields.catalog.sottocategoria.value
+  assign placement = product.metafields.icecat.filter_placement.value
+  assign group = product.metafields.mc.gruppo_consegna.value | default: ''
+  if group == ''
+    case category
+      when 'Forni'
+        if placement == 'Da incasso'
+          assign group = 'forno-incasso'
+        endif
+      when 'Lavastoviglie'
+        assign group = 'lavastoviglie'
+      when 'Piani cottura'
+        unless type == 'Piani con cappa integrata'
+          assign group = 'piano-cottura'
+        endunless
+      when 'Lavatrici', 'Asciugatrici', 'Lavasciuga'
+        if placement == 'Da incasso'
+          assign group = 'lavatrice-asciugatrice-incasso'
+        endif
+      when 'Frigoriferi'
+        if type == 'Frigoriferi side by side'
+          assign group = 'frigorifero-americano'
+        else
+          assign group = 'frigorifero'
+        endif
+    endcase
+  endif
+  if product.tags contains 'mc-addon' or product.tags contains 'no-servizi'
+    assign group = ''
+  endif
+  if group != '' and group != 'nessuno'
+    echo 'servizio-consegna-' | append: group
+  endif
+-%}

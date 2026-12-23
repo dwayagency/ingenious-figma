@@ -9,8 +9,9 @@
   @param {string} id - Input id
   @param {string} icon - Icon shown beside the service in the cart
   @param {string} [name] - Input name, for radios
+  @param {object} [variant] - Variant of the service, when it is not the first one
 {%- enddoc -%}
-{%- assign service_variant = service.selected_or_first_available_variant -%}
+{%- assign service_variant = variant | default: service.selected_or_first_available_variant -%}
 <input
   type="{{ type }}"
   id="{{ id }}"

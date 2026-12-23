@@ -767,6 +767,22 @@
     },
     "best_in": "Les meilleures ventes : {{ title }}",
     "brands_of": "{{ title }} : les marques",
-    "all_in": "Tous les produits : {{ title }}"
+    "all_in": "Tous les produits : {{ title }}",
+    "wishlist": "Vos favoris",
+    "wishlist_add": "Ajouter aux favoris",
+    "wishlist_added": "Dans vos favoris",
+    "wishlist_remove": "Retirer {{ title }} des favoris",
+    "wishlist_empty": "Vous n’avez pas encore de favoris",
+    "wishlist_empty_text": "Touchez « Ajouter aux favoris » sur la page d’un produit pour le retrouver ici.",
+    "wishlist_all": "Voir tous les favoris",
+    "wishlist_note": "Les favoris sont enregistrés dans ce navigateur, pas dans votre compte.",
+    "wishlist_clear": "Vider les favoris",
+    "wishlist_browse": "Découvrir les produits",
+    "wishlist_js": "Activez JavaScript pour voir vos favoris.",
+    "delivery_choice": "Livraison et installation",
+    "no_service": "Aucun service supplémentaire",
+    "compare_title": "Comparer les produits",
+    "compare_text": "Ouvrez une catégorie, activez « Comparer » et choisissez les produits : vous les verrez ici côte à côte.",
+    "compare_open": "Ouvrir la comparaison"
   }
 }

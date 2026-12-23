@@ -1,0 +1,20 @@
+{%- doc -%}
+  Trovaincasso: window with the saved products, opened by the heart in the header. Filled by assets/ti-wishlist.js, as on
+  MisterCucina. No price here: the list lives in the browser and would show an old one.
+{%- enddoc -%}
+<dialog id="TiWishlist" class="ti-wish" aria-labelledby="TiWishlistTitle" data-remove="{{ 'ti.wishlist_remove' | t: title: '%t' | escape }}">
+  <div class="ti-wish__head">
+    <h2 id="TiWishlistTitle">{{ 'ti.wishlist' | t }} <span data-ti-wish-total></span></h2>
+    <button type="button" data-ti-wish-close aria-label="{{ 'accessibility.close' | t }}">{%- render 'icon-close', size: 'small' -%}</button>
+  </div>
+  <ul class="ti-wish__list" role="list" data-ti-wish-list></ul>
+  <div class="ti-wish__empty" data-ti-wish-empty>
+    {%- render 'ti-heart', size: 36 -%}
+    <p><strong>{{ 'ti.wishlist_empty' | t }}</strong></p>
+    <p>{{ 'ti.wishlist_empty_text' | t }}</p>
+  </div>
+  <div class="ti-wish__foot">
+    <a class="btn btn--primary w-full" href="{{ routes.root_url | append: '/pages/preferiti' | replace: '//', '/' }}" data-ti-wish-all><span class="btn__text">{{ 'ti.wishlist_all' | t }}</span></a>
+    <p>{{ 'ti.wishlist_note' | t }}</p>
+  </div>
+</dialog>
