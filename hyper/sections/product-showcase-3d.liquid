@@ -1,0 +1,743 @@
+{{ 'section-product-showcase-3d.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'product-showcase-3d.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign product = section.settings.product
+  assign selected_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'product-form-' | append: section.id
+  assign gallery_id = 'ShowcaseGallery-' | append: section.id
+
+  assign product_images = product.media | where: 'media_type', 'image'
+  assign product_image_ids = product_images | map: 'id' | join: ','
+
+  # Every model and image the section can show: the product's, then the variants' galleries (below). A file can be in
+  # both, or in several galleries: each is printed once.
+  assign models = product.media | where: 'media_type', 'model'
+  assign images = product_images
+
+  # D-1: the model of a variant whose gallery has none. A product without a model borrows the first gallery's.
+  assign first_model = models | first
+  if first_model == blank
+    for variant in product.variants
+      assign first_model = variant.metafields.foxtheme.gallery.value | where: 'media_type', 'model' | first
+      if first_model
+        break
+      endif
+    endfor
+  endif
+
+  # The first three sections of a template load their poster at once (STD-PERF-2, STD-PERF-3).
+  assign poster_loading = 'lazy'
+  assign poster_priority = 'auto'
+  if section.location == 'template' and section.index <= 2
+    assign poster_loading = 'eager'
+    assign poster_priority = 'high'
+  endif
+
+  assign initial_model = first_model
+  assign initial_images = product_images
+-%}
+
+{%- comment -%}
+  D-1: a variant's model and images are the files of its metafield foxtheme.gallery, in their order: its first model and
+  all its images; other files are left out. Without a model there the variant gets the first model, without an image
+  every image of the product.
+{%- endcomment -%}
+{%- capture variant_map -%}
+  {%- for variant in product.variants -%}
+    {%- liquid
+      assign gallery = variant.metafields.foxtheme.gallery.value
+      assign gallery_models = gallery | where: 'media_type', 'model'
+      assign gallery_images = gallery | where: 'media_type', 'image'
+      assign models = models | concat: gallery_models
+      assign images = images | concat: gallery_images
+
+      assign variant_model = gallery_models | first | default: first_model
+      assign variant_images = product_images
+      assign variant_image_ids = product_image_ids
+      if gallery_images.size > 0
+        assign variant_images = gallery_images
+        assign variant_image_ids = gallery_images | map: 'id' | join: ','
+      endif
+
+      if variant.id == selected_variant.id
+        assign initial_model = variant_model
+        assign initial_images = variant_images
+      endif
+    -%}
+    "{{ variant.id }}": {"model": {% if variant_model %}"{{ variant_model.id }}"{% else %}null{% endif %}, "images": [{{ variant_image_ids }}]}
+    {%- unless forloop.last %},{% endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- liquid
+  # Without a model the product's featured image stands in, with no load button (§5).
+  assign poster_image = initial_model.preview_image | default: product.featured_media.preview_image
+  assign has_model = false
+  if initial_model
+    assign has_model = true
+  endif
+
+  assign stage_class = 'showcase-3d__stage relative blocks-radius color-' | append: section.settings.color_scheme
+  if has_model
+    assign stage_class = stage_class | append: ' showcase-3d__stage--has-model'
+  endif
+  if product.has_only_default_variant
+    assign stage_class = stage_class | append: ' showcase-3d__stage--no-options'
+  endif
+
+  # Shopify's preview image of a 3D model sits on white. On a light stage the poster is blended into the stage
+  # colour (CSS), so no white box shows before the model loads; a dark stage keeps the poster as it is.
+  assign stage_brightness = section.settings.color_scheme.settings.background | color_brightness
+  if stage_brightness > 200
+    assign stage_class = stage_class | append: ' showcase-3d__stage--light'
+  endif
+-%}
+
+{%- comment -%}
+  The model loads on a click (or tap) on the stage, or on its load button; while a model loads the button shows a
+  spinner. A loaded model hides it; locking the model brings it back. Below 768 the button is a circle in the middle
+  of the model (load_button_round); from 768 it is the "View in 3D" pill above the bar (load_button_pill). CSS shows
+  one of them.
+{%- endcomment -%}
+{%- capture load_button_round -%}
+  <button
+    type="button"
+    class="showcase-3d__load showcase-3d__load--round glass glass--shine"
+    data-load
+  >
+    <span class="showcase-3d__load-state showcase-3d__load-state--load">
+      {%- render 'icon-3d-rotate' -%}
+      <span class="visually-hidden">{{ 'sections.product_showcase_3d.load_model' | t }}</span>
+    </span>
+    <span class="showcase-3d__load-state showcase-3d__load-state--loading">
+      {%- render 'loading-spinner', class: 'loading__spinner showcase-3d__load-spinner' -%}
+      <span class="visually-hidden">{{ 'sections.product_showcase_3d.loading_model' | t }}</span>
+    </span>
+  </button>
+{%- endcapture -%}
+{%- capture load_button_pill -%}
+  <button type="button" class="showcase-3d__load showcase-3d__load--pill glass glass--shine" data-load>
+    <span class="showcase-3d__load-state showcase-3d__load-state--load">
+      {%- render 'icon-3d-model', size: 'small', thickness: 'regular' -%}
+      <span>{{ 'sections.product_showcase_3d.load_model' | t }}</span>
+    </span>
+    <span class="showcase-3d__load-state showcase-3d__load-state--loading">
+      {%- render 'loading-spinner', class: 'loading__spinner showcase-3d__load-spinner' -%}
+      <span class="visually-hidden">{{ 'sections.product_showcase_3d.loading_model' | t }}</span>
+    </span>
+  </button>
+{%- endcapture -%}
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+{%- style -%}
+  .section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+    --stage-height: {{ section.settings.stage_height }}px;
+  }
+{%- endstyle -%}
+
+<div class="showcase-3d section section-{{ section.id }} section--padding page-width page-width--{{ section.settings.container }}">
+  <motion-element data-motion="fade-up" data-motion-delay="50" class="block">
+    {%- if product != blank -%}
+      <fx-product-showcase-3d
+        class="block"
+        data-section="{{ section.id }}"
+        data-variant-id="{{ selected_variant.id }}"
+      >
+        <product-info
+          data-section="{{ section.id }}"
+          data-product-id="{{ product.id }}"
+          data-product-handle="{{ product.handle }}"
+          data-product-title="{{ product.title | escape }}"
+          data-update-url="false"
+          data-url="{{ product.url }}"
+          class="{{ stage_class }}"
+        >
+          {%- render 'storefront-view-event', resource: product -%}
+
+          <div class="showcase-3d__viewer" data-viewer>
+            {%- if poster_image != blank -%}
+              <div class="showcase-3d__poster" data-poster>
+                {{
+                  poster_image
+                  | image_url: width: 1600
+                  | image_tag:
+                    is: 'image-lazy',
+                    alt: product.title,
+                    loading: poster_loading,
+                    fetchpriority: poster_priority,
+                    widths: '400, 600, 800, 1000, 1200, 1400, 1600',
+                    sizes: '(min-width: 1024px) 55vw, 90vw',
+                    class: 'motion-reduce',
+                    data-poster-image: ''
+                }}
+              </div>
+            {%- else -%}
+              <div class="showcase-3d__poster" data-poster>
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+            {%- endif -%}
+
+            {%- if has_model -%}
+              <template data-model-template>
+                {{-
+                  initial_model
+                  | model_viewer_tag:
+                    alt: product.title,
+                    camera-controls: true,
+                    disable-zoom: true,
+                    disable-pan: true,
+                    interaction-prompt: 'auto',
+                    touch-action: 'pan-y',
+                    loading: 'eager',
+                    reveal: 'auto',
+                    class: 'showcase-3d__model',
+                    data-model-id: initial_model.id
+                -}}
+              </template>
+              <p class="visually-hidden" role="status" data-model-error hidden>
+                {{- 'sections.product_showcase_3d.model_error' | t -}}
+              </p>
+              {{- load_button_round -}}
+            {%- endif -%}
+          </div>
+
+          <div class="showcase-3d__inner">
+            <div class="showcase-3d__header">
+              <h2 class="showcase-3d__title h2">
+                {%- if settings.heading_animation == 'letters' -%}
+                  <motion-element class="block" data-motion="fade-up" data-motion-delay="100">
+                    {{- product.title | escape -}}
+                  </motion-element>
+                {%- else -%}
+                  {{- product.title | escape -}}
+                {%- endif -%}
+              </h2>
+              <div id="price-{{ section.id }}" class="showcase-3d__price h4" role="status">
+                {%- render 'price', product: product, use_variant: true -%}
+              </div>
+            </div>
+
+            {%- if section.settings.show_gallery and images.size > 0 -%}
+              <a
+                href="{{ product.url }}"
+                class="showcase-3d__stack"
+                aria-controls="{{ gallery_id }}"
+                aria-haspopup="dialog"
+                aria-label="{{ 'sections.product_showcase_3d.open_gallery' | t }}"
+                draggable="false"
+                data-stack
+                {% if initial_images.size == 0 %}
+                  hidden
+                {% endif %}
+              >
+                {%- for image in initial_images limit: 3 -%}
+                  <span class="showcase-3d__stack-item" data-stack-item>
+                    {{
+                      image.preview_image
+                      | image_url: width: 260
+                      | image_tag:
+                        is: 'image-lazy',
+                        alt: '',
+                        loading: 'lazy',
+                        widths: '130, 195, 260',
+                        sizes: '65px',
+                        class: 'motion-reduce'
+                    }}
+                    <span class="showcase-3d__stack-icon" aria-hidden="true">
+                      {%- render 'icon-image', size: 'large' -%}
+                    </span>
+                  </span>
+                {%- endfor -%}
+              </a>
+            {%- endif -%}
+
+            <div class="showcase-3d__bottom">
+              {%- if has_model -%}
+                {{- load_button_pill -}}
+
+                {%- comment -%}
+                  Augmented reality, as on the product page: Shopify's XR script (product-model.js) shows the button only
+                  on a phone or tablet that can open the model in AR, and opens the model its id names when clicked;
+                  the id follows the variant (product-showcase-3d.js).
+                {%- endcomment -%}
+                <button
+                  type="button"
+                  class="showcase-3d__xr color-scheme-1"
+                  aria-label="{{ 'products.product.xr_button_label' | t | escape }}"
+                  data-shopify-xr
+                  data-shopify-model3d-id="{{ initial_model.id }}"
+                  data-shopify-title="{{ product.title | escape }}"
+                  data-shopify-xr-hidden
+                >
+                  {%- render 'icon-3d-model', size: 'small', thickness: 'regular' -%}
+                  <span>{{ 'products.product.xr_button' | t }}</span>
+                </button>
+              {%- endif -%}
+
+              <div class="showcase-3d__bar color-scheme-1">
+                {%- unless product.has_only_default_variant -%}
+                  <div class="showcase-3d__options">
+                    {% render 'product-variant-picker',
+                      product: product,
+                      product_form_id: product_form_id,
+                      update_url: false,
+                      picker_type: 'button',
+                      swatch_type: 'color_swatch',
+                      swatch_style: 'square',
+                      swatch_size: 40,
+                      button_style: 'normal'
+                    %}
+                  </div>
+                {%- endunless -%}
+                <div class="showcase-3d__buy">
+                  {%- render 'buy-buttons',
+                    product: product,
+                    product_form_id: product_form_id,
+                    section_id: section.id,
+                    product_id: product.id
+                  -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        </product-info>
+
+        {%- if section.settings.show_gallery and images.size > 0 -%}
+          <basic-modal id="{{ gallery_id }}" class="showcase-gallery modal" hidden>
+            <div class="fixed-overlay showcase-gallery__overlay" aria-controls="{{ gallery_id }}"></div>
+            <div
+              class="showcase-gallery__dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
+            >
+              <button
+                type="button"
+                class="showcase-gallery__close"
+                aria-controls="{{ gallery_id }}"
+                aria-label="{{ 'accessibility.close' | t }}"
+              >
+                {%- render 'icon-close', size: 'medium' -%}
+              </button>
+              <fx-showcase-gallery class="showcase-gallery__body" data-count-template="{{ 'sections.product_showcase_3d.image_count' | t: index: '[index]', count: '[count]' | escape }}">
+                <div class="showcase-gallery__main relative">
+                  <div class="swiper showcase-gallery__slider blocks-radius" data-slider>
+                    <div class="swiper-wrapper" data-slides></div>
+                  </div>
+                  <button type="button" class="showcase-gallery__arrow showcase-gallery__arrow--prev swiper-button" data-prev aria-label="{{ 'general.slider.previous_slide' | t }}">
+                    {%- render 'icon-caret-left', size: 'small' -%}
+                  </button>
+                  <button type="button" class="showcase-gallery__arrow showcase-gallery__arrow--next swiper-button" data-next aria-label="{{ 'general.slider.next_slide' | t }}">
+                    {%- render 'icon-caret-right', size: 'small' -%}
+                  </button>
+                  <p class="showcase-gallery__counter" aria-live="polite" data-counter></p>
+                </div>
+                <div class="showcase-gallery__thumbs" data-thumbs></div>
+              </fx-showcase-gallery>
+            </div>
+          </basic-modal>
+        {%- endif -%}
+
+        {%- comment -%} Every image once: the script builds the stack and the gallery of the selected variant from these. {%- endcomment -%}
+        {%- assign printed_ids = ',' -%}
+        {%- for image in images -%}
+          {%- liquid
+            assign image_key = ',' | append: image.id | append: ','
+            if printed_ids contains image_key
+              continue
+            endif
+            assign printed_ids = printed_ids | append: image.id | append: ','
+          -%}
+          <template data-image-template="{{ image.id }}">
+            <span class="showcase-3d__stack-item" data-stack-item>
+              {{
+                image.preview_image
+                | image_url: width: 260
+                | image_tag:
+                  is: 'image-lazy',
+                  alt: '',
+                  loading: 'lazy',
+                  widths: '130, 195, 260',
+                  sizes: '65px',
+                  class: 'motion-reduce'
+              }}
+              <span class="showcase-3d__stack-icon" aria-hidden="true">
+                {%- render 'icon-image', size: 'large' -%}
+              </span>
+            </span>
+            {%- liquid
+              # The photo's frame in the gallery (B9 §3): its own ratio, as large as fits the screen's width less
+              # 176 px (32 below 768) and its height less 240 px (thumbnails, gap, margins). The same sum as the CSS,
+              # so the browser picks the file the frame needs.
+              assign slide_ratio = image.preview_image.aspect_ratio | default: 1 | round: 4
+              capture slide_sizes
+                echo '(min-width: 768px) min(calc(100vw - 176px), calc((100vh - 240px) * '
+                echo slide_ratio
+                echo ')), min(calc(100vw - 32px), calc((100vh - 240px) * '
+                echo slide_ratio
+                echo '))'
+              endcapture
+            -%}
+            <div class="swiper-slide showcase-gallery__slide media-wrapper" data-ratio="{{ slide_ratio }}">
+              {{
+                image.preview_image
+                | image_url: width: 2000
+                | image_tag:
+                  is: 'image-lazy',
+                  alt: image.alt,
+                  loading: 'lazy',
+                  widths: '400, 600, 800, 1000, 1200, 1600, 2000',
+                  sizes: slide_sizes,
+                  class: 'motion-reduce'
+              }}
+            </div>
+            <button type="button" class="showcase-gallery__thumb" aria-label="{{ image.alt | default: product.title | escape }}">
+              {{
+                image.preview_image
+                | image_url: width: 112
+                | image_tag: alt: '', loading: 'lazy', widths: '56, 112', sizes: '56px'
+              }}
+            </button>
+          </template>
+        {%- endfor -%}
+
+        <script type="application/json" data-showcase-data>
+          {
+            "models": {
+              {%- assign printed_ids = ',' -%}
+              {%- for model in models -%}
+                {%- liquid
+                  assign model_key = ',' | append: model.id | append: ','
+                  if printed_ids contains model_key
+                    continue
+                  endif
+                  assign model_separator = ','
+                  if printed_ids == ','
+                    assign model_separator = ''
+                  endif
+                  assign printed_ids = printed_ids | append: model.id | append: ','
+
+                  assign glb_url = ''
+                  for source in model.sources
+                    if source.format == 'glb'
+                      assign glb_url = source.url
+                      break
+                    endif
+                  endfor
+                  # Shopify gives a protocol-relative URL ("//…"): on an http page Safari then fetches it over
+                  # http, follows the redirect to https and drops the cross-origin request. The CDN is https only.
+                  assign glb_start = glb_url | slice: 0, 2
+                  if glb_start == '//'
+                    assign glb_url = glb_url | prepend: 'https:'
+                  endif
+
+                  # A model Shopify is still processing has no preview image; image_url would print an error here.
+                  assign model_poster = ''
+                  if model.preview_image
+                    assign model_poster = model.preview_image | image_url: width: 1600
+                  endif
+                -%}
+                {{ model_separator }}"{{ model.id }}": {"src": {{ glb_url | json }}, "poster": {{ model_poster | json }}}
+              {%- endfor -%}
+            },
+            "variants": { {{- variant_map -}} }
+          }
+        </script>
+
+        {%- if has_model -%}
+          {%- comment -%}
+            The models for Shopify's XR script ("View in your space"), read and set up by product-model.js as on the
+            product page: its loader takes every script whose id starts with ProductJSON-.
+          {%- endcomment -%}
+          <script type="application/json" id="ProductJSON-showcase-{{ section.id }}">
+            {{ models | json }}
+          </script>
+          <script src="{{ 'product-model.js' | asset_url }}" defer="defer"></script>
+        {%- endif -%}
+      </fx-product-showcase-3d>
+    {%- else -%}
+      {%- comment -%}
+        No product picked yet: the design's layout with sample content. `inert`, not `disabled`, keeps
+        the images, options and button out of reach without the sold-out look the picker gives disabled values. It is
+        on the children: a click on an inert element lands on what lies behind it, so the stack and the bar's columns
+        take it there, and it does not load the model (NO_LOAD in product-showcase-3d.js). The sample model
+        (scripts/placeholder-backpack.py) has the shape of the SVG and loads like a product's model.
+      {%- endcomment -%}
+      <fx-product-showcase-3d class="block" data-section="{{ section.id }}">
+        <div class="{{ stage_class }}">
+          <div class="showcase-3d__viewer" data-viewer>
+            <div class="showcase-3d__poster" data-poster>
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+            <template data-model-template>
+              <model-viewer
+                class="showcase-3d__model"
+                src="{{ 'placeholder-backpack.glb' | asset_url }}"
+                alt="{{ 'onboarding.product_title' | t | escape }}"
+                camera-controls
+                disable-zoom
+                disable-pan
+                interaction-prompt="auto"
+                touch-action="pan-y"
+                loading="eager"
+                reveal="auto"
+                camera-orbit="0deg 82deg 158%"
+                max-camera-orbit="auto auto 158%"
+              ></model-viewer>
+            </template>
+            <p class="visually-hidden" role="status" data-model-error hidden>
+              {{- 'sections.product_showcase_3d.model_error' | t -}}
+            </p>
+            {{- load_button_round -}}
+          </div>
+          <div class="showcase-3d__inner">
+            <div class="showcase-3d__header">
+              <h2 class="showcase-3d__title h2">
+                {%- if settings.heading_animation == 'letters' -%}
+                  <motion-element class="block" data-motion="fade-up" data-motion-delay="100">
+                    {{- 'onboarding.product_title' | t -}}
+                  </motion-element>
+                {%- else -%}
+                  {{- 'onboarding.product_title' | t -}}
+                {%- endif -%}
+              </h2>
+              <div class="showcase-3d__price h4">{% render 'price' %}</div>
+            </div>
+            {%- if section.settings.show_gallery -%}
+              <div class="showcase-3d__stack">
+                {%- for i in (2..4) -%}
+                  {%- assign placeholder_name = 'product-' | append: i -%}
+                  <span class="showcase-3d__stack-item" inert>
+                    {{ placeholder_name | placeholder_svg_tag: 'placeholder-svg' }}
+                    <span class="showcase-3d__stack-icon" aria-hidden="true">
+                      {%- render 'icon-image', size: 'large' -%}
+                    </span>
+                  </span>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+            <div class="showcase-3d__bottom">
+              {{- load_button_pill -}}
+
+              <div class="showcase-3d__bar color-scheme-1">
+                <div class="showcase-3d__options">
+                  <div class="showcase-3d__option-groups" inert>
+                    {%- assign option_id = 'ShowcasePlaceholder-' | append: section.id -%}
+                    <fieldset class="product-form__input product-form__input--swatch product-form__input--button-square">
+                      <legend>
+                        <span class="form__label block">{{ 'sections.product_showcase_3d.placeholder.color' | t }}:</span>
+                      </legend>
+                      {%- assign color_keys = 'black,red' | split: ',' -%}
+                      {%- assign color_values = '#000000,#9f3e37' | split: ',' -%}
+                      {%- for key in color_keys -%}
+                        {%- assign label_key = 'sections.product_showcase_3d.placeholder.' | append: key -%}
+                        <input
+                          type="radio"
+                          id="{{ option_id }}-{{ key }}"
+                          name="{{ option_id }}-color"
+                          {% if forloop.first %}
+                            checked
+                          {% endif %}
+                        >
+                        <label for="{{ option_id }}-{{ key }}" class="relative" data-swatch-type="color_swatch">
+                          <span class="visually-hidden">{{ label_key | t }}</span>
+                          <span class="swatch-color block" style="--swatch-background: {{ color_values[forloop.index0] }}"></span>
+                        </label>
+                      {%- endfor -%}
+                    </fieldset>
+                    <fieldset class="product-form__input product-form__input--button product-form__input--button-normal">
+                      <legend>
+                        <span class="form__label block">{{ 'sections.product_showcase_3d.placeholder.size' | t }}:</span>
+                      </legend>
+                      {%- assign size_keys = 'small,large' | split: ',' -%}
+                      {%- for key in size_keys -%}
+                        {%- assign label_key = 'sections.product_showcase_3d.placeholder.' | append: key -%}
+                        <input
+                          type="radio"
+                          id="{{ option_id }}-{{ key }}"
+                          name="{{ option_id }}-size"
+                          {% if forloop.first %}
+                            checked
+                          {% endif %}
+                        >
+                        <label for="{{ option_id }}-{{ key }}">{{ label_key | t }}</label>
+                      {%- endfor -%}
+                    </fieldset>
+                  </div>
+                </div>
+                <div class="showcase-3d__buy">
+                  <button type="button" class="product-form__submit btn btn--primary" inert>
+                    <span class="btn__text">{{ 'products.product.add_to_cart' | t }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fx-product-showcase-3d>
+    {%- endif -%}
+  </motion-element>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.product-showcase-3d.name",
+  "class": "shopify-section-product-showcase-3d",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:general.product.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gallery",
+      "label": "t:sections.product-showcase-3d.settings.show_gallery.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "stage_height",
+      "label": "t:sections.product-showcase-3d.settings.stage_height.label",
+      "info": "t:sections.product-showcase-3d.settings.stage_height.info",
+      "min": 560,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "default": 750
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:general.container.label",
+      "default": "fixed",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:general.padding.top.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:general.padding.bottom.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.divider.section_heading.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "label": "t:general.divider.show_divider.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "label": "t:general.divider.width.label",
+      "default": "fixed",
+      "visible_if": "{{ section.settings.show_section_divider }}",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product-showcase-3d.presets.name"
+    }
+  ]
+}
+{% endschema %}

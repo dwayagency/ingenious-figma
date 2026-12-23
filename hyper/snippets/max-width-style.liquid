@@ -1,0 +1,50 @@
+{%- doc -%}
+  Limits an element's width on desktop (from 768px) from a Fill / Px / Percent setting trio, and keeps the narrowed
+  element on the side of its alignment. Prints nothing when the width is `fill`; below 768px the element always keeps
+  its own width.
+
+  @param {string} selector - CSS selector of the element, scoped to its section (e.g. '#shopify-section-x .section__content')
+  @param {string} width - 'fill', 'px' or 'percent'
+  @param {number} [width_px] - The width in px, used with 'px'
+  @param {number} [width_percent] - The width in % of the element's container, used with 'percent'
+  @param {string} [alignment] - 'left', 'center' or 'right' (the desktop alignment); blank keeps the element's own margins
+
+  @example
+  {% render 'max-width-style',
+    selector: '#shopify-section-x .section__content',
+    width: section.settings.content_width,
+    width_px: section.settings.content_width_px,
+    width_percent: section.settings.content_width_percent,
+    alignment: 'center'
+  %}
+{%- enddoc -%}
+{%- if width == 'px' or width == 'percent' -%}
+  {%- liquid
+    if width == 'px'
+      assign max_width = width_px | append: 'px'
+    else
+      assign max_width = width_percent | append: '%'
+    endif
+
+    # The narrowed element sits at the start, the middle or the end of its container
+    assign margin = blank
+    case alignment
+      when 'left'
+        assign margin = '0 auto'
+      when 'center'
+        assign margin = 'auto'
+      when 'right'
+        assign margin = 'auto 0'
+    endcase
+  -%}
+  {%- style -%}
+    @media screen and (min-width: 768px) {
+      {{ selector }} {
+        max-width: {{ max_width }};
+        {%- if margin != blank %}
+          margin-inline: {{ margin }};
+        {%- endif %}
+      }
+    }
+  {%- endstyle -%}
+{%- endif -%}

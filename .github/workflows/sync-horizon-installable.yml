@@ -5,7 +5,7 @@ on:
     branches:
       - template-shopify-trovaincasso
     paths:
-      - "horizon/**"
+      - "hyper/**"
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Publish horizon into tema-trovaincasso-installabile
+      - name: Publish hyper into tema-trovaincasso-installabile
         env:
           SOURCE_BRANCH: template-shopify-trovaincasso
           TARGET_BRANCH: tema-trovaincasso-installabile

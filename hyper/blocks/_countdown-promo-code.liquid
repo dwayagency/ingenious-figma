@@ -1,0 +1,271 @@
+{%- comment -%}
+  The discount-code button of the Countdown promo banner (B4): it copies the code. Like Promotion banner's
+  Discount code, the label is the merchant's Button label only (the code is never added to it), the button shows
+  only when both the code and the label are set, and it takes the same Button style and Button icon. Primary and
+  Secondary are ticket-shaped (with «Copied» over the ticket, and the block's Button size); Underline and Plain
+  are the theme's text buttons, with the theme's «Copied» tooltip above them, as in Promotion banner. The label is
+  one escaped text run shown as typed: F2's rolling text splits only the label's own text, and its capitalize
+  would change the case.
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
+
+  assign button_style = s.button_style | default: 'btn--primary'
+  assign is_ticket = false
+  if button_style == 'btn--primary' or button_style == 'btn--secondary'
+    assign is_ticket = true
+  endif
+
+  assign code_class = 'countdown-promo__code flex'
+  assign button_class = ''
+  if is_ticket
+    assign code_class = code_class | append: ' countdown-promo__code--ticket'
+    if button_style == 'btn--secondary'
+      assign code_class = code_class | append: ' countdown-promo__code--secondary'
+    endif
+    assign button_class = 'countdown-promo__ticket'
+    if s.button_size == 'large'
+      assign code_class = code_class | append: ' countdown-promo__code--large'
+      assign button_class = button_class | append: ' countdown-promo__ticket--large'
+    endif
+  endif
+
+  assign code_html = s.discount_code | escape
+  assign ticket_label = s.button_label | escape
+-%}
+{%- if s.discount_code != blank and s.button_label != blank -%}
+  <{{ motion_tag }}
+    class="{{ code_class }}"
+    {% if s.motion != 'none' %}
+      data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    <div
+      class="tooltip--manual"
+      data-tooltip
+      is="copy-to-clipboard"
+      data-copy-value="{{ code_html }}"
+    >
+      <span class="tooltip pointer-events-none">{{- 'general.share.copied' | t -}}</span>
+      {% render 'button',
+        button_tag: 'button',
+        button_style: button_style,
+        button_label: ticket_label,
+        button_icon: s.button_icon,
+        additional_classes: button_class,
+        additional_attributes: 'type="button"'
+      %}
+    </div>
+  </{{ motion_tag }}>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.popup.blocks.code.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "discount_code",
+      "label": "t:sections.popup.blocks.code.settings.code.label",
+      "info": "t:sections.popup.blocks.code.settings.code.info"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:general.button.button_label.label",
+      "default": "Copy code"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:general.button.button_style.label",
+      "default": "btn--primary",
+      "options": [
+        {
+          "value": "btn--primary",
+          "label": "t:general.button.button_style.options__1.label"
+        },
+        {
+          "value": "btn--secondary",
+          "label": "t:general.button.button_style.options__2.label"
+        },
+        {
+          "value": "btn--underline",
+          "label": "t:general.button.button_style.options__4.label"
+        },
+        {
+          "value": "btn--plain",
+          "label": "t:general.button.button_style.options__7.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_icon",
+      "label": "t:general.button.button_icon.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.button.button_icon.options__1.label"
+        },
+        {
+          "value": "caret-right",
+          "label": "t:general.button.button_icon.options__2.label"
+        },
+        {
+          "value": "caret-left",
+          "label": "t:general.button.button_icon.options__22.label"
+        },
+        {
+          "value": "arrow-right",
+          "label": "t:general.button.button_icon.options__3.label"
+        },
+        {
+          "value": "arrow-left",
+          "label": "t:general.button.button_icon.options__23.label"
+        },
+        {
+          "value": "close",
+          "label": "t:general.button.button_icon.options__4.label"
+        },
+        {
+          "value": "home",
+          "label": "t:general.button.button_icon.options__5.label"
+        },
+        {
+          "value": "search",
+          "label": "t:general.button.button_icon.options__6.label"
+        },
+        {
+          "value": "hamburger",
+          "label": "t:general.button.button_icon.options__7.label"
+        },
+        {
+          "value": "pencil",
+          "label": "t:general.button.button_icon.options__8.label"
+        },
+        {
+          "value": "plus",
+          "label": "t:general.button.button_icon.options__9.label"
+        },
+        {
+          "value": "cart",
+          "label": "t:general.button.button_icon.options__10.label"
+        },
+        {
+          "value": "account",
+          "label": "t:general.button.button_icon.options__11.label"
+        },
+        {
+          "value": "sign-in",
+          "label": "t:general.button.button_icon.options__12.label"
+        },
+        {
+          "value": "chat",
+          "label": "t:general.button.button_icon.options__13.label"
+        },
+        {
+          "value": "download",
+          "label": "t:general.button.button_icon.options__14.label"
+        },
+        {
+          "value": "upload",
+          "label": "t:general.button.button_icon.options__15.label"
+        },
+        {
+          "value": "heart",
+          "label": "t:general.button.button_icon.options__16.label"
+        },
+        {
+          "value": "play-outline",
+          "label": "t:general.button.button_icon.options__17.label"
+        },
+        {
+          "value": "pause",
+          "label": "t:general.button.button_icon.options__18.label"
+        },
+        {
+          "value": "stop",
+          "label": "t:general.button.button_icon.options__19.label"
+        },
+        {
+          "value": "speaker",
+          "label": "t:general.button.button_icon.options__20.label"
+        },
+        {
+          "value": "setting",
+          "label": "t:general.button.button_icon.options__21.label"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:blocks.countdown-promo-code.settings.button_size.label",
+      "visible_if": "{{ block.settings.button_style == 'btn--primary' or block.settings.button_style == 'btn--secondary' }}",
+      "options": [
+        {
+          "value": "medium",
+          "label": "t:blocks.countdown-promo-code.settings.button_size.options__medium.label"
+        },
+        {
+          "value": "large",
+          "label": "t:blocks.countdown-promo-code.settings.button_size.options__large.label"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.motion.options__none.label"
+        },
+        {
+          "value": "fade-in",
+          "label": "t:general.motion.options__fade_in.label"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:general.motion.options__fade_up.label"
+        },
+        {
+          "value": "zoom-in",
+          "label": "t:general.motion.options__zoom_in.label"
+        },
+        {
+          "value": "zoom-out",
+          "label": "t:general.motion.options__zoom_out.label"
+        }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 150,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
+    }
+  ]
+}
+{% endschema %}

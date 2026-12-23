@@ -1,0 +1,218 @@
+{%- comment -%}
+  A tilted sticker on the Countdown promo banner (B4): a dynamic block, at most 3 per section. The merchant picks
+  its size in px, its tilt, and where its centre sits in % (-50 to 50): across the banner's width plus the sticker's
+  own width, and down the banner's height plus the sticker's own height, 0 being the middle. So -50 and 50 hide it
+  just outside an edge at any width and size, and any value between cuts it by the band's edge; below 768 px it
+  shows only when `show_on_mobile` is on, with its own size and offsets. The image is used as it is: any frame (a polaroid
+  border) is part of the exported image (D-9). It enters with the band (a fixed zoom in) and can float and drift
+  on scroll; the settings of those two are the only animation choices (F11). Without an image it shows the theme's
+  image placeholder, square, in the same place, tilt and motion, so a new sticker can be seen and selected.
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+
+  assign sticker_class = 'countdown-promo__sticker'
+  if s.show_on_mobile
+    assign sticker_class = sticker_class | append: ' countdown-promo__sticker--mobile'
+  endif
+
+  assign size_mobile = s.size
+  if s.show_on_mobile
+    assign size_mobile = s.size_mobile
+  endif
+
+  # D-12 of F3: eager only in the first two template sections, and only when the sticker is shown on phones too:
+  # a hidden lazy image is never fetched
+  assign loading = 'lazy'
+  if section.location == 'template' and section.index < 2 and s.show_on_mobile
+    assign loading = 'eager'
+  endif
+
+  # The image's width over its height: the sticker's height, for its vertical offset, is its size divided by it
+  assign ratio = s.image.aspect_ratio | default: 1
+
+  # A value saved before the offsets became -50 to 50 (px or % from a side) is held to the range, so it never
+  # throws the sticker far outside the band
+  assign x = s.offset_x | at_least: -50 | at_most: 50
+  assign y = s.offset_y | at_least: -50 | at_most: 50
+  assign x_mobile = s.offset_x_mobile | at_least: -50 | at_most: 50
+  assign y_mobile = s.offset_y_mobile | at_least: -50 | at_most: 50
+
+  assign sizes = '(min-width: 768px) ' | append: s.size | append: 'px, ' | append: size_mobile | append: 'px'
+
+  assign media_class = 'countdown-promo__sticker-media block'
+  if s.float_animation != 'none'
+    assign media_class = media_class | append: ' countdown-promo__sticker-media--float-' | append: s.float_animation
+  endif
+-%}
+<motion-element
+  class="{{ sticker_class }} absolute"
+  style="--sticker-size: {{ s.size }}px; --sticker-ratio: {{ ratio }}; --sticker-x: {{ x }}; --sticker-y: {{ y }}; --sticker-rotate: {{ s.rotate }}deg;{% if s.show_on_mobile %} --sticker-size-mobile: {{ s.size_mobile }}px; --sticker-x-mobile: {{ x_mobile }}; --sticker-y-mobile: {{ y_mobile }};{% endif %}"
+  data-motion="zoom-in"
+  data-motion-delay="50"
+  {{ block.shopify_attributes }}
+>
+  <countdown-promo-sticker class="block"{% if s.scroll %} data-scroll{% endif %}>
+    <span class="{{ media_class }}">
+      {%- if s.image != blank -%}
+        {{-
+          s.image
+          | image_url: width: 500
+          | image_tag:
+            loading: loading,
+            sizes: sizes,
+            widths: '100,200,300,400,500',
+            is: 'image-lazy',
+            class: 'countdown-promo__sticker-image block w-full',
+            alt: ''
+        -}}
+      {%- else -%}
+        {{- 'image' | placeholder_svg_tag: 'countdown-promo__sticker-placeholder placeholder-svg block w-full' -}}
+      {%- endif -%}
+    </span>
+  </countdown-promo-sticker>
+</motion-element>
+
+{% schema %}
+{
+  "name": "t:blocks.countdown-promo-sticker.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.header__image_settings.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:general.image.label"
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "label": "t:blocks.countdown-promo-sticker.settings.size.label",
+      "min": 40,
+      "max": 240,
+      "step": 2,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.countdown-promo-sticker.settings.header__position.content"
+    },
+    {
+      "type": "range",
+      "id": "offset_x",
+      "label": "t:blocks.countdown-promo-sticker.settings.offset_x.label",
+      "info": "t:blocks.countdown-promo-sticker.settings.offset_x.info",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": -39
+    },
+    {
+      "type": "range",
+      "id": "offset_y",
+      "label": "t:blocks.countdown-promo-sticker.settings.offset_y.label",
+      "info": "t:blocks.countdown-promo-sticker.settings.offset_y.info",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": -24
+    },
+    {
+      "type": "range",
+      "id": "rotate",
+      "label": "t:blocks.countdown-promo-sticker.settings.rotate.label",
+      "min": -45,
+      "max": 45,
+      "step": 1,
+      "unit": "°",
+      "default": 27
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content"
+    },
+    {
+      "type": "select",
+      "id": "float_animation",
+      "label": "t:blocks.countdown-promo-sticker.settings.float_animation.label",
+      "info": "t:blocks.countdown-promo-sticker.settings.float_animation.info",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.motion.options__none.label"
+        },
+        {
+          "value": "up",
+          "label": "t:blocks.countdown-promo-sticker.settings.float_animation.options__up.label"
+        },
+        {
+          "value": "down",
+          "label": "t:blocks.countdown-promo-sticker.settings.float_animation.options__down.label"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "checkbox",
+      "id": "scroll",
+      "label": "t:general.enable_parallax_effect.label",
+      "info": "t:blocks.countdown-promo-sticker.settings.scroll.info",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:general.header__mobile_settings.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "t:blocks.countdown-promo-sticker.settings.show_on_mobile.label",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "size_mobile",
+      "label": "t:blocks.countdown-promo-sticker.settings.size.label",
+      "min": 20,
+      "max": 220,
+      "step": 2,
+      "unit": "px",
+      "default": 60,
+      "visible_if": "{{ block.settings.show_on_mobile }}"
+    },
+    {
+      "type": "range",
+      "id": "offset_x_mobile",
+      "label": "t:blocks.countdown-promo-sticker.settings.offset_x.label",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": -33,
+      "visible_if": "{{ block.settings.show_on_mobile }}"
+    },
+    {
+      "type": "range",
+      "id": "offset_y_mobile",
+      "label": "t:blocks.countdown-promo-sticker.settings.offset_y.label",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": -34,
+      "visible_if": "{{ block.settings.show_on_mobile }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.countdown-promo-sticker.name"
+    }
+  ]
+}
+{% endschema %}

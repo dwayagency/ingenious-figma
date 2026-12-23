@@ -1,0 +1,220 @@
+{%- liquid
+  # The anchors of the tabs that have a label and an anchor, each once: the CSS below needs them, and fewer than two
+  # means there is nothing to navigate between (D-7).
+  assign anchor_list = ''
+  for block in section.blocks
+    assign anchor_id = block.settings.anchor_id | remove: '#' | handleize
+    if block.settings.label != blank and anchor_id != blank
+      assign anchor_list = anchor_list | append: anchor_id | append: ','
+    endif
+  endfor
+  assign anchors = anchor_list | split: ',' | uniq
+  # The glass frame of the stuck bar darkens what is behind it for light text, lightens it for dark text.
+  assign text_brightness = section.settings.color_scheme.settings.text | color_brightness
+-%}
+
+{%- if anchors.size > 1 -%}
+  {{ 'component-pill-group.css' | asset_url | stylesheet_tag }}
+  {{ 'section-product-anchor-tabs.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'product-anchor-tabs.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'pill-group.js' | asset_url }}" defer="defer"></script>
+
+  {%- comment -%}
+    Which sections are on the page is only known in the browser (each one decides with its own data and "Hide when
+    empty"), so CSS :has() hides a tab without its section (D-6) and the whole bar when fewer than two sections are
+    there (D-7: no pair of anchors is on the page together). `.site-wrapper:has(+ *)` waits until the main content is
+    parsed: before that every section below the bar is still missing, and the bar would appear late and push the page.
+    Below 768 px the bottom padding is 60 % of the setting plus 8 px: 14 px with the default 10, the design's 32 with the
+    next section's 18.
+  {%- endcomment -%}
+  {%- style -%}
+    .section-{{ section.id }} {
+      {% render 'section-padding', settings: section.settings %}
+      {%- unless section.settings.mobile_padding == 'custom' %}
+        --section-padding-bottom-mobile: min(4rem, calc({{ section.settings.padding_bottom }}px * 0.6 + 0.8rem));
+      {%- endunless %}
+    }
+    {% for anchor in anchors %}
+      .site-wrapper:has(+ *) #MainContent:not(:has([id="{{ anchor }}"])) .section-{{ section.id }} .anchor-tabs__item[data-anchor="{{ anchor }}"] {
+        display: none;
+      }
+      #MainContent [id="{{ anchor }}"] {
+        scroll-margin-top: calc(var(--header-height, 0px) + 8.4rem);
+      }
+    {% endfor %}
+    .site-wrapper:has(+ *) #MainContent:not(
+      {%- assign is_first_pair = true -%}
+      {%- for anchor in anchors -%}
+        {%- for other in anchors offset: forloop.index -%}
+          {%- unless is_first_pair -%}, {% endunless -%}
+          :has([id="{{ anchor }}"]):has([id="{{ other }}"])
+          {%- assign is_first_pair = false -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    ) .section-{{ section.id }} {
+      display: none;
+    }
+  {%- endstyle -%}
+
+  <div class="section section--padding page-width page-width--{{ section.settings.container }} section-{{ section.id }}">
+    <fx-anchor-tabs class="anchor-tabs{% if section.settings.enable_sticky %} anchor-tabs--sticky{% endif %}{% if text_brightness > 128 %} anchor-tabs--light-text{% endif %} color-{{ section.settings.color_scheme }}">
+      <nav aria-label="{{ 'products.anchor_tabs.label' | t }}">
+        <div class="anchor-tabs__frame">
+          <div class="anchor-tabs__scroller">
+            <fx-pill-group class="pill-group">
+            <ul class="anchor-tabs__list" role="list">
+              {%- assign is_first = true -%}
+              {%- for block in section.blocks -%}
+                {%- assign anchor_id = block.settings.anchor_id | remove: '#' | handleize -%}
+                {%- if block.settings.label != blank and anchor_id != blank -%}
+                  <li class="anchor-tabs__item" data-anchor="{{ anchor_id }}" {{ block.shopify_attributes }}>
+                    <a
+                      class="pill-group__item anchor-tabs__link"
+                      href="#{{ anchor_id }}"
+                      {% if is_first %}aria-current="true"{% endif %}
+                    >
+                      <span class="anchor-tabs__label" data-text-roll="link">{{- block.settings.label | escape -}}</span>
+                    </a>
+                  </li>
+                  {%- assign is_first = false -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+            </fx-pill-group>
+          </div>
+        </div>
+      </nav>
+    </fx-anchor-tabs>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.product-anchor-tabs.name",
+  "class": "section-anchor-tabs",
+  "max_blocks": 8,
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:general.container.label",
+      "default": "fixed",
+      "options": [
+        { "value": "fixed", "label": "t:general.container.options__fixed.label" },
+        { "value": "full", "label": "t:general.container.options__full.label" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "t:sections.product-anchor-tabs.settings.enable_sticky.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:general.padding.top.label",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:general.padding.bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "t:sections.product-anchor-tabs.blocks.tab.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.product-anchor-tabs.blocks.tab.settings.label.label"
+        },
+        {
+          "type": "text",
+          "id": "anchor_id",
+          "label": "t:sections.product-anchor-tabs.blocks.tab.settings.anchor_id.label",
+          "info": "t:sections.product-anchor-tabs.blocks.tab.settings.anchor_id.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product-anchor-tabs.presets.name",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "Overview", "anchor_id": "overview" } },
+        { "type": "tab", "settings": { "label": "Product details", "anchor_id": "product-details" } },
+        { "type": "tab", "settings": { "label": "What's included", "anchor_id": "whats-included" } },
+        { "type": "tab", "settings": { "label": "Measurements", "anchor_id": "measurements" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

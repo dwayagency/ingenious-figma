@@ -1,0 +1,195 @@
+{%- doc -%}
+  The image column of the Product overview section, with its caption block inside. The image settings win as a
+  pair: with the image setting empty, the overview's image and mobile image are used.
+
+  @param {object} [fallback_image] - The overview's image, used when the image setting is empty.
+  @param {object} [fallback_image_mobile] - The overview's mobile image, paired with fallback_image.
+  @param {string} [fallback_caption] - The overview's caption, passed to the caption block.
+  @param {boolean} [placeholder] - The product has no overview: an empty image shows the placeholder image and the
+    caption its placeholder text.
+
+  @example
+  {% content_for 'block', type: '_overview-image', id: 'image', fallback_image: overview.image.value, fallback_image_mobile: overview.image_mobile.value, fallback_caption: overview.image_caption.value, placeholder: false %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  # The settings win as a pair; with the image setting empty, the section's data (the overview's images) is used.
+  assign image = s.image
+  assign image_mobile_source = s.image_mobile
+  if image == blank
+    assign image = fallback_image
+    assign image_mobile_source = fallback_image_mobile
+  endif
+  # Below 768 px the mobile image replaces the image when one is set; without an image it shows nothing.
+  assign image_mobile = blank
+  if image != blank
+    assign image_mobile = image_mobile_source
+  endif
+  assign image_small = image_mobile | default: image
+
+  assign show_placeholder = false
+  if image == blank and placeholder
+    assign show_placeholder = true
+  endif
+
+  # Ratios: "adapt" follows the image shown (3/4 for the placeholder image).
+  assign ratio_sm = s.image_ratio_mobile
+  if ratio_sm == 'adapt'
+    assign ratio_sm = image_small.aspect_ratio | default: '3/4'
+  endif
+  # From 768 px the image keeps this ratio; from 1024 px it is the minimum height and the image grows with a taller
+  # text column.
+  assign ratio_lg = s.image_ratio
+  if ratio_lg == 'adapt' or ratio_lg == blank
+    assign ratio_lg = image.aspect_ratio | default: '3/4'
+  endif
+
+  assign loading = 'lazy'
+  if section.location == 'template' and section.index < 2
+    assign loading = 'eager'
+  endif
+
+  # The image's rendered width: the page-width content (src/scss/global/_layout.scss: padding 16 px, 50 px from
+  # 1200 px, page width centred from 1536 px; full container 16 px), times the image column: 38.8 % from 1024 px,
+  # 40 % from 768 px.
+  assign image_sizes_mobile = 'calc(100vw - 32px)'
+  if section.settings.container == 'full'
+    assign image_sizes = '(min-width: 1024px) calc((100vw - 32px) * 0.388), (min-width: 768px) calc((100vw - 32px) * 0.4), calc(100vw - 32px)'
+  else
+    capture image_sizes
+      echo '(min-width: 1536px) calc(min(100vw - 270px, ' | append: settings.page_width | append: 'px) * 0.388), '
+      echo '(min-width: 1200px) calc((100vw - 100px) * 0.388), '
+      echo '(min-width: 1024px) calc((100vw - 32px) * 0.388), '
+      echo '(min-width: 768px) calc((100vw - 32px) * 0.4), calc(100vw - 32px)'
+    endcapture
+  endif
+
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
+-%}
+
+{%- if image != blank or show_placeholder -%}
+  <{{ motion_tag }}
+    class="product-overview__media product-overview__media--{{ s.image_position }} block"
+    {% if s.motion != 'none' %}
+      data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    <picture
+      class="product-overview__image media-wrapper hover-wrapper blocks-radius{% if show_placeholder %} bg-none{% endif %}"
+      style="--aspect-ratio-sm: {{ ratio_sm }}; --aspect-ratio-lg: {{ ratio_lg }};"
+    >
+      {%- if show_placeholder -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg absolute inset-0 w-full h-full hover-scale-up hover-scale-up--lg' }}
+      {%- else -%}
+        {%- if image_mobile != blank -%}
+          <source
+            media="(max-width: 767px)"
+            srcset="{{ image_mobile | image_url: width: 400 }} 400w, {{ image_mobile | image_url: width: 600 }} 600w, {{ image_mobile | image_url: width: 800 }} 800w, {{ image_mobile | image_url: width: 1000 }} 1000w, {{ image_mobile | image_url: width: 1200 }} 1200w"
+            sizes="{{ image_sizes_mobile }}"
+            width="{{ image_mobile.width }}"
+            height="{{ image_mobile.height }}"
+          >
+        {%- endif -%}
+        {{-
+          image
+          | image_url: width: 1600
+          | image_tag:
+            loading: loading,
+            sizes: image_sizes,
+            widths: '400,600,800,1000,1200,1400,1600',
+            class: 'motion-reduce absolute inset-0 w-full h-full hover-scale-up hover-scale-up--lg',
+            alt: image.alt,
+            is: 'image-lazy'
+        -}}
+      {%- endif -%}
+    </picture>
+    {%- content_for 'block', type: '_overview-image-caption', id: 'caption', fallback_text: fallback_caption, placeholder: placeholder -%}
+  </{{ motion_tag }}>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks._overview-image.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:general.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:blocks._overview-image.settings.image_mobile.label"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:general.image_position.desktop.label",
+      "default": "right",
+      "options": [
+        { "value": "left", "label": "t:general.image_position.options__left.label" },
+        { "value": "right", "label": "t:general.image_position.options__right.label" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:general.image_ratio.label",
+      "default": "adapt",
+      "options": [
+        { "value": "adapt", "label": "t:general.image_ratio.options__1.label" },
+        { "value": "1/1", "label": "t:general.image_ratio.options__2.label" },
+        { "value": "3/4", "label": "t:general.image_ratio.options__3.label" },
+        { "value": "4/3", "label": "t:general.image_ratio.options__4.label" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_ratio_mobile",
+      "label": "t:sections.product-overview.settings.image_ratio_mobile.label",
+      "default": "3/4",
+      "options": [
+        { "value": "adapt", "label": "t:general.image_ratio.options__1.label" },
+        { "value": "1/1", "label": "t:general.image_ratio.options__2.label" },
+        { "value": "3/4", "label": "t:general.image_ratio.options__3.label" },
+        { "value": "4/3", "label": "t:general.image_ratio.options__4.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
+      "options": [
+        { "value": "none", "label": "t:general.motion.options__none.label" },
+        { "value": "fade-in", "label": "t:general.motion.options__fade_in.label" },
+        { "value": "fade-up", "label": "t:general.motion.options__fade_up.label" },
+        { "value": "zoom-in", "label": "t:general.motion.options__zoom_in.label" },
+        { "value": "zoom-out", "label": "t:general.motion.options__zoom_out.label" }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 200,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
+    }
+  ]
+}
+{% endschema %}

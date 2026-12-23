@@ -1,0 +1,291 @@
+{{ 'section-countdown-promo-banner.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'countdown-promo-banner.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign s = section.settings
+  assign full = false
+  if s.container == 'full'
+    assign full = true
+  endif
+
+  # D-12 of F3: eager only in the first two template sections
+  assign loading = 'lazy'
+  if section.location == 'template' and section.index < 2
+    assign loading = 'eager'
+  endif
+
+  # Background (D-5): the desktop image at every width, the mobile one below 768 when both are set; a mobile
+  # image alone shows below 768 only
+  assign background = s.background_image | default: s.background_image_mobile
+  # Full bleeds to the edges; fixed is the page width less the page padding of each breakpoint (src/scss/global/_layout.scss)
+  assign background_sizes = '100vw'
+  assign background_sizes_mobile = '100vw'
+  unless full
+    assign background_sizes = '(min-width: 1536px) min(100vw - 270px, ' | append: settings.page_width | append: 'px), (min-width: 1200px) calc(100vw - 100px), calc(100vw - 32px)'
+    assign background_sizes_mobile = 'calc(100vw - 32px)'
+  endunless
+  # A hidden lazy image is never fetched: a mobile image alone stays lazy so 768 and up do not download it
+  assign background_loading = loading
+  if s.background_image == blank
+    assign background_loading = 'lazy'
+  endif
+
+  # Text, countdown and ticket are static private blocks: the merchant edits them, but cannot add, remove or
+  # reorder them. Stickers are the only dynamic blocks, at most 3 (D-6 of brief B4)
+  capture info
+    content_for 'block', type: '_countdown-promo-text', id: 'text'
+    content_for 'block', type: '_countdown-promo-timer', id: 'timer'
+  endcapture
+-%}
+{% style %}
+  .section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+{% endstyle %}
+<div
+  class="section section-{{ section.id }} section--padding{% unless full %} page-width{% endunless %}"
+  data-section="{{ section.id }}"
+>
+  <countdown-promo-banner class="countdown-promo countdown-promo--align-{{ s.content_alignment }} countdown-promo--align-mobile-{{ s.content_alignment_mobile }}{% if full %} countdown-promo--full{% else %} blocks-radius{% endif %} color-{{ s.color_scheme }} relative block">
+    {%- if background != blank -%}
+      <picture class="countdown-promo__background bg-image{% if s.background_image == blank %} countdown-promo__background--mobile-only{% endif %}">
+        {%- if s.background_image != blank and s.background_image_mobile != blank -%}
+          <source
+            media="(max-width: 767px)"
+            srcset="{{ s.background_image_mobile | image_url: width: 375 }} 375w, {{ s.background_image_mobile | image_url: width: 750 }} 750w, {{ s.background_image_mobile | image_url: width: 1100 }} 1100w"
+            sizes="{{ background_sizes_mobile }}"
+            width="{{ s.background_image_mobile.width }}"
+            height="{{ s.background_image_mobile.height }}"
+          >
+        {%- endif -%}
+        {{-
+          background
+          | image_url: width: 3840
+          | image_tag:
+            loading: background_loading,
+            sizes: background_sizes,
+            widths: '375,550,750,1100,1500,1780,2000,3000,3840',
+            is: 'image-lazy',
+            alt: ''
+        -}}
+      </picture>
+    {%- endif -%}
+    {%- if s.image_overlay_opacity > 0 -%}
+      <div class="bg-overlay" style="--color-overlay-alpha: {{ s.image_overlay_opacity }};"></div>
+    {%- endif -%}
+    {% content_for 'blocks' %}
+    <div class="countdown-promo__inner relative flex flex-col{% if full %} page-width page-width--full{% endif %}">
+      {%- if info != blank -%}
+        <div class="countdown-promo__info flex flex-col">
+          {{- info -}}
+        </div>
+      {%- endif -%}
+      {% content_for 'block', type: '_countdown-promo-code', id: 'code' %}
+    </div>
+  </countdown-promo-banner>
+</div>
+{% schema %}
+{
+  "name": "t:sections.countdown-promo-banner.name",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:general.container.label",
+      "options": [
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        },
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        }
+      ],
+      "default": "fixed"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:general.header__settings.content"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "t:general.content_alignment.label",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:general.content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.content_alignment.options__2.label"
+        },
+        {
+          "value": "end",
+          "label": "t:general.content_alignment.options__3.label"
+        },
+        {
+          "value": "space-between",
+          "label": "t:sections.countdown-promo-banner.settings.content_alignment.options__space_between.label"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment_mobile",
+      "label": "t:general.content_alignment.mobile.label",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:general.content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.content_alignment.options__2.label"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:general.background_image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "t:general.background_image.mobile.label"
+    },
+    {
+      "type": "range",
+      "id": "image_overlay_opacity",
+      "label": "t:general.image_overlay_opacity.label",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:general.padding.top.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:general.padding.bottom.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_countdown-promo-sticker"
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "t:sections.countdown-promo-banner.name",
+      "blocks": {
+        "text": {
+          "type": "_countdown-promo-text",
+          "static": true,
+          "settings": {
+            "text": "Save up to 30% on modern furniture"
+          }
+        },
+        "timer": {
+          "type": "_countdown-promo-timer",
+          "static": true
+        },
+        "code": {
+          "type": "_countdown-promo-code",
+          "static": true,
+          "settings": {
+            "discount_code": "FLASH30",
+            "button_label": "Copy Code"
+          }
+        },
+        "sticker-1": {
+          "type": "_countdown-promo-sticker"
+        },
+        "sticker-2": {
+          "type": "_countdown-promo-sticker",
+          "settings": {
+            "offset_x": 40,
+            "offset_y": 19,
+            "rotate": -13
+          }
+        }
+      },
+      "block_order": ["sticker-1", "sticker-2"]
+    }
+  ]
+}
+{% endschema %}

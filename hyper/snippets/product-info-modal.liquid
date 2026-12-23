@@ -1,0 +1,116 @@
+{%- doc -%}
+  Renders the centred modal of the product page Info modal block: icon, close button, heading,
+  description, up to 3 numbered steps, note, link and a "Got it" button. Steps with neither a
+  title nor a text are skipped and the numbers stay consecutive. When the heading is blank, the
+  row text names the dialog.
+
+  @param {object} block - The `info_modal` block of the main-product section
+  @param {string} modal_id - Id of the modal; the row button opens it with `aria-controls`
+
+  @example
+  {% render 'product-info-modal', block: block, modal_id: modal_id %}
+{%- enddoc -%}
+{%- liquid
+  assign modal_title_id = modal_id | append: '-Title'
+  assign step_number = 0
+  assign close_button_label = 'products.product.info_modal.close_button' | t
+-%}
+<basic-modal id="{{ modal_id }}" class="drawer modal product__info-modal" style="--modal-width: 50rem;" hidden>
+  <div class="fixed-overlay" aria-controls="{{ modal_id }}"></div>
+  <div
+    class="drawer__inner color-{{ settings.overlay_color_scheme }}"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="{{ modal_title_id }}"
+  >
+    <div class="drawer__body v-scrollable">
+      <div class="product__info-modal-top flex items-center">
+        {%- if block.settings.icon != 'none' -%}
+          <span class="product__info-modal-icon flex items-center justify-center shrink-0">
+            {%- render 'icons', icon: block.settings.icon, size: 'large' -%}
+          </span>
+        {%- endif -%}
+        <button
+          type="button"
+          class="drawer__close-btn"
+          aria-controls="{{ modal_id }}"
+          aria-label="{{ 'accessibility.close' | t }}"
+        >
+          {% render 'icon-close', size: 'large' %}
+        </button>
+      </div>
+      {%- if block.settings.heading != blank or block.settings.description != blank -%}
+        <div class="product__info-modal-header">
+          {%- if block.settings.heading != blank -%}
+            <h2 id="{{ modal_title_id }}" class="h3 m-0">{{ block.settings.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if block.settings.description != blank -%}
+            <div class="product__info-modal-description rte text-subtext">
+              {{ block.settings.description }}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if block.settings.heading == blank -%}
+        <span id="{{ modal_title_id }}" class="visually-hidden">{{ block.settings.row_text | escape }}</span>
+      {%- endif -%}
+      {%- capture steps -%}
+        {%- for i in (1..3) -%}
+          {%- liquid
+            assign step_title_key = 'step_' | append: i | append: '_title'
+            assign step_text_key = 'step_' | append: i | append: '_text'
+            assign step_title = block.settings[step_title_key]
+            assign step_text = block.settings[step_text_key]
+          -%}
+          {%- if step_title != blank or step_text != blank -%}
+            {%- assign step_number = step_number | plus: 1 -%}
+            <li class="product__info-modal-step flex">
+              <span class="product__info-modal-step-number font-body-bolder flex items-center justify-center shrink-0" aria-hidden="true">
+                {{- step_number -}}
+              </span>
+              <div class="product__info-modal-step-content flex-1">
+                {%- if step_title != blank -%}
+                  <p class="product__info-modal-step-title h6 m-0">{{ step_title | escape }}</p>
+                {%- endif -%}
+                {%- if step_text != blank -%}
+                  <p class="product__info-modal-step-text text-subtext m-0">
+                    {{- step_text | escape | newline_to_br -}}
+                  </p>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if step_number > 0 -%}
+        <ol class="product__info-modal-steps flex flex-col m-0">
+          {{- steps -}}
+        </ol>
+      {%- endif -%}
+      {%- if block.settings.note != blank -%}
+        <p class="product__info-modal-note text-subtext m-0">{{ block.settings.note | escape }}</p>
+      {%- endif -%}
+      <div class="product__info-modal-footer flex items-center">
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}" class="product__info-modal-link">
+            {%- if block.settings.link_text != blank -%}
+              {{- block.settings.link_text | escape -}}
+            {%- else -%}
+              {{- 'products.product.view_details' | t -}}
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+        {% capture close_button_attributes %}
+          type="button" aria-controls="{{ modal_id }}"
+        {% endcapture %}
+        {% render 'button',
+          button_tag: 'button',
+          button_style: 'btn--primary',
+          button_label: close_button_label,
+          additional_classes: 'product__info-modal-close',
+          additional_attributes: close_button_attributes
+        %}
+      </div>
+    </div>
+  </div>
+</basic-modal>

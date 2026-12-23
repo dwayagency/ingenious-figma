@@ -1,0 +1,48 @@
+{%- doc -%}
+  Placeholder product card of the style quiz, shown while the results load. It mirrors the frame of `card-product`
+  (style, card colour scheme, image ratio) and the rows every product has when their setting is on (category, title,
+  price), so the real cards replace it without the layout jumping. Rows that depend on product data (specs, colour
+  swatches, a second title line) are not drawn. Each row carries the real row's type class and a non-breaking space
+  and no padding, so it has the real line height; the grey bar is drawn inside it by the stylesheet. It has nothing
+  focusable; the wrapping `<li>` is `aria-hidden`.
+  Used by the `<template data-quiz-skeleton-template>` of `product-quiz-results-markup`.
+
+  @example
+  {% render 'product-quiz-result-skeleton' %}
+{%- enddoc -%}
+{%- liquid
+  assign pcard_style = settings.pcard_style
+  assign skeleton_ratio = settings.pcard_image_ratio | default: '1'
+  if skeleton_ratio == 'adapt'
+    # card-product uses the product's own ratio; a product-less placeholder falls back to square, like it does.
+    assign skeleton_ratio = '1'
+  endif
+
+  # Same rule as card-product: the card inherits the parent scheme when their backgrounds are equal.
+  assign color_scheme_first = settings.color_schemes | first
+  assign parent_background = color_scheme_first.settings.background | downcase
+  assign card_background = settings.pcard_color_scheme.settings.background | downcase
+  assign color_inherit = false
+  if parent_background == card_background
+    assign color_inherit = true
+  endif
+-%}
+<div
+  class="product-quiz-skeleton product-card product-card-style-{{ pcard_style }}{% if pcard_style == 'card' %} color-{{ settings.pcard_color_scheme }}{% endif %}{% if color_inherit %} color-inherit{% endif %}"
+>
+  <div class="product-card__wrapper h-full">
+    <div class="product-card__image-wrapper bg-none">
+      {%- comment -%} no-empty: the theme hides every `div:empty`, which would collapse the image block {%- endcomment -%}
+      <div class="product-quiz-skeleton__media media-wrapper no-empty" style="--aspect-ratio: {{ skeleton_ratio }}"></div>
+    </div>
+    <div class="product-card__info text-{{ settings.pcard_content_alignment }}">
+      {%- if settings.pcard_show_vendor or settings.pcard_show_type -%}
+        <span class="product-quiz-skeleton__line product-quiz-skeleton__line--category text-sm-extra">&nbsp;</span>
+      {%- endif -%}
+      <span class="product-quiz-skeleton__line product-quiz-skeleton__line--title text-pcard-title">&nbsp;</span>
+      {%- if settings.pcard_show_price -%}
+        <span class="product-quiz-skeleton__line product-quiz-skeleton__line--price">&nbsp;</span>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

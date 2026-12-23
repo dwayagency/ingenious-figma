@@ -1,0 +1,23 @@
+{%- doc -%}
+  One quiz result: the theme's product card (quick add visible on mobile too). Shared by the data endpoint
+  (sections/section-rendering-product-quiz.liquid) and the theme-editor preview of the results block, so both
+  render the same result. The `data-quiz-product-id` root is what `<fx-recommendation-quiz>` re-orders to its ranking.
+
+  @param {object} [product] - The product. Blank renders the onboarding placeholder card.
+  @param {number} [index] - 1-based position, cycles the placeholder art (editor preview only).
+
+  @example
+  {% render 'product-quiz-result', product: product %}
+{%- enddoc -%}
+<div class="product-quiz-results__product" data-quiz-product-id="{{ product.id }}">
+  {%- if product != blank -%}
+    {%- render 'card-product',
+      product: product,
+      image_sizes: '(min-width: 1280px) 230px, (min-width: 768px) 25vw, 70vw',
+      quick_view_suffix: 'quiz',
+      mobile_hide_quick_add: false
+    -%}
+  {%- else -%}
+    {%- render 'card-product-placeholder', current: index -%}
+  {%- endif -%}
+</div>

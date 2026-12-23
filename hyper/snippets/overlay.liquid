@@ -1,0 +1,35 @@
+{% doc %}
+  A full-bleed overlay over an image: a flat colour or a gradient.
+
+  Both types paint through the same `--overlay-color` custom property, because `background`
+  accepts a gradient wherever it accepts a colour (the `.overlay` rule is in `_helper.scss`).
+  The element is empty, so it carries `no-empty`: the theme hides every other empty `div`.
+
+  @param {string} [overlay_type] - `'gradient'` uses `overlay_gradient`; anything else uses `overlay_color`.
+  @param {string} [overlay_color] - Overlay colour. Defaults to a 25% black scrim.
+  @param {string} [overlay_gradient] - CSS gradient, used only when `overlay_type` is `'gradient'`.
+    Defaults to a transparent to 60% black vertical scrim.
+  @param {string} [classes] - Extra classes for the element.
+
+  @example
+  {% render 'overlay',
+    overlay_type: block.settings.overlay_type,
+    overlay_color: block.settings.overlay_color,
+    overlay_gradient: block.settings.overlay_gradient,
+    classes: 'card__overlay'
+  %}
+{% enddoc %}
+
+{%- liquid
+  if overlay_type == 'gradient'
+    assign overlay_bg = overlay_gradient | default: 'linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 100%)'
+  else
+    assign overlay_bg = overlay_color | default: 'rgba(0, 0, 0, 0.25)'
+  endif
+-%}
+
+<div
+  class="overlay no-empty{% if classes != blank %} {{ classes }}{% endif %}"
+  style="--overlay-color: {{ overlay_bg }};"
+  aria-hidden="true"
+></div>

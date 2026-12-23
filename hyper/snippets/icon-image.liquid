@@ -1,0 +1,22 @@
+{%- doc -%}
+  Renders the Image icon (Phosphor regular): the "open gallery" mark on the 3D product showcase's image stack.
+
+  @param {string} [size] - Icon size class suffix (icon--<size>), default 'medium'
+  @param {string} [classes] - Extra classes
+
+  @example
+  {% render 'icon-image', size: 'large' %}
+{%- enddoc -%}
+<svg
+  class="icon icon-image icon--{{ size | default: 'medium' }} icon--thick {{ classes }}"
+  aria-hidden="true"
+  focusable="false"
+  viewBox="0 0 20 20"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <rect x="2.5" y="3.75" width="15" height="12.5" rx="0.625" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="12.19" cy="7.81" r="0.94" fill="currentColor"/>
+  <path d="M2.5 13.6L6.97 9.13C7.21 8.88 7.61 8.88 7.85 9.13L15 16.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11.5 12.8L13.53 10.77C13.77 10.53 14.17 10.53 14.41 10.77L17.5 13.86" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

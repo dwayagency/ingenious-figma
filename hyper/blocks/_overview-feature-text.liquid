@@ -1,0 +1,78 @@
+{%- doc -%}
+  The description of a Product overview feature (rich text).
+
+  @param {string} [fallback_html] - The feature's rich text as HTML (from `metafield_tag`), shown when the text
+    setting is empty.
+  @param {boolean} [placeholder] - The product has no overview: an empty description shows the neutral placeholder.
+
+  @example
+  {% content_for 'block', type: '_overview-feature-text', id: 'description', fallback_html: feature_text, placeholder: false %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  assign text = s.text | default: fallback_html
+  if text == blank and placeholder
+    assign placeholder_text = 'products.overview.placeholder_feature_text' | t | escape
+    assign text = '<p>' | append: placeholder_text | append: '</p>'
+  endif
+-%}
+
+{%- if text != blank -%}
+  <div
+    class="product-overview__item-desc rte {{ s.text_size }}{% if s.text_color == 'subtext' %} text-subtext{% endif %}"
+    {{ block.shopify_attributes }}
+  >
+    {{- text -}}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks._overview-feature-text.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:blocks._overview-feature-text.settings.text.label"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:general.text_size.text.label",
+      "default": "text-base",
+      "options": [
+        {
+          "value": "text-sm",
+          "label": "t:general.text_size.options__small.label"
+        },
+        {
+          "value": "text-base",
+          "label": "t:general.text_size.options__base.label"
+        },
+        {
+          "value": "text-lg",
+          "label": "t:general.text_size.options__large.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "label": "t:blocks.text.settings.text_color.label",
+      "default": "subtext",
+      "options": [
+        {
+          "value": "text",
+          "label": "t:blocks.text.settings.text_color.options__text.label"
+        },
+        {
+          "value": "subtext",
+          "label": "t:blocks.text.settings.text_color.options__subtext.label"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

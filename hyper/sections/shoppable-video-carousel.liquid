@@ -1,0 +1,1025 @@
+{%- liquid
+  assign heading_label = section.settings.heading | strip_html | strip
+  assign header_class = ''
+  if section.settings.section_header_alignment != 'center'
+    assign header_class = 'shoppable-video__header-row'
+  endif
+  assign motion_delay = 50
+  assign quick_view_modals = ''
+
+  # Sections saved before "Show avatar" existed keep showing avatars.
+  assign show_avatar = section.settings.show_avatar
+  if show_avatar == nil
+    assign show_avatar = true
+  endif
+
+  assign video_ratio = section.settings.video_ratio
+  assign video_ratio_mobile = section.settings.video_ratio_mobile
+  assign first_video = blank
+  for block in section.blocks
+    if block.settings.video != blank
+      assign first_video = block.settings.video
+      break
+    endif
+  endfor
+  if video_ratio == 'adapt'
+    assign video_ratio = first_video.aspect_ratio | default: '4/5'
+  endif
+  if video_ratio_mobile == 'adapt'
+    assign video_ratio_mobile = first_video.aspect_ratio | default: '4/5'
+  endif
+-%}
+
+{%- if section.blocks.size > 0 -%}
+  {{ 'section-shoppable-video-carousel.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'shoppable-video-carousel.js' | asset_url }}" defer="defer"></script>
+
+  {% style %}
+    .section-{{ section.id }} {
+      {% render 'section-padding', settings: section.settings %}
+      --svc-ratio: {{ video_ratio }};
+      --svc-ratio-mobile: {{ video_ratio_mobile }};
+    }
+  {% endstyle %}
+
+  <div class="section section-{{ section.id }} section--padding shoppable-video color-{{ section.settings.color_scheme }}">
+    <shoppable-video-carousel class="block" data-section-id="{{ section.id }}" data-autoplay="{{ section.settings.enable_video_autoplay }}">
+      <div class="shoppable-video__header page-width page-width--{{ section.settings.container }}">
+        {%- render 'section-heading',
+          section_settings: section.settings,
+          spacing: 'none',
+          custom_css_class: header_class,
+          button_visible: true,
+          button_label: section.settings.button_label,
+          button_link: section.settings.button_link,
+          button_style: section.settings.button_style,
+          button_icon: section.settings.button_icon
+        -%}
+      </div>
+
+      <div class="shoppable-video__row swiper-show-nav-on-hover{% if section.settings.container == 'full' %} shoppable-video__row--full{% endif %}">
+        <ul
+          class="shoppable-video__track page-width page-width--{{ section.settings.container }} flex"
+          {% if heading_label != blank %}
+            aria-label="{{ heading_label | escape }}"
+          {% endif %}
+          role="list"
+        >
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign motion_delay = motion_delay | plus: 50
+              assign video = block.settings.video
+              assign video_url = block.settings.video_url
+              # A Shopify-hosted video wins; the YouTube / Vimeo URL is the fallback (as in the `video` snippet).
+              assign has_video = false
+              if video != blank or video_url != blank
+                assign has_video = true
+              endif
+              assign handle = block.settings.handle | strip
+              assign label_handle = handle | default: section.settings.heading | strip_html | strip | default: forloop.index
+              assign product = block.settings.product
+
+              # "Show product" on with no product picked: the pill shows a sample product (onboarding).
+              assign show_product = block.settings.show_product
+              if show_product == nil
+                assign show_product = true
+              endif
+              if show_product == false
+                assign product = nil
+              endif
+              assign product_placeholder = false
+              if show_product and product == blank
+                assign product_placeholder = true
+              endif
+
+              assign loading = 'lazy'
+              assign fetchpriority = 'auto'
+              if forloop.index == 1 and section.index < 2
+                assign loading = 'eager'
+                assign fetchpriority = 'high'
+              endif
+            -%}
+            <li
+              class="shoppable-video__item shrink-0"
+              data-index="{{ forloop.index0 }}"
+              {{ block.shopify_attributes }}
+            >
+              <motion-element
+                class="shoppable-video__card blocks-radius relative block"
+                data-motion="fade-up"
+                data-motion-delay="{{ motion_delay }}"
+              >
+                {%- comment -%} inert: a YouTube / Vimeo iframe would otherwise take keyboard focus inside this hidden layer. {%- endcomment -%}
+                <div class="shoppable-video__media absolute" aria-hidden="true" inert>
+                  {%- if has_video -%}
+                    {%- render 'video',
+                      video: video,
+                      video_url: video_url,
+                      cover_image: block.settings.cover_image,
+                      muted: true,
+                      loop: true,
+                      controls: false,
+                      show_play_button: false,
+                      loading: loading,
+                      fetchpriority: fetchpriority,
+                      sizes: '(min-width: 1280px) 370px, (min-width: 1024px) 330px, (min-width: 768px) 300px, 72vw',
+                      classes: 'shoppable-video__video h-full'
+                    -%}
+                  {%- elsif block.settings.cover_image != blank -%}
+                    <div class="media-wrapper h-full">
+                      {{-
+                        block.settings.cover_image
+                        | image_url: width: 1100
+                        | image_tag:
+                          loading: loading,
+                          fetchpriority: fetchpriority,
+                          widths: '300, 400, 500, 600, 740, 900, 1100',
+                          sizes: '(min-width: 1280px) 370px, (min-width: 1024px) 330px, (min-width: 768px) 300px, 72vw',
+                          is: 'image-lazy',
+                          alt: ''
+                      -}}
+                    </div>
+                  {%- else -%}
+                    <div class="media-wrapper h-full">
+                      {{- 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg w-full h-full' -}}
+                    </div>
+                  {%- endif -%}
+                </div>
+                <div class="shoppable-video__overlay no-empty absolute"></div>
+
+                <div class="shoppable-video__content relative flex flex-col h-full">
+                  <div class="shoppable-video__top flex">
+                    {%- if show_avatar or handle != blank -%}
+                      {%- if block.settings.link != blank -%}
+                        <a href="{{ block.settings.link }}" class="shoppable-video__author flex" aria-label="{{ label_handle | escape }}">
+                      {%- else -%}
+                        <div class="shoppable-video__author flex">
+                      {%- endif -%}
+                      {%- if show_avatar -%}
+                        <span class="shoppable-video__avatar rounded shrink-0">
+                          {%- if block.settings.avatar != blank -%}
+                            {{-
+                              block.settings.avatar
+                              | image_url: width: 120
+                              | image_tag: loading: 'lazy', widths: '38, 76, 114', sizes: '38px', is: 'image-lazy', alt: ''
+                            -}}
+                          {%- else -%}
+                            {{- 'image' | placeholder_svg_tag: 'placeholder-svg' -}}
+                          {%- endif -%}
+                        </span>
+                      {%- endif -%}
+                      {%- if handle != blank -%}
+                        <span class="shoppable-video__handle text-base text-limit-1-line">{{ handle | escape }}</span>
+                      {%- endif -%}
+                      {%- if block.settings.link != blank -%}
+                        </a>
+                      {%- else -%}
+                        </div>
+                      {%- endif -%}
+                    {%- endif -%}
+
+                    {%- if has_video -%}
+                      <div class="shoppable-video__controls flex shrink-0 no-js-hidden">
+                        <button
+                          type="button"
+                          class="shoppable-video__control glass glass--shine"
+                          data-action="mute"
+                          aria-pressed="true"
+                          aria-label="{{ 'accessibility.mute_video' | t: handle: label_handle | escape }}"
+                        >
+                          <svg class="icon icon--small shoppable-video__icon-muted" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M10.22 1.55063C10.1358 1.50953 10.0418 1.49289 9.94868 1.50262C9.85553 1.51234 9.76698 1.54803 9.69312 1.60563L5.32812 5H2.5C2.23478 5 1.98043 5.10536 1.79289 5.29289C1.60536 5.48043 1.5 5.73478 1.5 6V10C1.5 10.2652 1.60536 10.5196 1.79289 10.7071C1.98043 10.8946 2.23478 11 2.5 11H5.32812L9.69312 14.3944C9.78069 14.463 9.88876 14.5002 10 14.5C10.1326 14.5 10.2598 14.4473 10.3536 14.3536C10.4473 14.2598 10.5 14.1326 10.5 14V2C10.5001 1.9064 10.4739 1.81465 10.4244 1.73521C10.3749 1.65576 10.3041 1.59181 10.22 1.55063Z" fill="currentColor"/>
+                            <path d="M14.7069 8L15.8538 6.85375C15.9476 6.75993 16.0003 6.63268 16.0003 6.5C16.0003 6.36732 15.9476 6.24007 15.8538 6.14625C15.7599 6.05243 15.6327 5.99972 15.5 5.99972C15.3673 5.99972 15.2401 6.05243 15.1463 6.14625L14 7.29313L12.8538 6.14625C12.7599 6.05243 12.6327 5.99972 12.5 5.99972C12.3673 5.99972 12.2401 6.05243 12.1463 6.14625C12.0524 6.24007 11.9997 6.36732 11.9997 6.5C11.9997 6.63268 12.0524 6.75993 12.1463 6.85375L13.2931 8L12.1463 9.14625C12.0524 9.24007 11.9997 9.36732 11.9997 9.5C11.9997 9.63268 12.0524 9.75993 12.1463 9.85375C12.2401 9.94757 12.3673 10.0003 12.5 10.0003C12.6327 10.0003 12.7599 9.94757 12.8538 9.85375L14 8.70688L15.1463 9.85375C15.2401 9.94757 15.3673 10.0003 15.5 10.0003C15.6327 10.0003 15.7599 9.94757 15.8538 9.85375C15.9476 9.75993 16.0003 9.63268 16.0003 9.5C16.0003 9.36732 15.9476 9.24007 15.8538 9.14625L14.7069 8Z" fill="currentColor"/>
+                          </svg>
+                          <svg class="icon icon--small shoppable-video__icon-unmuted" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M10.22 1.55063C10.1358 1.50953 10.0418 1.49289 9.94868 1.50262C9.85553 1.51234 9.76698 1.54803 9.69312 1.60563L5.32812 5H2.5C2.23478 5 1.98043 5.10536 1.79289 5.29289C1.60536 5.48043 1.5 5.73478 1.5 6V10C1.5 10.2652 1.60536 10.5196 1.79289 10.7071C1.98043 10.8946 2.23478 11 2.5 11H5.32812L9.69312 14.3944C9.78069 14.463 9.88876 14.5002 10 14.5C10.1326 14.5 10.2598 14.4473 10.3536 14.3536C10.4473 14.2598 10.5 14.1326 10.5 14V2C10.5001 1.9064 10.4739 1.81465 10.4244 1.73521C10.3749 1.65576 10.3041 1.59181 10.22 1.55063Z" fill="currentColor"/>
+                            <path d="M12 5.8a3.4 3.4 0 0 1 0 4.4M13.6 3.9a6 6 0 0 1 0 8.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                          </svg>
+                        </button>
+                        <button
+                          type="button"
+                          class="shoppable-video__control glass glass--shine"
+                          data-action="toggle"
+                          data-label-pause="{{ 'accessibility.pause_video' | t: handle: label_handle | escape }}"
+                          data-label-play="{{ 'accessibility.play_video_by' | t: handle: label_handle | escape }}"
+                          aria-label="{{ 'accessibility.pause_video' | t: handle: label_handle | escape }}"
+                        >
+                          <svg class="icon icon--small shoppable-video__icon-pause" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M13.5 3V13C13.5 13.2652 13.3946 13.5196 13.2071 13.7071C13.0196 13.8946 12.7652 14 12.5 14H10C9.73478 14 9.48043 13.8946 9.29289 13.7071C9.10536 13.5196 9 13.2652 9 13V3C9 2.73478 9.10536 2.48043 9.29289 2.29289C9.48043 2.10536 9.73478 2 10 2H12.5C12.7652 2 13.0196 2.10536 13.2071 2.29289C13.3946 2.48043 13.5 2.73478 13.5 3ZM6 2H3.5C3.23478 2 2.98043 2.10536 2.79289 2.29289C2.60536 2.48043 2.5 2.73478 2.5 3V13C2.5 13.2652 2.60536 13.5196 2.79289 13.7071C2.98043 13.8946 3.23478 14 3.5 14H6C6.26522 14 6.51957 13.8946 6.70711 13.7071C6.89464 13.5196 7 13.2652 7 13V3C7 2.73478 6.89464 2.48043 6.70711 2.29289C6.51957 2.10536 6.26522 2 6 2Z" fill="currentColor"/>
+                          </svg>
+                          <svg class="icon icon--small shoppable-video__icon-play" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M5 3.2v9.6L13 8 5 3.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                          </svg>
+                        </button>
+                      </div>
+                    {%- endif -%}
+                  </div>
+
+                  {%- if product != blank -%}
+                    {%- liquid
+                      assign variant = product.selected_or_first_available_variant
+                      assign product_form_id = 'ShoppableVideoForm-' | append: section.id | append: '-' | append: block.id
+                      assign quick_view_modal_id = 'QuickView-' | append: product.id | append: '-' | append: section.id | append: '-' | append: block.id
+                      assign qty_rules = false
+                      if variant.quantity_rule.min > 1 or variant.quantity_rule.max != null or variant.quantity_rule.increment > 1
+                        assign qty_rules = true
+                      endif
+                      assign needs_options = false
+                      if product.variants.size > 1 or qty_rules
+                        assign needs_options = true
+                      endif
+                      assign open_quick_view = false
+                      if needs_options and settings.pcard_choose_options_actions == 'open_popup'
+                        assign open_quick_view = true
+                      endif
+                      assign add_label = 'accessibility.add_to_cart_product' | t: product: product.title | escape
+                    -%}
+                    <div class="shoppable-video__pill {% if section.settings.rounded_product_card %}rounded{% else %}blocks-radius-sm{% endif %} relative flex color-{{ section.settings.card_color_scheme }}">
+                      <a href="{{ product.url }}" class="shoppable-video__pill-link reversed-link flex flex-1">
+                        <span class="shoppable-video__pill-image {% if section.settings.rounded_product_card %}rounded{% else %}blocks-radius-sm{% endif %} shrink-0">
+                          {%- if product.featured_media != blank -%}
+                            {{-
+                              product.featured_media
+                              | image_url: width: 150
+                              | image_tag: loading: 'lazy', widths: '50, 100, 150', sizes: '50px', is: 'image-lazy', alt: ''
+                            -}}
+                          {%- else -%}
+                            {{- 'product-1' | placeholder_svg_tag: 'placeholder-svg w-full h-full' -}}
+                          {%- endif -%}
+                        </span>
+                        <span class="shoppable-video__pill-info flex flex-col flex-1">
+                          <span class="shoppable-video__pill-title text-pcard-title"><span class="reversed-link__text text-limit-1-line">{{ product.title | escape }}</span></span>
+                          {%- render 'price', product: product, use_variant: true, price_class: 'shoppable-video__price' -%}
+                        </span>
+                      </a>
+
+                      <div class="shoppable-video__atc shrink-0">
+                        {%- if needs_options -%}
+                          {%- if open_quick_view -%}
+                            <button
+                              type="button"
+                              class="shoppable-video__atc-button btn btn--primary no-js-hidden"
+                              aria-controls="{{ quick_view_modal_id }}"
+                              aria-haspopup="dialog"
+                              aria-label="{{ 'products.product.choose_options' | t }}: {{ product.title | escape }}"
+                            >
+                              <span class="btn__text">{%- render 'icon-cart', name: settings.cart_icon, size: 'large' -%}</span>
+                            </button>
+                          {%- else -%}
+                            <a
+                              href="{{ product.url }}"
+                              class="shoppable-video__atc-button btn btn--primary"
+                              aria-label="{{ 'products.product.choose_options' | t }}: {{ product.title | escape }}"
+                            >
+                              <span class="btn__text">{%- render 'icon-cart', name: settings.cart_icon, size: 'large' -%}</span>
+                            </a>
+                          {%- endif -%}
+                        {%- else -%}
+                          {%- form 'product',
+                            product,
+                            id: product_form_id,
+                            class: 'shoppable-video__form',
+                            novalidate: 'novalidate',
+                            data-type: 'add-to-cart-form',
+                            is: 'product-form'
+                          -%}
+                            <input
+                              type="hidden"
+                              name="id"
+                              value="{{- variant.id -}}"
+                              class="product-variant-id"
+                              {% if variant.available == false %}
+                                disabled
+                              {% endif %}
+                            >
+                            <button
+                              id="{{ product_form_id }}-submit"
+                              type="submit"
+                              name="add"
+                              class="shoppable-video__atc-button btn btn--primary"
+                              {% if variant.available == false %}
+                                disabled
+                                aria-label="{{ 'products.product.sold_out' | t }}: {{ product.title | escape }}"
+                              {% else %}
+                                aria-label="{{ add_label }}"
+                              {% endif %}
+                            >
+                              <span class="btn__text">{%- render 'icon-cart', name: settings.cart_icon, size: 'large' -%}</span>
+                              {% render 'loading-spinner' %}
+                            </button>
+                          {%- endform -%}
+                        {%- endif -%}
+                      </div>
+                    </div>
+                    {%- if open_quick_view -%}
+                      {%- capture quick_view_modals -%}
+                        {{- quick_view_modals -}}
+                        {%- render 'quick-view-modal', modal_id: quick_view_modal_id, product: product -%}
+                      {%- endcapture -%}
+                    {%- endif -%}
+                  {%- elsif product_placeholder -%}
+                    {%- comment -%} A sample product, not a link: shows the pill until a product is picked. {%- endcomment -%}
+                    <div class="shoppable-video__pill {% if section.settings.rounded_product_card %}rounded{% else %}blocks-radius-sm{% endif %} relative flex color-{{ section.settings.card_color_scheme }}">
+                      <div class="shoppable-video__pill-link flex flex-1">
+                        <span class="shoppable-video__pill-image {% if section.settings.rounded_product_card %}rounded{% else %}blocks-radius-sm{% endif %} shrink-0">
+                          {{- 'product-1' | placeholder_svg_tag: 'placeholder-svg w-full h-full' -}}
+                        </span>
+                        <span class="shoppable-video__pill-info flex flex-col flex-1">
+                          <span class="shoppable-video__pill-title text-pcard-title"><span class="text-limit-1-line">{{ 'onboarding.product_title' | t }}</span></span>
+                          {%- render 'price', price_class: 'shoppable-video__price' -%}
+                        </span>
+                      </div>
+                      <div class="shoppable-video__atc shrink-0" aria-hidden="true">
+                        <span class="shoppable-video__atc-button btn btn--primary pointer-events-none">
+                          <span class="btn__text">{%- render 'icon-cart', name: settings.cart_icon, size: 'large' -%}</span>
+                        </span>
+                      </div>
+                    </div>
+                  {%- endif -%}
+                </div>
+              </motion-element>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="shoppable-video__nav swiper-controls swiper-controls--nav-floating no-js-hidden" hidden>
+          <button
+            type="button"
+            class="shoppable-video__nav-button swiper-button swiper-button-prev btn swiper-button--drop-shadow"
+            name="previous"
+            aria-label="{{ 'general.slider.previous_slide' | t }}"
+            disabled
+          >
+            <span class="btn__text">{% render 'icon-caret-left' %}</span>
+          </button>
+          <button
+            type="button"
+            class="shoppable-video__nav-button swiper-button swiper-button-next btn swiper-button--drop-shadow"
+            name="next"
+            aria-label="{{ 'general.slider.next_slide' | t }}"
+          >
+            <span class="btn__text">{% render 'icon-caret-right' %}</span>
+          </button>
+        </div>
+      </div>
+      {%- comment -%} Outside the cards: a card is its own stacking context (isolation), which would trap the fixed modal under later cards. {%- endcomment -%}
+      {{- quick_view_modals -}}
+    </shoppable-video-carousel>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.shoppable-video-carousel.name",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:general.container.label",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        }
+      ],
+      "default": "fixed"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:general.section_header.content"
+    },
+    {
+      "type": "select",
+      "id": "section_header_alignment",
+      "label": "t:general.text_alignment.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:general.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:general.text_alignment.options__3.label"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "section_header_alignment_mobile",
+      "label": "t:general.text_alignment.mobile.label",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "t:general.text_alignment.options__4.label"
+        },
+        {
+          "value": "left",
+          "label": "t:general.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:general.text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:general.text_alignment.options__3.label"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "select",
+      "id": "heading_width",
+      "label": "t:general.heading_max_width.label",
+      "info": "t:general.width_type.info",
+      "default": "fill",
+      "options": [
+        {
+          "value": "fill",
+          "label": "t:general.width_type.options__fill.label"
+        },
+        {
+          "value": "px",
+          "label": "t:general.width_type.options__px.label"
+        },
+        {
+          "value": "percent",
+          "label": "t:general.width_type.options__percent.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "heading_width_px",
+      "label": "t:general.heading_max_width.max.label",
+      "min": 400,
+      "max": 1400,
+      "step": 10,
+      "unit": "px",
+      "default": 880,
+      "visible_if": "{{ section.settings.heading_width == 'px' }}"
+    },
+    {
+      "type": "range",
+      "id": "heading_width_percent",
+      "label": "t:general.heading_max_width.max.label",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.heading_width == 'percent' }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "t:general.subheading.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:general.heading.label",
+      "default": "Shoppable videos",
+      "info": "t:general.heading.info"
+    },
+    {
+      "type": "select",
+      "id": "highlight_style",
+      "label": "t:general.highlight_text.highlight_style.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.highlight_text.highlight_style.options.option__1.label"
+        },
+        {
+          "value": "hand_drawn_circle",
+          "label": "t:general.highlight_text.highlight_style.options.option__2.label"
+        },
+        {
+          "value": "thick_underline",
+          "label": "t:general.highlight_text.highlight_style.options.option__3.label"
+        },
+        {
+          "value": "wave_underline",
+          "label": "t:general.highlight_text.highlight_style.options.option__4.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "highlight_font_style",
+      "label": "t:general.highlight_text.highlight_font_style.label",
+      "options": [
+        {
+          "value": "italic",
+          "label": "t:general.highlight_text.highlight_font_style.options.option__1.label"
+        },
+        {
+          "value": "normal",
+          "label": "t:general.highlight_text.highlight_font_style.options.option__2.label"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "highlight_style_color",
+      "label": "t:general.highlight_text.highlight_style_color.label"
+    },
+    {
+      "type": "color",
+      "id": "highlight_text_color",
+      "label": "t:general.highlight_text.highlight_text_color.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.text_size.heading.label",
+      "options": [
+        {
+          "value": "h5",
+          "label": "t:general.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:general.text_size.options__h1.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:general.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:general.text_size.options__hd1.label"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:general.heading_tag.label",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:general.heading_tag.options__h1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.heading_tag.options__h2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.heading_tag.options__h3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.heading_tag.options__h4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:general.heading_tag.options__h5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:general.heading_tag.options__h6.label"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:general.button.button_label.label",
+      "default": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:general.button.button_link.label"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:general.button.button_style.label",
+      "options": [
+        {
+          "value": "btn--primary",
+          "label": "t:general.button.button_style.options__1.label"
+        },
+        {
+          "value": "btn--secondary",
+          "label": "t:general.button.button_style.options__2.label"
+        },
+        {
+          "value": "btn--underline",
+          "label": "t:general.button.button_style.options__4.label"
+        },
+        {
+          "value": "btn--plain",
+          "label": "t:general.button.button_style.options__7.label"
+        }
+      ],
+      "default": "btn--plain"
+    },
+    {
+      "type": "select",
+      "id": "button_icon",
+      "label": "t:general.button.button_icon.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.button.button_icon.options__1.label"
+        },
+        {
+          "value": "caret-right",
+          "label": "t:general.button.button_icon.options__2.label"
+        },
+        {
+          "value": "caret-left",
+          "label": "t:general.button.button_icon.options__22.label"
+        },
+        {
+          "value": "arrow-right",
+          "label": "t:general.button.button_icon.options__3.label"
+        },
+        {
+          "value": "arrow-left",
+          "label": "t:general.button.button_icon.options__23.label"
+        },
+        {
+          "value": "close",
+          "label": "t:general.button.button_icon.options__4.label"
+        },
+        {
+          "value": "home",
+          "label": "t:general.button.button_icon.options__5.label"
+        },
+        {
+          "value": "search",
+          "label": "t:general.button.button_icon.options__6.label"
+        },
+        {
+          "value": "hamburger",
+          "label": "t:general.button.button_icon.options__7.label"
+        },
+        {
+          "value": "pencil",
+          "label": "t:general.button.button_icon.options__8.label"
+        },
+        {
+          "value": "plus",
+          "label": "t:general.button.button_icon.options__9.label"
+        },
+        {
+          "value": "cart",
+          "label": "t:general.button.button_icon.options__10.label"
+        },
+        {
+          "value": "account",
+          "label": "t:general.button.button_icon.options__11.label"
+        },
+        {
+          "value": "sign-in",
+          "label": "t:general.button.button_icon.options__12.label"
+        },
+        {
+          "value": "chat",
+          "label": "t:general.button.button_icon.options__13.label"
+        },
+        {
+          "value": "download",
+          "label": "t:general.button.button_icon.options__14.label"
+        },
+        {
+          "value": "upload",
+          "label": "t:general.button.button_icon.options__15.label"
+        },
+        {
+          "value": "heart",
+          "label": "t:general.button.button_icon.options__16.label"
+        },
+        {
+          "value": "play-outline",
+          "label": "t:general.button.button_icon.options__17.label"
+        },
+        {
+          "value": "pause",
+          "label": "t:general.button.button_icon.options__18.label"
+        },
+        {
+          "value": "stop",
+          "label": "t:general.button.button_icon.options__19.label"
+        },
+        {
+          "value": "speaker",
+          "label": "t:general.button.button_icon.options__20.label"
+        },
+        {
+          "value": "setting",
+          "label": "t:general.button.button_icon.options__21.label"
+        }
+      ],
+      "default": "caret-right"
+    },
+    {
+      "type": "header",
+      "content": "t:general.video.name"
+    },
+    {
+      "type": "select",
+      "id": "video_ratio",
+      "label": "t:general.video.video_ratio.label",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:general.video.video_ratio.options__1.label"
+        },
+        {
+          "value": "1/1",
+          "label": "t:general.video.video_ratio.options__2.label"
+        },
+        {
+          "value": "4/3",
+          "label": "t:general.video.video_ratio.options__3.label"
+        },
+        {
+          "value": "3/4",
+          "label": "t:general.image_ratio.options__3.label"
+        },
+        {
+          "value": "4/5",
+          "label": "t:general.video.video_ratio.options__4.label"
+        },
+        {
+          "value": "16/9",
+          "label": "t:general.video.video_ratio.options__5.label"
+        },
+        {
+          "value": "9/16",
+          "label": "t:general.video.video_ratio.options__6.label"
+        }
+      ],
+      "default": "4/5"
+    },
+    {
+      "type": "select",
+      "id": "video_ratio_mobile",
+      "label": "t:general.video.video_ratio.mobile.label",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:general.video.video_ratio.options__1.label"
+        },
+        {
+          "value": "1/1",
+          "label": "t:general.video.video_ratio.options__2.label"
+        },
+        {
+          "value": "4/3",
+          "label": "t:general.video.video_ratio.options__3.label"
+        },
+        {
+          "value": "3/4",
+          "label": "t:general.image_ratio.options__3.label"
+        },
+        {
+          "value": "4/5",
+          "label": "t:general.video.video_ratio.options__4.label"
+        },
+        {
+          "value": "16/9",
+          "label": "t:general.video.video_ratio.options__5.label"
+        },
+        {
+          "value": "9/16",
+          "label": "t:general.video.video_ratio.options__6.label"
+        }
+      ],
+      "default": "4/5"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_autoplay",
+      "label": "t:general.video.enable_video_autoplay.label",
+      "info": "t:general.video.enable_video_autoplay.info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.header__card_settings.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "t:sections.shoppable-video-carousel.settings.card_color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "rounded_product_card",
+      "label": "t:sections.shoppable-video-carousel.settings.rounded_product_card.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_avatar",
+      "label": "t:sections.shoppable-video-carousel.settings.show_avatar.label",
+      "info": "t:sections.shoppable-video-carousel.settings.show_avatar.info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:general.padding.top.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:general.padding.bottom.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "t:sections.shoppable-video-carousel.blocks.video.name",
+      "settings": [
+        {
+          "type": "header",
+          "content": "t:general.video.name"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "t:general.video.label"
+        },
+        {
+          "type": "header",
+          "content": "t:general.video.header__external_video.content",
+          "info": "t:general.video.header__external_video.info"
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "accept": ["vimeo", "youtube"],
+          "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+          "label": "t:general.video.video_url.label",
+          "info": "t:general.video.video_url.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "cover_image",
+          "label": "t:sections.shoppable-video-carousel.blocks.video.settings.cover_image.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.shoppable-video-carousel.blocks.video.settings.header__creator.content"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "t:sections.shoppable-video-carousel.blocks.video.settings.avatar.label"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "t:sections.shoppable-video-carousel.blocks.video.settings.handle.label",
+          "default": "@username"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:general.link.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.shoppable-video-carousel.blocks.video.settings.header__product.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_product",
+          "label": "t:sections.shoppable-video-carousel.blocks.video.settings.show_product.label",
+          "info": "t:sections.shoppable-video-carousel.blocks.video.settings.show_product.info",
+          "default": true
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:general.product.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.shoppable-video-carousel.presets.name",
+      "blocks": [
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

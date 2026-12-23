@@ -1,0 +1,120 @@
+{% doc %}
+  Country/region and language in one dropdown, for the "Combine country/region and language" setting.
+  The toggle shows the flag, the language and the currency code; the panel holds the country list and,
+  when the store has more than one language, a language select. Nothing renders when there is nothing to choose.
+
+  @param {string} [form_id] - Keys the ids, so the top bar, drawer and footer can each render one on a page.
+  @param {string} [position] - 'down' (default) or 'up': the side the panel opens on.
+  @param {boolean} [plain] - Toggle without border and padding.
+  @param {string} [class] - Extra classes on the wrapper.
+
+  @example
+  {% render 'localization-selector', position: 'up', plain: false, form_id: section.id %}
+{% enddoc %}
+{%- liquid
+  assign country_count = localization.available_countries.size
+  assign language_count = localization.available_languages.size
+-%}
+{%- if country_count > 1 or language_count > 1 -%}
+  {% liquid
+    unless form_id
+      assign random_number = 'now' | date: '%N' | modulo: 10 | plus: 25
+      assign form_id = 'localization-' | append: random_number
+    endunless
+    assign localization_form_id = 'LocalizationForm-' | append: form_id
+    assign language_select_id = 'LocalizationLanguage-' | append: form_id
+    assign language_name = localization.language.endonym_name | capitalize
+    assign toggle_label = 'localization.language_currency' | t: language: language_name, currency: localization.country.currency.iso_code
+  %}
+  <div class="country-switcher localization-switcher {{ class }} no-js-hidden" style="--f-max-width: 28rem">
+    <localization-form
+      class="disclosure no-js-hidden disclosure--{{ position | default: 'down' }}{% if plain == true %} disclosure--plain{% endif %}"
+      data-disclosure-combined
+    >
+      {%- form 'localization', class: 'selectors-form', id: localization_form_id, data-disclosure-form: '' -%}
+        <h2 class="visually-hidden" id="LocalizationLabel-{{ form_id }}">
+          {{- 'localization.country_label' | t }}, {{ 'localization.language_label' | t -}}
+        </h2>
+        <button
+          type="button"
+          class="disclosure__toggle{% if plain == true %} btn--plain focus-visible--outline{% endif %} text-normal font-body"
+          aria-expanded="false"
+          aria-controls="LocalizationPanel-{{ form_id }}"
+          aria-describedby="LocalizationLabel-{{ form_id }}"
+          data-disclosure-toggle
+        >
+          <span class="f-country-flags f-country-flags--{{ localization.country.iso_code }}" style="--background-image: url({{ localization.country | image_url: width: 36 }})"></span>
+          <span class="visually-hidden">{{ localization.country.name }},</span>
+          {{ toggle_label }}
+          {% render 'icon-caret-up' %}
+        </button>
+        <div class="disclosure-list disclosure-list--combined text-left" id="LocalizationPanel-{{ form_id }}">
+          {%- comment -%}
+            The panel's content (every country, the language select) is stamped from this template on the first hover,
+            press or focus of the toggle, so a long country list adds nothing to the page's DOM until it is wanted.
+          {%- endcomment -%}
+          <template data-disclosure-template>
+            {%- if country_count > 1 -%}
+              <p class="disclosure-list__heading text-subtext m-0" id="LocalizationCountryHeading-{{ form_id }}">
+                {{- 'localization.country_label' | t -}}
+              </p>
+              <ul class="disclosure-list__countries v-scrollable" aria-labelledby="LocalizationCountryHeading-{{ form_id }}">
+                {%- for country in localization.available_countries -%}
+                  <li class="disclosure-list__item{% if country.iso_code == localization.country.iso_code %} disclosure-list__item--current{% endif %}">
+                    <a
+                      class="disclosure-list__option focus-visible--inset"
+                      href="#"
+                      {% if country.iso_code == localization.country.iso_code %}
+                        aria-current="true"
+                      {% else %}
+                        tabindex="-1"
+                      {% endif %}
+                      data-value="{{ country.iso_code }}"
+                      data-disclosure-option
+                    >
+                      <span class="f-country-flags f-country-flags--{{ country.iso_code }}" style="--background-image: url({{ country | image_url: width: 20 }})"></span>
+                      {{- country.name -}}
+                      <span class="localization-form__currency"
+                        >({{ country.currency.iso_code }}
+                        {{ country.currency.symbol }})</span
+                      >
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if language_count > 1 -%}
+              <div class="disclosure-list__language relative">
+                <div class="disclosure-list__language-row flex items-center justify-between">
+                  <label class="disclosure-list__language-label text-subtext shrink-0" for="{{ language_select_id }}">
+                    {{- 'localization.language_label' | t -}}
+                  </label>
+                  <div class="disclosure-list__language-select relative inline-flex">
+                    <select id="{{ language_select_id }}" name="locale_code" data-disclosure-language>
+                      {%- for language in localization.available_languages -%}
+                        <option
+                          value="{{ language.iso_code }}"
+                          lang="{{ language.iso_code }}"
+                          {% if language.iso_code == localization.language.iso_code %}
+                            selected
+                          {% endif %}
+                        >
+                          {{ language.endonym_name | capitalize }}
+                        </option>
+                      {%- endfor -%}
+                    </select>
+                    {%- render 'icon-caret-down', size: 'extra-small' -%}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          </template>
+          {%- if language_count <= 1 -%}
+            <input type="hidden" name="locale_code" value="{{ localization.language.iso_code }}">
+          {%- endif -%}
+        </div>
+        <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}" data-disclosure-input>
+      {%- endform -%}
+    </localization-form>
+  </div>
+{%- endif -%}

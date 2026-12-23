@@ -1,0 +1,406 @@
+{%- doc -%}
+  One style quiz question (dynamic, whitelisted by `sections/recommendation-quiz.liquid`). Port of Motrix
+  `_recommendation-quiz-question` (product-list mode only); its cards are always the
+  `_recommendation-quiz-option` children, rendered as the fixed vertical media card.
+
+  Emits ONE question panel, preceded by `<!-- @product-quiz/split -->` (B11 marker split, mirror: Motrix
+  `sections/tabs.liquid`): a fieldset whose `legend` holds the subheading, the heading and the counter
+  ("01 / 04"), then the grid of radio cards, then the actions row (note = `subtext`, Back, Skip, Next).
+  The section resolves the tokens `__PQ_INDEX__` / `__PQ_TOTAL__` (two digits) and `__PQ_SLOT_HIDDEN__` (nothing for the first question, `hidden`
+  for the others; one whitespace-free token, so a formatter wrapping the attributes cannot break the `replace`),
+  and leaves out a question with no option (it emits `data-pq-empty`).
+
+  Options cannot read their parent's settings, so this block rewrites tokens in the captured option markup:
+  `__PQ_RADIO__`, `__PQ_CARD_SCHEME__`, `__PQ_TITLE_SIZE__`, `__PQ_ICON_SIZE__` and `__PQ_IMG_SIZES__`.
+
+  @example
+  {% content_for 'blocks' %}
+{%- enddoc -%}
+
+{%- capture options_html -%}
+  {% content_for 'blocks' %}
+{%- endcapture -%}
+{%- comment -%}
+  First paint of the heading / subtext: `[question_id]` tokens stripped. Both are inline richtext, so these are HTML.
+{%- endcomment -%}
+{%- capture heading_text -%}{% render 'product-quiz-strip-tokens', text: block.settings.heading %}{%- endcapture -%}
+{%- capture subtext_text -%}{% render 'product-quiz-strip-tokens', text: block.settings.subtext %}{%- endcapture -%}
+{%- liquid
+  assign s = block.settings
+  assign question_id = s.question_id | strip | handleize
+  if question_id == blank
+    assign question_id = block.id | handleize
+  endif
+  # The ID as typed, for `[token]` lookups in the runtime (which does not handleize).
+  assign question_key = s.question_id | strip | downcase
+  assign radio_name = section.id | append: '-' | append: block.id
+
+  assign heading_size = s.heading_size | default: 'h1'
+  assign title_size = s.title_size | default: 'h6'
+  assign icon_size = s.icon_size | default: '2xl'
+  assign card_scheme = s.card_color_scheme | default: 'scheme-1'
+  assign card_style = s.card_style | default: 'media'
+
+  assign header_align = s.text_alignment | default: 'left' | replace: 'left', 'start' | replace: 'right', 'end'
+  assign header_align_mobile = 'start'
+  assign card_align = s.card_alignment | default: 'left' | replace: 'left', 'start' | replace: 'right', 'end'
+  assign card_align_mobile = s.card_alignment_mobile | default: 'left' | replace: 'left', 'start' | replace: 'right', 'end'
+  assign panel_style = '--product-quiz-header-align: ' | append: header_align | append: '; --product-quiz-header-align-mobile: ' | append: header_align_mobile | append: '; --product-quiz-card-align: ' | append: card_align | append: '; --product-quiz-card-align-mobile: ' | append: card_align_mobile | append: ';'
+
+  assign columns = s.columns | default: 5 | plus: 0
+  assign columns_mobile = s.columns_mobile | default: 2 | plus: 0
+  assign columns_md = columns | at_most: 3
+
+  assign options_class = 'product-quiz__options'
+  if card_style == 'text'
+    assign options_class = options_class | append: ' product-quiz__options--text'
+  endif
+  case s.selected_style
+    when 'border_background'
+      assign options_class = options_class | append: ' product-quiz__options--border-background'
+    when 'fill'
+      assign options_class = options_class | append: ' product-quiz__options--fill'
+  endcase
+
+  assign image_ratio = s.image_ratio | default: 'adapt'
+  assign image_ratio_mobile = s.image_ratio_mobile | default: 'adapt'
+  assign options_style = '--product-quiz-columns: ' | append: columns | append: '; --product-quiz-columns-mobile: ' | append: columns_mobile | append: '; --product-quiz-columns-md: ' | append: columns_md | append: ';'
+  if image_ratio == 'adapt'
+    assign options_class = options_class | append: ' product-quiz__options--adapt'
+  else
+    assign ratio_css = image_ratio | replace: '/', ' / '
+    assign options_style = options_style | append: ' --product-quiz-image-ratio: ' | append: ratio_css | append: ';'
+  endif
+  if image_ratio_mobile == 'adapt'
+    assign options_class = options_class | append: ' product-quiz__options--adapt-mobile'
+  else
+    assign ratio_mobile_css = image_ratio_mobile | replace: '/', ' / '
+    assign options_style = options_style | append: ' --product-quiz-image-ratio-mobile: ' | append: ratio_mobile_css | append: ';'
+  endif
+  if s.icon_color != blank
+    assign options_style = options_style | append: ' --product-quiz-icon-color: ' | append: s.icon_color | append: ';'
+  endif
+
+  # Image `sizes`: one grid column of the ~1100px box from md up, the mobile column below.
+  assign slot_d = 1100 | divided_by: columns
+  assign img_sizes = '(min-width: 768px) ' | append: slot_d | append: 'px, calc(100vw / ' | append: columns_mobile | append: ')'
+
+  assign options_html = options_html | strip
+  assign has_options = false
+  if options_html contains 'data-quiz-option'
+    assign has_options = true
+  endif
+  assign options_html = options_html | replace: '__PQ_RADIO__', radio_name | replace: '__PQ_CARD_SCHEME__', card_scheme | replace: '__PQ_TITLE_SIZE__', title_size | replace: '__PQ_ICON_SIZE__', icon_size | replace: '__PQ_IMG_SIZES__', img_sizes
+
+  assign next_label = 'sections.recommendation_quiz.next' | t
+  assign back_label = 'sections.recommendation_quiz.back' | t
+  assign skip_label = 'sections.recommendation_quiz.skip_question' | t
+
+  assign subtext_plain = subtext_text | strip_html | replace: '&nbsp;', ' ' | strip
+-%}
+<!-- @product-quiz/split -->
+<div
+  class="product-quiz__screen product-quiz__question"
+  data-quiz-question
+  data-question-id="{{ question_id }}"
+  {% if question_key != blank %}
+    data-question-key="{{ question_key | escape }}"
+  {% endif %}
+  data-radio-name="{{ radio_name }}"
+  data-show-in-summary="{{ s.show_in_summary }}"
+  style="{{ panel_style }}"
+  {{ block.shopify_attributes }}
+  {% unless has_options %}
+    data-pq-empty
+  {% endunless %}
+  __PQ_SLOT_HIDDEN__
+>
+  <fieldset class="product-quiz__fieldset" data-quiz-fieldset>
+    <legend class="product-quiz__header">
+      <span class="product-quiz__titles">
+        {%- if s.subheading != blank -%}
+          <span class="product-quiz__subheading text-subheading">{{ s.subheading | escape }}</span>
+        {%- endif -%}
+        {%- comment -%}
+          `[question_id]` tokens: the raw setting rides in `data-template` (the runtime resolves it from the
+          answers each time the question is shown); the first paint has them stripped.
+        {%- endcomment -%}
+        <h2
+          class="product-quiz__heading {{ heading_size }}"
+          tabindex="-1"
+          data-quiz-focus
+          data-quiz-tokenized
+          data-quiz-rich
+          data-template="{{ s.heading | escape }}"
+        >
+          {{- heading_text -}}
+        </h2>
+      </span>
+      <span class="product-quiz__counter h6 no-js-hidden" data-quiz-counter aria-hidden="true">
+        {{- '__PQ_INDEX__' }} <span class="product-quiz__counter-total">/ __PQ_TOTAL__</span>
+      </span>
+    </legend>
+    <div class="{{ options_class }}" style="{{ options_style }}" data-quiz-options>
+      {{ options_html }}
+    </div>
+  </fieldset>
+
+  <div class="product-quiz__actions">
+    {%- if s.subtext != blank -%}
+      <p
+        class="product-quiz__note font-body"
+        data-quiz-tokenized
+        data-quiz-rich
+        data-template="{{ s.subtext | escape }}"
+        {% if subtext_plain == blank %}
+          hidden
+        {% endif %}
+      >
+        {{- subtext_text -}}
+      </p>
+    {%- endif -%}
+    <button type="button" class="product-quiz__back btn btn--outline no-js-hidden" data-quiz-back data-quiz-action="back" hidden>
+      <span class="btn__text">{{ back_label }}</span>
+    </button>
+    {%- if s.allow_skip -%}
+      <button type="button" class="product-quiz__skip btn btn--outline no-js-hidden" data-quiz-skip data-quiz-action="skip">
+        <span class="btn__text">{{ skip_label }}</span>
+      </button>
+    {%- endif -%}
+    <button
+      type="button"
+      class="product-quiz__next btn btn--primary no-js-hidden"
+      data-quiz-next
+      data-quiz-action="next"
+      aria-disabled="true"
+      {% if section.settings.advance_mode == 'auto' %}
+        hidden
+      {% endif %}
+    >
+      <span class="btn__text" data-quiz-next-text data-label="{{ next_label | escape }}">{{ next_label }}</span>
+    </button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.recommendation_quiz_question.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_recommendation-quiz-option"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "text",
+      "id": "question_id",
+      "label": "t:blocks.recommendation_quiz_question.settings.question_id.label",
+      "info": "t:blocks.recommendation_quiz_question.settings.question_id.info"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:general.subheading.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:general.heading.label",
+      "info": "t:blocks.recommendation_quiz_question.settings.tokens.info",
+      "default": "Which one fits you best?"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.text_size.heading.label",
+      "options": [
+        { "value": "h1", "label": "t:general.text_size.options__h1.label" },
+        { "value": "h2", "label": "t:general.text_size.options__h2.label" },
+        { "value": "h3", "label": "t:general.text_size.options__h3.label" },
+        { "value": "h4", "label": "t:general.text_size.options__h4.label" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subtext",
+      "label": "t:blocks.recommendation_quiz_question.settings.subtext.label",
+      "info": "t:blocks.recommendation_quiz_question.settings.tokens.info"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "t:general.text_alignment.label",
+      "options": [
+        { "value": "left", "label": "t:general.text_alignment.options__1.label" },
+        { "value": "center", "label": "t:general.text_alignment.options__2.label" },
+        { "value": "right", "label": "t:general.text_alignment.options__3.label" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "t:general.grid.name"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:general.grid.columns_desktop.label",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:general.mobile.columns_mobile.label",
+      "options": [
+        { "value": "1", "label": "t:general.mobile.columns_mobile.options__1.label" },
+        { "value": "2", "label": "t:general.mobile.columns_mobile.options__2.label" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.recommendation_quiz_question.settings.option.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "t:blocks.recommendation_quiz_question.settings.card_color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "t:blocks.recommendation_quiz_question.settings.card_style.label",
+      "options": [
+        { "value": "media", "label": "t:blocks.recommendation_quiz_question.settings.card_style.options__media.label" },
+        { "value": "text", "label": "t:blocks.recommendation_quiz_question.settings.card_style.options__text.label" }
+      ],
+      "default": "media"
+    },
+    {
+      "type": "select",
+      "id": "selected_style",
+      "label": "t:blocks.recommendation_quiz_question.settings.selected_style.label",
+      "options": [
+        { "value": "border", "label": "t:blocks.recommendation_quiz_question.settings.selected_style.options__border.label" },
+        { "value": "border_background", "label": "t:blocks.recommendation_quiz_question.settings.selected_style.options__border_background.label" },
+        { "value": "fill", "label": "t:blocks.recommendation_quiz_question.settings.selected_style.options__fill.label" }
+      ],
+      "default": "border"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:general.image_ratio.label",
+      "options": [
+        { "value": "adapt", "label": "t:general.image_ratio.options__1.label" },
+        { "value": "1/1", "label": "t:general.image_ratio.options__2.label" },
+        { "value": "3/4", "label": "t:general.image_ratio.options__3.label" },
+        { "value": "4/3", "label": "t:general.image_ratio.options__4.label" }
+      ],
+      "default": "adapt",
+      "visible_if": "{{ block.settings.card_style == 'media' }}"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio_mobile",
+      "label": "t:general.image_ratio.mobile.label",
+      "options": [
+        { "value": "adapt", "label": "t:general.image_ratio.options__1.label" },
+        { "value": "1/1", "label": "t:general.image_ratio.options__2.label" },
+        { "value": "3/4", "label": "t:general.image_ratio.options__3.label" },
+        { "value": "4/3", "label": "t:general.image_ratio.options__4.label" }
+      ],
+      "default": "adapt",
+      "visible_if": "{{ block.settings.card_style == 'media' }}"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:blocks.recommendation_quiz_question.settings.title_size.label",
+      "options": [
+        { "value": "h6", "label": "t:general.text_size.options__h6.label" },
+        { "value": "h5", "label": "t:general.text_size.options__h5.label" },
+        { "value": "h4", "label": "t:general.text_size.options__h4.label" },
+        { "value": "h3", "label": "t:general.text_size.options__h3.label" },
+        { "value": "h2", "label": "t:general.text_size.options__h2.label" },
+        { "value": "h1", "label": "t:general.text_size.options__h1.label" },
+        { "value": "hd2", "label": "t:general.text_size.options__hd2.label" },
+        { "value": "hd1", "label": "t:general.text_size.options__hd1.label" }
+      ],
+      "default": "h6"
+    },
+    {
+      "type": "select",
+      "id": "card_alignment",
+      "label": "t:blocks.recommendation_quiz_question.settings.card_alignment.label",
+      "options": [
+        { "value": "left", "label": "t:general.text_alignment.options__1.label" },
+        { "value": "center", "label": "t:general.text_alignment.options__2.label" },
+        { "value": "right", "label": "t:general.text_alignment.options__3.label" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "card_alignment_mobile",
+      "label": "t:blocks.recommendation_quiz_question.settings.card_alignment_mobile.label",
+      "options": [
+        { "value": "left", "label": "t:general.text_alignment.options__1.label" },
+        { "value": "center", "label": "t:general.text_alignment.options__2.label" },
+        { "value": "right", "label": "t:general.text_alignment.options__3.label" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "icon_size",
+      "label": "t:general.icon_size.label",
+      "options": [
+        { "value": "small", "label": "t:general.icon_size.options__sm.label" },
+        { "value": "medium", "label": "t:general.icon_size.options__md.label" },
+        { "value": "large", "label": "t:general.icon_size.options__lg.label" },
+        { "value": "2xl", "label": "t:general.icon_size.options__xl.label" }
+      ],
+      "default": "2xl",
+      "visible_if": "{{ block.settings.card_style == 'media' }}"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "t:general.icon_color.label",
+      "visible_if": "{{ block.settings.card_style == 'media' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.recommendation_quiz_question.settings.behavior.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "allow_skip",
+      "label": "t:blocks.recommendation_quiz_question.settings.allow_skip.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_in_summary",
+      "label": "t:blocks.recommendation_quiz_question.settings.show_in_summary.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.recommendation_quiz_question.name"
+    }
+  ]
+}
+{% endschema %}

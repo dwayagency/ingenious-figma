@@ -1,0 +1,385 @@
+{%- doc -%}
+  One look: its card in the carousel and, in a `<template>`, its modal. A block cannot read its children's settings, so
+  the product count, the total and the first product's URL come from the children's output (`_look-product`). At most
+  8 products print: a theme block's schema has no `max_blocks`. A row without a product is a placeholder: it counts as a
+  product in a look that has none, and as a sold-out one next to real products, so the total is what the cart gets.
+{%- enddoc -%}
+{%- liquid
+  capture children
+    content_for 'blocks'
+  endcapture
+
+  assign hotspots = ''
+  assign rows = ''
+  assign count = 0
+  assign available_count = 0
+  assign total = 0
+  assign first_url = ''
+  if children contains 'data-look-url="'
+    assign first_url = children | split: 'data-look-url="' | slice: 1 | first | split: '"' | first
+  endif
+  assign parts = children | split: '<!--look-product-->'
+  for part in parts offset: 1 limit: 8
+    assign count = count | plus: 1
+    assign svg_index = count | minus: 1 | modulo: 6 | plus: 1
+    assign svg = 'product-' | append: svg_index | placeholder_svg_tag: 'placeholder-svg'
+    assign product_parts = part | replace: '__INDEX__', count | replace: '__PLACEHOLDER__', svg | split: '<!--look-row-->'
+    assign row = product_parts[1]
+    if first_url != blank and row contains 'look-item--placeholder'
+      assign row = row | replace: 'look-item--placeholder', 'look-item--sold-out' | replace: 'data-look-price="1999"', '' | replace: ' checked', ' disabled'
+      assign row_parts = row | split: '<!--look-price-->'
+      assign row = row_parts[0] | append: row_parts[2]
+    endif
+    assign hotspots = hotspots | append: product_parts[0]
+    assign rows = rows | append: row
+    if row contains 'data-look-price="'
+      assign price = row | split: 'data-look-price="' | last | split: '"' | first | plus: 0
+      assign total = total | plus: price
+      assign available_count = available_count | plus: 1
+    endif
+  endfor
+
+  assign s = block.settings
+  assign ss = section.settings
+  assign modal_id = 'LookModal-' | append: block.id
+  assign title_id = 'LookModalTitle-' | append: block.id
+  assign explore_label = 'sections.shop_the_look.explore' | t
+
+  # F3 D-12: the first two template sections load eagerly; the section turns the cards after the fifth back to lazy
+  assign loading = 'lazy'
+  if section.location == 'template' and section.index < 2
+    assign loading = 'eager'
+  endif
+
+  assign image = s.image | default: s.image_mobile
+  assign has_both_images = false
+  if s.image != blank and s.image_mobile != blank
+    assign has_both_images = true
+  endif
+  # The modal's own photo, at every width; blank: the card's photos (desktop, and the mobile one below 1024)
+  assign modal_image = s.image_modal | default: image
+  assign modal_has_mobile = has_both_images
+  if s.image_modal != blank
+    assign modal_has_mobile = false
+  endif
+  assign image_ratio = ss.image_ratio
+  if image_ratio == 'adapt'
+    assign image_ratio = image.aspect_ratio | default: 0.75
+  endif
+  assign image_ratio_mobile = ss.image_ratio_mobile
+  if image_ratio_mobile == 'adapt'
+    assign image_ratio_mobile = s.image_mobile.aspect_ratio | default: image.aspect_ratio | default: 0.75
+  endif
+  assign sizes = '(min-width: 1280px) 28vw, (min-width: 1024px) 30vw, (min-width: 768px) 42vw, 73vw'
+
+  assign total_html = total | money_without_trailing_zeros
+  assign full_total_html = total | money
+  if settings.currency_code_enabled
+    assign total_html = total | money_with_currency
+    assign full_total_html = total_html
+  endif
+-%}
+
+<div class="look-card swiper-slide" {{ block.shopify_attributes }}>
+  <motion-element class="look-card__inner block" data-motion="fade-up" data-motion-delay="__LOOK_DELAY__">
+    <div
+      class="look-card__media hover-wrapper media-wrapper blocks-radius"
+      style="--aspect-ratio: {{ image_ratio }}; --aspect-ratio-mobile: {{ image_ratio_mobile }};"
+      {% if count > 0 %}
+        data-look-media
+      {% endif %}
+    >
+      {%- if image != blank -%}
+        {%- if has_both_images -%}
+          <picture class="contents">
+            <source
+              media="(max-width: 767px)"
+              srcset="{{ s.image_mobile | image_url: width: 300 }} 300w, {{ s.image_mobile | image_url: width: 450 }} 450w, {{ s.image_mobile | image_url: width: 600 }} 600w, {{ s.image_mobile | image_url: width: 900 }} 900w"
+              sizes="{{ sizes }}"
+              width="{{ s.image_mobile.width }}"
+              height="{{ s.image_mobile.height }}"
+            >
+        {%- endif -%}
+        {{
+          image
+          | image_url: width: 1200
+          | image_tag:
+            loading: loading,
+            fetchpriority: 'auto',
+            class: 'look-card__image hover-scale-up hover-scale-up--lg',
+            widths: '300, 400, 500, 600, 800, 1000, 1200',
+            sizes: sizes,
+            is: 'image-lazy'
+        }}
+        {%- if has_both_images -%}
+          </picture>
+        {%- endif -%}
+      {%- else -%}
+        {{ 'collection-1' | placeholder_svg_tag: 'look-card__image placeholder-svg' }}
+      {%- endif -%}
+      {%- if s.badge_1 != blank or s.badge_2 != blank -%}
+        <div class="look-card__badges">
+          {%- if s.badge_1 != blank -%}
+            <span class="look-card__badge glass glass--shine badge-glass" dir="auto">{{ s.badge_1 | escape }}</span>
+          {%- endif -%}
+          {%- if s.badge_2 != blank -%}
+            <span class="look-card__badge glass glass--shine badge-glass" dir="auto">{{ s.badge_2 | escape }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="look-card__content">
+      {%- if s.title != blank -%}
+        <h3 class="look-card__title h4 m-0">{{ s.title | escape }}</h3>
+      {%- endif -%}
+      {%- if count > 0 -%}
+        <p class="look-card__count text-sm-extra text-subtext m-0">
+          {{- 'products.facets.product_count_simple' | t: count: count -}}
+        </p>
+        <div class="look-card__footer">
+          {%- if available_count > 0 -%}
+            <div class="look-card__total">
+              {%- if ss.total_label != blank -%}
+                <span class="look-card__total-label text-sm-extra block">{{ ss.total_label | escape }}</span>
+              {%- endif -%}
+              <span class="look-card__total-price h2 block">{{ total_html }}</span>
+            </div>
+          {%- endif -%}
+          {%- capture explore_attributes -%}
+            type="button" data-look-open aria-haspopup="dialog" aria-controls="{{ modal_id }}" aria-label="{{ explore_label | append: ' ' | append: s.title | strip | escape }}"
+          {%- endcapture -%}
+          {% render 'button',
+            button_tag: 'button',
+            button_style: 'btn--outline',
+            button_label: explore_label,
+            additional_classes: 'look-card__button no-js-hidden',
+            additional_attributes: explore_attributes
+          %}
+          {%- if first_url != blank -%}
+            <noscript>
+              {% render 'button',
+                button_style: 'btn--outline',
+                button_link: first_url,
+                button_label: explore_label,
+                additional_classes: 'look-card__button'
+              %}
+            </noscript>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </motion-element>
+
+  {%- if count > 0 -%}
+    {%- assign selected_count = 'sections.shop_the_look.selected_count' | t: count: '__COUNT__', total: count -%}
+    <template data-look-template>
+      <fx-look-modal
+        id="{{ modal_id }}"
+        class="look-modal color-{{ ss.color_scheme }}"
+        data-selected-count="{{ selected_count | escape }}"
+        data-error="{{ 'sections.cart.cart_error' | t | escape }}"
+        hidden
+      >
+        <div
+          class="look-modal__dialog"
+          role="dialog"
+          aria-modal="true"
+          tabindex="-1"
+          {% if s.title != blank %}
+            aria-labelledby="{{ title_id }}"
+          {% else %}
+            aria-label="{{ ss.heading | strip_html | default: explore_label | escape_once }}"
+          {% endif %}
+        >
+          <div class="look-modal__bar">
+            <p class="look-modal__bar-title h3 m-0">{{ ss.heading | strip_html }}</p>
+            <button
+              type="button"
+              class="look-modal__close focus-inset"
+              aria-controls="{{ modal_id }}"
+              aria-label="{{ 'accessibility.close' | t }}"
+            >
+              {% render 'icon-close' %}
+            </button>
+          </div>
+          <div class="look-modal__media media-wrapper">
+            {%- if modal_image != blank -%}
+              {%- if modal_has_mobile -%}
+                <picture class="contents">
+                  <source
+                    media="(max-width: 1023px)"
+                    srcset="{{ s.image_mobile | image_url: width: 400 }} 400w, {{ s.image_mobile | image_url: width: 800 }} 800w, {{ s.image_mobile | image_url: width: 1200 }} 1200w, {{ s.image_mobile | image_url: width: 1600 }} 1600w"
+                    sizes="100vw"
+                    width="{{ s.image_mobile.width }}"
+                    height="{{ s.image_mobile.height }}"
+                  >
+              {%- endif -%}
+              {{
+                modal_image
+                | image_url: width: 2400
+                | image_tag:
+                  loading: 'lazy',
+                  class: 'look-modal__image',
+                  widths: '400, 800, 1000, 1200, 1600, 2000, 2400',
+                  sizes: '(min-width: 1280px) calc(100vw - 500px), (min-width: 1024px) calc(100vw - 440px), 100vw',
+                  is: 'image-lazy'
+              }}
+              {%- if modal_has_mobile -%}
+                </picture>
+              {%- endif -%}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'look-modal__image placeholder-svg' }}
+            {%- endif -%}
+            {{ hotspots }}
+          </div>
+          <div class="look-modal__panel">
+            <div class="look-modal__body">
+              {%- if s.badge_1 != blank or s.badge_2 != blank -%}
+                <div class="look-modal__badges">
+                  {%- if s.badge_1 != blank -%}
+                    <span class="look-modal__badge text-sm-extra" dir="auto">{{ s.badge_1 | escape }}</span>
+                  {%- endif -%}
+                  {%- if s.badge_2 != blank -%}
+                    <span class="look-modal__badge text-sm-extra" dir="auto">{{ s.badge_2 | escape }}</span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+              {%- if s.title != blank -%}
+                <h2 class="look-modal__title h2 m-0" id="{{ title_id }}">{{ s.title | escape }}</h2>
+              {%- endif -%}
+              <div class="look-modal__list-header">
+                {%- if ss.list_heading != blank -%}
+                  <h3 class="look-modal__list-heading h6 m-0">{{ ss.list_heading | escape }}</h3>
+                {%- endif -%}
+                <span class="look-modal__count text-base text-subtext" dir="auto" data-look-count>
+                  {{- selected_count | replace: '__COUNT__', available_count -}}
+                </span>
+              </div>
+              <ul class="look-modal__list" role="list">
+                {{ rows }}
+              </ul>
+            </div>
+            <div class="look-modal__footer">
+              <p class="look-modal__error alert alert--error blocks-radius-md m-0" data-look-error hidden></p>
+              <div class="look-modal__totals">
+                <span class="look-modal__total-label text-md text-subtext block">
+                  {{- 'sections.shop_the_look.your_total' | t -}}
+                </span>
+                <span
+                  class="look-modal__total h2 block"
+                  data-look-total
+                  {% unless settings.currency_code_enabled %}
+                    data-trim-zeros
+                  {% endunless %}
+                >
+                  {{- total_html -}}
+                </span>
+                {%- if ss.full_total_label != blank and available_count > 0 -%}
+                  <span class="look-modal__full-total text-base text-subtext block">
+                    {{- ss.full_total_label | escape }}: <span data-look-full-total>{{ full_total_html }}</span>
+                  </span>
+                {%- endif -%}
+              </div>
+              <button
+                type="button"
+                class="look-modal__submit btn btn--primary"
+                data-look-submit
+                {% if available_count == 0 or first_url == blank %}
+                  aria-disabled="true"
+                {% endif %}
+              >
+                <span class="btn__text">{{ 'products.product.add_all_to_cart' | t }}</span>
+                {% render 'loading-spinner' %}
+              </button>
+            </div>
+            <div class="visually-hidden" aria-live="polite" data-look-live></div>
+          </div>
+        </div>
+      </fx-look-modal>
+    </template>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks._look.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:general.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:general.image_mobile.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_modal",
+      "label": "t:blocks._look.settings.image_modal.label",
+      "info": "t:blocks._look.settings.image_modal.info"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:blocks._look.settings.title.label",
+      "default": "t:blocks._look.settings.title.default"
+    },
+    {
+      "type": "text",
+      "id": "badge_1",
+      "label": "t:blocks._look.settings.badge_1.label"
+    },
+    {
+      "type": "text",
+      "id": "badge_2",
+      "label": "t:blocks._look.settings.badge_2.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_look-product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks._look.name",
+      "blocks": [
+        {
+          "type": "_look-product",
+          "settings": {
+            "horizontal_position": 33,
+            "vertical_position": 37,
+            "horizontal_position_mobile": 35,
+            "vertical_position_mobile": 37
+          }
+        },
+        {
+          "type": "_look-product",
+          "settings": {
+            "horizontal_position": 44,
+            "vertical_position": 67,
+            "horizontal_position_mobile": 45,
+            "vertical_position_mobile": 67
+          }
+        },
+        {
+          "type": "_look-product",
+          "settings": {
+            "horizontal_position": 68,
+            "vertical_position": 49,
+            "horizontal_position_mobile": 66,
+            "vertical_position_mobile": 49
+          }
+        }
+      ],
+      "settings": {
+        "badge_1": "t:blocks._look.settings.badge_1.default",
+        "badge_2": "t:blocks._look.settings.badge_2.default"
+      }
+    }
+  ]
+}
+{% endschema %}

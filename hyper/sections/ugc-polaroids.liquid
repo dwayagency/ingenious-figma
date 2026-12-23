@@ -1,0 +1,389 @@
+{%- liquid
+  assign has_header = false
+  if section.settings.heading != blank or section.settings.description != blank
+    assign has_header = true
+  endif
+
+  # The photos rise one after the other, after the heading, the description and the button.
+  assign motion_delay = 50
+  if section.settings.heading != blank
+    assign motion_delay = motion_delay | plus: 50
+  endif
+  if section.settings.description != blank
+    assign motion_delay = motion_delay | plus: 50
+  endif
+  if has_header and section.settings.button_label != blank
+    assign motion_delay = motion_delay | plus: 50
+  endif
+-%}
+{%- if has_header or section.blocks.size > 0 -%}
+  {{ 'section-ugc-polaroids.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'ugc-polaroids.js' | asset_url }}" defer="defer"></script>
+
+  {%- style -%}
+    .section-{{ section.id }} {
+      {% render 'section-padding', settings: section.settings %}
+    }
+  {%- endstyle -%}
+  <fx-ugc-polaroids class="section section--padding section-{{ section.id }} ugc-polaroids block color-{{ section.settings.color_scheme }}">
+    <div class="page-width page-width--{{ section.settings.container }}">
+      {%- render 'section-heading',
+        section_settings: section.settings,
+        header_alignment: 'center',
+        header_alignment_mobile: 'center',
+        button_visible: true,
+        button_label: section.settings.button_label,
+        button_link: section.settings.button_link,
+        button_style: 'btn--primary',
+        custom_css_class: 'ugc-polaroids__header'
+      -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="ugc-polaroids__list flex" role="list">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign image = block.settings.image
+              assign tile_tag = 'div'
+              if block.settings.link != blank
+                assign tile_tag = 'a'
+              endif
+            -%}
+            <li class="ugc-polaroids__item relative" {{ block.shopify_attributes }}>
+              <motion-element class="block" data-motion="fade-up" data-motion-delay="{{ motion_delay }}">
+                <{{ tile_tag }}
+                  class="ugc-polaroids__tile theme-radius block"
+                  data-polaroid
+                  {% if block.settings.link != blank %}
+                    href="{{ block.settings.link }}"
+                    draggable="false"
+                    {% if block.settings.handle == blank and image.alt == blank %}
+                      aria-label="{{ block.settings.link | escape }}"
+                    {% endif %}
+                  {% endif %}
+                >
+                  <span class="ugc-polaroids__card theme-radius block">
+                    <span class="ugc-polaroids__media media-wrapper blocks-radius">
+                      {%- if image != blank -%}
+                        {%- assign alt = image.alt | escape | default: '' -%}
+                        {{
+                          image
+                          | image_url: width: 640
+                          | image_tag:
+                            loading: 'lazy',
+                            class: 'absolute inset-0 w-full h-full',
+                            widths: '110, 220, 330, 440, 640',
+                            sizes: '(max-width: 767px) 27vw, (max-width: 1337px) 14vw, 190px',
+                            is: 'image-lazy',
+                            draggable: 'false',
+                            alt: alt
+                        }}
+                      {%- else -%}
+                        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                      {%- endif -%}
+                    </span>
+                    {%- if block.settings.handle != blank -%}
+                      <span class="ugc-polaroids__handle block" dir="auto">{{ block.settings.handle | escape }}</span>
+                    {%- endif -%}
+                  </span>
+                </{{ tile_tag }}>
+              </motion-element>
+            </li>
+            {%- assign motion_delay = motion_delay | plus: 50 -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </fx-ugc-polaroids>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.ugc-polaroids.name",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer",
+      "custom.overlay"
+    ]
+  },
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:general.container.label",
+      "default": "fixed",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-10"
+    },
+    {
+      "type": "header",
+      "content": "t:general.section_header.content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:general.heading.label",
+      "default": "Share your space"
+    },
+    {
+      "type": "select",
+      "id": "heading_width",
+      "label": "t:general.heading_max_width.label",
+      "info": "t:general.width_type.info",
+      "default": "fill",
+      "options": [
+        {
+          "value": "fill",
+          "label": "t:general.width_type.options__fill.label"
+        },
+        {
+          "value": "px",
+          "label": "t:general.width_type.options__px.label"
+        },
+        {
+          "value": "percent",
+          "label": "t:general.width_type.options__percent.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "heading_width_px",
+      "label": "t:general.heading_max_width.max.label",
+      "min": 400,
+      "max": 1400,
+      "step": 10,
+      "unit": "px",
+      "default": 880,
+      "visible_if": "{{ section.settings.heading_width == 'px' }}"
+    },
+    {
+      "type": "range",
+      "id": "heading_width_percent",
+      "label": "t:general.heading_max_width.max.label",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.heading_width == 'percent' }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.text_size.heading.label",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h5",
+          "label": "t:general.text_size.options__h5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.text_size.options__h4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.text_size.options__h3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.text_size.options__h2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:general.text_size.options__h1.label"
+        },
+        {
+          "value": "hd2",
+          "label": "t:general.text_size.options__hd2.label"
+        },
+        {
+          "value": "hd1",
+          "label": "t:general.text_size.options__hd1.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:general.heading_tag.label",
+      "info": "t:general.heading_tag.info",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:general.heading_tag.options__h1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.heading_tag.options__h2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:general.heading_tag.options__h3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:general.heading_tag.options__h4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:general.heading_tag.options__h5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:general.heading_tag.options__h6.label"
+        }
+      ]
+    },
+    {
+      "type": "inline_richtext",
+      "id": "description",
+      "label": "t:general.description.label",
+      "default": "Tag us on social for a chance to be featured."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:general.button.button_label.label",
+      "info": "t:general.button.button_label.info",
+      "default": "Follow us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:general.button.button_link.label"
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:general.padding.top.label",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "t:general.padding.bottom.label",
+      "default": 80
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "t:sections.ugc-polaroids.blocks.photo.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:general.image.label"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "t:sections.ugc-polaroids.blocks.photo.settings.handle.label",
+          "default": "@username"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:general.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.ugc-polaroids.name",
+      "blocks": [
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

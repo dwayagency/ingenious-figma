@@ -1,0 +1,482 @@
+@charset "UTF-8";
+.countdown-promo {
+  --countdown-promo-tilt: 1;
+  --countdown-promo-align: center;
+  --countdown-promo-text-align: center;
+  --countdown-promo-justify: center;
+  overflow: hidden;
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+}
+.countdown-promo--align-mobile-start {
+  --countdown-promo-align: flex-start;
+  --countdown-promo-text-align: start;
+}
+.countdown-promo--align-start {
+  --countdown-promo-justify: flex-start;
+}
+.countdown-promo--align-end {
+  --countdown-promo-justify: flex-end;
+}
+.countdown-promo--align-space-between {
+  --countdown-promo-justify: space-between;
+}
+.countdown-promo__inner {
+  align-items: var(--countdown-promo-align);
+  justify-content: center;
+  gap: 2.4rem;
+  padding: 2.4rem;
+  text-align: var(--countdown-promo-text-align);
+}
+@media (min-width: 1024px) {
+  .countdown-promo__inner {
+    --countdown-promo-gap: 6.8rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: var(--countdown-promo-justify);
+    gap: 2.4rem 0;
+    padding: 4rem;
+    text-align: start;
+  }
+}
+@media (min-width: 1280px) {
+  .countdown-promo__inner {
+    --countdown-promo-gap: 10rem;
+  }
+}
+.countdown-promo__inner.page-width {
+  padding-inline: var(--page-padding);
+}
+@media (min-width: 768px) {
+  .countdown-promo__background--mobile-only {
+    display: none;
+  }
+}
+.countdown-promo__info {
+  align-items: var(--countdown-promo-align);
+  gap: 1.2rem;
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .countdown-promo__info {
+    display: contents;
+  }
+  .countdown-promo__info::before, .countdown-promo__info::after {
+    flex: 1 0 2.4rem;
+    max-width: var(--countdown-promo-gap);
+    content: "";
+  }
+  .countdown-promo__info::before {
+    order: 2;
+  }
+  .countdown-promo__info::after {
+    order: 4;
+  }
+  .countdown-promo__info:not(:has(> .countdown-promo__text))::before {
+    display: none;
+  }
+  .countdown-promo__info:not(:has(> .countdown-promo__timer))::after {
+    display: none;
+  }
+  .countdown-promo__info:has(> .countdown-promo__timer > countdown-timer.hidden:defined)::after {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .countdown-promo__text {
+    order: 1;
+  }
+  .countdown-promo__timer {
+    order: 3;
+  }
+  .countdown-promo__code {
+    order: 5;
+  }
+  .countdown-promo__inner:not(:has(> .countdown-promo__code)) .countdown-promo__info::after {
+    display: none;
+  }
+  .countdown-promo__inner:not(:has(> .countdown-promo__code)) .countdown-promo__info:not(:has(> .countdown-promo__timer))::before {
+    display: none;
+  }
+  .countdown-promo__inner:not(:has(> .countdown-promo__code)) .countdown-promo__info:has(> .countdown-promo__timer > countdown-timer.hidden:defined)::before {
+    display: none;
+  }
+}
+.no-js .countdown-promo__info::after {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .countdown-promo__text {
+    --countdown-promo-text-max: clamp(9.9em, calc(var(--text-chars, 0) * 0.2em), 16em);
+    flex: 1 1 7.5em;
+    min-width: clamp(7.5em, var(--text-chars, 0) * 0.2em, 16em);
+    max-width: var(--countdown-promo-text-max);
+  }
+}
+@media (min-width: 1024px) {
+  .countdown-promo--full .countdown-promo__text {
+    max-width: max(var(--countdown-promo-text-max), min(28%, var(--text-chars, 0) * 0.55em));
+  }
+}
+.countdown-promo--full .countdown-promo__text, .countdown-promo__text--long {
+  text-wrap: balance;
+}
+@media (min-width: 1024px) {
+  .countdown-promo--align-space-between .countdown-promo__text {
+    flex: 1 1 0;
+    max-width: none;
+  }
+  .countdown-promo--align-space-between .countdown-promo__heading {
+    max-width: var(--countdown-promo-text-max);
+  }
+  .countdown-promo--align-space-between.countdown-promo--full .countdown-promo__heading {
+    max-width: max(var(--countdown-promo-text-max), min(100%, var(--text-chars, 0) * 0.55em));
+  }
+  .countdown-promo--align-space-between .countdown-promo__code {
+    flex: 1 1 0;
+    justify-content: flex-end;
+  }
+  .countdown-promo--align-space-between .countdown-promo__info::before, .countdown-promo--align-space-between .countdown-promo__info::after {
+    flex-grow: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .countdown-promo--stacked .countdown-promo__inner {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: var(--countdown-promo-align);
+    justify-content: center;
+    gap: 2.4rem;
+    text-align: var(--countdown-promo-text-align);
+  }
+  .countdown-promo--stacked .countdown-promo__info {
+    display: flex;
+  }
+  .countdown-promo--stacked .countdown-promo__info::before, .countdown-promo--stacked .countdown-promo__info::after {
+    display: none;
+  }
+  .countdown-promo--stacked .countdown-promo__text, .countdown-promo--stacked .countdown-promo__code {
+    flex: none;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .countdown-promo--stacked .countdown-promo__heading {
+    max-width: none;
+  }
+}
+.countdown-promo__heading {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  line-height: var(--font-heading-line-height, 1.2);
+}
+.countdown-promo__timer, .countdown-promo__code, .countdown-promo__code > [is=copy-to-clipboard] {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+.countdown-promo__timer:has(> countdown-timer.hidden:defined) {
+  display: none;
+}
+.countdown-promo__code {
+  --countdown-promo-notch: 0.6rem;
+  --countdown-promo-border: var(--buttons-border-width, 1px);
+  --countdown-promo-ticket-mask:
+    radial-gradient(circle var(--countdown-promo-notch) at 0 50%, transparent 98%, #000 100%) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle var(--countdown-promo-notch) at 100% 50%, transparent 98%, #000 100%) right / 51% 100%
+      no-repeat;
+  --countdown-promo-ticket-mask-inner:
+    radial-gradient(
+        circle calc(var(--countdown-promo-notch) + var(--countdown-promo-border)) at
+          calc(var(--countdown-promo-border) * -1) 50%,
+        transparent 98%,
+        #000 100%
+      )
+      left / 51% 100% no-repeat,
+    radial-gradient(
+        circle calc(var(--countdown-promo-notch) + var(--countdown-promo-border)) at
+          calc(100% + var(--countdown-promo-border)) 50%,
+        transparent 98%,
+        #000 100%
+      )
+      right / 51% 100% no-repeat;
+}
+.countdown-promo__code--ticket [data-tooltip] .tooltip {
+  --translate-x: 0;
+  --translate-y: 0;
+  --scale: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inset: 0;
+  z-index: 2;
+  width: auto;
+  padding: 0 3.2rem;
+  border-radius: 0.4rem;
+  background-color: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  -webkit-mask: var(--countdown-promo-ticket-mask);
+  mask: var(--countdown-promo-ticket-mask);
+  font-family: var(--font-button-family);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-button-weight);
+  line-height: var(--font-body-line-height-fixed, 1.6);
+  opacity: 1;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--animation-button), visibility var(--animation-button);
+}
+.countdown-promo__code--ticket [data-tooltip] .tooltip::after {
+  content: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .countdown-promo__code--ticket [data-tooltip] .tooltip {
+    transition: none;
+  }
+}
+.countdown-promo__code--ticket [data-tooltip].tooltip--is-visible .tooltip {
+  clip-path: inset(0);
+}
+.countdown-promo__code--secondary [data-tooltip] .tooltip {
+  isolation: isolate;
+  background-color: rgb(var(--color-secondary-button-border));
+  color: rgb(var(--color-secondary-button-text));
+}
+.countdown-promo__code--secondary [data-tooltip] .tooltip::before {
+  position: absolute;
+  inset: var(--countdown-promo-border);
+  z-index: -1;
+  border-radius: calc(0.4rem - var(--countdown-promo-border));
+  background-color: rgb(var(--color-secondary-button));
+  -webkit-mask: var(--countdown-promo-ticket-mask-inner);
+  mask: var(--countdown-promo-ticket-mask-inner);
+  content: "";
+}
+.countdown-promo__ticket.btn {
+  --countdown-promo-fill-dir: to right;
+  --countdown-promo-fill-rest: 100%;
+  --countdown-promo-fill-hover: 0%;
+  --countdown-promo-fill-rest-color: var(--color-button);
+  --countdown-promo-fill-hover-color: var(--color-button-hover, var(--color-button-text));
+  --countdown-promo-ticket-padding: 3.2rem;
+  min-width: 21.8rem;
+  max-width: 100%;
+  height: auto;
+  min-height: 4.8rem;
+  padding: 1.2rem var(--countdown-promo-ticket-padding);
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  overflow: visible;
+  isolation: isolate;
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line-height-fixed, 1.6);
+  text-transform: none;
+}
+.countdown-promo__ticket.btn::before {
+  content: none;
+}
+.countdown-promo__ticket.btn::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: auto;
+  border-radius: inherit;
+  -webkit-mask: var(--countdown-promo-ticket-mask);
+  mask: var(--countdown-promo-ticket-mask);
+  background: linear-gradient(var(--countdown-promo-fill-dir), rgb(var(--countdown-promo-fill-hover-color)) 50%, rgb(var(--countdown-promo-fill-rest-color)) 50%) var(--countdown-promo-fill-rest) 0/200% 100% no-repeat;
+  transition: background-position var(--animation-button);
+  content: "";
+}
+@media (hover: hover) and (pointer: fine) {
+  .countdown-promo__ticket.btn:hover::before, .countdown-promo__ticket.btn:hover::after {
+    background-position: var(--countdown-promo-fill-hover) 0;
+  }
+}
+.countdown-promo__ticket.btn .btn__text {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+.countdown-promo__ticket.btn.btn--with-icon {
+  padding-inline: calc(var(--countdown-promo-ticket-padding) - (var(--countdown-promo-icon-size) + var(--buttons-gap, 0.4rem)) / 2);
+}
+.countdown-promo__code .btn--with-icon {
+  --countdown-promo-icon-size: 0.9em;
+  --button-icon-width: var(--countdown-promo-icon-size);
+}
+@supports (width: 1cap) {
+  .countdown-promo__code .btn--with-icon {
+    --countdown-promo-icon-size: calc(1cap * 1.25);
+  }
+}
+.countdown-promo__code .btn--with-icon .btn__icon {
+  --icon-size: var(--countdown-promo-icon-size);
+  flex-shrink: 0;
+  align-items: baseline;
+}
+.countdown-promo__code .btn--with-icon .btn__icon::before {
+  content: "​";
+  content: "​"/"";
+}
+.countdown-promo__code .btn--with-icon .btn__icon svg {
+  translate: 0 calc(var(--countdown-promo-icon-size) * 0.1);
+}
+.countdown-promo__ticket.btn.btn--secondary {
+  --countdown-promo-fill-rest-color: var(--color-secondary-button);
+  --countdown-promo-fill-hover-color: var(--color-button-hover, var(--color-button));
+}
+.countdown-promo__ticket.btn.btn--secondary::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: auto;
+  border-radius: inherit;
+  -webkit-mask: var(--countdown-promo-ticket-mask);
+  mask: var(--countdown-promo-ticket-mask);
+  background: linear-gradient(var(--countdown-promo-fill-dir), rgb(var(--countdown-promo-fill-hover-color)) 50%, rgb(var(--color-secondary-button-border)) 50%) var(--countdown-promo-fill-rest) 0/200% 100% no-repeat;
+  transition: background-position var(--animation-button);
+  content: "";
+}
+.countdown-promo__ticket.btn.btn--secondary::after {
+  inset: var(--countdown-promo-border);
+  border-radius: calc(0.4rem - var(--countdown-promo-border));
+  -webkit-mask: var(--countdown-promo-ticket-mask-inner);
+  mask: var(--countdown-promo-ticket-mask-inner);
+}
+@media (hover: hover) and (pointer: fine) {
+  .countdown-promo__ticket.btn.btn--secondary:hover::before {
+    background-position: var(--countdown-promo-fill-hover) 0;
+  }
+}
+.countdown-promo__ticket--large.btn {
+  --countdown-promo-ticket-padding: 4.2rem;
+  min-width: 26rem;
+  min-height: 5.6rem;
+  padding-block: 1.4rem;
+  font-size: calc(var(--font-body-size) + 0.2rem);
+}
+.countdown-promo__code--large [data-tooltip] .tooltip {
+  padding: 0 4.2rem;
+  font-size: calc(var(--font-body-size) + 0.2rem);
+}
+.shopify-design-mode .countdown-promo__inner {
+  pointer-events: none;
+}
+.shopify-design-mode .countdown-promo__text, .shopify-design-mode .countdown-promo__timer, .shopify-design-mode .countdown-promo__code {
+  pointer-events: auto;
+}
+.countdown-promo__sticker {
+  --sticker-current-size: var(--sticker-size);
+  --sticker-current-x: var(--sticker-x);
+  --sticker-current-y: var(--sticker-y);
+  --sticker-current-height: calc(var(--sticker-current-size) / var(--sticker-ratio, 1));
+  display: block;
+  z-index: 0;
+  width: var(--sticker-current-size);
+  inset-block-start: calc(50% + var(--sticker-current-y) * 1% + (var(--sticker-current-y) / 100 - 0.5) * var(--sticker-current-height));
+  inset-inline-start: calc(50% + var(--sticker-current-x) * 1% + (var(--sticker-current-x) / 100 - 0.5) * var(--sticker-current-size));
+  pointer-events: none;
+}
+.shopify-design-mode .countdown-promo__sticker {
+  pointer-events: auto;
+}
+@media (max-width: 767.98px) {
+  .countdown-promo__sticker {
+    display: none;
+  }
+  .countdown-promo__sticker--mobile {
+    --sticker-current-size: var(--sticker-size-mobile);
+    --sticker-current-x: var(--sticker-x-mobile);
+    --sticker-current-y: var(--sticker-y-mobile);
+    display: block;
+  }
+}
+.countdown-promo__sticker-media {
+  rotate: calc(var(--sticker-rotate) * var(--countdown-promo-tilt));
+}
+.countdown-promo__sticker-image {
+  height: auto;
+}
+.countdown-promo__sticker-placeholder {
+  aspect-ratio: 1;
+  height: auto;
+  background-color: rgba(var(--color-foreground), 0.12);
+  color: rgba(var(--color-foreground), 0.45);
+  fill: rgba(var(--color-foreground), 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-scroll-animations=true] .countdown-promo__sticker-media--float-up {
+    animation: countdown-promo-float-up 3s ease-in-out infinite alternate;
+  }
+  body[data-scroll-animations=true] .countdown-promo__sticker-media--float-down {
+    animation: countdown-promo-float-down 3s ease-in-out infinite alternate;
+  }
+}
+@keyframes countdown-promo-float-up {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -0.8rem;
+  }
+}
+@keyframes countdown-promo-float-down {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 0.8rem;
+  }
+}
+.no-js .countdown-promo__timer {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body[data-button-hover=roll] .countdown-promo__ticket.btn {
+    --countdown-promo-fill-dir: to top;
+  }
+  body[data-button-hover=roll] .countdown-promo__ticket.btn::after, body[data-button-hover=roll] .countdown-promo__ticket.btn.btn--secondary::before {
+    width: auto;
+    transform: none;
+    background-position: 0 0;
+    background-size: 100% 200%;
+    transition: background-position 0.45s var(--animation-text-roll);
+  }
+  body[data-button-hover=roll] .countdown-promo__ticket.btn:hover::after, body[data-button-hover=roll] .countdown-promo__ticket.btn.btn--secondary:hover::before {
+    background-position: 0 100%;
+  }
+  body[data-button-hover=roll] .countdown-promo__ticket.btn.btn--secondary::after {
+    inset: 0;
+    border-radius: inherit;
+    -webkit-mask: var(--countdown-promo-ticket-mask);
+    mask: var(--countdown-promo-ticket-mask);
+  }
+  body[data-button-hover=roll] .countdown-promo__ticket.btn.btn--primary:hover::after {
+    background-position: 0 0;
+  }
+  body[data-button-hover=roll] .countdown-promo__ticket.btn.btn--primary:hover {
+    color: rgb(var(--color-button-text));
+  }
+}
+[dir=rtl] .countdown-promo {
+  --countdown-promo-tilt: -1;
+}
+[dir=rtl] .countdown-promo__ticket.btn {
+  --countdown-promo-fill-dir: to left;
+  --countdown-promo-fill-rest: 0%;
+  --countdown-promo-fill-hover: 100%;
+}
+[dir=rtl] .countdown-promo__code--ticket [data-tooltip] .tooltip {
+  clip-path: inset(0 0 0 100%);
+}
+[dir=rtl] .countdown-promo__code--ticket [data-tooltip].tooltip--is-visible .tooltip {
+  clip-path: inset(0);
+}

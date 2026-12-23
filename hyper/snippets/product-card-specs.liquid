@@ -1,0 +1,38 @@
+{% doc %}
+  Renders the spec line of a product card: the first N rows of the `foxtheme.specifications` product
+  metafield (a list of `spec_row` metaobjects, each with a `label` and a `value`), in the merchant's order.
+  The first N rows are taken, then a row with an empty label or value is skipped. Only the values are shown,
+  on one line separated by commas (the line wraps when it is long); the labels stay for screen readers.
+  Prints nothing when the product has no usable row.
+
+  @param {object} product - The product whose rows are shown
+  @param {number} [limit] - Number of rows read (default: settings.pcard_specs_limit, else 3)
+
+  @example
+  {% render 'product-card-specs', product: product %}
+  {% render 'product-card-specs', product: product, limit: 1 %}
+{% enddoc %}
+
+{%- liquid
+  assign specs = product.metafields.foxtheme.specifications.value
+  assign rows_limit = limit | default: settings.pcard_specs_limit | default: 3
+  assign rows_printed = 0
+-%}
+{%- if product != blank and specs != blank -%}
+  {%- capture rows_html -%}
+    {%- for row in specs limit: rows_limit -%}
+      {%- assign row_label = row.label.value | strip -%}
+      {%- assign row_value = row.value.value | strip -%}
+      {%- if row_label != blank and row_value != blank -%}
+        {%- assign rows_printed = rows_printed | plus: 1 -%}
+        {%- comment -%} One line per row with no whitespace between tags: the rows are inline, and a space would show before the comma. {%- endcomment -%}
+        <div class="product-card__spec-row"><dt class="visually-hidden">{{ row_label }}</dt><dd class="product-card__spec-value">{{ row_value }}</dd></div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if rows_printed > 0 -%}
+    <dl class="product-card__specs text-sm-extra text-subtext m-0">
+      {{- rows_html -}}
+    </dl>
+  {%- endif -%}
+{%- endif -%}

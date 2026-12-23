@@ -1,0 +1,257 @@
+{%- doc -%}
+  One feature of a Feature list group: an icon, a title and a one-line description.
+  The icon «circle-check» is the design's check on a disc; every other icon has no disc.
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  assign title = s.title | strip | escape
+
+  assign icon = s.icon
+  assign icon_class = ''
+  if icon == 'circle-check'
+    assign icon = 'check'
+    assign icon_class = ' feature-list__icon--circle'
+  endif
+
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
+-%}
+
+{%- if title != blank -%}
+  <li class="feature-list__item" {{ block.shopify_attributes }}>
+    <{{ motion_tag }}
+      class="feature-list__item-inner flex"
+      {% if s.motion != 'none' %}
+        data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
+      {% endif %}
+    >
+      {%- if icon != 'none' -%}
+        <span class="feature-list__icon{{ icon_class }} flex items-center justify-center shrink-0">
+          {%- render 'icons', icon: icon -%}
+        </span>
+      {%- endif -%}
+      <div class="feature-list__item-text flex-1">
+        <p class="text-base font-body-bolder m-0">{{ title }}</p>
+        {%- if s.text != blank -%}
+          <p class="feature-list__item-description text-base text-subtext">{{ s.text }}</p>
+        {%- endif -%}
+      </div>
+    </{{ motion_tag }}>
+  </li>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks._feature-list-item.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:general.icon.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.icon.options__1.label"
+        },
+        {
+          "value": "car-simple",
+          "label": "t:general.icon.options__2.label"
+        },
+        {
+          "value": "truck",
+          "label": "t:general.icon.options__3.label"
+        },
+        {
+          "value": "package",
+          "label": "t:general.icon.options__4.label"
+        },
+        {
+          "value": "currency-circle-dollar",
+          "label": "t:general.icon.options__5.label"
+        },
+        {
+          "value": "gift",
+          "label": "t:general.icon.options__6.label"
+        },
+        {
+          "value": "heart",
+          "label": "t:general.icon.options__7.label"
+        },
+        {
+          "value": "globe",
+          "label": "t:general.icon.options__8.label"
+        },
+        {
+          "value": "check",
+          "label": "t:general.icon.options__9.label"
+        },
+        {
+          "value": "circle-check",
+          "label": "t:general.icon.options__42.label"
+        },
+        {
+          "value": "arrow-up-left",
+          "label": "t:general.icon.options__10.label"
+        },
+        {
+          "value": "lightning",
+          "label": "t:general.icon.options__11.label"
+        },
+        {
+          "value": "calendar-blank",
+          "label": "t:general.icon.options__12.label"
+        },
+        {
+          "value": "bell-ringing",
+          "label": "t:general.icon.options__13.label"
+        },
+        {
+          "value": "location",
+          "label": "t:general.icon.options__14.label"
+        },
+        {
+          "value": "tag",
+          "label": "t:general.icon.options__15.label"
+        },
+        {
+          "value": "map-pin",
+          "label": "t:general.icon.options__16.label"
+        },
+        {
+          "value": "smiley",
+          "label": "t:general.icon.options__17.label"
+        },
+        {
+          "value": "stool",
+          "label": "t:general.icon.options__18.label"
+        },
+        {
+          "value": "clock",
+          "label": "t:general.icon.options__19.label"
+        },
+        {
+          "value": "phone",
+          "label": "t:general.icon.options__20.label"
+        },
+        {
+          "value": "chat",
+          "label": "t:general.icon.options__21.label"
+        },
+        {
+          "value": "paperplane",
+          "label": "t:general.icon.options__22.label"
+        },
+        {
+          "value": "sliders",
+          "label": "t:general.icon.options__23.label"
+        },
+        {
+          "value": "sound",
+          "label": "t:general.icon.options__24.label"
+        },
+        {
+          "value": "music",
+          "label": "t:general.icon.options__25.label"
+        },
+        {
+          "value": "airplane",
+          "label": "t:general.icon.options__26.label"
+        },
+        {
+          "value": "alarm",
+          "label": "t:general.icon.options__27.label"
+        },
+        {
+          "value": "play-list",
+          "label": "t:general.icon.options__28.label"
+        },
+        {
+          "value": "drop-slash",
+          "label": "t:general.icon.options__29.label"
+        },
+        {
+          "value": "pause-circle",
+          "label": "t:general.icon.options__30.label"
+        },
+        {
+          "value": "acorn",
+          "label": "t:general.icon.options__34.label"
+        },
+        {
+          "value": "leaf",
+          "label": "t:general.icon.options__35.label"
+        },
+        {
+          "value": "credit-card",
+          "label": "t:general.icon.options__43.label"
+        },
+        {
+          "value": "shield-check",
+          "label": "t:general.icon.options__40.label"
+        }
+      ],
+      "default": "circle-check"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:general.heading.label",
+      "default": "Feature"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:general.text.label",
+      "default": "Describe the feature in one line."
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.motion.options__none.label"
+        },
+        {
+          "value": "fade-in",
+          "label": "t:general.motion.options__fade_in.label"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:general.motion.options__fade_up.label"
+        },
+        {
+          "value": "zoom-in",
+          "label": "t:general.motion.options__zoom_in.label"
+        },
+        {
+          "value": "zoom-out",
+          "label": "t:general.motion.options__zoom_out.label"
+        }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 0,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
+    }
+  ]
+}
+{% endschema %}

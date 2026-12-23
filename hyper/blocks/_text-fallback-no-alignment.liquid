@@ -1,0 +1,155 @@
+{%- doc -%}
+  Rich text a section renders as a static block when the section sets the text's alignment and width itself. The
+  _text-fallback block's settings without text alignment and max width, plus a Fallback text setting as in
+  _heading-fallback. It shows, in order: the text setting, the text the section passes (e.g. from a metafield), then
+  the fallback setting; with all of them blank, nothing is printed. Not tied to one section.
+
+  @param {string} [fallback_html] - Rich text HTML shown as it is when the text setting is empty (e.g. a rich text
+    metafield through `metafield_tag`).
+  @param {string} [fallback_text] - Plain text shown, as one paragraph, when the text setting and fallback_html are
+    empty (already escaped, e.g. `escape | newline_to_br`).
+
+  @example
+  {% content_for 'block', type: '_text-fallback-no-alignment', id: 'text', fallback_text: description %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  # A setting linked to a source with no value still prints an empty `<span class="metafield-string">`: test the text.
+  assign text = s.text
+  assign text_plain = text | strip_html | strip
+  if text_plain == blank
+    assign text = ''
+    assign html_plain = fallback_html | strip_html | strip
+    if html_plain != blank
+      assign text = fallback_html
+    elsif fallback_text != blank
+      assign text = '<p>' | append: fallback_text | append: '</p>'
+    elsif s.fallback != blank
+      assign fallback_escaped = s.fallback | escape
+      assign text = '<p>' | append: fallback_escaped | append: '</p>'
+    endif
+  endif
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
+-%}
+
+{%- if text != blank -%}
+  <{{ motion_tag }}
+    class="tb-text tb-w--fill tb-w-mobile--fill rte {{ s.text_size }}{% if s.text_color == 'subtext' %} text-subtext{% endif %}"
+    {% if s.motion != 'none' %}
+      data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {{- text -}}
+  </{{ motion_tag }}>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks._text-fallback-no-alignment.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:general.text.label",
+      "info": "t:blocks._text-fallback-no-alignment.settings.text.info"
+    },
+    {
+      "type": "text",
+      "id": "fallback",
+      "label": "t:blocks._heading-fallback.settings.fallback.label",
+      "info": "t:blocks._text-fallback-no-alignment.settings.fallback.info",
+      "default": "Describe the sizes shown and anything customers should check before ordering."
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:general.text_size.text.label",
+      "default": "text-base",
+      "options": [
+        {
+          "value": "text-sm",
+          "label": "t:general.text_size.options__small.label"
+        },
+        {
+          "value": "text-base",
+          "label": "t:general.text_size.options__base.label"
+        },
+        {
+          "value": "text-lg",
+          "label": "t:general.text_size.options__large.label"
+        },
+        {
+          "value": "text-inherit",
+          "label": "t:general.text_size.options__inherit.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "label": "t:blocks.text.settings.text_color.label",
+      "default": "text",
+      "options": [
+        {
+          "value": "text",
+          "label": "t:blocks.text.settings.text_color.options__text.label"
+        },
+        {
+          "value": "subtext",
+          "label": "t:blocks.text.settings.text_color.options__subtext.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:general.motion.options__none.label"
+        },
+        {
+          "value": "fade-in",
+          "label": "t:general.motion.options__fade_in.label"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:general.motion.options__fade_up.label"
+        },
+        {
+          "value": "zoom-in",
+          "label": "t:general.motion.options__zoom_in.label"
+        },
+        {
+          "value": "zoom-out",
+          "label": "t:general.motion.options__zoom_out.label"
+        }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 0,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,416 @@
+{% comment %}
+  Renders a product media gallery. Should be used with 'media-gallery.js'
+
+  Accepts:
+  - product: {Object} Product liquid object
+  - variant_images: {Array} Product images associated with a variant
+  - controls_overlay: {Boolean} Put the arrows (shown on hover from md, always on mobile) and the "n / total"
+    counter over the image (B15); anything else keeps the old floating arrows. Only the main product section
+    passes it.
+  - gallery_counter: {Boolean} With the overlay controls, render the "n / total" counter (default on); the position
+    is announced to screen readers either way. With the mobile thumbnails hidden it is the old page number in the
+    row under the image below 768
+  - media_ratio: {String} 'adapt' (default): each slide keeps its own ratio and the viewer resizes to it. '1/1',
+    '3/4' or '4/3': every slide gets that ratio and the media is fitted inside it, never cropped (B15, D-6)
+  - badges_block: {Object} The section's Badges block, rendered over the image when badges_on_media is true
+  - badges_on_media: {Boolean} Render the Badges block over the image instead of in the info column
+  - hide_variant_media: {Boolean} Only show the media attached to the selected variant, plus any media
+    shared across variants. A variant change re-fetches the section so the gallery always reflects the
+    newly selected variant's own media - see product-info.js's handleUpdateProductInfo.
+
+  Usage:
+  {% render 'product-media-gallery' %}
+{% endcomment %}
+
+{%- capture gallery_media_ids -%}
+  {%- render 'product-gallery-media-ids',
+    product: product,
+    variant_images: variant_images,
+    hide_variant_media: hide_variant_media
+  -%}
+{%- endcapture -%}
+{%- liquid
+  # The same list the product sections count for their layout classes (see product-gallery-media-ids).
+  assign sorted_media = product.media | where: 'id', 0
+  assign gallery_media_ids = gallery_media_ids | split: ','
+  for gallery_media_id in gallery_media_ids
+    assign media_id = gallery_media_id | plus: 0
+    assign gallery_media = product.media | where: 'id', media_id
+    assign sorted_media = sorted_media | concat: gallery_media
+  endfor
+
+  assign media_count = sorted_media.size
+
+  assign has_only_once_media = false
+  if media_count < 2
+    assign has_only_once_media = true
+  endif
+
+  assign overlay_controls = false
+  if controls_overlay == true
+    assign overlay_controls = true
+  endif
+
+  # `default` would turn false back into true: compare with false instead.
+  assign show_counter = true
+  if gallery_counter == false
+    assign show_counter = false
+  endif
+  # Only the main product section passes media_ratio; anything else keeps each media at its own ratio.
+  assign fixed_ratio = ''
+  assign auto_height = true
+  # The select's value is a fraction, which `--aspect-ratio` takes as it is (exact, no mapping); only these four count.
+  if media_ratio == '1/1' or media_ratio == '4/5' or media_ratio == '3/4' or media_ratio == '4/3'
+    assign fixed_ratio = media_ratio
+  endif
+  if fixed_ratio != ''
+    assign auto_height = false
+  endif
+
+  assign media_item_gap = 8
+  assign media_item_gap_mobile = 12
+
+  if section.settings.media_size == 'large'
+    assign media_width = 0.585
+  elsif section.settings.media_size == 'medium'
+    assign media_width = 0.5
+  elsif section.settings.media_size == 'small'
+    assign media_width = 0.45
+  endif
+
+  assign enable_mobile_thumbnails = false
+  if mobile_thumbnails == 'show'
+    assign enable_mobile_thumbnails = true
+  endif
+
+  # Rendered width of a gallery image per breakpoint, for its `sizes`. Mirrors section-main-product.scss
+  # (main and featured product) and the quick view rules in _component-modal-drawer.scss.
+  if context == 'quickview'
+    if has_only_once_media
+      assign media_sizes_mobile = 'calc(100vw - 32px)'
+    else
+      assign media_sizes_mobile = 'calc((100vw - 16px) * 0.86)'
+    endif
+    if settings.quick_view_type == 'modal'
+      # The media column is 54% of the modal (--modal-width) minus its padding and the thumbnails
+      assign quick_view_thumbs = 72
+      if has_only_once_media
+        assign quick_view_thumbs = 0
+      endif
+      assign media_sizes = '(min-width: 1536px) calc(1200px * 0.54 - ' | append: quick_view_thumbs | append: 'px - 50px), (min-width: 1280px) calc((100vw - 272px) * 0.54 - ' | append: quick_view_thumbs | append: 'px - 50px), (min-width: 768px) calc((100vw - 47px) * 0.54 - ' | append: quick_view_thumbs | append: 'px - 35px), ' | append: media_sizes_mobile
+    else
+      # Drawer: a 32rem media column with 1rem padding
+      assign media_sizes = '(min-width: 768px) 300px, ' | append: media_sizes_mobile
+    endif
+    assign media_sizes_half = media_sizes
+  else
+    assign box_padding_mobile = 0
+    assign box_padding = 0
+    if section.settings.use_color_scheme_in_container
+      assign box_padding_mobile = 24
+      assign box_padding = 60
+    endif
+
+    if section.settings.container == 'full'
+      assign content_xxl = '100vw - 32px'
+      assign content_xl = '100vw - 32px'
+    else
+      assign content_xxl = 'min(100vw - 270px, ' | append: settings.page_width | append: 'px)'
+      assign content_xl = '100vw - 100px'
+    endif
+
+    # Main product's Side spacing: 5rem off both sides from 1280px, in place of the colour-scheme box's side padding
+    # (section-main-product.scss), which media_column_* below take off. Taken off from 1536px only: the 1200px rule
+    # also covers 1200-1279px, where there is no side spacing, and a larger image is better there than a blurry one.
+    if section.settings.inset_layout
+      assign side_spacing = 100 | minus: box_padding
+      assign content_xxl = content_xxl | append: ' - ' | append: side_spacing | append: 'px'
+    endif
+
+    # The media column: --media-width of the product row, minus half the 3rem --product-gap
+    assign media_column_xxl = '((' | append: content_xxl | append: ' - ' | append: box_padding | append: 'px) * ' | append: media_width | append: ' - 15px)'
+    assign media_column_xl = '((' | append: content_xl | append: ' - ' | append: box_padding | append: 'px) * ' | append: media_width | append: ' - 15px)'
+    assign media_column_md = '((100vw - 32px - ' | append: box_padding | append: 'px) * ' | append: media_width | append: ' - 15px)'
+
+    # Vertical carousel thumbnails: width + spacing (7rem + 1.2rem from md, 8.4rem + 1.2rem from lg)
+    assign thumbs_md = 0
+    assign thumbs_lg = 0
+    if media_layout == 'vertical-carousel' and has_only_once_media == false
+      assign thumbs_md = 82
+      assign thumbs_lg = 96
+    endif
+
+    if mobile_thumbnails == 'hide' and has_only_once_media == false
+      # 86% wide slides on a viewer that bleeds into the right page gutter
+      assign media_sizes_mobile = 'calc((100vw - 16px - ' | append: box_padding_mobile | append: 'px) * 0.86)'
+    else
+      assign media_sizes_mobile = 'calc(100vw - 32px - ' | append: box_padding_mobile | append: 'px)'
+    endif
+
+    assign media_sizes = '(min-width: 1536px) calc(' | append: media_column_xxl | append: ' - ' | append: thumbs_lg | append: 'px), (min-width: 1200px) calc(' | append: media_column_xl | append: ' - ' | append: thumbs_lg | append: 'px), (min-width: 1024px) calc(' | append: media_column_md | append: ' - ' | append: thumbs_lg | append: 'px), (min-width: 768px) calc(' | append: media_column_md | append: ' - ' | append: thumbs_md | append: 'px), ' | append: media_sizes_mobile
+    # Columns / grid-mix: two 50% items with an 8px gap
+    assign media_sizes_half = '(min-width: 1536px) calc(' | append: media_column_xxl | append: ' / 2 - 4px), (min-width: 1200px) calc(' | append: media_column_xl | append: ' / 2 - 4px), (min-width: 768px) calc(' | append: media_column_md | append: ' / 2 - 4px), ' | append: media_sizes_mobile
+  endif
+
+  assign enable_desktop_slider = false
+  assign slider_css_class = ''
+  if has_only_once_media == false
+    if media_layout contains 'carousel'
+      assign enable_desktop_slider = true
+    endif
+
+    unless overlay_controls
+      assign slider_css_class = slider_css_class | append: ' swiper-show-nav-on-hover'
+    endunless
+  endif
+-%}
+<media-gallery
+  id="MediaGallery-{{ section.id }}"
+  role="region"
+  class="product__media-gallery block relative"
+  aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
+  data-media-layout="{{ media_layout }}"
+  data-only-image="{{ has_only_once_media }}"
+  data-enable-image-zoom="{{ enable_image_zoom }}"
+  data-enable-desktop-slider="{{ enable_desktop_slider }}"
+  data-enable-mobile-thumbnails="{{ enable_mobile_thumbnails }}"
+  data-media-item-gap="{{ media_item_gap }}"
+  data-media-item-gap-mobile="{{ media_item_gap_mobile }}"
+  data-controls-overlay="{{ overlay_controls }}"
+  data-auto-height="{{ auto_height }}"
+  {% if fixed_ratio != '' %}
+    data-media-ratio="{{ media_ratio }}"
+  {% endif %}
+  data-context="{{ context | default: 'product' }}"
+  data-hide-variant-media="{{ hide_variant_media | default: false }}"
+  style="--media-item-gap: {{ media_item_gap }}px; --media-item-gap-mobile: {{ media_item_gap_mobile }}px"
+>
+  <div id="GalleryStatus-{{ section.id }}" class="visually-hidden" role="status"></div>
+  <div class="product__media-gallery-viewer-wrap relative{{ slider_css_class }}">
+    <div
+      id="GalleryViewer-{{ section.id }}"
+      class="product__media-gallery-viewer blocks-radius swiper"
+    >
+      <div
+        id="Slider-Gallery-{{ section.id }}"
+        class="product__media-list flex swiper-wrapper"
+      >
+        {%- for media in sorted_media -%}
+          {%- liquid
+            # Which items are 50% wide from md, mirrors the --columns / --grid-mix / --odd-media rules
+            assign item_sizes = media_sizes
+            if has_only_once_media == false
+              if media_layout == 'columns'
+                assign item_sizes = media_sizes_half
+              elsif media_layout == 'grid-mix'
+                assign mix_position = forloop.index0 | modulo: 3
+                if mix_position != 0
+                  assign item_sizes = media_sizes_half
+                endif
+                assign mix_remainder = media_count | modulo: 3
+                if mix_remainder == 2
+                  if media_count == 2 and forloop.last
+                    assign item_sizes = media_sizes
+                  elsif media_count > 2 and forloop.rindex <= 2
+                    assign item_sizes = media_sizes_half
+                  endif
+                endif
+              endif
+            endif
+          -%}
+          {% render 'product-thumbnail',
+            media: media,
+            media_count: media_count,
+            position: forloop.index0,
+            desktop_layout: media_layout,
+            mobile_layout: mobile_thumbnails,
+            enable_image_zoom: enable_image_zoom,
+            loop: section.settings.enable_video_looping,
+            modal_id: section.id,
+            xr_button: true,
+            sizes: item_sizes,
+            context: context,
+            fixed_ratio: fixed_ratio
+          %}
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- if has_only_once_media == false -%}
+      {%- liquid
+        assign controls_class = 'swiper-controls--nav-floating swiper-controls--grouped-mobile swiper-controls--pagination-fraction justify-center'
+        assign controls_visibility = ''
+        assign button_class = 'swiper-button--drop-shadow swiper-button--blank-mobile'
+        if overlay_controls
+          assign controls_class = 'swiper-controls--gallery-overlay swiper-controls--pagination-fraction'
+          assign button_class = 'swiper-button--drop-shadow'
+          if mobile_thumbnails != 'show'
+            # Without the mobile thumbnails the old row under the image stays (blank arrows and the page number)
+            assign controls_class = controls_class | append: ' swiper-controls--nav-floating swiper-controls--grouped-mobile justify-center'
+            assign button_class = button_class | append: ' swiper-button--blank-mobile'
+          endif
+        elsif mobile_thumbnails == 'show'
+          assign controls_visibility = ' hidden'
+        endif
+        if enable_desktop_slider == false
+          assign controls_visibility = controls_visibility | append: ' md:hidden'
+        elsif overlay_controls == false
+          assign controls_visibility = controls_visibility | append: ' md:flex'
+        endif
+      -%}
+      <div class="swiper-controls {{ controls_class }}{{ controls_visibility }}">
+        <button
+          type="button"
+          class="btn swiper-button {{ button_class }} swiper-button-prev"
+          name="previous"
+          aria-label="{{ 'general.slider.previous_slide' | t }}"
+        >
+          <span class="btn__text">
+            {%- if overlay_controls -%}
+              {%- comment -%} The design's arrow: 5 wide and 10 high in the 20 box, smaller than the theme's. {%- endcomment -%}
+              <svg
+                class="icon icon-slider-prev rtl-flip-x icon--medium icon--thick"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {%- else -%}
+              {%- render 'icon-slider-prev' -%}
+            {%- endif -%}
+          </span>
+        </button>
+        {%- if overlay_controls -%}
+          {%- if show_counter -%}
+            <div class="swiper-pagination badge-glass flex" aria-hidden="true"></div>
+          {%- endif -%}
+        {%- elsif enable_mobile_thumbnails == false -%}
+          <div class="swiper-pagination flex md:hidden"></div>
+        {%- endif -%}
+        <button
+          type="button"
+          class="btn swiper-button {{ button_class }} swiper-button-next"
+          name="next"
+          aria-label="{{ 'general.slider.next_slide' | t }}"
+        >
+          <span class="btn__text">
+            {%- if overlay_controls -%}
+              <svg
+                class="icon icon-slider-next rtl-flip-x icon--medium icon--thick"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {%- else -%}
+              {%- render 'icon-slider-next' -%}
+            {%- endif -%}
+          </span>
+        </button>
+      </div>
+    {%- endif -%}
+    {%- if badges_on_media and badges_block -%}
+      {%- capture badges_config -%}
+        {%- render 'product-badges', block: badges_block, product: product, config: true -%}
+      {%- endcapture -%}
+      <div
+        class="product__badges product__badges--media flex flex-wrap items-center"
+        id="Badges-{{ section.id }}"
+        data-badges-config="{{ badges_config | strip | escape }}"
+        {{ badges_block.shopify_attributes }}
+      >
+        {%- render 'product-badges', block: badges_block, product: product, section_id: section.id -%}
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if has_only_once_media == false and media_layout contains 'carousel' or mobile_thumbnails == 'show' -%}
+    {%- liquid
+      assign thumbnail_class = ''
+      if enable_desktop_slider and mobile_thumbnails != 'show'
+        assign thumbnail_class = ' hidden md:block'
+      elsif enable_desktop_slider == false and mobile_thumbnails == 'show'
+        assign thumbnail_class = ' block md:hidden'
+      endif
+    -%}
+    {%- liquid
+      # Thumbnail width per breakpoint, for its `sizes`. Mirrors the thumbs Swiper in media-gallery.js
+      # (4, then 5 per view from 461px; carousel 7 from 1536px) and --thumbnails-width (vertical carousel).
+      assign thumbs_gaps_xs = media_item_gap_mobile | times: 3
+      assign thumbs_gaps_sm = media_item_gap_mobile | times: 4
+      if context == 'quickview'
+        # Modal only (the drawer has no thumbnails); hidden under md
+        assign thumbnail_sizes = '(min-width: 768px) 60px, (min-width: 461px) calc((100vw - 32px - ' | append: thumbs_gaps_sm | append: 'px) / 5), calc((100vw - 32px - ' | append: thumbs_gaps_xs | append: 'px) / 4)'
+      else
+        # The mobile strip spans the media width
+        assign thumbnail_sizes = '(min-width: 461px) calc((100vw - 32px - ' | append: box_padding_mobile | append: 'px - ' | append: thumbs_gaps_sm | append: 'px) / 5), calc((100vw - 32px - ' | append: box_padding_mobile | append: 'px - ' | append: thumbs_gaps_xs | append: 'px) / 4)'
+        if media_layout == 'vertical-carousel'
+          assign thumbnail_sizes = '(min-width: 1024px) 84px, (min-width: 768px) 70px, ' | append: thumbnail_sizes
+        elsif media_layout == 'carousel'
+          # Under the media column, media_item_gap apart
+          assign thumbs_gaps_md = media_item_gap | times: 4
+          assign thumbs_gaps_xxl = media_item_gap | times: 6
+          assign thumbnail_sizes = '(min-width: 1536px) calc((' | append: media_column_xxl | append: ' - ' | append: thumbs_gaps_xxl | append: 'px) / 7), (min-width: 1200px) calc((' | append: media_column_xl | append: ' - ' | append: thumbs_gaps_md | append: 'px) / 5), (min-width: 768px) calc((' | append: media_column_md | append: ' - ' | append: thumbs_gaps_md | append: 'px) / 5), ' | append: thumbnail_sizes
+        endif
+      endif
+    -%}
+    <div
+      id="GalleryThumbnails-{{ section.id }}"
+      class="product__media-gallery-thumbails swiper{{ thumbnail_class }}"
+    >
+      <div
+        id="Slider-Thumbnails-{{ section.id }}"
+        class="thumbnail-list swiper-wrapper"
+      >
+        {%- for media in sorted_media -%}
+          {%- liquid
+            capture media_index
+              if media.media_type == 'model'
+                increment model_index
+              elsif media.media_type == 'video' or media.media_type == 'external_video'
+                increment video_index
+              elsif media.media_type == 'image'
+                increment image_index
+              endif
+            endcapture
+            assign media_index = media_index | plus: 1
+          -%}
+          <div
+            class="product__thumbs-item swiper-slide"
+            data-target="{{ media.id }}"
+            data-media-id="{{ media.id }}"
+            data-media-position="{{ media_index }}"
+          >
+            <div class="product__thumbs-container relative blocks-radius-md media-wrapper cursor-pointer">
+              <div class="product__thumbs-inner" style="--aspect-ratio: 1">
+                {{
+                  media.preview_image
+                  | image_url: width: media.preview_image.width
+                  | image_tag:
+                    loading: 'lazy',
+                    fetchpriority: 'low',
+                    decoding: 'async',
+                    widths: '70, 84, 100, 140, 168, 200, 300, 400',
+                    sizes: thumbnail_sizes,
+                    id: thumbnail_id,
+                    is: 'image-lazy',
+                    alt: media.alt
+                  | escape
+                }}
+              </div>
+              {%- if media.media_type == 'model' -%}
+                <span class="product__thumbs-badge" aria-hidden="true">
+                  {%- render 'icon-3d-model', size: 'extra-small', thickness: 'regular', stroke_scalable: true -%}
+                </span>
+              {%- elsif media.media_type == 'video' or media.media_type == 'external_video' -%}
+                <span class="product__thumbs-badge" aria-hidden="true">
+                  {%- render 'icon-video', size: 'extra-small', thickness: 'regular', stroke_scalable: true -%}
+                </span>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</media-gallery>

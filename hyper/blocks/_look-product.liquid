@@ -1,0 +1,208 @@
+{%- doc -%}
+  One product of a look: its hotspot (after the `look-product` marker) and its row (after the `look-row` marker).
+  The parent `_look` splits its children's output on these two markers, numbers them (`__INDEX__`), and prints the
+  hotspots over the image and the rows in the list. Without a product it prints a placeholder; the parent also prints the
+  placeholder image (`__PLACEHOLDER__`), which follows the position.
+{%- enddoc -%}
+{%- liquid
+  assign product = block.settings.product
+  # A deleted or draft product is blank too, but still prints its handle: no row, unlike a block with no product picked
+  capture product_handle
+    echo block.settings.product
+  endcapture
+  assign is_missing = false
+  if product == blank and product_handle != ''
+    assign is_missing = true
+  endif
+  assign product_title = product.title
+  if product == blank
+    assign product_title = 'onboarding.product_title' | t
+  endif
+  assign variant = product.selected_or_first_available_variant
+  if product.available and variant.available == false
+    assign variant = product.first_available_variant
+  endif
+  assign has_select = false
+  if product.available and product.variants.size > 1
+    assign has_select = true
+  endif
+  assign row_image = variant.featured_image | default: product.featured_image
+  assign item_id = 'LookItem-' | append: block.id
+-%}
+{%- unless is_missing -%}
+  <!--look-product-->
+  <button
+    type="button"
+    class="look-hotspot"
+    style="--x: {{ block.settings.horizontal_position }}%; --y: {{ block.settings.vertical_position }}%; --x-mobile: {{ block.settings.horizontal_position_mobile }}%; --y-mobile: {{ block.settings.vertical_position_mobile }}%;"
+    data-index="__INDEX__"
+    aria-label="{{ 'sections.shop_the_look.hotspot' | t: index: '__INDEX__', title: product_title }}"
+  >
+    <span class="look-hotspot__dot text-sm-extra" aria-hidden="true">__INDEX__</span>
+  </button>
+  <!--look-row-->
+  <li
+    class="look-item{% if product == blank %} look-item--placeholder{% elsif product.available == false %} look-item--sold-out{% endif %}"
+    data-index="__INDEX__"
+    {% if product != blank %}
+      data-look-url="{{ product.url }}"
+    {% endif %}
+    {% if product == blank %}
+      data-look-price="1999"
+    {% elsif product.available %}
+      data-look-price="{{ variant.price }}"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    <input
+      type="checkbox"
+      class="look-item__checkbox"
+      id="{{ item_id }}"
+      value="{{ variant.id }}"
+      {% if product == blank or product.available %}
+        checked
+      {% else %}
+        disabled
+      {% endif %}
+    >
+    <label class="look-item__label" for="{{ item_id }}">
+      <span class="visually-hidden">{{ 'sections.shop_the_look.select_product' | t: title: product_title }}</span>
+    </label>
+    <div class="look-item__media">
+      <span class="look-item__number text-sm-extra" aria-hidden="true">__INDEX__</span>
+      <div class="look-item__image media-wrapper blocks-radius-md">
+        {%- if row_image != blank -%}
+          {{
+            row_image
+            | image_url: width: 180
+            | image_tag: loading: 'lazy', widths: '60, 120, 180', sizes: '60px', is: 'image-lazy', alt: ''
+          }}
+        {%- else -%}
+          __PLACEHOLDER__
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="look-item__info">
+      {%- if product != blank -%}
+        <a
+          href="{% if has_select %}{{ variant.url }}{% else %}{{ product.url }}{% endif %}"
+          class="look-item__title reversed-link text-base font-body-bolder"
+        >
+          <span class="reversed-link__text">{{ product_title | escape }}</span>
+        </a>
+      {%- else -%}
+        <p class="look-item__title text-base font-body-bolder m-0">{{ product_title | escape }}</p>
+      {%- endif -%}
+      {%- if has_select -%}
+        <select-element class="look-item__select select-element text-sm-extra">
+          <select aria-label="{{ 'accessibility.select_variant' | t }}: {{ product.title | escape }}">
+            {%- for item in product.variants -%}
+              {%- assign item_image = item.featured_image | default: product.featured_image -%}
+              <option
+                value="{{ item.id }}"
+                data-price="{{ item.price }}"
+                data-compare-at-price="{{ item.compare_at_price }}"
+                {% if item.unit_price_measurement %}
+                  data-unit-price="{{ item.unit_price }}"
+                  data-unit-price-measurement="{{ item.unit_price_measurement | json | escape }}"
+                {% endif %}
+                {% if item_image %}
+                  data-image="{{ item_image | image_url: width: 180 }}"
+                {% endif %}
+                {% if item == variant %}
+                  selected
+                {% endif %}
+                {% unless item.available %}
+                  disabled
+                {% endunless %}
+              >
+                {{- item.title | escape -}}
+              </option>
+            {%- endfor -%}
+          </select>
+          {% render 'icon-caret-down', size: '2xs' %}
+        </select-element>
+      {%- endif -%}
+    </div>
+    <div class="look-item__price text-base font-body-bold">
+      {%- if product == blank -%}
+        {%- comment -%} The parent takes the price out next to real products {%- endcomment -%}
+        <!--look-price-->{% render 'price' %}<!--look-price-->
+      {%- elsif product.available and variant != product.selected_or_first_available_variant -%}
+        {%- comment -%} The snippet would print the sold-out variant of the page's URL {%- endcomment -%}
+        {% render 'price', product: variant %}
+      {%- elsif product.available -%}
+        {% render 'price', product: product, use_variant: true, use_price_at_quantity_break_min: true %}
+      {%- else -%}
+        {{ 'products.product.sold_out' | t }}
+      {%- endif -%}
+    </div>
+  </li>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "t:blocks._look-product.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:general.product.label"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks._look-product.settings.header__hotspot.content"
+    },
+    {
+      "type": "range",
+      "id": "horizontal_position",
+      "label": "t:general.position.horizontal.label",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "vertical_position",
+      "label": "t:general.position.vertical.label",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "t:general.header__mobile_settings.content"
+    },
+    {
+      "type": "range",
+      "id": "horizontal_position_mobile",
+      "label": "t:general.position.horizontal.label",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "vertical_position_mobile",
+      "label": "t:general.position.vertical.label",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks._look-product.name"
+    }
+  ]
+}
+{% endschema %}

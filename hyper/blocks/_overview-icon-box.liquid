@@ -1,0 +1,99 @@
+{%- doc -%}
+  One feature of the Product overview grid: an icon, a heading and a description, each its own static block.
+  The section renders this same static block once per feature entry, or six times with placeholders, so every box
+  shares one look. The entry's fields go to the children as parameters, shown when their own settings are empty.
+
+  @param {object} [feature] - The feature_item metaobject entry of this box.
+  @param {boolean} [placeholder] - The product has no overview: the children show their neutral placeholders.
+
+  @example
+  {% content_for 'block', type: '_overview-icon-box', id: 'icon-box', closest.metaobject.feature_item: entry, feature: entry %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+
+  assign feature_text = blank
+  if feature.text != blank
+    assign feature_text = feature.text | metafield_tag
+  endif
+
+  capture icon_html
+    content_for 'block', type: '_overview-feature-icon', id: 'icon', fallback_image: feature.icon.value
+  endcapture
+  capture heading_html
+    content_for 'block', type: '_overview-feature-heading', id: 'heading', fallback_text: feature.title.value, placeholder: placeholder
+  endcapture
+  capture description_html
+    content_for 'block', type: '_overview-feature-text', id: 'description', fallback_html: feature_text, placeholder: placeholder
+  endcapture
+  assign icon_html = icon_html | strip
+  assign heading_html = heading_html | strip
+  assign description_html = description_html | strip
+
+  assign motion_tag = 'div'
+  if s.motion != 'none'
+    assign motion_tag = 'motion-element'
+  endif
+-%}
+
+{%- if icon_html != blank or heading_html != blank or description_html != blank -%}
+  <li class="product-overview__item" {{ block.shopify_attributes }}>
+    <{{ motion_tag }}
+      class="product-overview__item-body"
+      {% if s.motion != 'none' %}
+        data-motion="{{ s.motion }}" data-motion-delay="{{ s.motion_delay }}"
+      {% endif %}
+    >
+      {{- icon_html -}}
+      {%- if heading_html != blank or description_html != blank -%}
+        <div class="product-overview__item-text">
+          {{- heading_html -}}
+          {{- description_html -}}
+        </div>
+      {%- endif -%}
+    </{{ motion_tag }}>
+  </li>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks._overview-icon-box.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks._overview-icon-box.settings.paragraph.content"
+    },
+    {
+      "type": "header",
+      "content": "t:general.motion.header.content",
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:general.motion.label",
+      "default": "fade-up",
+      "options": [
+        { "value": "none", "label": "t:general.motion.options__none.label" },
+        { "value": "fade-in", "label": "t:general.motion.options__fade_in.label" },
+        { "value": "fade-up", "label": "t:general.motion.options__fade_up.label" },
+        { "value": "zoom-in", "label": "t:general.motion.options__zoom_in.label" },
+        { "value": "zoom-out", "label": "t:general.motion.options__zoom_out.label" }
+      ],
+      "visible_if": "{{ settings.enable_scroll_animations == true }}"
+    },
+    {
+      "type": "range",
+      "id": "motion_delay",
+      "label": "t:general.motion.motion_delay.label",
+      "min": 0,
+      "max": 1000,
+      "step": 50,
+      "default": 150,
+      "visible_if": "{{ settings.enable_scroll_animations == true and block.settings.motion != 'none' }}"
+    }
+  ]
+}
+{% endschema %}

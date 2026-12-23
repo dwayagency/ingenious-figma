@@ -1,0 +1,72 @@
+.highlight-text-with-image {
+  --hl-min-padding: 1.6rem;
+}
+.highlight-text-with-image highlight-text-image {
+  display: block;
+  line-height: max(1lh, var(--image-max-height, -2rem) + 2rem);
+}
+.highlight-text-with-image a {
+  display: inline-block;
+  vertical-align: middle;
+  width: var(--image-width);
+  max-width: 100%;
+}
+.highlight-text-with-image .media-wrapper {
+  top: -0.1em;
+}
+.highlight-text-with-image img, .highlight-text-with-image svg {
+  display: block;
+}
+.highlight-text-with-image__gap {
+  font-size: 0;
+  line-height: 0;
+  word-spacing: var(--image-gap, 1.2rem);
+}
+.highlight-text-with-image__run {
+  unicode-bidi: isolate;
+}
+.highlight-text-with-image__word {
+  color: rgba(var(--color-foreground), 0.2);
+  background-image: linear-gradient(rgb(var(--color-foreground)), rgb(var(--color-foreground)));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: calc(var(--p, 0) * 100%) 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.highlight-text-with-image--pill a.media-wrapper {
+  aspect-ratio: 2/1;
+  border-radius: 100px;
+  background-color: rgba(var(--color-foreground), 0.07);
+}
+.highlight-text-with-image--pill a.media-wrapper motion-element {
+  height: 100%;
+}
+.highlight-text-with-image--pill a.media-wrapper img,
+.highlight-text-with-image--pill a.media-wrapper svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 767.98px) {
+  .highlight-text-with-image highlight-text-image {
+    line-height: max(1lh, var(--image-max-height-mobile, -0.8rem) + 0.8rem);
+  }
+  .highlight-text-with-image a {
+    width: var(--image-width-mobile);
+  }
+  .highlight-text-with-image__gap {
+    word-spacing: 0.8rem;
+  }
+}
+
+[dir=rtl] .highlight-text-with-image__word,
+.highlight-text-with-image__word--rtl {
+  background-position: 100% 0;
+}
+
+@media (min-width: 1200px) {
+  .highlight-text-with-image {
+    --hl-min-padding: 5rem;
+  }
+}

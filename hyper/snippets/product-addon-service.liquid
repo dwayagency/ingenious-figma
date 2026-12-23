@@ -1,0 +1,81 @@
+{%- doc -%}
+  Renders the add-on service card of the product page (B18): a switch that adds a service product (in-room
+  assembly) to the cart with the product. The service is the product's `foxtheme.assembly_service` metafield, or
+  the block's `product` setting; nothing is printed when there is none or it cannot be bought.
+
+  @param {object} block - the `addon_service` block of main-product
+  @param {object} product - the product of the page
+  @param {string} section_id - the section's id
+  @param {string} block_classes - the block's wrapper classes
+  @param {string} additional_attributes - the block's data attributes
+
+  @example
+  {% render 'product-addon-service', block: block, product: product, section_id: section.id, block_classes: block_classes, additional_attributes: additional_attributes %}
+{%- enddoc -%}
+{%- liquid
+  assign addon_product = product.metafields.foxtheme.assembly_service.value | default: block.settings.product
+  assign addon_variant = null
+  if addon_product != blank and addon_product.available
+    assign addon_variant = addon_product.selected_or_first_available_variant
+  endif
+-%}
+{%- if addon_variant != blank and addon_variant.available -%}
+  {%- liquid
+    assign addon_heading = block.settings.heading | default: addon_product.title
+    assign main_variant = product.selected_or_first_available_variant
+    assign addon_input_id = 'Addon-' | append: block.id
+    assign addon_price = addon_variant.price | money
+  -%}
+  <addon-service
+    class="{{ block_classes }} no-js-hidden"
+    data-section-id="{{ section_id }}"
+    {{ additional_attributes }}
+    {{ block.shopify_attributes }}
+  >
+    <input
+      type="checkbox"
+      role="switch"
+      class="switch"
+      id="{{ addon_input_id }}"
+      data-addon-variant-id="{{ addon_variant.id }}"
+      data-addon-product-id="{{ product.id }}"
+      data-addon-for="{{ product.title | escape }}"
+      data-addon-qty-mode="{{ block.settings.service_quantity | default: 'per_item' }}"
+      data-addon-icon="{{ block.settings.icon | default: 'none' }}"
+      {% unless product.has_only_default_variant %}
+        data-addon-variant-title="{{ main_variant.title | escape }}"
+      {% endunless %}
+      data-addon-error="{{ 'products.product.addon.error' | t | escape }}"
+      {% if main_variant.available == false %}
+        disabled
+      {% endif %}
+    >
+    <label
+      for="{{ addon_input_id }}"
+      class="product__addon flex items-center justify-between blocks-radius"
+    >
+      <span class="product__addon-content flex items-center">
+        {%- if block.settings.icon != 'none' -%}
+          <span class="product__addon-icon flex items-center justify-center shrink-0">
+            {%- render 'icons', icon: block.settings.icon -%}
+          </span>
+        {%- endif -%}
+        <span class="product__addon-text flex flex-col">
+          <span class="product__addon-heading text-base font-body-bolder">
+            {{- addon_heading | escape }}
+            {{ 'products.product.addon.price' | t: price: addon_price -}}
+          </span>
+          {%- if block.settings.description != blank -%}
+            <span class="product__addon-description text-sm-extra text-subtext">
+              {{- block.settings.description | escape -}}
+            </span>
+          {%- endif -%}
+        </span>
+      </span>
+      <span class="switch-slider shrink-0"></span>
+    </label>
+    <p class="product__addon-note text-sm-extra text-subtext m-0" hidden>
+      {{- 'products.product.addon.buy_now_note' | t -}}
+    </p>
+  </addon-service>
+{%- endif -%}

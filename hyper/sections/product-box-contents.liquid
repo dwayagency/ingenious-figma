@@ -1,0 +1,318 @@
+{%- liquid
+  # The data is the product's own list (data.json: product.foxtheme.box_items) and note (product.foxtheme.box_note).
+  # The presets link no dynamic source (a store without the definitions would reject them), so the section passes
+  # the data to each block as a parameter; a block shows its own setting first, then this data. closest.metaobject
+  # is passed too, so merchants can still link a source by hand. Without items every block shows its placeholder.
+  assign items = product.metafields.foxtheme.box_items.value
+  assign placeholder = false
+  assign item_count = items.size
+  if items == blank
+    assign placeholder = true
+    assign item_count = 4
+  endif
+  # Online store only: with "Hide when empty" on, a product without this section's data
+  # prints nothing (no divider, padding or anchor). The theme editor keeps the placeholders.
+  assign hide_section = false
+  if placeholder and section.settings.hide_without_data and request.design_mode == false
+    assign hide_section = true
+  endif
+  assign custom_id = section.settings.custom_id | handleize
+
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_mobile = section.settings.columns_mobile | plus: 0
+
+  # 768–1023 px (D-2 A'): 4 columns when 3 would leave a last row holding a single card, else 3; never more than desktop.
+  assign columns_tablet = 3
+  assign remainder = item_count | modulo: 3
+  if remainder == 1 and item_count > 1
+    assign columns_tablet = 4
+  endif
+  if columns_tablet > columns_desktop
+    assign columns_tablet = columns_desktop
+  endif
+
+  assign loading = 'lazy'
+  if section.location == 'template' and section.index < 2
+    assign loading = 'eager'
+  endif
+
+  assign sizes = '(min-width: 1024px) calc(100vw / ' | append: columns_desktop | append: '), (min-width: 768px) calc(100vw / ' | append: columns_tablet | append: '), calc(100vw / ' | append: columns_mobile | append: ')'
+
+  capture heading_html
+    content_for 'block', type: 'heading', id: 'heading'
+  endcapture
+
+  # The note under the heading: the product's box_note; the placeholder only when the section has no box items (D-4).
+  assign note_fallback = product.metafields.foxtheme.box_note.value | escape | newline_to_br
+  if note_fallback == blank and placeholder
+    assign note_fallback = 'products.box_contents.placeholder_note' | t
+  endif
+  capture note_html
+    content_for 'block', type: '_text-fallback', id: 'text', fallback_text: note_fallback
+  endcapture
+
+  # One card per box item, all the same static block (one look for every card); the block staggers its motion by index.
+  capture items_html
+    if placeholder
+      for i in (1..4)
+        content_for 'block', type: '_box-contents-item', id: 'item', placeholder: true, sizes: sizes, loading: loading, index: forloop.index0
+      endfor
+    else
+      for entry in items
+        content_for 'block', type: '_box-contents-item', id: 'item', closest.metaobject.box_item: entry, item: entry, sizes: sizes, loading: loading, index: forloop.index0
+      endfor
+    endif
+  endcapture
+
+  assign heading_html = heading_html | strip
+  assign note_html = note_html | strip
+  assign items_html = items_html | strip
+-%}
+
+{%- unless hide_section -%}
+{{ 'section-product-box-contents.css' | asset_url | stylesheet_tag }}
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+{%- style -%}
+  .section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+  .section-{{ section.id }} .box-contents__grid {
+    --f-columns-mobile: {{ columns_mobile }};
+    --f-columns-md: {{ columns_tablet }};
+    --f-columns-lg: {{ columns_desktop }};
+  }
+{%- endstyle -%}
+
+<div
+  {% if custom_id != blank %}id="{{ custom_id }}"{% endif %}
+  class="section section--padding page-width page-width--{{ section.settings.container }} color-{{ section.settings.color_scheme }} section-{{ section.id }} box-contents focus-none"
+  tabindex="-1"
+>
+  {%- if heading_html != blank or note_html != blank -%}
+    {%- comment -%} The classes section-heading prints for a left-aligned vertical header, so spacing and sizes match. {%- endcomment -%}
+    <div class="section__header s__header section__header--vertical spacing--normal rich-text rich-text--tight md:text-left text-left flex flex-col items-start md:items-center md:flex-row gap-x-4 box-contents__header">
+      <div class="section__header--text s__header--text rich-text rich-text--tight flex-1">
+        {{- heading_html -}}
+        {{- note_html -}}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if items_html != blank -%}
+    <ul class="box-contents__grid f-grid f-grid--gap-medium f-grid--row-gap-large list-unstyled m-0" role="list">
+      {{- items_html -}}
+    </ul>
+  {%- endif -%}
+</div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "t:sections.product-box-contents.name",
+  "class": "shopify-section-product-box-contents",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_without_data",
+      "label": "t:general.metafield_section.hide_without_data.label",
+      "info": "t:general.metafield_section.hide_without_data.info",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:general.container.label",
+      "default": "fixed",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:general.grid.name"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:general.grid.columns_desktop.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:general.mobile.columns_mobile.label",
+      "default": "2",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:general.mobile.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:general.mobile.columns_mobile.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:general.padding.top.label",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:general.padding.bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.divider.section_heading.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "label": "t:general.divider.show_divider.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "label": "t:general.divider.width.label",
+      "default": "fixed",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.show_section_divider }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.custom_attr.header"
+    },
+    {
+      "type": "text",
+      "id": "custom_id",
+      "label": "t:general.custom_attr.custom_id.label",
+      "info": "t:general.custom_attr.custom_id.info",
+      "default": "whats-included"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product-box-contents.presets.name",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "What's in the box?",
+            "heading_size": "h2",
+            "heading_tag": "h2",
+            "motion_delay": 50
+          }
+        },
+        "text": {
+          "type": "_text-fallback",
+          "static": true,
+          "settings": {
+            "text_color": "subtext",
+            "motion_delay": 100
+          }
+        },
+        "item": {
+          "type": "_box-contents-item",
+          "static": true
+        }
+      }
+    }
+  ]
+}
+{% endschema %}

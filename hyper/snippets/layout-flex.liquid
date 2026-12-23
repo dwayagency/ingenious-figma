@@ -1,0 +1,22 @@
+{%- doc -%}
+  Prints the class list of a theme-block flex container: direction, alignment and gap from the settings of the
+  Custom section or a group block. Gap reuses the grid gap tokens (`f-grid--gap-*`, `f-grid--row-gap-*`).
+
+  @param {object} settings - section.settings or block.settings with content_direction, vertical_on_mobile,
+    horizontal_alignment, vertical_alignment, column_gap and row_gap
+
+  @example
+  <div class="{% render 'layout-flex', settings: section.settings %}">{{ children }}</div>
+{%- enddoc -%}
+{%- liquid
+  assign direction = settings.content_direction | default: 'column'
+  assign classes = 'layout-flex layout-flex--' | append: direction
+  if direction == 'row' and settings.vertical_on_mobile
+    assign classes = classes | append: ' layout-flex--stack-mobile'
+  endif
+  assign classes = classes | append: ' layout-flex--h-' | append: settings.horizontal_alignment
+  assign classes = classes | append: ' layout-flex--v-' | append: settings.vertical_alignment
+  assign classes = classes | append: ' f-grid--gap-' | append: settings.column_gap
+  assign classes = classes | append: ' f-grid--row-gap-' | append: settings.row_gap
+  echo classes
+-%}

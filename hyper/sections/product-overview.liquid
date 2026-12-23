@@ -1,0 +1,297 @@
+{%- liquid
+  # The data is the product's own overview (data.json: product.foxtheme.overview). The presets link no dynamic
+  # source (a store without the definitions would reject them), so the section passes the data to each block as a
+  # parameter; a block shows its own setting first, then this data. closest.metaobject is passed too, so merchants
+  # can still link a source by hand. Without an overview every block shows its neutral placeholder.
+  assign overview = product.metafields.foxtheme.overview.value
+  assign placeholder = false
+  if overview == blank
+    assign placeholder = true
+  endif
+  # Online store only: with "Hide when empty" on, a product without this section's data
+  # prints nothing (no divider, padding or anchor). The theme editor keeps the placeholders.
+  assign hide_section = false
+  if placeholder and section.settings.hide_without_data and request.design_mode == false
+    assign hide_section = true
+  endif
+  assign custom_id = section.settings.custom_id | handleize
+  assign features_limit = section.settings.features_limit | default: 6
+
+  capture subheading_html
+    content_for 'block', type: '_overview-subheading', id: 'subheading'
+  endcapture
+
+  capture heading_html
+    content_for 'block', type: '_heading-fallback', id: 'heading', closest.metaobject.product_overview: overview, fallback_text: overview.heading.value
+  endcapture
+
+  # One icon box per feature entry, all the same static block (one look for every box), up to the section's
+  # limit; with placeholders, as many boxes as the limit.
+  capture features_html
+    if placeholder
+      for i in (1..features_limit)
+        content_for 'block', type: '_overview-icon-box', id: 'icon-box', placeholder: true
+      endfor
+    else
+      for entry in overview.features.value limit: features_limit
+        content_for 'block', type: '_overview-icon-box', id: 'icon-box', closest.metaobject.feature_item: entry, feature: entry
+      endfor
+    endif
+  endcapture
+
+  assign subheading_html = subheading_html | strip
+  assign heading_html = heading_html | strip
+  assign features_html = features_html | strip
+-%}
+
+{%- unless hide_section -%}
+{{ 'section-product-overview.css' | asset_url | stylesheet_tag }}
+
+{% render 'divider',
+  show_divider: section.settings.show_section_divider,
+  divider_width: section.settings.divider_width
+%}
+
+{%- style -%}
+  .section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+{%- endstyle -%}
+
+<div
+  {% if custom_id != blank %}id="{{ custom_id }}"{% endif %}
+  class="section section--padding section-{{ section.id }} product-overview color-{{ section.settings.color_scheme }} focus-none"
+  tabindex="-1"
+>
+  <div class="page-width page-width--{{ section.settings.container }}">
+    {%- comment -%}
+      The image's position (and the one-column layout without it) is read in CSS with :has() from the Image
+      block's own class: a section cannot read its static blocks' settings.
+    {%- endcomment -%}
+    <div class="product-overview__inner">
+      {%- if subheading_html != blank or heading_html != blank -%}
+        <div class="product-overview__header">
+          {{- subheading_html -}}
+          {{- heading_html -}}
+        </div>
+      {%- endif -%}
+
+      {%- content_for 'block',
+        type: '_overview-image',
+        id: 'image',
+        closest.metaobject.product_overview: overview,
+        fallback_image: overview.image.value,
+        fallback_image_mobile: overview.image_mobile.value,
+        fallback_caption: overview.image_caption.value,
+        placeholder: placeholder
+      -%}
+
+      {%- if features_html != blank -%}
+        <div class="product-overview__features">
+          <ul class="product-overview__grid list-unstyled" role="list">
+            {{- features_html -}}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "t:sections.product-overview.name",
+  "class": "shopify-section-product-overview",
+  "limit": 1,
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general.name"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_without_data",
+      "label": "t:general.metafield_section.hide_without_data.label",
+      "info": "t:general.metafield_section.hide_without_data.info",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:general.container.label",
+      "default": "fixed",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "features_limit",
+      "label": "t:sections.product-overview.settings.features_limit.label",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "t:general.padding.section_heading.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:general.padding.top.label",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:general.padding.bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "mobile_padding",
+      "label": "t:general.padding.mobile.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.padding.mobile.options__1.label"
+        },
+        {
+          "value": "custom",
+          "label": "t:general.padding.mobile.options__2.label"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:general.padding.top_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:general.padding.bottom_mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.mobile_padding == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.divider.section_heading.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_section_divider",
+      "label": "t:general.divider.show_divider.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "divider_width",
+      "label": "t:general.divider.width.label",
+      "default": "fixed",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "t:general.container.options__fixed.label"
+        },
+        {
+          "value": "full",
+          "label": "t:general.container.options__full.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.show_section_divider }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.custom_attr.header"
+    },
+    {
+      "type": "text",
+      "id": "custom_id",
+      "label": "t:general.custom_attr.custom_id.label",
+      "info": "t:general.custom_attr.custom_id.info",
+      "default": "overview"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product-overview.presets.name",
+      "blocks": {
+        "subheading": {
+          "type": "_overview-subheading",
+          "static": true
+        },
+        "heading": {
+          "type": "_heading-fallback",
+          "static": true
+        },
+        "icon-box": {
+          "type": "_overview-icon-box",
+          "static": true,
+          "blocks": {
+            "icon": {
+              "type": "_overview-feature-icon",
+              "static": true
+            },
+            "heading": {
+              "type": "_overview-feature-heading",
+              "static": true
+            },
+            "description": {
+              "type": "_overview-feature-text",
+              "static": true
+            }
+          }
+        },
+        "image": {
+          "type": "_overview-image",
+          "static": true,
+          "blocks": {
+            "caption": {
+              "type": "_overview-image-caption",
+              "static": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+<div class="tb-custom-liquid tb-w--fill tb-w-mobile--fill" {{ block.shopify_attributes }}>
+  {{- block.settings.custom_liquid -}}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.custom-liquid.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "custom_liquid",
+      "label": "t:sections.custom-liquid.settings.custom_liquid.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.custom-liquid.name"
+    }
+  ]
+}
+{% endschema %}
