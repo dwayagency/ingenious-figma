@@ -259,6 +259,28 @@ Il nuovo flusso sostituisce `scripts/sync-horizon-installable.sh`:
 - **Stato:** attivo dal 23/12/2026 su `template-shopify-trovaincasso` (commit `f2ab163`). Primo sync riuscito:
   `tema-trovaincasso-installabile` è a `1f80926`, identico a `hyper/`.
 
+### Configurazione di base del tema
+
+| Area | Impostato |
+|---|---|
+| Font | Space Grotesk: titoli 600 (Semibold, come da manuale; in Figma sono Bold), testo 400, pulsanti e menu 500 |
+| Colori | 8 schemi al posto di 14: 1 bianco · 2 verde scuro con pulsante giallo · 3 verde chiaro · 4 / 10 / info verde tenue · 5 giallo · inverse per i testi su foto. Contrasto minimo 5,9:1 |
+| Angoli | 6 px per pulsanti, campi e card: `snippets/ti-brand-styles.liquid` |
+| Logo | `assets/ti-logo-verde.svg`, usato in testata e pagina password finché non se ne carica uno in Impostazioni tema › Logo; `ti-logo-bianco.svg` è pronto per i fondi scuri |
+| Testata | Barra gialla scorrevole, barra verde con link e social, testata |
+| Home | 19 sezioni in ordine Figma; hero a blocchi con `grid-banner`. Due sezioni con recensioni demo tolte |
+| Prodotto, categoria, carrello | Tolti i contenuti demo, il selettore varianti e la spedizione gratuita; 24 prodotti per pagina; pagamento rapido spento |
+| FAQ, contatti, password | Testi in italiano con i contatti reali |
+| Template | 16 template demo eliminati (recuperabili da Git) |
+
+**Spente finché manca il dato reale:** promo della settimana, linguetta "Offerte per te", popup newsletter, fascia marchi.
+
+**Da collegare nello store:** collezioni, menu (testata, barra verde, footer), immagini, loghi marchi, favicon, pagine Contatti e FAQ.
+
+**Testi che anticipano funzioni non ancora sviluppate:** Garanzia+, ritiro dell'usato e fattura nel carrello (FAQ e home).
+
+**Verifiche:** Theme Check 0 errori, struttura valida, 205 blocchi conformi agli schemi. Resa a schermo **non** verificata: serve uno store.
+
 ## Fonti esterne
 
 - [Font disponibili in Shopify](https://shopify.dev/docs/storefronts/themes/architecture/settings/fonts)

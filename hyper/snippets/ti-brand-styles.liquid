@@ -1,0 +1,29 @@
+{%- doc -%}
+  Trovaincasso brand layer, rendered in <head> after `css-variables` so it can override it.
+  Colours and fonts are in Theme settings; here only what the settings cannot express:
+  the 6 px radius of the Figma variables `radius/card` and `radius/button` (the theme offers 0, 5, 10 or 20 px).
+{%- enddoc -%}
+
+{% style %}
+  :root {
+    --buttons-radius: 0.6rem;
+    --inputs-radius: 0.6rem;
+    --pcard-radius: 0.6rem;
+  }
+
+  .ti-logo {
+    width: var(--logo-width-mobile);
+    height: auto;
+  }
+
+  .password-logo {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 768px) {
+    .ti-logo {
+      width: var(--logo-width);
+    }
+  }
+{% endstyle %}

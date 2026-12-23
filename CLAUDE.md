@@ -1,7 +1,7 @@
 # Ingenious Holding – Shopify storefront designs (Figma context)
 
 This repo holds the **design context** for the Figma file that contains the Shopify
-storefront homepages of the Ingenious Holding brands. The only code is the theme snippet in `shopify/invoice-request/`.
+storefront homepages of the Ingenious Holding brands. The code is the theme snippet in `shopify/invoice-request/` and the Trovaincasso theme in `hyper/`.
 Edits are made **directly in Figma** through the Figma MCP connector (`use_figma`).
 
 ## Figma file
@@ -102,8 +102,10 @@ Full-page renders: `docs/screenshots/after/*.png` (current) and `docs/screenshot
 - **Trovaincasso, Figma vs Hyper theme (2026-12-23):** gap analysis of the design against the stock Hyper 2.0.0 theme in
   branch `template-shopify-trovaincasso` (section map, design defects to fix first, data needed, open decisions):
   [docs/analisi/trovaincasso-figma-hyper.md](docs/analisi/trovaincasso-figma-hyper.md).
+  The theme source is in `hyper/` (brand layer: `snippets/ti-brand-styles.liquid`, `assets/ti-logo-*.svg`; Trovaincasso files use the `ti-` prefix).
+  Pushing `hyper/**` to `template-shopify-trovaincasso` publishes it to `tema-trovaincasso-installabile` (3-way sync).
 - **Theme code (2026-11-13):** `shopify/invoice-request/` holds the cart "Richiedi fattura" block (Liquid snippet + JS +
-  tests, `node --test shopify/invoice-request/tests/*.test.*`). It is the only code in the repo.
+  tests, `node --test shopify/invoice-request/tests/*.test.*`).
 - **Access and limits:** the file lives in the *Alessandro Molinari DWAY* team (Education plan). The connector is
   limited to 200 calls/day and 10/minute, and a collection can have only **1 variable mode**. Variables are therefore
   split into 3 collections `Brand · <brand>`.
