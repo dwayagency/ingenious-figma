@@ -419,6 +419,38 @@ tema (dati demo); su telefono resta la testata di Hyper, senza la fascia verde.
 rami vuoti, nessun blocco, nessuno sbordo da 1024 a 1920 px. **Da provare su uno store:** `shop.vendors` reale, tempi con il catalogo
 completo.
 
+### Home (Figma `1:2867`, `118:2580`)
+
+Anteprima (codice, CSS e JavaScript del tema, collezioni e sconti di prova): [trovaincasso-home.jpg](../screenshots/theme/trovaincasso-home.jpg).
+
+| Sezione nuova | Cosa fa |
+|---|---|
+| `ti-hero` | Hero a blocchi; su telefono i primi tre |
+| `ti-trust` | Loghi delle marche in catalogo; riquadro Feedaty solo con il codice o il blocco app di Feedaty |
+| `ti-week-promo` | Fino a 3 reparti, scadenza, giorni mancanti, codice con "Copia". Sparisce alla scadenza |
+| `ti-categories` | Riquadri "Acquista per categoria" |
+| `ti-discounts` | Due banner con il numero grande |
+
+**Sconti veri.** "Fino al -X%" non si scrive: `ti-max-discount` lo calcola sui prodotti disponibili della collezione (i primi 50), con la
+regola dei 30 giorni delle card. Senza sconti il numero, il reparto o il banner non compaiono. Con più di 50 prodotti conviene una
+collezione dedicata alle offerte.
+
+**"Lasciati ispirare".** Resta, con la sezione di Hyper e i punti sulle foto collegati a prodotti veri. TamTam ha punti numerati, quindi i
+due siti restano diversi. Tre foto uguali invece di una larga e due strette, così i punti sono giusti anche su telefono.
+
+**Foto.** Sono in [docs/shopify/trovaincasso-foto-home](../shopify/trovaincasso-foto-home) (22 file, 4 MB). Caricarle in Shopify › Contenuti › File
+senza cambiare nome: il modello della home le cerca per nome. Sono immagini AI: controllare loghi e dettagli dei prodotti prima della
+pubblicazione.
+
+**Da collegare nell'editor:** le collezioni di hero, categorie, promo, banner e griglie; i prodotti di "Lasciati ispirare" e delle 4 foto; date e
+codice della promo (il codice deve esistere in Shopify).
+
+**Non incluso:** "I preferiti dai clienti" e "Cosa dicono i clienti" (servono recensioni reali), "Da 899 €" e "sotto i 300 €", popup e linguetta
+offerte, griglia 2×2 di Instagram su telefono (resta lo scorrimento di Hyper).
+
+**Verifiche** (browser, dati simulati): 390, 1280 e 1920 px, promo scaduta, ultimo giorno, reparto senza sconti, nessuna collezione, copia
+del codice. **Da provare su uno store:** foto caricate, tempi con collezioni grandi.
+
 ## Fonti esterne
 
 - [Font disponibili in Shopify](https://shopify.dev/docs/storefronts/themes/architecture/settings/fonts)

@@ -752,6 +752,18 @@
     "brands_none": "Nessuna marca trovata.",
     "brand_featured": "Marca in evidenza",
     "discover": "Scopri {{ title }}",
-    "menu": "Menu"
+    "menu": "Menu",
+    "up_to": "fino al",
+    "ends_on": "Termina il {{ day }}, ore {{ time }}",
+    "last_day": "ultimo giorno",
+    "code": "Codice",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "week_empty": "Promo della settimana: scegli i reparti. La sezione compare solo se hanno prodotti scontati e la promo non è scaduta.",
+    "discounts_empty": "Banner sconto: scegli le collezioni. Compaiono solo quelle con prodotti scontati.",
+    "days_left": {
+      "one": "manca 1 giorno",
+      "other": "mancano %n giorni"
+    }
   }
 }

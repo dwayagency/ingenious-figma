@@ -1,0 +1,149 @@
+{{ 'ti-home.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+{%- endstyle -%}
+{%- comment -%} Trovaincasso: "Acquista per categoria" tiles (Figma 1:3199, M01). A tile without collection, or with an empty one, is not shown. {%- endcomment -%}
+{%- capture tiles -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign category = block.settings.collection
+      if category == blank and request.design_mode != true
+        continue
+      endif
+      if category != blank and category.products_count == 0
+        continue
+      endif
+      assign photo = block.settings.image | default: category.featured_image
+      assign photo = photo | default: category.products.first.featured_image
+      assign title = block.settings.title | default: category.title
+    -%}
+    <li {{ block.shopify_attributes }}>
+      <a class="ti-cat"{% if category != blank %} href="{{ category.url }}"{% endif %}>
+        <span class="ti-cat__title">{{ title | escape }}</span>
+        {%- if block.settings.text != blank -%}<span class="ti-cat__text">{{ block.settings.text | escape }}</span>{%- endif -%}
+        <span class="ti-cat__arrow" aria-hidden="true">{%- render 'icon-caret-right', size: '2xs' -%}</span>
+        {%- if photo != blank -%}{{- photo | image_url: width: 320 | image_tag: loading: 'lazy', alt: '', class: 'ti-cat__photo', widths: '120, 160, 240, 320', sizes: '(max-width: 767px) 80px, 150px' -}}{%- endif -%}
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign tiles = tiles | strip -%}
+{%- if tiles != blank -%}
+  <div class="section--padding">
+    <div class="page-width page-width--fixed">
+      <div class="ti-cats__head">
+        <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.all_link != blank -%}<a class="ti-cats__all" href="{{ section.settings.all_link }}">{{ 'ti.see_all_short' | t }}{%- render 'icon-caret-right', size: '2xs' -%}</a>{%- endif -%}
+      </div>
+      <ul class="ti-cats" role="list">{{ tiles }}</ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TI · Categorie",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer",
+      "custom.overlay"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titolo",
+      "default": "Acquista per categoria"
+    },
+    {
+      "type": "url",
+      "id": "all_link",
+      "label": "Link Vedi tutti"
+    },
+    {
+      "type": "header",
+      "content": "Spazi"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Sopra",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Sotto",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Categoria",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collezione"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titolo",
+          "info": "Vuoto: nome della collezione."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Sottotitolo"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto",
+          "info": "Vuota: foto della collezione o del primo prodotto."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 18,
+  "presets": [
+    {
+      "name": "TI · Categorie",
+      "blocks": [
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

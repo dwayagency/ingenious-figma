@@ -751,6 +751,18 @@
     "brands_none": "Không tìm thấy thương hiệu.",
     "brand_featured": "Thương hiệu nổi bật",
     "discover": "Khám phá {{ title }}",
-    "menu": "Menu"
+    "menu": "Menu",
+    "up_to": "tới",
+    "ends_on": "Kết thúc {{ day }} lúc {{ time }}",
+    "last_day": "ngày cuối",
+    "code": "Mã",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "week_empty": "Khuyến mãi tuần: chọn các nhóm hàng. Chỉ hiển thị khi có sản phẩm giảm giá và chưa hết hạn.",
+    "discounts_empty": "Banner giảm giá: chọn bộ sưu tập. Chỉ hiển thị bộ sưu tập có sản phẩm giảm giá.",
+    "days_left": {
+      "one": "còn 1 ngày",
+      "other": "còn %n ngày"
+    }
   }
 }

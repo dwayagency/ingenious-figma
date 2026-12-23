@@ -751,6 +751,18 @@
     "brands_none": "Keine Marke gefunden.",
     "brand_featured": "Marke im Fokus",
     "discover": "{{ title }} entdecken",
-    "menu": "Menü"
+    "menu": "Menü",
+    "up_to": "bis zu",
+    "ends_on": "Endet am {{ day }} um {{ time }} Uhr",
+    "last_day": "letzter Tag",
+    "code": "Code",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "week_empty": "Wochenaktion: Bereiche wählen. Der Abschnitt erscheint nur mit reduzierten Produkten und bis zum Ablauf.",
+    "discounts_empty": "Rabattbanner: Kollektionen wählen. Nur solche mit reduzierten Produkten erscheinen.",
+    "days_left": {
+      "one": "noch 1 Tag",
+      "other": "noch %n Tage"
+    }
   }
 }

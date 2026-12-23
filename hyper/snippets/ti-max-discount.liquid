@@ -1,0 +1,24 @@
+{%- doc -%}
+  Trovaincasso: highest real discount of a collection, as a whole percentage (e.g. `25`). Prints nothing without discounts.
+  Same rule as the cards (snippets/ti-sale.liquid); only products that can be bought, among the first 50 of the collection.
+
+  @param {object} collection - Collection
+{%- enddoc -%}
+{%- liquid
+  assign highest = 0
+  for product in collection.products limit: 50
+    if product.available
+      capture sale
+        render 'ti-sale', product: product
+      endcapture
+      assign sale_parts = sale | strip | split: '|'
+      assign percent = sale_parts[1] | plus: 0
+      if percent > highest
+        assign highest = percent
+      endif
+    endif
+  endfor
+  if highest > 0
+    echo highest
+  endif
+-%}

@@ -505,3 +505,14 @@
     background: rgb(var(--color-secondary-background));
   }
 }
+
+/* Category circles: Hyper splits long names in the middle of a word */
+.collection-list-slider .collection-card__title {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.collection-list-slider .collection-card__inner {
+  width: auto;
+  margin-inline: -1.6rem;
+}

@@ -752,6 +752,18 @@
     "brands_none": "No se ha encontrado ninguna marca.",
     "brand_featured": "Marca destacada",
     "discover": "Descubrir {{ title }}",
-    "menu": "Menú"
+    "menu": "Menú",
+    "up_to": "hasta",
+    "ends_on": "Termina el {{ day }} a las {{ time }}",
+    "last_day": "último día",
+    "code": "Código",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "week_empty": "Promo de la semana: elige las secciones. Solo aparece si tienen productos rebajados y la promo no ha terminado.",
+    "discounts_empty": "Banners de descuento: elige las colecciones. Solo aparecen las que tienen productos rebajados.",
+    "days_left": {
+      "one": "queda 1 día",
+      "other": "quedan %n días"
+    }
   }
 }
