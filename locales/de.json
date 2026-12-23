@@ -722,6 +722,17 @@
     "subcategories": "Unterkategorien",
     "all": "Alle",
     "progress": "{{ shown }} von {{ total }} Produkten",
-    "load_more": "Mehr Produkte laden"
+    "load_more": "Mehr Produkte laden",
+    "brand": "Marke",
+    "product_code": "Artikelnummer",
+    "free": "Kostenlos",
+    "legal_warranty": "Gesetzliche Gewährleistung",
+    "legal_warranty_note": "2 Jahre · inklusive",
+    "warranty_terms": "Bedingungen der Garantieverlängerung",
+    "document_sheet": "Datenblatt",
+    "document_manual": "Bedienungsanleitung",
+    "document_template": "Einbauschablone",
+    "document_eprel": "EPREL-Datenblatt",
+    "new_tab": "(öffnet in neuem Tab)"
   }
 }

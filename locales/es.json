@@ -723,6 +723,17 @@
     "subcategories": "Subcategorías",
     "all": "Todos",
     "progress": "Mostrando {{ shown }} de {{ total }} productos",
-    "load_more": "Cargar más productos"
+    "load_more": "Cargar más productos",
+    "brand": "Marca",
+    "product_code": "Código",
+    "free": "Gratis",
+    "legal_warranty": "Garantía legal",
+    "legal_warranty_note": "2 años · incluida",
+    "warranty_terms": "Condiciones de la garantía ampliada",
+    "document_sheet": "Ficha técnica",
+    "document_manual": "Manual de uso",
+    "document_template": "Plantilla de encastre",
+    "document_eprel": "Ficha EPREL",
+    "new_tab": "(se abre en una pestaña nueva)"
   }
 }

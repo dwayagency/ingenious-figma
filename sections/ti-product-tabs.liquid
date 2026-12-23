@@ -1,0 +1,62 @@
+{{ 'ti-product.css' | asset_url | stylesheet_tag }}
+{%- capture specs -%}{%- render 'ti-spec-table', product: product -%}{%- endcapture -%}
+{%- liquid
+  assign specs = specs | strip
+  assign keys = 'description,specs,delivery,warranty,returns' | split: ','
+-%}
+<div
+  class="page-width page-width--fixed section--padding"
+  style="{% render 'section-padding', settings: section.settings %}"
+>
+  <ti-tabs class="ti-tabs">
+    {%- for key in keys -%}
+      {%- liquid
+        assign title_key = key | append: '_title'
+        assign text_key = key | append: '_text'
+        assign title = section.settings[title_key]
+        case key
+          when 'description'
+            assign content = product.description
+          when 'specs'
+            assign content = specs
+          else
+            assign content = section.settings[text_key]
+        endcase
+        if content == blank or title == blank
+          continue
+        endif
+        assign panel_id = 'TiTab-' | append: section.id | append: '-' | append: key
+      -%}
+      <div class="ti-tabs__item">
+        <h2 class="ti-tabs__heading">
+          <button type="button" aria-expanded="true" aria-controls="{{ panel_id }}"{% if key == 'specs' %} data-default{% endif %}>
+            {{- title | escape -}}
+          </button>
+        </h2>
+        <div class="ti-tabs__panel rte" id="{{ panel_id }}">{{ content }}</div>
+      </div>
+    {%- endfor -%}
+  </ti-tabs>
+</div>
+
+{% schema %}
+{
+  "name": "TI · Schede prodotto",
+  "enabled_on": { "templates": ["product"] },
+  "limit": 1,
+  "settings": [
+    { "type": "paragraph", "content": "Una scheda senza contenuto non compare. Le righe delle specifiche si scelgono in Impostazioni tema › Trovaincasso." },
+    { "type": "text", "id": "description_title", "label": "Titolo descrizione", "default": "Descrizione" },
+    { "type": "text", "id": "specs_title", "label": "Titolo specifiche", "default": "Specifiche tecniche" },
+    { "type": "text", "id": "delivery_title", "label": "Titolo consegna", "default": "Consegna e installazione" },
+    { "type": "richtext", "id": "delivery_text", "label": "Testo consegna" },
+    { "type": "text", "id": "warranty_title", "label": "Titolo garanzia", "default": "Garanzia legale 24 mesi" },
+    { "type": "richtext", "id": "warranty_text", "label": "Testo garanzia" },
+    { "type": "text", "id": "returns_title", "label": "Titolo resi", "default": "Resi entro 14 giorni" },
+    { "type": "richtext", "id": "returns_text", "label": "Testo resi" },
+    { "type": "range", "id": "padding_top", "label": "Spazio sopra", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Spazio sotto", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 40 }
+  ],
+  "presets": [{ "name": "TI · Schede prodotto" }]
+}
+{% endschema %}

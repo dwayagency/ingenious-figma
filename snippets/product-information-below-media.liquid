@@ -10,7 +10,7 @@
     {%- case block.type -%}
       {%- when 'divider' -%}
         <div data-block-id="{{ block.id }}" class="{{ block_classes }}" {{ block.shopify_attributes }}></div>
-      {%- when 'payment_info' -%}
+      {%- when 'ti_highlights', 'payment_info' -%}
         <div data-block-id="{{ block.id }}" class="{{ block_classes }}" {{ block.shopify_attributes }}></div>
       {%- when 'collapsible_tab' -%}
         <div data-block-id="{{ block.id }}" class="{{ block_classes }}" {{ block.shopify_attributes }}></div>

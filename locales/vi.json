@@ -722,6 +722,17 @@
     "subcategories": "Danh mục con",
     "all": "Tất cả",
     "progress": "Đang hiển thị {{ shown }} trên {{ total }} sản phẩm",
-    "load_more": "Tải thêm sản phẩm"
+    "load_more": "Tải thêm sản phẩm",
+    "brand": "Thương hiệu",
+    "product_code": "Mã sản phẩm",
+    "free": "Miễn phí",
+    "legal_warranty": "Bảo hành theo luật",
+    "legal_warranty_note": "2 năm · đã bao gồm",
+    "warranty_terms": "Điều khoản bảo hành mở rộng",
+    "document_sheet": "Bảng thông số",
+    "document_manual": "Hướng dẫn sử dụng",
+    "document_template": "Mẫu lắp đặt",
+    "document_eprel": "Thông tin EPREL",
+    "new_tab": "(mở trong thẻ mới)"
   }
 }

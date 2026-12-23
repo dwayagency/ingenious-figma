@@ -722,6 +722,17 @@
     "subcategories": "Subcategories",
     "all": "All",
     "progress": "Showing {{ shown }} of {{ total }} products",
-    "load_more": "Load more products"
+    "load_more": "Load more products",
+    "brand": "Brand",
+    "product_code": "Product code",
+    "free": "Free",
+    "legal_warranty": "Legal warranty",
+    "legal_warranty_note": "2 years · included",
+    "warranty_terms": "Extended warranty terms",
+    "document_sheet": "Data sheet",
+    "document_manual": "User manual",
+    "document_template": "Installation template",
+    "document_eprel": "EPREL sheet",
+    "new_tab": "(opens in a new tab)"
   }
 }

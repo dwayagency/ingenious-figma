@@ -3575,7 +3575,10 @@ class ProductForm extends HTMLFormElement {
     const lines = [{ merchandiseId: this.variantId, quantity }];
 
     this.formData = addonService ? this.withAddonService(formData, addonService, quantity) : formData;
-    if (addonService) lines.push({ merchandiseId: addonService.variantId, quantity: addonService.quantityFor(quantity) });
+    // Trovaincasso: `services` when several go with the product
+    (addonService?.services || (addonService ? [addonService] : [])).forEach((service) =>
+      lines.push({ merchandiseId: service.variantId, quantity: service.quantityFor(quantity) })
+    );
     this.formData.append('sections', sectionsToBundle);
     this.formData.append('sections_url', window.location.pathname);
 
@@ -3606,12 +3609,15 @@ class ProductForm extends HTMLFormElement {
       itemsData.append(`items[0]${field}`, value);
     }
     if (!formData.has('quantity')) itemsData.append('items[0][quantity]', quantity);
-    itemsData.append('items[1][id]', addonService.variantId);
-    itemsData.append('items[1][quantity]', addonService.quantityFor(quantity));
-    itemsData.append('items[1][parent_id]', formData.get('id'));
-    itemsData.append('items[1][properties][_for]', addonService.forLabel);
-    itemsData.append('items[1][properties][_qty_mode]', addonService.qtyMode);
-    itemsData.append('items[1][properties][_icon]', addonService.icon);
+    (addonService.services || [addonService]).forEach((service, index) => {
+      const item = `items[${index + 1}]`;
+      itemsData.append(`${item}[id]`, service.variantId);
+      itemsData.append(`${item}[quantity]`, service.quantityFor(quantity));
+      itemsData.append(`${item}[parent_id]`, formData.get('id'));
+      itemsData.append(`${item}[properties][_for]`, service.forLabel);
+      itemsData.append(`${item}[properties][_qty_mode]`, service.qtyMode);
+      itemsData.append(`${item}[properties][_icon]`, service.icon);
+    });
     return itemsData;
   }
 
@@ -3781,7 +3787,9 @@ class AddonService extends HTMLElement {
   // the page that happens to list the same product.
   static activeFor(form) {
     const element = form.closest('.shopify-section')?.querySelector('addon-service');
-    return element?.owns(form) && element.isOn ? element : null;
+    if (element?.owns(form) && element.isOn) return element;
+    // Trovaincasso: the checked services and warranty of the product page (assets/ti-product.js)
+    return FoxTheme.TiAddons?.activeFor(form) || null;
   }
 
   owns(form) {
@@ -3860,11 +3868,13 @@ class AddonService extends HTMLElement {
       if (!parentKey || !item.properties?._for) return;
       const parent = items.find((line) => line.key === parentKey);
       if (!parent) return;
-      if (served.has(parentKey)) {
+      // Trovaincasso: a product can have several services, so only the same service twice is a duplicate
+      const serviceKey = `${parentKey}|${item.variant_id}`;
+      if (served.has(serviceKey)) {
         updates[item.key] = 0;
         return;
       }
-      served.add(parentKey);
+      served.add(serviceKey);
       const quantity = item.properties._qty_mode === 'once' ? 1 : AddonService.productQuantity(items, parent);
       if (item.quantity !== quantity) updates[item.key] = quantity;
     });

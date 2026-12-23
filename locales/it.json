@@ -723,6 +723,17 @@
     "subcategories": "Sottocategorie",
     "all": "Tutti",
     "progress": "Stai visualizzando {{ shown }} di {{ total }} prodotti",
-    "load_more": "Carica altri prodotti"
+    "load_more": "Carica altri prodotti",
+    "brand": "Marca",
+    "product_code": "Codice prodotto",
+    "free": "Gratuito",
+    "legal_warranty": "Garanzia di legge",
+    "legal_warranty_note": "2 anni · inclusa",
+    "warranty_terms": "Condizioni di Garanzia+",
+    "document_sheet": "Scheda tecnica",
+    "document_manual": "Manuale d’uso",
+    "document_template": "Dima di incasso",
+    "document_eprel": "Scheda EPREL",
+    "new_tab": "(si apre in una nuova scheda)"
   }
 }

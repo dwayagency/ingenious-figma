@@ -1,0 +1,37 @@
+{%- doc -%}
+  Trovaincasso: "Specifiche tecniche" table. Rows, only when they have a value: brand, code and EAN; then the full sheet in
+  icecat.scheda (JSON `{"gruppi":[{"nome":"…","attributi":[{"nome":"…","valore":"…"}]}]}`) or, without it, the metafields
+  listed in Theme settings › Trovaincasso.
+
+  @param {object} product - Product
+{%- enddoc -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign sheet = product.metafields.icecat.scheda.value
+-%}
+{%- capture rows -%}
+  {%- if product.vendor != blank -%}<tr><th scope="row">{{ 'ti.brand' | t }}</th><td>{{ product.vendor | escape }}</td></tr>{%- endif -%}
+  {%- if v.sku != blank -%}<tr><th scope="row">{{ 'ti.product_code' | t }}</th><td>{{ v.sku | escape }}</td></tr>{%- endif -%}
+  {%- if v.barcode != blank -%}<tr><th scope="row">EAN</th><td>{{ v.barcode | escape }}</td></tr>{%- endif -%}
+  {%- if sheet.gruppi != blank -%}
+    {%- for group in sheet.gruppi -%}
+      {%- for item in group.attributi -%}
+        {%- if item.nome != blank and item.valore != blank -%}
+          <tr><th scope="row">{{ item.nome | escape }}</th><td>{{ item.valore | escape }}</td></tr>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign lines = settings.ti_spec_fields | newline_to_br | strip_newlines | split: '<br />' -%}
+    {%- for line in lines -%}
+      {%- assign line_parts = line | split: ':' -%}
+      {%- capture value -%}{%- render 'ti-metafield-text', product: product, path: line_parts[0] -%}{%- endcapture -%}
+      {%- assign value = value | strip -%}
+      {%- if value != blank -%}<tr><th scope="row">{{ line_parts[1] | strip | escape }}</th><td>{{ value }}</td></tr>{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign rows = rows | strip -%}
+{%- if rows != blank -%}
+  <table class="ti-specs"><tbody>{{ rows }}</tbody></table>
+{%- endif -%}

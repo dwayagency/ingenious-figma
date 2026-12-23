@@ -1,0 +1,23 @@
+{%- doc -%}
+  Trovaincasso: stars, score and number of reviews from the standard metafields reviews.rating and reviews.rating_count
+  (filled by the reviews app). Prints nothing without reviews.
+
+  @param {object} product - Product
+{%- enddoc -%}
+{%- liquid
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+-%}
+{%- if rating != blank and rating_count > 0 -%}
+  {%- liquid
+    assign rating_max = rating.scale_max | times: 1.0
+    assign rating_percent = rating.rating | times: 100.0 | divided_by: rating_max | round: 1
+    assign rating_text = rating.rating | round: 1 | replace: '.', ','
+    assign rating_max_text = rating.scale_max | round
+  -%}
+  <span class="ti-card__rating">
+    <span class="ti-stars" style="--ti-rating: {{ rating_percent }}%" role="img" aria-label="{{ 'ti.rating' | t: rating: rating_text, max: rating_max_text }}"></span>
+    <span class="ti-card__score" aria-hidden="true">{{ rating_text }}</span>
+    <span class="ti-card__reviews">({{ rating_count }}<span class="ti-desk">&nbsp;{{ 'ti.reviews' | t: count: rating_count }}</span>)</span>
+  </span>
+{%- endif -%}

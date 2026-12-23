@@ -723,6 +723,17 @@
     "subcategories": "Sous-catégories",
     "all": "Tous",
     "progress": "{{ shown }} produits affichés sur {{ total }}",
-    "load_more": "Charger plus de produits"
+    "load_more": "Charger plus de produits",
+    "brand": "Marque",
+    "product_code": "Code produit",
+    "free": "Gratuit",
+    "legal_warranty": "Garantie légale",
+    "legal_warranty_note": "2 ans · incluse",
+    "warranty_terms": "Conditions de l’extension de garantie",
+    "document_sheet": "Fiche technique",
+    "document_manual": "Mode d’emploi",
+    "document_template": "Gabarit d’encastrement",
+    "document_eprel": "Fiche EPREL",
+    "new_tab": "(s’ouvre dans un nouvel onglet)"
   }
 }

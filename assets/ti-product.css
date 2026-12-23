@@ -1,0 +1,528 @@
+/* Trovaincasso: product page (Figma 46:1331 desktop, 119:3037 mobile) */
+
+/* ---------- Gallery ---------- */
+.section-main-product .product__media-gallery-viewer .media-wrapper,
+.section-main-product .product__thumbs-container {
+  background: rgb(var(--color-secondary-background));
+}
+
+.section-main-product .product__media-gallery-viewer .media-wrapper > img,
+.section-main-product .product__thumbs-container img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Blocks ---------- */
+.ti-pdp p {
+  margin: 0;
+}
+
+.ti-pdp__muted {
+  color: rgb(var(--color-subtext));
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.ti-pdp__label {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.product__block--ti_brand,
+.product__block--ti_rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+}
+
+.ti-pdp .ti-card__rating {
+  display: inline-flex;
+}
+
+.product__block--ti_price,
+.product__block--ti_alternatives,
+.product__block--ti_services {
+  display: grid;
+  gap: 1rem;
+}
+
+.ti-pdp-price__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+}
+
+.ti-pdp-price__now {
+  font-size: clamp(3.2rem, 2.4rem + 1.4vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ti-pdp-price__now--sale {
+  color: rgb(var(--color-product-price-sale));
+}
+
+.ti-pdp-price__row s {
+  font-size: 1.5rem;
+}
+
+.ti-pdp-price__off {
+  padding: 0.4rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--ti-accent);
+  color: var(--ti-on-accent);
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 2.3rem;
+}
+
+.ti-pdp-price__save {
+  padding: 0.5rem 1rem;
+  border-radius: 0.4rem;
+  background: var(--ti-save-bg);
+  color: var(--ti-on-accent);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.product__block--ti_availability {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.4rem;
+}
+
+.ti-link-chips,
+.ti-options,
+.ti-highlights,
+.ti-documents,
+.ti-warranty__benefits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ti-link-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.ti-link-chip {
+  display: block;
+  padding: 1rem 1.6rem;
+  border: 0.1rem solid rgb(var(--color-border));
+  border-radius: 10rem;
+  color: inherit;
+  font-size: 1.3rem;
+  line-height: 1.9rem;
+}
+
+.ti-link-chip:hover {
+  border-color: var(--ti-on-accent);
+}
+
+/* ---------- Services and warranty ---------- */
+.ti-options {
+  display: grid;
+  gap: 1rem;
+}
+
+.ti-option {
+  position: relative;
+}
+
+.ti-option input.ti-option__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ti-option__label {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 5.2rem;
+  padding: 1.2rem 1.6rem;
+  border: 0.1rem solid rgb(var(--color-border));
+  border-radius: 0.6rem;
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.ti-option__box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0.15rem solid rgb(var(--color-subtext));
+  border-radius: 0.4rem;
+}
+
+.ti-option__name {
+  flex: 1;
+}
+
+.ti-option__name small {
+  display: block;
+  color: rgb(var(--color-subtext));
+  font-size: 1.3rem;
+}
+
+.ti-option__price {
+  font-size: 1.5rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ti-option__input:checked + .ti-option__label {
+  border-color: var(--ti-on-accent);
+  box-shadow: inset 0 0 0 0.1rem var(--ti-on-accent);
+}
+
+.ti-option__input:checked + .ti-option__label .ti-option__box {
+  border-color: var(--ti-on-accent);
+  background: var(--ti-on-accent);
+}
+
+.ti-option__input:checked + .ti-option__label .ti-option__box::after {
+  content: '';
+  width: 0.5rem;
+  height: 1rem;
+  margin-top: -0.2rem;
+  border: solid #fff;
+  border-width: 0 0.2rem 0.2rem 0;
+  transform: rotate(45deg);
+}
+
+.ti-option__input:focus-visible + .ti-option__label {
+  outline: 0.2rem solid var(--ti-on-accent);
+  outline-offset: 0.2rem;
+}
+
+.ti-option--radio .ti-option__label {
+  height: 100%;
+  border-radius: 1.2rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.ti-option--radio .ti-option__name small {
+  font-weight: 400;
+}
+
+.ti-option--radio .ti-option__box {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+}
+
+.ti-option--radio .ti-option__input:checked + .ti-option__label .ti-option__box {
+  background: none;
+}
+
+.ti-option--radio .ti-option__input:checked + .ti-option__label .ti-option__box::after {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ti-on-accent);
+}
+
+.ti-warranty {
+  display: grid;
+  gap: 1.4rem;
+  min-width: 0;
+  margin: 0;
+  padding: 2.2rem;
+  border: 0.15rem solid var(--ti-on-accent);
+  border-radius: 1.6rem;
+  background: rgb(var(--color-secondary-background));
+}
+
+.ti-warranty__title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.ti-warranty__benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.8rem;
+  font-size: 1.4rem;
+}
+
+.ti-warranty__benefits li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ti-warranty__benefits .ti-spec-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.ti-warranty__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.2rem;
+}
+
+.ti-warranty__link {
+  justify-self: start;
+  color: inherit;
+  font-size: 1.3rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.product__block--ti_delivery {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.8rem 2rem;
+  border-radius: 0.6rem;
+  background: rgb(var(--color-secondary-background));
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+/* ---------- In evidenza ---------- */
+.ti-spec-icon {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--ti-on-accent);
+}
+
+.ti-highlights__title {
+  margin: 0 0 1.6rem;
+  font-size: 2.4rem;
+  line-height: 1.2;
+}
+
+.ti-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.ti-highlight {
+  padding: 1.8rem;
+  border-radius: 1rem;
+  background: rgb(var(--color-secondary-background));
+}
+
+.ti-highlight__value {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.7rem, 1.1rem + 0.7vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.ti-documents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2.8rem;
+  margin-top: 1.6rem;
+}
+
+.ti-document {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: inherit;
+  font-size: 1.3rem;
+}
+
+.ti-document span {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.ti-document .ti-spec-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+@media (max-width: 1279.98px) {
+  .ti-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ti-highlight {
+    padding: 1.4rem;
+  }
+
+  .ti-warranty {
+    padding: 1.6rem;
+    border-radius: 1.4rem;
+  }
+
+  .ti-pdp-price__off {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Tabs ---------- */
+.ti-tabs {
+  display: block;
+}
+
+.ti-tabs__heading {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.ti-tabs .ti-tabs__heading button {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.ti-tabs__panel[hidden] {
+  display: none;
+}
+
+.ti-tabs__panel {
+  margin-block: 1.2rem 2.4rem;
+}
+
+@media (min-width: 768px) {
+  .ti-tabs--ready {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 4rem;
+  }
+
+  .ti-tabs--ready .ti-tabs__item {
+    display: contents;
+  }
+
+  .ti-tabs--ready .ti-tabs__heading {
+    color: rgb(var(--color-subtext));
+  }
+
+  .ti-tabs--ready .ti-tabs__heading button {
+    padding-bottom: 0.8rem;
+    border-bottom: 0.3rem solid transparent;
+  }
+
+  .ti-tabs--ready .ti-tabs__heading button[aria-expanded='true'] {
+    border-color: var(--ti-on-accent);
+    color: rgb(var(--color-foreground));
+  }
+
+  .ti-tabs--ready .ti-tabs__panel {
+    order: 1;
+    width: 100%;
+    margin-block: 2.4rem 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ti-tabs__item {
+    border-bottom: 0.1rem solid rgb(var(--color-border));
+  }
+
+  .ti-tabs .ti-tabs__heading button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-block: 1.6rem;
+  }
+
+  .ti-tabs__heading button::after {
+    content: '+';
+    font-size: 2.4rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .ti-tabs__heading button[aria-expanded='true']::after {
+    content: '−';
+  }
+
+  .ti-tabs__panel {
+    margin-block: 0 2rem;
+  }
+}
+
+.ti-tabs .ti-specs {
+  width: 100%;
+  margin: 0;
+  border: 0.1rem solid rgb(var(--color-border));
+  border-radius: 0.6rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 1.5rem;
+}
+
+.ti-specs tr:nth-child(odd) {
+  background: rgb(var(--color-secondary-background));
+}
+
+.ti-tabs .ti-specs :is(th, td) {
+  padding: 1.4rem 2.4rem;
+  border: 0;
+  background: none;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.ti-tabs .ti-specs th {
+  width: 27%;
+  font-weight: 500;
+}
+
+@media (max-width: 767.98px) {
+  .ti-tabs .ti-specs {
+    font-size: 1.4rem;
+  }
+
+  .ti-tabs .ti-specs :is(th, td) {
+    padding: 1.1rem 1.4rem;
+  }
+
+  .ti-tabs .ti-specs th {
+    width: 42%;
+  }
+}
