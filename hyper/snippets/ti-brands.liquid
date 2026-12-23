@@ -49,7 +49,7 @@
       <ul class="ti-brands__top" role="list">
         {{ tiles }}
         {%- if all_url != blank -%}
-          <li><a class="ti-brands__tile ti-brands__tile--all" href="{{ all_url }}">{{ 'ti.brands_all' | t }} <span aria-hidden="true">→</span></a></li>
+          <li><a class="btn btn--primary ti-brands__all" href="{{ all_url }}"><span class="btn__text">{{ 'ti.brands_all' | t }} <span aria-hidden="true">→</span></span></a></li>
         {%- endif -%}
       </ul>
     {%- endif -%}

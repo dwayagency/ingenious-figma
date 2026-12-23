@@ -318,13 +318,13 @@ ti-menu-side {
   height: auto;
 }
 
-.ti-brands .ti-brands__tile--all,
-.ti-brands .ti-brands__tile--all:hover {
-  gap: 0.6rem;
-  background: var(--ti-on-accent);
-  color: #fff;
+/* A real button, so it has the same hover as every other one */
+.ti-brands .ti-brands__all {
+  width: 100%;
+  height: 7.2rem;
+  padding: 1rem;
+  border-radius: 1rem;
   font-size: 1.4rem;
-  font-weight: 500;
 }
 
 .ti-brands__az {

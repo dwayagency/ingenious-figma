@@ -614,3 +614,26 @@ a.ti-feedaty:hover .ti-feedaty__count {
     padding-inline-start: 2rem;
   }
 }
+
+/* ---------- Product grid: 4 per row on large screens, 3 on notebooks, 2 on tablets, 1 on phones ---------- */
+#ProductsList:not([data-layout='list']) {
+  --f-grid-columns: 1;
+}
+
+@media (min-width: 768px) {
+  #ProductsList:not([data-layout='list']) {
+    --f-grid-columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  #ProductsList:not([data-layout='list']) {
+    --f-grid-columns: 3;
+  }
+}
+
+@media (min-width: 1600px) {
+  #ProductsList:not([data-layout='list']) {
+    --f-grid-columns: 4;
+  }
+}

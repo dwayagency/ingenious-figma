@@ -62,7 +62,7 @@
         "expand_filter_groups": "Larghezza, Alimentazione, Disponibilità, Marca, Prezzo",
         "enable_sorting": true,
         "enable_layout_switching": true,
-        "columns_mobile": "2",
+        "columns_mobile": "1",
         "padding_top": 28,
         "padding_bottom": 60,
         "show_section_divider": false,
