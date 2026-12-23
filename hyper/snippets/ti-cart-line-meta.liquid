@@ -1,0 +1,9 @@
+{%- doc -%}
+  Trovaincasso: code and availability of an appliance in the cart. Nothing for services (tag mc-addon).
+
+  @param {object} item - Cart line
+{%- enddoc -%}
+{%- unless item.product.tags contains 'mc-addon' -%}
+  {%- if item.sku != blank -%}<p class="ti-cart-line__sku">{{ 'ti.sku' | t }} {{ item.sku | escape }}</p>{%- endif -%}
+  {%- render 'ti-availability', product: item.product -%}
+{%- endunless -%}

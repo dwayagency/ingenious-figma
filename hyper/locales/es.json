@@ -734,6 +734,14 @@
     "document_manual": "Manual de uso",
     "document_template": "Plantilla de encastre",
     "document_eprel": "Ficha EPREL",
-    "new_tab": "(se abre en una pestaña nueva)"
+    "new_tab": "(se abre en una pestaña nueva)",
+    "add": "Añadir",
+    "cart_services": "Servicios adicionales",
+    "subtotal": "Subtotal",
+    "discounts": "Descuentos",
+    "shipping": "Envío",
+    "at_checkout": "Se calcula al finalizar la compra",
+    "total": "Total",
+    "order_summary": "Resumen del pedido"
   }
 }

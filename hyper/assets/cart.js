@@ -269,7 +269,10 @@ class CartItems extends HTMLElement {
     if (mainCart) {
       const updatedElement = sectionToRender.querySelector(`#MainCart-${sectionId}`);
       if (updatedElement) {
+        // Trovaincasso: keep the invoice form as the customer left it
+        const invoiceForm = mainCart.querySelector('#invoice-request');
         mainCart.innerHTML = updatedElement.innerHTML;
+        if (invoiceForm) mainCart.querySelector('#invoice-request')?.replaceWith(invoiceForm);
         if (event.cart.item_count > 0) {
           mainCart.closest('.cart').classList.remove('is-empty');
         } else {

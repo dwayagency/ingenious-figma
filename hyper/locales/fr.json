@@ -734,6 +734,14 @@
     "document_manual": "Mode d’emploi",
     "document_template": "Gabarit d’encastrement",
     "document_eprel": "Fiche EPREL",
-    "new_tab": "(s’ouvre dans un nouvel onglet)"
+    "new_tab": "(s’ouvre dans un nouvel onglet)",
+    "add": "Ajouter",
+    "cart_services": "Services supplémentaires",
+    "subtotal": "Sous-total",
+    "discounts": "Remises",
+    "shipping": "Livraison",
+    "at_checkout": "Calculée au paiement",
+    "total": "Total",
+    "order_summary": "Récapitulatif de la commande"
   }
 }

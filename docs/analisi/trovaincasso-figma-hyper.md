@@ -362,6 +362,33 @@ Wishlist, Preventivo (B2B), "3,61 €/mese" della garanzia (non è una rata real
 allineamento delle quantità, ritorno alla garanzia di legge, schede e fisarmonica, senza JavaScript, senza dati, nessuno sbordo a
 390, 1280, 1440 e 1920 px. **Da provare su uno store:** aggiunta reale delle righe figlie, ordine ed email di conferma.
 
+### Carrello (Figma `154:5110`, `46:1805`, `122:3009`, `164:7117`)
+
+Anteprima (codice, CSS e JavaScript del tema, dati di prova): [trovaincasso-carrello.png](../screenshots/theme/trovaincasso-carrello.png).
+
+- **Righe:** codice e disponibilità sotto ogni prodotto (`ti-cart-line-meta`). Servizi e Garanzia+ già scelti sono righe figlie di
+  Hyper, con "Rimuovi".
+- **Servizi e Garanzia+ da aggiungere** (`ti-cart-addons`, `assets/ti-cart.js`): per ogni elettrodomestico, solo quelli non ancora
+  scelti. Si aggiungono con `parent_line_key`, con la quantità del prodotto. Stesse impostazioni e tag della scheda prodotto.
+- **Totali** (`ti-cart-totals`): subtotale, sconti, spedizione "Calcolata al checkout", totale. Nessun importo di spedizione è
+  scritto nel tema.
+- **Fattura:** blocco `shopify/invoice-request` nella versione aggiornata di MisterCucina. Modulo nella pagina carrello, invito nel
+  drawer. I dati finiscono negli attributi dell'ordine; con dati errati il checkout si ferma; con la fattura richiesta i
+  pagamenti rapidi spariscono. `assets/cart.js` è modificato in un punto, per non perdere i dati quando il carrello si aggiorna.
+
+**Diverso dal Figma:** Garanzia+ si aggiunge per prodotto, non una volta per tutto il carrello (Shopify la collega a una riga);
+niente costi di spedizione per categoria, vantaggi, valutazione Feedaty, "3,61 €/mese" (dati demo); il calcolo spedizione di Hyper è
+tolto dal modello. La casella "Indirizzo di fatturazione uguale" non c'è: l'indirizzo si sceglie al checkout.
+
+**Limiti:** Shopify non collega servizi ai pacchetti (bundle). Se il cliente attiva la fattura, non la completa e va al checkout dal
+drawer di un'altra pagina, l'ordine parte senza fattura. Hyper registra in console un errore innocuo cambiando la quantità con
+Invio (c'è anche nell'originale).
+
+**Verifiche** (browser, carrello simulato): aggiunta e rimozione dei servizi in pagina e drawer, quantità 2, prodotto tolto con i
+suoi servizi, servizio non disponibile, fattura incompleta, conservata e inviata, carrello vuoto, nessun servizio configurato,
+nessuno sbordo da 390 a 1920 px; 18 test del modulo fattura. **Da provare su uno store:** righe figlie, attributi nell'ordine,
+coupon, pagamenti rapidi.
+
 ## Fonti esterne
 
 - [Font disponibili in Shopify](https://shopify.dev/docs/storefronts/themes/architecture/settings/fonts)

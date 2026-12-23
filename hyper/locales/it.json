@@ -734,6 +734,14 @@
     "document_manual": "Manuale d’uso",
     "document_template": "Dima di incasso",
     "document_eprel": "Scheda EPREL",
-    "new_tab": "(si apre in una nuova scheda)"
+    "new_tab": "(si apre in una nuova scheda)",
+    "add": "Aggiungi",
+    "cart_services": "Servizi aggiuntivi",
+    "subtotal": "Subtotale",
+    "discounts": "Sconti",
+    "shipping": "Spedizione",
+    "at_checkout": "Calcolata al checkout",
+    "total": "Totale",
+    "order_summary": "Riepilogo ordine"
   }
 }

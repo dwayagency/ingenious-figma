@@ -205,7 +205,21 @@
   document.addEventListener('submit', guard, true);
 
   // Cart drawers re-render their HTML: pick up new blocks.
-  new MutationObserver(function () { init(); }).observe(document.documentElement, { childList: true, subtree: true });
+  // Batch DOM changes: only element insertions matter, one init per burst.
+  var initQueued = false;
+  new MutationObserver(function (mutations) {
+    if (initQueued) return;
+    for (var m = 0; m < mutations.length; m++) {
+      var added = mutations[m].addedNodes;
+      for (var n = 0; n < added.length; n++) {
+        if (added[n].nodeType === 1) {
+          initQueued = true;
+          setTimeout(function () { initQueued = false; init(); }, 150);
+          return;
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); });
   else init();
 })();

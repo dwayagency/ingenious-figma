@@ -733,6 +733,14 @@
     "document_manual": "Hướng dẫn sử dụng",
     "document_template": "Mẫu lắp đặt",
     "document_eprel": "Thông tin EPREL",
-    "new_tab": "(mở trong thẻ mới)"
+    "new_tab": "(mở trong thẻ mới)",
+    "add": "Thêm",
+    "cart_services": "Dịch vụ bổ sung",
+    "subtotal": "Tạm tính",
+    "discounts": "Giảm giá",
+    "shipping": "Vận chuyển",
+    "at_checkout": "Tính khi thanh toán",
+    "total": "Tổng cộng",
+    "order_summary": "Tóm tắt đơn hàng"
   }
 }

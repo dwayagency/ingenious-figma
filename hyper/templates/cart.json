@@ -13,10 +13,6 @@
           "type": "cart_note",
           "settings": {}
         },
-        "cart_shipping_rate_bnhQBk": {
-          "type": "cart_shipping_rate",
-          "settings": {}
-        },
         "subtotal_LeUiVY": {
           "type": "subtotal",
           "settings": {}
@@ -24,13 +20,17 @@
         "buttons_drwbch": {
           "type": "buttons",
           "settings": {}
+        },
+        "ti_coupon": {
+          "type": "cart_coupon",
+          "settings": {}
         }
       },
       "block_order": [
-        "cart_note_qpALBg",
-        "cart_shipping_rate_bnhQBk",
         "subtotal_LeUiVY",
-        "buttons_drwbch"
+        "ti_coupon",
+        "buttons_drwbch",
+        "cart_note_qpALBg"
       ],
       "settings": {
         "padding_top": 16,

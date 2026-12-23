@@ -89,14 +89,16 @@
     return (n >= 1 && n <= 100) || n === 120 || n === 121 || n === 888 || n === 999;
   }
 
+  var VAT_WRONG = 'Questa partita IVA non risulta corretta: controlla di aver scritto bene le 11 cifre.';
+
   function validateVat(value) {
     var v = clean(value).replace(/^IT/, '');
     if (!v) return { valid: false, value: v, error: 'Inserisci la partita IVA.' };
     if (!/^[0-9]{11}$/.test(v)) return { valid: false, value: v, error: 'La partita IVA ha 11 cifre.' };
     if (/^0{7}/.test(v)) return { valid: false, value: v, error: 'Partita IVA non valida.' };
-    if (!validOffice(v.slice(7, 10))) return { valid: false, value: v, error: 'Partita IVA non valida (codice ufficio).' };
-    if (vatCheckDigit(v.slice(0, 10)) !== v.charCodeAt(10) - 48) {
-      return { valid: false, value: v, error: 'Partita IVA non valida: controlla le cifre.' };
+    // Office code (8th–10th digit) and check digit (11th): one message, no jargon for the customer.
+    if (!validOffice(v.slice(7, 10)) || vatCheckDigit(v.slice(0, 10)) !== v.charCodeAt(10) - 48) {
+      return { valid: false, value: v, error: VAT_WRONG };
     }
     return { valid: true, value: v };
   }
