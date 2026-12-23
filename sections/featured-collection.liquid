@@ -11,6 +11,18 @@
     endif
   endfor
 -%}
+{%- liquid
+  # With a Promo the row is shown until it ends, and the cards show the price with its code
+  assign ti_promo = section.settings.ti_promo
+  if ti_promo != blank
+    assign now_key = 'now' | date: '%s' | plus: 0
+    assign end_key = ti_promo.fine.value | date: '%s' | plus: 0
+    if now_key >= end_key
+      assign ti_filled = false
+      assign ti_promo = null
+    endif
+  endif
+-%}
 {%- unless ti_filled or request.design_mode -%}
   {%- style -%}#shopify-section-{{ section.id }} { display: none; }{%- endstyle -%}
 {%- endunless -%}
@@ -296,7 +308,12 @@ calc(100vw / {{ columns_desktop }})
                   </div>
                 {% endif %}
                 {%- assign card_id_suffix = '-' | append: block.id -%}
-                {%- for product in collection.products limit: products_to_display -%}
+                {%- assign ti_shown = 0 -%}
+                {%- for product in collection.products -%}
+                  {%- comment -%} Trovaincasso: products still without a photo wait for it {%- endcomment -%}
+                  {%- if product.featured_media == blank -%}{%- continue -%}{%- endif -%}
+                  {%- if ti_shown == products_to_display -%}{%- break -%}{%- endif -%}
+                  {%- assign ti_shown = ti_shown | plus: 1 -%}
                   <div class="f-column{% if enable_slider %} swiper-slide{% endif %}">
                     {%- render 'card-product',
                       product: product,
@@ -304,6 +321,7 @@ calc(100vw / {{ columns_desktop }})
                       image_sizes: image_sizes,
                       image_ratio: section.settings.pcard_image_ratio,
                       card_id_suffix: card_id_suffix,
+                      ti_promo: ti_promo,
                       section_index: section.index,
                       index: forloop.index
                     -%}
@@ -364,6 +382,13 @@ calc(100vw / {{ columns_desktop }})
     "groups": ["header", "footer", "custom.overlay"]
   },
   "settings": [
+    {
+      "type": "metaobject",
+      "id": "ti_promo",
+      "label": "Promo e codice sconto",
+      "metaobject_type": "ti_promo",
+      "info": "La sezione resta visibile fino alla scadenza e le card mostrano il prezzo con il codice."
+    },
     {
       "type": "paragraph",
       "content": "[Read How-to](https://go.foxecom.com/6kI1qHv)"

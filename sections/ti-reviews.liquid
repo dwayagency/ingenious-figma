@@ -1,0 +1,62 @@
+{{ 'ti-home.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  Trovaincasso: "Cosa dicono i clienti" (Figma 1:3806, 118:2580). Only real reviews, copied word for word with their date and
+  a link to the page where they can be checked. With the code of a widget (Feedaty) in the setting, the widget takes their place.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if s.html != blank or section.blocks.size > 0 -%}
+  <div class="ti-reviews">
+    {%- if s.eyebrow != blank -%}<h2 class="ti-reviews__eyebrow">{{ s.eyebrow | escape }}</h2>{%- endif -%}
+    {%- if s.html != blank -%}
+      <div class="page-width page-width--fixed">{{ s.html }}</div>
+    {%- else -%}
+      <ti-reviews>
+        <ul class="ti-reviews__row" role="list" data-row tabindex="0" aria-label="{{ s.eyebrow | escape }}">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.text != blank -%}
+              <li class="ti-review" {{ block.shopify_attributes }}>
+                <p class="ti-review__stars"><span class="ti-stars" style="--ti-rating: {{ block.settings.stars | times: 20 }}%" aria-hidden="true"></span><span class="visually-hidden">{{ 'ti.rating' | t: rating: block.settings.stars, max: 5 }}</span></p>
+                <blockquote>“{{ block.settings.text | escape }}”</blockquote>
+                <p class="ti-review__who"><strong>{{ block.settings.author | escape }}</strong>{{ block.settings.date | escape }}</p>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        <div class="ti-reviews__controls no-js-hidden" data-controls hidden>
+          <button type="button" data-step="-1" aria-label="{{ 'general.slider.previous_slide' | t }}">{%- render 'icon-caret-left', size: 'small' -%}</button>
+          <button type="button" data-step="1" aria-label="{{ 'general.slider.next_slide' | t }}">{%- render 'icon-caret-right', size: 'small' -%}</button>
+        </div>
+      </ti-reviews>
+      {%- if s.link != blank and s.link_label != blank -%}<p class="ti-reviews__source"><a href="{{ s.link }}" target="_blank" rel="noopener">{{ s.link_label | escape }}</a></p>{%- endif -%}
+    {%- endif -%}
+  </div>
+  <script src="{{ 'ti-home.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TI · Recensioni",
+  "disabled_on": { "groups": ["header", "footer", "custom.overlay"] },
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Titolo", "default": "Cosa dicono i clienti" },
+    { "type": "html", "id": "html", "label": "Codice del widget", "info": "Per esempio Feedaty. Se compilato sostituisce le recensioni qui sotto." },
+    { "type": "text", "id": "link_label", "label": "Testo del link", "default": "Tutte le recensioni" },
+    { "type": "url", "id": "link", "label": "Link", "info": "Pagina dove le recensioni si possono verificare." }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Recensione",
+      "settings": [
+        { "type": "paragraph", "content": "Solo recensioni vere, copiate alla lettera." },
+        { "type": "range", "id": "stars", "label": "Stelle", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "text", "label": "Testo" },
+        { "type": "text", "id": "author", "label": "Autore" },
+        { "type": "text", "id": "date", "label": "Data" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "TI · Recensioni" }]
+}
+{% endschema %}
