@@ -90,32 +90,67 @@
           if group_handle != blank
             assign group = all_products[group_handle]
           endif
-          assign group_input = 'ti-delivery-' | append: section_id
-          assign none_id = 'TiDelivery-' | append: section_id | append: '-0'
+          assign floor = null
+          assign install = null
+          for service_variant in group.variants
+            assign sku_end = service_variant.sku | split: '-' | last
+            case sku_end
+              when 'CP'
+                assign floor = service_variant
+              when 'CPR'
+                assign floor_pickup = service_variant
+              when 'CPI'
+                assign install = service_variant
+              when 'CPIR'
+                assign install_pickup = service_variant
+            endcase
+          endfor
         -%}
-        {%- if group.available -%}
-          <fieldset class="ti-delivery">
+        {%- if group.available and floor and install -%}
+          {%- comment -%} As on MisterCucina: delivery and installation exclude each other; the pickup of the old appliance is part of either, at the same price. The hidden input is the line for the cart: assets/ti-product.js {%- endcomment -%}
+          {%- assign choices = 'floor,install' | split: ',' -%}
+          <fieldset class="ti-delivery" data-ti-delivery>
             <legend class="ti-pdp__label">{{ 'ti.delivery_choice' | t }}</legend>
+            <input type="checkbox" hidden data-ti-addon data-variant-id="" data-product-id="{{ product.id }}" data-for="{{ product.title | escape }}" data-icon="truck" data-error="{{ 'products.product.addon.error' | t | escape }}" autocomplete="off">
             <ul class="ti-options" role="list">
-              <li class="ti-option ti-option--line">
-                <input type="radio" class="ti-option__input" id="{{ none_id }}" name="{{ group_input }}" autocomplete="off" checked>
-                <label class="ti-option__label" for="{{ none_id }}">
-                  <span class="ti-option__box" aria-hidden="true"></span>
-                  <span class="ti-option__name">{{ 'ti.no_service' | t }}</span>
-                </label>
-              </li>
-              {%- for service_variant in group.variants -%}
-                {%- unless service_variant.available -%}{%- continue -%}{%- endunless -%}
-                {%- assign option_id = 'TiDelivery-' | append: section_id | append: '-' | append: forloop.index -%}
-                <li class="ti-option ti-option--line">
-                  {%- render 'ti-addon-option', service: group, variant: service_variant, product: product, type: 'radio', name: group_input, id: option_id, icon: 'truck' -%}
+              {%- for choice in choices -%}
+                {%- liquid
+                  assign service_variant = floor
+                  assign with_pickup = floor_pickup
+                  if choice == 'install'
+                    assign service_variant = install
+                    assign with_pickup = install_pickup
+                  endif
+                  assign option_id = 'TiDelivery-' | append: section_id | append: '-' | append: choice
+                  assign name_key = 'ti.delivery_' | append: choice
+                -%}
+                <li class="ti-option">
+                  <input type="checkbox" class="ti-option__input" id="{{ option_id }}" autocomplete="off" data-ti-choice="{{ service_variant.id }}" data-with-pickup="{{ with_pickup.id | default: service_variant.id }}">
                   <label class="ti-option__label" for="{{ option_id }}">
                     <span class="ti-option__box" aria-hidden="true"></span>
-                    <span class="ti-option__name">{{ service_variant.title | escape }}</span>
-                    <span class="ti-option__price">+{{ service_variant.price | money }}</span>
+                    <span class="ti-option__name">
+                      {{- name_key | t -}}
+                      {%- if choice == 'install' -%}
+                        <small>
+                          {%- if group_handle contains 'piano-cottura' -%}{{ 'ti.excluded_gas' | t }}{%- else -%}{{ 'ti.excluded_removal' | t }}{%- endif -%}
+                        </small>
+                      {%- endif -%}
+                    </span>
+                    <span class="ti-option__price">+ {{ service_variant.price | money }}</span>
                   </label>
                 </li>
               {%- endfor -%}
+              {%- if floor_pickup and install_pickup -%}
+                {%- assign option_id = 'TiDelivery-' | append: section_id | append: '-pickup' -%}
+                <li class="ti-option">
+                  <input type="checkbox" class="ti-option__input" id="{{ option_id }}" autocomplete="off" data-ti-pickup disabled>
+                  <label class="ti-option__label" for="{{ option_id }}">
+                    <span class="ti-option__box" aria-hidden="true"></span>
+                    <span class="ti-option__name">{{ 'ti.pickup' | t }}<small>{{ 'ti.pickup_note' | t }}</small></span>
+                    <span class="ti-option__price">{{ 'ti.included' | t }}</span>
+                  </label>
+                </li>
+              {%- endif -%}
             </ul>
           </fieldset>
         {%- endif -%}
@@ -161,7 +196,7 @@
           data-handle="{{ product.handle }}"
           data-title="{{ product.title | escape }}"
           data-url="{{ product.url | split: '?' | first }}"
-          data-image="{{ product.featured_image | image_url: width: 160 }}"
+          data-image="{% if product.featured_image %}{{ product.featured_image | image_url: width: 160 }}{% endif %}"
           data-on="{{ 'ti.wishlist_added' | t }}"
           data-off="{{ 'ti.wishlist_add' | t }}"
           aria-pressed="false"

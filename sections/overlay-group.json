@@ -191,10 +191,11 @@
             "highlight_style_color": "",
             "highlight_text_color": "",
             "heading_size": "h5",
-            "description": "",
+            "description": "<p>-[sconto]% con il codice [codice]</p>",
             "button_label": "Scopri",
             "button_style": "btn--primary",
-            "button_icon": "none"
+            "button_icon": "none",
+            "button_link": "shopify://collections/b2c-forni"
           }
         },
         "item_2": {
@@ -209,10 +210,11 @@
             "highlight_style_color": "",
             "highlight_text_color": "",
             "heading_size": "h5",
-            "description": "",
+            "description": "<p>-[sconto]% con il codice [codice]</p>",
             "button_label": "Scopri",
             "button_style": "btn--primary",
-            "button_icon": "none"
+            "button_icon": "none",
+            "button_link": "shopify://collections/b2c-piani-cottura"
           }
         },
         "item_3": {
@@ -227,14 +229,35 @@
             "highlight_style_color": "",
             "highlight_text_color": "",
             "heading_size": "h5",
-            "description": "",
+            "description": "<p>-[sconto]% con il codice [codice]</p>",
             "button_label": "Scopri",
+            "button_style": "btn--primary",
+            "button_icon": "none",
+            "button_link": "shopify://collections/b2c-lavastoviglie"
+          }
+        },
+        "codice": {
+          "type": "discount",
+          "settings": {
+            "color_scheme": "scheme-2",
+            "icon": "tag",
+            "icon_size": "large",
+            "heading": "[codice]",
+            "highlight_style": "none",
+            "highlight_font_style": "italic",
+            "highlight_style_color": "",
+            "highlight_text_color": "",
+            "heading_size": "h5",
+            "description": "<p>-[sconto]% su forni, piani cottura e lavastoviglie, fino al [fine].</p>",
+            "discount_code": "",
+            "button_label": "Copia il codice",
             "button_style": "btn--primary",
             "button_icon": "none"
           }
         }
       },
       "block_order": [
+        "codice",
         "item_1",
         "item_2",
         "item_3"
@@ -255,9 +278,9 @@
         "teaser_button_label": "Offerte per te",
         "teaser_button_background": "#fcbe28",
         "teaser_button_text_color": "#044d3c",
-        "show_close_teaser_button": true
-      },
-      "disabled": true
+        "show_close_teaser_button": true,
+        "ti_promo": "incasso30"
+      }
     }
   },
   "order": [

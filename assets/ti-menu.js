@@ -89,3 +89,24 @@ customElements.define('ti-brands', TiBrands);
     drawer.show(trigger);
   });
 })();
+
+/* Outside widgets (Feedaty, sections/topbar.liquid): the slot counts once the widget really shows something. */
+(() => {
+  const shows = (slot) =>
+    [...slot.querySelectorAll('*')].some((node) => {
+      if (/^(script|style|noscript|link|meta|template)$/i.test(node.tagName)) return false;
+      const { width, height } = node.getBoundingClientRect();
+      return width > 1 && height > 1 && (/^(img|iframe|svg|canvas|picture|video)$/i.test(node.tagName) || node.textContent.trim() !== '');
+    });
+  const watch = (slot) => {
+    let tries = 0;
+    const check = () => {
+      if (shows(slot)) slot.dataset.ready = '';
+      else if (tries++ < 25) setTimeout(check, 400);
+    };
+    check();
+  };
+  const start = () => document.querySelectorAll('[data-ti-widget]:not([data-ready])').forEach(watch);
+  start();
+  document.addEventListener('shopify:section:load', start);
+})();

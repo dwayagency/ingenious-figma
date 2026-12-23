@@ -1,0 +1,40 @@
+{%- doc -%}
+  Trovaincasso: handles of the products most similar to one, comma separated: same subcategory collection and same
+  catalog.categoria, on sale, nearest price first. Shopify's own suggestions need sales the store does not have yet.
+
+  @param {object} product - Product
+  @param {number} limit - How many
+  @param {number} [skip] - How many of the nearest ones to leave out
+{%- enddoc -%}
+{%- liquid
+  assign best = null
+  for item in product.collections
+    assign prefix = item.handle | slice: 0, 4
+    if prefix == 'b2c-' and item.all_products_count > 1
+      if best == null or item.all_products_count < best.all_products_count
+        assign best = item
+      endif
+    endif
+  endfor
+  assign category = product.metafields.catalog.categoria.value
+  assign keys = ''
+  for item in best.products limit: 50
+    if item.id == product.id or item.available == false or item.tags contains 'mc-addon'
+      continue
+    endif
+    if category != blank and item.metafields.catalog.categoria.value != category
+      continue
+    endif
+    assign gap = item.price | minus: product.price | abs | plus: 1000000000
+    assign keys = keys | append: gap | append: ':' | append: item.handle | append: ','
+  endfor
+  assign keys = keys | split: ',' | sort
+  assign from = skip | default: 0
+  for key in keys limit: limit offset: from
+    assign handle = key | split: ':' | last
+    echo handle
+    unless forloop.last
+      echo ','
+    endunless
+  endfor
+-%}

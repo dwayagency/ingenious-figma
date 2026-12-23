@@ -1,6 +1,16 @@
 {%- liquid
   assign modal_id = 'SpotlightModal-' | append: section.id
   assign block_size = section.blocks.size
+  # Trovaincasso: with a Promo chosen the tab ends with it, and "discount" blocks without a code use its code
+  assign promo = section.settings.ti_promo
+  assign now_key = 'now' | date: '%s' | plus: 0
+  assign end_key = promo.fine.value | date: '%s' | plus: 0
+  assign promo_code = promo.codice.value | default: '' | escape
+  assign promo_percent = promo.sconto.value | append: ''
+  assign promo_end = promo.fine.value | date: '%d/%m/%Y'
+  if end_key > 0 and now_key >= end_key
+    assign block_size = 0
+  endif
 -%}
 {%- if block_size > 0 -%}
   {%- style -%}
@@ -83,6 +93,8 @@
                 class="spotlight__item flex items-center gap-3 theme-radius color-{{ block.settings.color_scheme }}"
                 {{ block.shopify_attributes }}
               >
+                {%- assign item_heading = block.settings.heading | replace: '[codice]', promo_code | replace: '[sconto]', promo_percent | replace: '[fine]', promo_end -%}
+                {%- assign item_description = block.settings.description | replace: '[codice]', promo_code | replace: '[sconto]', promo_percent | replace: '[fine]', promo_end -%}
                 {%- case block.type -%}
                   {%- when 'item' -%}
                     <div class="spotlight__item-info flex-grow flex gap-3">
@@ -92,7 +104,7 @@
                       <div class="spotlight__item-content flex flex-col gap-1">
                         <h3 class="spotlight__item-heading {{ block.settings.heading_size }}">
                           {% render 'highlight-text',
-                            hl_text: block.settings.heading,
+                            hl_text: item_heading,
                             hl_style: block.settings.highlight_style,
                             hl_font_style: block.settings.highlight_font_style,
                             hl_style_color: block.settings.highlight_style_color,
@@ -100,7 +112,7 @@
                           %}
                         </h3>
                         {%- if block.settings.description != blank -%}
-                          <div class="rte text-subtext">{{- block.settings.description -}}</div>
+                          <div class="rte text-subtext">{{- item_description -}}</div>
                         {%- endif -%}
                       </div>
                     </div>
@@ -123,7 +135,7 @@
                       <div class="spotlight__item-content flex flex-col gap-1">
                         <h3 class="spotlight__item-heading {{ block.settings.heading_size }}">
                           {% render 'highlight-text',
-                            hl_text: block.settings.heading,
+                            hl_text: item_heading,
                             hl_style: block.settings.highlight_style,
                             hl_font_style: block.settings.highlight_font_style,
                             hl_style_color: block.settings.highlight_style_color,
@@ -131,13 +143,14 @@
                           %}
                         </h3>
                         {%- if block.settings.description != blank -%}
-                          <div class="rte text-subtext">{{- block.settings.description -}}</div>
+                          <div class="rte text-subtext">{{- item_description -}}</div>
                         {%- endif -%}
                       </div>
                     </div>
                     {%- if block.settings.button_label != blank -%}
+                      {%- assign discount_code = block.settings.discount_code | default: promo.codice.value -%}
                       {% capture button_attributes %}
-                        {% if block.settings.discount_code == blank %}
+                        {% if discount_code == blank %}
                           aria-disabled="true"
                           disabled
                         {% endif %}
@@ -146,7 +159,7 @@
                         class="spotlight__item-actions shrink-0 tooltip--manual"
                         data-tooltip
                         is="copy-to-clipboard"
-                        data-copy-value="{{ block.settings.discount_code }}"
+                        data-copy-value="{{ discount_code | escape }}"
                       >
                         <span class="tooltip pointer-events-none">{{- 'general.share.copied' | t -}}</span>
                         {% render 'button',
@@ -200,6 +213,13 @@
     {
       "type": "paragraph",
       "content": "[Read How-to](https://go.foxecom.com/u9lmCoA)"
+    },
+    {
+      "type": "metaobject",
+      "id": "ti_promo",
+      "label": "Promo e codice sconto",
+      "metaobject_type": "ti_promo",
+      "info": "Alla scadenza della promo la linguetta sparisce. Nei testi dei blocchi [codice], [sconto] e [fine] prendono i valori della promo."
     },
     {
       "type": "header",

@@ -28,11 +28,9 @@
           }
         },
         "ti_feedaty": {
-          "type": "ti_feedaty",
+          "type": "ti_html",
           "settings": {
-            "name": "Feedaty",
-            "score": "4,9",
-            "count": "2.087",
+            "html": "",
             "position": "left"
           }
         }
@@ -75,7 +73,8 @@
         "navigation_padding_top": 0,
         "navigation_padding_bottom": 12,
         "menu": "main-menu",
-        "ti_mobile_links": "barra-superiore"
+        "ti_mobile_links": "barra-superiore",
+        "customer_account_style": "icon-only"
       },
       "blocks": {
         "ti_categories": {

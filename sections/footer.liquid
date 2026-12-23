@@ -314,6 +314,11 @@
         </div>
       </div>
     {% endif %}
+    {%- if section.settings.ti_contacts != blank -%}
+      <div class="ti-foot page-width lg:hidden">
+        <div class="ti-foot__contacts">{{ section.settings.ti_contacts }}</div>
+      </div>
+    {%- endif -%}
     <div class="footer__bottom page-width page-width--{{ section.settings.container }}">
       {% liquid
         assign enable_country_selector = false
@@ -1482,6 +1487,16 @@
       "id": "footer_bottom_menu",
       "label": "t:general.menu.label",
       "default": "footer"
+    },
+    {
+      "type": "header",
+      "content": "TI · Solo telefono e tablet"
+    },
+    {
+      "type": "richtext",
+      "id": "ti_contacts",
+      "label": "Contatti",
+      "info": "Sostituisce la fascia dei contatti sopra il footer"
     },
     {
       "type": "checkbox",

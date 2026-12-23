@@ -5,7 +5,7 @@
 {%- liquid
   assign ti_phone = false
   for block in section.blocks
-    if block.type == 'ti_feedaty' and block.settings.score != blank
+    if block.type == 'ti_html' and block.settings.html != blank
       assign ti_phone = true
     elsif block.settings.position == 'center'
       assign ti_phone = true
@@ -32,21 +32,12 @@
                   </li>
                 {% endfor %}
               </ul>
-            {% when 'ti_feedaty' %}
-              {%- if block.settings.score != blank -%}
-                {%- liquid
-                  assign ti_score = block.settings.score | replace: ',', '.' | times: 20 | at_most: 100
-                  assign ti_tag = 'span'
-                  if block.settings.link != blank
-                    assign ti_tag = 'a'
-                  endif
-                -%}
-                <{{ ti_tag }} class="ti-feedaty"{% if ti_tag == 'a' %} href="{{ block.settings.link }}"{% endif %} {{ block.shopify_attributes }}>
-                  <strong>{{ block.settings.name | escape }}</strong>
-                  <span class="ti-stars" style="--ti-rating: {{ ti_score }}%" aria-hidden="true"></span>
-                  <strong>{{ block.settings.score | escape }}/5</strong>
-                  {%- if block.settings.count != blank -%}<span class="ti-feedaty__count">· {{ block.settings.count | escape }} {{ 'ti.reviews' | t: count: 2 }}</span>{%- endif -%}
-                </{{ ti_tag }}>
+            {% when 'ti_html' %}
+              {%- comment -%} Trovaincasso: code of an outside widget (Feedaty). It takes room only once it shows something: assets/ti-menu.js {%- endcomment -%}
+              {%- if block.settings.html != blank -%}
+                <div class="ti-widget" data-ti-widget {{ block.shopify_attributes }}>{{ block.settings.html }}</div>
+              {%- elsif request.design_mode -%}
+                <div class="ti-widget ti-widget--empty" {{ block.shopify_attributes }}>Widget HTML (Feedaty): incolla il codice nel blocco</div>
               {%- endif -%}
             {% when 'text' %}
               <div class="topbar__text rte" style="--highlight-text-color: {{ block.settings.highlight_text_color }}; --highlight-text-background-color: {{ block.settings.highlight_text_background_color }};">
@@ -444,37 +435,15 @@
       ]
     },
     {
-      "type": "ti_feedaty",
-      "name": "TI · Recensioni negozio",
+      "type": "ti_html",
+      "name": "TI · Widget HTML",
       "limit": 1,
       "settings": [
         {
-          "type": "paragraph",
-          "content": "Voto del negozio, da aggiornare a mano con i dati della piattaforma. Senza voto non compare. Su telefono è l'unico elemento della barra."
-        },
-        {
-          "type": "text",
-          "id": "name",
-          "label": "Piattaforma",
-          "default": "Feedaty"
-        },
-        {
-          "type": "text",
-          "id": "score",
-          "label": "Voto su 5",
-          "info": "Per esempio 4,9."
-        },
-        {
-          "type": "text",
-          "id": "count",
-          "label": "Numero di recensioni",
-          "info": "Per esempio 2.087."
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "Link",
-          "info": "Pagina pubblica delle recensioni."
+          "type": "html",
+          "id": "html",
+          "label": "Codice HTML",
+          "info": "Incolla qui il codice ufficiale del widget (es. Feedaty). Vuoto: sul sito non compare nulla. Su telefono è l'unico elemento della barra."
         },
         {
           "type": "select",

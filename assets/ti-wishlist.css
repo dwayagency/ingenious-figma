@@ -52,8 +52,7 @@
   text-underline-offset: 0.3rem;
 }
 
-.ti-wish-toggle[aria-pressed='true'] .ti-heart,
-.ti-wish-page__remove .ti-heart {
+:is(.ti-wish-toggle, .ti-card__wish)[aria-pressed='true'] .ti-heart {
   fill: currentColor;
 }
 
@@ -214,22 +213,6 @@
   position: relative;
 }
 
-.ti-wish-page__item .ti-wish-page__remove {
-  display: grid;
-  position: absolute;
-  z-index: 2;
-  top: 1rem;
-  inset-inline-end: 1rem;
-  place-items: center;
-  width: 4rem;
-  height: 4rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--ti-on-accent);
-  cursor: pointer;
-}
 
 @media (max-width: 1279.98px) {
   .ti-wish-page__grid {
@@ -249,5 +232,33 @@
 }
 
 [data-ti-compare][hidden] {
+  display: none;
+}
+
+/* ---------- Heart on the product cards ---------- */
+.product-card .ti-card__wish {
+  display: grid;
+  position: absolute;
+  top: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 2;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.1rem 0.6rem rgb(0 0 0 / 0.12);
+  color: var(--ti-on-accent);
+  cursor: pointer;
+}
+
+.product-card .ti-card__wish:hover {
+  background: var(--ti-accent);
+}
+
+/* While comparing, the corner belongs to the check box */
+.is-product-comparing .ti-card__wish {
   display: none;
 }

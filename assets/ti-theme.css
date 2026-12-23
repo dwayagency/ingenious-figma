@@ -75,6 +75,12 @@
 .ti-energy__arrow--f1 { --ti-energy: #f37021; --ti-energy-text: #000; }
 .ti-energy__arrow--g1 { --ti-energy: #ed1c24; }
 
+/* A+++ to D scale: ovens and hoods */
+.ti-energy__arrow--old.ti-energy__arrow--a1 { --ti-energy: #fff200; --ti-energy-text: #000; }
+.ti-energy__arrow--old.ti-energy__arrow--b1 { --ti-energy: #fdb913; --ti-energy-text: #000; }
+.ti-energy__arrow--old.ti-energy__arrow--c1 { --ti-energy: #f37021; --ti-energy-text: #000; }
+.ti-energy__arrow--old.ti-energy__arrow--d1 { --ti-energy: #ed1c24; --ti-energy-text: #fff; }
+
 .ti-energy__link {
   color: rgb(var(--color-foreground));
   font-size: 1.2rem;
@@ -545,58 +551,20 @@
   margin-inline-start: 0;
 }
 
-.ti-feedaty {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  color: inherit;
-  font-size: 1.3rem;
-  line-height: 2rem;
-  white-space: nowrap;
-}
-
-.ti-feedaty strong {
-  font-weight: 500;
-}
-
-.ti-feedaty .ti-stars {
-  width: 6.5rem;
-  height: 1.2rem;
-  -webkit-mask-size: 1.3rem 1.2rem;
-  mask-size: 1.3rem 1.2rem;
-}
-
-.ti-feedaty__count {
-  opacity: 0.8;
-  font-size: 1.2rem;
-}
-
-a.ti-feedaty:hover .ti-feedaty__count {
-  text-decoration: underline;
-}
-
 @media (max-width: 1023.98px) {
   .ti-topbar--desktop {
     display: none;
   }
 
-  /* Only the reviews, centred: links and socials are in the menu. */
-  .topbar__column:has(.ti-feedaty) {
+  /* Only the reviews widget, centred: links and socials are in the menu. */
+  .topbar__column:has(.ti-widget) {
     display: flex;
   }
 
-  .topbar__column:has(.ti-feedaty) > :not(.ti-feedaty),
+  .topbar__column:has(.ti-widget) > :not(.ti-widget),
   .topbar__column:empty,
   .topbar__center:not(:has(*)) {
     display: none;
-  }
-
-  .ti-feedaty {
-    font-size: 1.2rem;
-  }
-
-  .ti-feedaty__count {
-    font-size: 1.1rem;
   }
 }
 
@@ -636,4 +604,147 @@ a.ti-feedaty:hover .ti-feedaty__count {
   #ProductsList:not([data-layout='list']) {
     --f-grid-columns: 4;
   }
+}
+
+/* ---------- Footer on phones and tablets: green, yellow newsletter card (Figma 166:7515) ---------- */
+@media (max-width: 1023.98px) {
+  .shopify-section-group-footer-group[id$='multicolumn_icon_rTKNUF'] {
+    display: none;
+  }
+
+  .footer {
+    --color-background: 4, 77, 60;
+    --color-foreground: 255, 255, 255;
+    --color-subtext: 255, 255, 255;
+    --color-border: 51, 176, 126;
+    background: var(--ti-on-accent);
+    color: #fff;
+  }
+
+  .footer .footer-block--newsletter {
+    --color-foreground: 4, 77, 60;
+    --color-subtext: 4, 77, 60;
+    padding: 2.4rem 2rem;
+    border-radius: 1.4rem;
+    background: var(--ti-accent);
+    color: var(--ti-on-accent);
+  }
+
+  .footer .footer-block--newsletter :is(h1, h2, h3, h4, h5, h6) {
+    color: inherit;
+  }
+
+  .footer .newsletter-form input[type='email'] {
+    background: #fff;
+  }
+
+  .footer .footer-accordion-details .accordion-details__summary {
+    border-bottom: 0.1rem solid rgb(var(--color-border));
+  }
+
+  .ti-foot {
+    padding-top: 2.4rem;
+  }
+
+  .ti-foot__contacts p {
+    margin: 0 0 0.6rem;
+  }
+
+  .ti-foot__contacts a {
+    color: inherit;
+  }
+
+  .footer .footer__bottom {
+    padding-top: 2.4rem;
+  }
+}
+
+/* ---------- Comparison: the button text is never cut ---------- */
+.quick-comparison-table__col-info .btn {
+  --buttons-padding: 1.2rem;
+  max-width: 100%;
+  height: auto;
+  min-height: 4rem;
+  padding-block: 0.8rem;
+}
+
+.quick-comparison-table__col-info .btn .btn__text {
+  white-space: normal;
+}
+
+/* ---------- Comparison: titles on two lines at most ---------- */
+.quick-comparison-table__col-info h3 a {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ---------- Green bar: outside widget (Feedaty) ---------- */
+.ti-widget {
+  display: flex;
+  align-items: center;
+  max-height: 4rem;
+  overflow: hidden;
+}
+
+.ti-widget--empty {
+  padding: 0.2rem 1rem;
+  border: 0.1rem dashed rgb(255 255 255 / 0.5);
+  border-radius: 0.4rem;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 1023.98px) {
+  .topbar:has([data-ti-widget]:not([data-ready])) {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* ---------- Header search: grey pill (Figma 1:4261), wide and centred on the page ---------- */
+.header .search__field .search__input {
+  height: 4.8rem;
+  border: 0;
+  border-radius: 10rem;
+  background-color: #ededed;
+}
+
+.header .search__types select {
+  border: 0;
+  border-radius: 10rem 0 0 10rem;
+  background-color: transparent;
+}
+
+.header :is(.predictive-search-open, .search__form[results]) .search__input,
+.header .search__input:focus {
+  background-color: rgb(var(--color-background));
+}
+
+@media (min-width: 1024px) {
+  .header__top--logo-left {
+    --search-form-width: min(90rem, 100vw - 56rem);
+    --header-grid-template: 'logo search icons' / minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .header__top--logo-left .header__search {
+    justify-content: center;
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .header .search__field .search__input {
+    background-color: rgb(var(--color-secondary-background));
+  }
+}
+
+/* ---------- "Offerte per te" tab: white badge (Figma 1:4303) ---------- */
+.toggle-spotlight-drawer.btn .badge {
+  background-color: #fff;
+}
+
+.toggle-spotlight-drawer.btn .badge .badge-count {
+  color: var(--ti-on-accent);
 }

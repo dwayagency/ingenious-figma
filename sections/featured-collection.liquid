@@ -70,6 +70,14 @@ calc(100vw / {{ columns_desktop }})
     --f-columns-md: {{ columns_tablet }};
     --f-columns-xl: {{ columns_desktop }};
   }
+  {%- if block_show_banner %}
+    /* Trovaincasso: the banner and 3 products on notebooks */
+    @media (min-width: 1280px) and (max-width: 1599.98px) {
+      .section-{{ section.id }} {
+        --f-columns-xl: {{ columns_laptop }};
+      }
+    }
+  {%- endif %}
 {% endstyle %}
 
 {% render 'divider',
@@ -249,6 +257,7 @@ calc(100vw / {{ columns_desktop }})
                 data-items="{{ columns_desktop }}"
                 data-tablet-items="{{ columns_tablet }}"
                 data-laptop-items="{{ columns_laptop }}"
+                {% if block_show_banner %}data-ti-notebook{% endif %}
                 data-pagination-type="{{ pagination_type }}"
                 data-navigation-position="{{ navigation_position }}"
               {% endif %}

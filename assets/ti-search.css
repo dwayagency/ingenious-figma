@@ -1,0 +1,27 @@
+/* Trovaincasso: search results (Figma 154:5463, 166:7084) */
+.ti-search .template-search__heading { margin: 0; text-align: start; }
+.ti-search__tabs { display: flex; gap: 3.2rem; margin-top: 2.4rem; border-bottom: 0.1rem solid rgb(var(--color-border)); overflow-x: auto; scrollbar-width: none; }
+.ti-search__tabs a { padding: 1.2rem 0; color: rgb(var(--color-subtext)); font-size: 1.8rem; white-space: nowrap; }
+.ti-search__tabs a[hidden] { display: none; }
+.ti-search__tabs a[aria-current] { box-shadow: inset 0 -0.3rem var(--ti-on-accent); color: rgb(var(--color-foreground)); font-weight: 500; }
+.ti-search__chips { display: flex; align-items: center; gap: 1.2rem; margin-top: 2.4rem; }
+.ti-search__chips[hidden], .ti-search__pages[hidden] { display: none; }
+.ti-search__chips span { flex: none; color: rgb(var(--color-subtext)); font-size: 1.4rem; }
+.ti-search__chips ul { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.ti-search__chips a { display: block; padding: 0.9rem 1.8rem; border-radius: 10rem; background: rgb(var(--color-secondary-background)); font-size: 1.4rem; white-space: nowrap; }
+.ti-search__chips a:hover { background: var(--ti-on-accent); color: #fff; }
+.ti-search__pages { max-width: 48rem; margin-top: 4.8rem; padding: 2.4rem; border-radius: 1.4rem; background: rgb(var(--color-secondary-background)); scroll-margin-top: 16rem; }
+.ti-search .ti-search__pages h2, .ti-search__pages h2 { margin: 0 0 1.2rem; font-size: 2rem; }
+.ti-search__pages ul { margin: 0; padding: 0; list-style: none; }
+.ti-search__pages a { display: block; padding: 0.8rem 0; }
+.ti-search__pages a::after { content: " →" / ""; }
+.ti-search__pages a:hover { text-decoration: underline; }
+
+@media (max-width: 767.98px) {
+  .ti-search .template-search__heading { font-size: 2.6rem; }
+  .ti-search__tabs { gap: 2rem; margin-top: 1.6rem; }
+  .ti-search__tabs a { font-size: 1.5rem; }
+  .ti-search__chips { margin: 1.6rem -1.6rem 0; padding-inline: 1.6rem; overflow-x: auto; scrollbar-width: none; }
+  .ti-search__chips span { display: none; }
+  .ti-search__chips ul { flex-wrap: nowrap; }
+}

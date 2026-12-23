@@ -1,4 +1,6 @@
 {{ 'collection.css' | asset_url | stylesheet_tag }}
+{{ 'ti-search.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ti-search.js' | asset_url }}" defer="defer"></script>
 {{ 'component-article-card.css' | asset_url | stylesheet_tag }}
 
 <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
@@ -38,19 +40,42 @@
   class="collection {{ section.index }} page-width page-width--{{ section.settings.container }} template-search{% unless search.performed and search.results_count > 0 %} template-search--empty{% endunless %} section--padding color-{{ section.settings.color_scheme }}"
   style="{% render 'section-padding', settings: section.settings %}"
 >
-  <div data-motion="fade-up" class="template-search__header grid gap-6">
-    <{{ section.settings.heading_tag }} class="template-search__heading {{ section.settings.heading_size }} text-center" tabindex="-1">
+  {%- comment -%} Trovaincasso (Figma 154:5463): with results, title on the left, tabs and suggested categories; the header already has the search field {%- endcomment -%}
+  {%- liquid
+    assign ti_results = false
+    if search.performed and search.results_count > 0
+      assign ti_results = true
+    endif
+  -%}
+  <div data-motion="fade-up" class="template-search__header {% if ti_results %}ti-search{% else %}grid gap-6{% endif %}">
+    <{{ section.settings.heading_tag }} class="template-search__heading {{ section.settings.heading_size }}{% unless ti_results %} text-center{% endunless %}" tabindex="-1">
       <motion-element class="block" data-motion="fade-up">
-        {%- if search.performed -%}
+        {%- if ti_results -%}
+          {{- 'ti.search_title' | t: terms: search.terms -}}
+        {%- elsif search.performed -%}
           {{- 'templates.search.title' | t -}}
         {%- else -%}
           {{- 'general.search.search' | t -}}
         {%- endif -%}
       </motion-element>
     </{{ section.settings.heading_tag }}>
-    <div class="template-search__search flex items-center justify-center relative">
-      {%- render 'predictive-search', context: 'page' -%}
-    </div>
+    {%- if ti_results -%}
+      <div class="ti-search__extra" data-ti-search="{{ routes.predictive_search_url }}?q={{ search.terms | url_encode }}&resources[type]=collection,page,article&resources[limit]=10">
+        <nav class="ti-search__tabs" aria-label="{{ 'ti.search_tabs' | t }}">
+          <a href="#ProductGridContainer" aria-current="true">{{ 'ti.tab_products' | t }} ({{ search.results_count }})</a>
+          <a href="#TiSearchCategories" data-tab="collections" hidden>{{ 'ti.tab_categories' | t }} (<span></span>)</a>
+          <a href="#TiSearchPages" data-tab="pages" hidden>{{ 'ti.tab_pages' | t }} (<span></span>)</a>
+        </nav>
+        <div class="ti-search__chips" id="TiSearchCategories" hidden>
+          <span>{{ 'ti.search_category' | t }}</span>
+          <ul role="list" data-list="collections"></ul>
+        </div>
+      </div>
+    {%- else -%}
+      <div class="template-search__search flex items-center justify-center relative">
+        {%- render 'predictive-search', context: 'page' -%}
+      </div>
+    {%- endif -%}
     {%- if search.performed -%}
       {%- unless section.settings.enable_filtering or section.settings.enable_sorting -%}
         {%- if search.results_count > 0 -%}
@@ -165,6 +190,7 @@
               {% endif %}
             >
               {%- for item in search.results -%}
+                {%- if item.object_type == 'product' and item.tags contains 'mc-addon' -%}{%- continue -%}{%- endif -%}
                 {%- case item.object_type -%}
                   {%- when 'product' -%}
                     <div class="f-column card">
@@ -245,6 +271,12 @@
       </div>
     </div>
   {% endpaginate %}
+  {%- if ti_results -%}
+    <div class="ti-search__pages" id="TiSearchPages" hidden>
+      <h2>{{ 'ti.search_pages' | t }}</h2>
+      <ul role="list" data-list="pages"></ul>
+    </div>
+  {%- endif -%}
 </div>
 
 {% schema %}

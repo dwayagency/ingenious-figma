@@ -4,7 +4,7 @@ if (!customElements.get('ti-week-promo')) {
     'ti-week-promo',
     class extends HTMLElement {
       connectedCallback() {
-        const end = this.dataset.end ? new Date(this.dataset.end) : null;
+        const end = this.dataset.end ? new Date(this.dataset.end * 1000) : null;
         if (end && !Number.isNaN(end.getTime())) {
           const now = new Date();
           // The page may be cached: the promo also ends in the browser.
@@ -19,7 +19,7 @@ if (!customElements.get('ti-week-promo')) {
           else left.textContent = (days === 1 ? left.dataset.one : left.dataset.other).replace('%n', days);
 
           const bar = this.querySelector('.ti-week__bar > span');
-          const start = new Date(this.dataset.start);
+          const start = new Date(this.dataset.start * 1000);
           if (bar) {
             const share = (now - start) / (end - start);
             if (share >= 0 && share <= 1) bar.style.width = `${share * 100}%`;

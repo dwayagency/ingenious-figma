@@ -12,14 +12,18 @@
   };
   const all = (selector) => document.querySelectorAll(selector);
 
-  function paint() {
-    const list = read();
+  function paintButtons(list = read()) {
     const handles = new Set(list.map((item) => item.handle));
     all('[data-ti-wish]').forEach((button) => {
       const on = handles.has(button.dataset.handle);
       button.setAttribute('aria-pressed', String(on));
       button.querySelector('[data-label]').textContent = on ? button.dataset.on : button.dataset.off;
     });
+  }
+
+  function paint() {
+    const list = read();
+    paintButtons(list);
     all('[data-ti-wish-count]').forEach((badge) => {
       badge.textContent = list.length;
       badge.hidden = !list.length;
@@ -46,7 +50,8 @@
       const link = document.createElement('a');
       link.href = item.url;
       const image = document.createElement('img');
-      Object.assign(image, { src: item.image, alt: '', width: 64, height: 64, loading: 'lazy' });
+      Object.assign(image, { alt: '', width: 64, height: 64, loading: 'lazy' });
+      if (item.image) image.src = item.image;
       const title = document.createElement('span');
       title.textContent = item.title;
       link.append(image, title);
@@ -100,8 +105,13 @@
 
     if (toggle) {
       const { handle, title, url, image } = toggle.dataset;
-      if (read().some((item) => item.handle === handle)) remove(handle);
-      else save([{ handle, title, url, image }, ...read()]);
+      event.preventDefault();
+      if (read().some((item) => item.handle === handle)) {
+        remove(handle);
+        // On the wishlist page the card goes away with it.
+        toggle.closest('.ti-wish-page__item')?.remove();
+        pageState();
+      } else save([{ handle, title, url, image }, ...read()]);
     } else if (removeButton) {
       const handle = removeButton.dataset.tiWishRemove;
       remove(handle);
@@ -122,6 +132,14 @@
   });
   window.addEventListener('storage', (event) => event.key === KEY && paint());
   document.addEventListener('shopify:section:load', paint);
+
+  // Cards that arrive later: filters, "load more", suggestions, quick view.
+  new MutationObserver((changes) => {
+    const fresh = changes.some(({ addedNodes }) =>
+      [...addedNodes].some((node) => node.nodeType === 1 && (node.matches('[data-ti-wish]') || node.querySelector('[data-ti-wish]')))
+    );
+    if (fresh) paintButtons();
+  }).observe(document.body, { childList: true, subtree: true });
 
   paint();
   pageState();

@@ -298,6 +298,23 @@
           {%- endform -%}
         {%- endif -%}
       {%- endif -%}
+      {%- if product != blank -%}
+        <button
+          type="button"
+          class="ti-card__wish no-js-hidden"
+          data-ti-wish
+          data-handle="{{ product.handle }}"
+          data-title="{{ product.title | escape }}"
+          data-url="{{ product.url | split: '?' | first }}"
+          data-image="{% if product.featured_image %}{{ product.featured_image | image_url: width: 160 }}{% endif %}"
+          data-on="{{ 'ti.wishlist_remove' | t: title: product.title | escape }}"
+          data-off="{{ 'ti.wishlist_add' | t }}: {{ product.title | escape }}"
+          aria-pressed="false"
+        >
+          {%- render 'ti-heart', size: 20 -%}
+          <span class="visually-hidden" data-label>{{ 'ti.wishlist_add' | t }}: {{ product.title | escape }}</span>
+        </button>
+      {%- endif -%}
       {%- if enable_compare_checkbox -%}
         <compare-checkbox class="product-card__compare hidden">
           <label

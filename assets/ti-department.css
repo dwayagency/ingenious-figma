@@ -296,6 +296,14 @@
     padding: 1.6rem;
   }
 
+  .ti-dep__tile:not(.ti-dep__tile--room) img {
+    width: 42%;
+  }
+
+  .ti-dep__tile:not(.ti-dep__tile--room) :is(.ti-dep__name, .ti-dep__count) {
+    max-width: 54%;
+  }
+
   .ti-dep__name {
     font-size: 1.9rem;
   }

@@ -18,11 +18,31 @@
   assign klass = klass | append: '' | upcase | remove: 'CLASSE' | strip
   assign allowed = 'A+++,A++,A+,A,B,C,D,E,F,G' | split: ','
 
+  # Ovens and hoods are still on the A+++ to D scale, where A is yellow; the other appliances use A to G.
+  # Hobs have no EU label: only the ones with a built-in hood carry the hood's class.
+  assign scale = 'new'
+  assign group = product.metafields.catalog.categoria.value
+  if group == 'Forni' or group == 'Cappe aspiranti e filtranti' or group == 'Piani cottura' or klass contains '+'
+    assign scale = 'old'
+  endif
+  if group == 'Piani cottura'
+    assign hob = product.metafields.catalog.sottocategoria.value | append: ' ' | append: product.title | downcase
+    unless hob contains 'cappa' or hob contains 'aspira'
+      assign klass = ''
+    endunless
+  endif
+
   assign doc = product.metafields.custom.etichetta_energetica
   if doc.value == blank
     assign doc = product.metafields.custom.scheda_eprel
   endif
   assign doc_url = ''
+  for file in product.metafields.custom.documenti.value
+    if file.tipo == 'energy_label'
+      assign doc_url = file.url
+      break
+    endif
+  endfor
   if doc.value != blank
     if doc.type == 'file_reference'
       assign doc_url = doc | file_url
@@ -33,7 +53,7 @@
 -%}
 {%- if allowed contains klass -%}
   <p class="ti-energy">
-    <span class="ti-energy__arrow ti-energy__arrow--{{ klass | slice: 0 | downcase }}{{ klass.size }}">
+    <span class="ti-energy__arrow ti-energy__arrow--{{ klass | slice: 0 | downcase }}{{ klass.size }}{% if scale == 'old' %} ti-energy__arrow--old{% endif %}">
       <span class="visually-hidden">{{ 'ti.energy_class' | t }}&nbsp;</span>
       {{- klass -}}
     </span>

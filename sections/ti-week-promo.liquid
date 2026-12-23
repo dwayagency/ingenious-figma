@@ -4,16 +4,23 @@
     {% render 'section-padding', settings: section.settings %}
   }
 {%- endstyle -%}
-{%- comment -%} Trovaincasso: "Promo della settimana" by department (Figma 748:37734, 748:37773). Hidden when it has ended or nothing is discounted. {%- endcomment -%}
+{%- comment -%}
+  Trovaincasso: "Promo della settimana" by department (Figma 748:37734, 748:37773). Code, discount and dates come from the
+  chosen Promo (metaobject ti_promo). Without one, each department shows its own highest discount. Hidden once it has ended.
+{%- endcomment -%}
 {%- liquid
   assign s = section.settings
+  assign promo = s.promo
+  assign code = promo.codice.value
+  assign percent = promo.sconto.value
+  assign now_key = 'now' | date: '%s' | plus: 0
+  assign start_key = promo.inizio.value | date: '%s' | plus: 0
+  assign end_key = promo.fine.value | date: '%s' | plus: 0
   assign ended = false
-  if s.end_date != blank
-    assign now_key = 'now' | date: '%Y%m%d%H%M' | plus: 0
-    assign end_key = s.end_date | date: '%Y%m%d%H%M' | plus: 0
-    if end_key > 0 and now_key >= end_key
-      assign ended = true
-    endif
+  if end_key > 0 and now_key >= end_key
+    assign ended = true
+  elsif start_key > now_key
+    assign ended = true
   endif
 -%}
 {%- capture departments -%}
@@ -24,10 +31,14 @@
         if department == blank
           continue
         endif
-        capture discount
-          render 'ti-max-discount', collection: department
-        endcapture
-        assign discount = discount | strip
+        if percent > 0
+          assign discount = percent
+        else
+          capture discount
+            render 'ti-max-discount', collection: department
+          endcapture
+          assign discount = discount | strip
+        endif
         if discount == blank
           continue
         endif
@@ -38,7 +49,7 @@
           <span class="ti-week__photo">
             {%- if photo != blank -%}{{- photo | image_url: width: 128 | image_tag: loading: 'lazy', alt: '', width: 64, height: 64, widths: '64, 128' -}}{%- endif -%}
           </span>
-          <span class="ti-week__name">{{ block.settings.title | default: department.title | escape }}<strong>{{ 'ti.up_to' | t }} -{{ discount }}%</strong></span>
+          <span class="ti-week__name">{{ block.settings.title | default: department.title | escape }}<strong>{% if percent > 0 %}-{{ discount }}% {{ 'ti.with_code' | t }}{% else %}{{ 'ti.up_to' | t }} -{{ discount }}%{% endif %}</strong></span>
         </a>
       </li>
     {%- endfor -%}
@@ -48,22 +59,22 @@
 {%- if departments != blank -%}
   <div class="section--padding">
     <div class="page-width page-width--fixed">
-      <ti-week-promo class="ti-week" {% if s.end_date != blank %}data-end="{{ s.end_date | date: '%Y-%m-%dT%H:%M' }}"{% endif %} {% if s.start_date != blank %}data-start="{{ s.start_date | date: '%Y-%m-%dT%H:%M' }}"{% endif %}>
+      <ti-week-promo class="ti-week"{% if end_key > 0 %} data-end="{{ end_key }}"{% endif %}{% if start_key > 0 %} data-start="{{ start_key }}"{% endif %}>
         <div class="ti-week__head">
           {%- if s.eyebrow != blank -%}<p class="ti-week__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
           <h2 class="ti-week__title">{{ s.heading | escape }}</h2>
         </div>
         <ul class="ti-week__list" role="list">{{ departments }}</ul>
-        {%- if s.end_date != blank or s.code != blank -%}
+        {%- if end_key > 0 or code != blank -%}
           <div class="ti-week__side">
-            {%- if s.end_date != blank -%}
-              {%- assign end_day = s.end_date | date: '%d/%m' -%}
-              {%- assign end_time = s.end_date | date: '%H:%M' -%}
+            {%- if end_key > 0 -%}
+              {%- assign end_day = promo.fine.value | date: '%d/%m/%Y' -%}
+              {%- assign end_time = promo.fine.value | date: '%H:%M' -%}
               <p class="ti-week__end"><strong>{{ 'ti.ends_on' | t: day: end_day, time: end_time }}</strong> <span data-left data-one="{{ 'ti.days_left.one' | t }}" data-other="{{ 'ti.days_left.other' | t }}" data-today="{{ 'ti.last_day' | t }}"></span></p>
-              {%- if s.start_date != blank -%}<span class="ti-week__bar no-js-hidden"><span></span></span>{%- endif -%}
+              {%- if start_key > 0 -%}<span class="ti-week__bar no-js-hidden"><span></span></span>{%- endif -%}
             {%- endif -%}
-            {%- if s.code != blank -%}
-              <p class="ti-week__code">{{ 'ti.code' | t }} <strong>{{ s.code | escape }}</strong><button type="button" class="no-js-hidden" data-copy="{{ s.code | escape }}" data-done="{{ 'ti.copied' | t }}">{{ 'ti.copy' | t }}</button></p>
+            {%- if code != blank -%}
+              <p class="ti-week__code">{{ 'ti.code' | t }} <strong>{{ code | escape }}</strong><button type="button" class="no-js-hidden" data-copy="{{ code | escape }}" data-done="{{ 'ti.copied' | t }}">{{ 'ti.copy' | t }}</button></p>
             {%- endif -%}
           </div>
         {%- endif -%}
@@ -88,7 +99,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Lo sconto è calcolato sui prodotti disponibili della collezione (i primi 50), con la stessa regola delle card. Se non ci sono sconti non compare. Dopo la scadenza la sezione sparisce."
+      "content": "Con una promo scelta: codice, sconto e scadenza della promo; alla scadenza la sezione sparisce. Senza promo: lo sconto più alto dei prodotti di ogni reparto, e senza sconti non compare."
     },
     {
       "type": "text",
@@ -103,22 +114,11 @@
       "default": "Sconti sull’incasso, reparto per reparto"
     },
     {
-      "type": "text",
-      "id": "start_date",
-      "label": "Inizio",
-      "info": "Formato 2027-01-11 00:00. Serve solo per la barra."
-    },
-    {
-      "type": "text",
-      "id": "end_date",
-      "label": "Fine",
-      "info": "Formato 2027-01-17 23:59, ora italiana."
-    },
-    {
-      "type": "text",
-      "id": "code",
-      "label": "Codice sconto",
-      "info": "Deve esistere in Shopify › Sconti."
+      "type": "metaobject",
+      "id": "promo",
+      "label": "Promo e codice sconto",
+      "metaobject_type": "ti_promo",
+      "info": "Scegli il codice da mostrare. L'elenco è in Contenuti › Metaobject › Promo; il codice deve esistere anche in Sconti, con le stesse date."
     },
     {
       "type": "header",

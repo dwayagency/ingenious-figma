@@ -1,0 +1,138 @@
+{{ 'ti-lookbook.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+{%- endstyle -%}
+{%- comment -%}
+  Trovaincasso: "Lasciati ispirare" (Figma 1:3384, 118:2848). A slider of photos with a dot on each product and "Acquista il
+  look", which lists them. Name, price and photo are read from the products. A look without products is only a photo.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  <div class="section--padding">
+    <div class="page-width page-width--fixed">
+      <ti-lookbook class="ti-looks">
+        {%- if section.settings.heading != blank -%}<h2 class="ti-looks__title h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        <ul class="ti-looks__row" role="list" data-row tabindex="-1">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign image = block.settings.image
+              assign dialog_id = 'TiLook-' | append: section.id | append: '-' | append: block.id
+              assign count = 0
+              assign ratio = image.aspect_ratio | default: 1
+            -%}
+            {%- capture dots -%}
+              {%- for i in (1..4) -%}
+                {%- liquid
+                  assign key = 'product_' | append: i
+                  assign product = block.settings[key]
+                  if product == blank or product.url == blank
+                    continue
+                  endif
+                  assign count = count | plus: 1
+                  assign top_key = 'top_' | append: i
+                  assign left_key = 'left_' | append: i
+                -%}
+                <a
+                  class="ti-look__dot{% if count == 1 %} is-open{% endif %}{% if block.settings[left_key] > 62 %} ti-look__dot--left{% endif %}"
+                  href="{{ product.url }}"
+                  style="--top: {{ block.settings[top_key] }}%; --left: {{ block.settings[left_key] }}%; --x: {{ block.settings[left_key] }}"
+                  data-dot
+                >
+                  <span class="ti-look__label"><strong>{{ product.title | escape }}</strong><span>{{ product.price | money }} · {{ 'ti.view_product' | t }} <span aria-hidden="true">→</span></span></span>
+                </a>
+              {%- endfor -%}
+            {%- endcapture -%}
+            <li class="ti-look{% if block.settings.narrow %} ti-look--narrow{% endif %}" {{ block.shopify_attributes }}>
+              <div class="ti-look__scene" style="--ratio: {{ ratio }}">
+                {%- if image != blank -%}
+                  {{- image | image_url: width: 2200 | image_tag: loading: 'lazy', widths: '550, 750, 1000, 1400, 1800, 2200', sizes: '(max-width: 767px) 620px, 970px' -}}
+                {%- elsif request.design_mode -%}
+                  {{- 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' -}}
+                {%- endif -%}
+                {{ dots }}
+              </div>
+              {%- if count > 0 -%}
+                <button type="button" class="ti-look__open no-js-hidden" data-open="{{ dialog_id }}" aria-haspopup="dialog">
+                  {{- 'ti.shop_look' | t }}<span class="visually-hidden">: </span><span class="ti-look__count">{{ count }}</span>
+                </button>
+                <dialog class="ti-look-list" id="{{ dialog_id }}" aria-labelledby="{{ dialog_id }}-title">
+                  <div class="ti-look-list__head">
+                    <h3 id="{{ dialog_id }}-title">{{ 'ti.shop_look' | t }}</h3>
+                    <button type="button" data-close aria-label="{{ 'accessibility.close' | t }}">{%- render 'icon-close', size: 'large' -%}</button>
+                  </div>
+                  <ul role="list">
+                    {%- for i in (1..4) -%}
+                      {%- liquid
+                        assign key = 'product_' | append: i
+                        assign product = block.settings[key]
+                        if product == blank or product.url == blank
+                          continue
+                        endif
+                      -%}
+                      <li>
+                        <a href="{{ product.url }}">
+                          <span class="ti-look-list__photo">{%- if product.featured_image -%}{{- product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 72, height: 72, widths: '72, 144, 160', sizes: '72px' -}}{%- endif -%}</span>
+                          <span class="ti-look-list__name">{{ product.title | escape }}<strong>{{ product.price | money }}</strong></span>
+                          {%- render 'icon-caret-right', size: 'small' -%}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                  {%- if section.settings.note != blank -%}<p class="ti-look-list__note">{{ section.settings.note | escape }}</p>{%- endif -%}
+                </dialog>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="ti-looks__controls no-js-hidden" data-controls hidden>
+          <span class="ti-looks__bar" aria-hidden="true"><span data-bar></span></span>
+          <button type="button" data-step="-1" aria-label="{{ 'general.slider.previous_slide' | t }}">{%- render 'icon-caret-left', size: 'small' -%}</button>
+          <button type="button" data-step="1" aria-label="{{ 'general.slider.next_slide' | t }}">{%- render 'icon-caret-right', size: 'small' -%}</button>
+        </div>
+      </ti-lookbook>
+    </div>
+  </div>
+  <script src="{{ 'ti-lookbook.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TI · Lookbook",
+  "disabled_on": { "groups": ["header", "footer", "custom.overlay"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titolo", "default": "Lasciati ispirare: cucine complete" },
+    { "type": "text", "id": "note", "label": "Nota nell'elenco dei prodotti", "info": "Per esempio, se i prodotti sono simili a quelli in foto." },
+    { "type": "range", "id": "padding_top", "label": "Sopra", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Sotto", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Look",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Foto" },
+        { "type": "checkbox", "id": "narrow", "label": "Foto stretta", "default": false },
+        { "type": "header", "content": "Punto 1" },
+        { "type": "product", "id": "product_1", "label": "Prodotto" },
+        { "type": "range", "id": "top_1", "label": "Dall'alto", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 20 },
+        { "type": "range", "id": "left_1", "label": "Da sinistra", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "header", "content": "Punto 2" },
+        { "type": "product", "id": "product_2", "label": "Prodotto" },
+        { "type": "range", "id": "top_2", "label": "Dall'alto", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 40 },
+        { "type": "range", "id": "left_2", "label": "Da sinistra", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "header", "content": "Punto 3" },
+        { "type": "product", "id": "product_3", "label": "Prodotto" },
+        { "type": "range", "id": "top_3", "label": "Dall'alto", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 60 },
+        { "type": "range", "id": "left_3", "label": "Da sinistra", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "header", "content": "Punto 4" },
+        { "type": "product", "id": "product_4", "label": "Prodotto" },
+        { "type": "range", "id": "top_4", "label": "Dall'alto", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 80 },
+        { "type": "range", "id": "left_4", "label": "Da sinistra", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "TI · Lookbook", "blocks": [{ "type": "look" }, { "type": "look", "settings": { "narrow": true } }, { "type": "look" }] }]
+}
+{% endschema %}

@@ -143,7 +143,7 @@
             "heading": "Le novità riservate di Trovaincasso",
             "heading_size": "h3",
             "newsletter_description": "<p>Offerte e news in anteprima esclusiva per te.</p>",
-            "newsletter_term": "<p>Iscrivendoti accetti l’<a href=\"/policies/privacy-policy\">informativa privacy</a> e le <a href=\"/policies/terms-of-service\">condizioni d’uso</a>.</p>",
+            "newsletter_term": "<p>Iscrivendoti accetti l’<a href=\"/policies/privacy-policy\">informativa privacy</a>.</p>",
             "newsletter_text_alignment": "left",
             "form_width": 465,
             "button_style": "btn--primary",
@@ -158,7 +158,8 @@
             "heading": "Info & account",
             "heading_size": "h6",
             "open_default": false,
-            "show_divider": false
+            "show_divider": false,
+            "menu": "footer-info"
           }
         },
         "menu_4eCrBB": {
@@ -168,7 +169,8 @@
             "heading": "Spedizioni",
             "heading_size": "h6",
             "open_default": false,
-            "show_divider": false
+            "show_divider": false,
+            "menu": "footer-spedizioni"
           }
         },
         "menu_6cjHfA": {
@@ -178,7 +180,8 @@
             "heading": "Catalogo",
             "heading_size": "h6",
             "open_default": false,
-            "show_divider": false
+            "show_divider": false,
+            "menu": "footer-catalogo"
           }
         }
       },
@@ -201,7 +204,9 @@
         "padding_top": 40,
         "padding_bottom": 40,
         "show_section_divider": true,
-        "divider_width": "fixed"
+        "divider_width": "fixed",
+        "copyright_text": "© [year] Trovaincasso · F.L.C. SRL · P.IVA IT07184380728",
+        "ti_contacts": "<p>Servizio clienti · Lun–Ven 15:00–17:00</p><p><a href=\"tel:+393882472151\">(+39) 388 24 72 151</a> · <a href=\"https://www.instagram.com/trovaincasso\">@trovaincasso</a></p><p>Via E. De Filippo snc, Mosciano S.A. (TE)</p>"
       }
     },
     "mobile_sticky_bar_aYhgJK": {
