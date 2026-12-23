@@ -1,0 +1,123 @@
+{{ 'ti-home.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+{%- endstyle -%}
+{%- comment -%} Trovaincasso: Feedaty and brand logos (Figma 294:31549, 294:31647). The rating comes from the Feedaty widget only. {%- endcomment -%}
+{%- liquid
+  assign vendor_keys = ','
+  for vendor in shop.vendors
+    assign key = vendor | handleize
+    assign vendor_keys = vendor_keys | append: key | append: ','
+  endfor
+  assign top = settings.ti_brands_top | split: ','
+  assign shown = 0
+-%}
+{%- capture tiles -%}
+  {%- for name in top -%}
+    {%- liquid
+      assign brand = name | strip
+      assign key = brand | handleize | prepend: ',' | append: ','
+      if shown >= section.settings.limit
+        break
+      endif
+      unless vendor_keys contains key
+        continue
+      endunless
+      assign shown = shown | plus: 1
+    -%}
+    <li><a class="ti-trust__logo" href="{% render 'ti-brand-url', vendor: brand %}">{%- render 'ti-brand-logo', vendor: brand -%}</a></li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 or section.settings.feedaty != blank or section.blocks.size > 0 -%}
+  <div class="section--padding">
+    <div class="page-width page-width--fixed ti-trust">
+      {%- if section.settings.feedaty != blank or section.blocks.size > 0 -%}
+        <div class="ti-trust__rating">
+          {{- section.settings.feedaty -}}
+          {%- for block in section.blocks -%}{%- render block -%}{%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if shown > 0 -%}
+        <ul class="ti-trust__logos" role="list">{{ tiles }}</ul>
+        {%- if section.settings.all_link != blank -%}
+          <a class="ti-trust__all" href="{{ section.settings.all_link }}" aria-label="{{ 'ti.brands_all' | t }}">{%- render 'icon-caret-right', size: 'small' -%}</a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TI · Feedaty e marche",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer",
+      "custom.overlay"
+    ]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "I loghi sono quelli di Impostazioni tema › Trovaincasso › Marche, solo se nel catalogo."
+    },
+    {
+      "type": "liquid",
+      "id": "feedaty",
+      "label": "Codice del widget Feedaty",
+      "info": "Incolla il codice fornito da Feedaty, oppure aggiungi il blocco della sua app. Vuoto: riquadro nascosto."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "label": "Loghi",
+      "default": 7
+    },
+    {
+      "type": "url",
+      "id": "all_link",
+      "label": "Pagina Marche"
+    },
+    {
+      "type": "header",
+      "content": "Spazi"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Sopra",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Sotto",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "TI · Feedaty e marche"
+    }
+  ]
+}
+{% endschema %}

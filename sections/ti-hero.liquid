@@ -1,0 +1,218 @@
+{{ 'ti-home.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    {% render 'section-padding', settings: section.settings %}
+  }
+{%- endstyle -%}
+{%- comment -%} Trovaincasso: block-grid hero (Figma 761:24909, 761:24948). The first tile is the large one. {%- endcomment -%}
+<div class="section--padding">
+  <div class="page-width page-width--fixed">
+    <div class="ti-hero ti-hero--{{ section.blocks.size }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign s = block.settings
+          assign link = s.link | default: s.collection.url
+          assign lead = forloop.first
+          assign discount = ''
+          if s.show_discount and s.collection != blank
+            capture discount
+              render 'ti-max-discount', collection: s.collection
+            endcapture
+            assign discount = discount | strip
+          endif
+          assign tag = 'div'
+          if link != blank
+            assign tag = 'a'
+          endif
+          assign sizes = '(max-width: 767px) 50vw, 640px'
+          assign loading = 'lazy'
+          if lead
+            assign sizes = '(max-width: 767px) 100vw, 1010px'
+          endif
+          if section.index < 4
+            assign loading = 'eager'
+          endif
+        -%}
+        <{{ tag }}
+          class="ti-hero__tile{% if lead %} ti-hero__tile--lead{% endif %}{% if s.image == blank %} ti-hero__tile--plain{% endif %}"
+          {% if tag == 'a' %}href="{{ link }}"{% endif %}
+          {{ block.shopify_attributes }}
+        >
+          {%- if s.image != blank -%}
+            {%- if lead -%}
+              {{- s.image | image_url: width: 2200 | image_tag: class: 'ti-hero__image', widths: '390, 780, 1100, 1650, 2200', sizes: sizes, loading: loading, fetchpriority: 'high' -}}
+            {%- else -%}
+              {{- s.image | image_url: width: 1400 | image_tag: class: 'ti-hero__image', widths: '195, 390, 640, 960, 1400', sizes: sizes, loading: loading -}}
+            {%- endif -%}
+          {%- endif -%}
+          {%- if s.eyebrow != blank -%}<span class="ti-hero__eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}
+          <span class="ti-hero__body">
+            {%- if s.heading != blank -%}
+              {%- if lead -%}
+                <h2 class="ti-hero__title">{{ s.heading | escape | newline_to_br }}</h2>
+              {%- else -%}
+                <span class="ti-hero__title">
+                  {{- s.heading | escape | newline_to_br -}}
+                  {%- if discount != blank and s.discount_style == 'line' %}<br>{{ 'ti.up_to' | t }} -{{ discount }}%{% endif -%}
+                </span>
+              {%- endif -%}
+            {%- endif -%}
+            {%- if s.text != blank -%}<span class="ti-hero__text">{{ s.text | escape }}</span>{%- endif -%}
+            {%- if discount != blank and s.discount_style == 'big' -%}
+              <span class="ti-hero__discount">{{ 'ti.up_to' | t }}<strong>-{{ discount }}%</strong></span>
+            {%- endif -%}
+            {%- if s.button_label != blank and tag == 'a' -%}
+              <span class="ti-hero__button">{{ s.button_label | escape }} <span aria-hidden="true">→</span></span>
+            {%- endif -%}
+            {%- if lead and s.points != blank -%}
+              {%- assign points = s.points | newline_to_br | split: '<br />' -%}
+              <span class="ti-hero__points">
+                {%- for point in points -%}
+                  {%- assign point_text = point | strip -%}
+                  {%- if point_text != blank -%}<span>{{ point_text | escape }}</span>{%- endif -%}
+                {%- endfor -%}
+              </span>
+            {%- endif -%}
+          </span>
+        </{{ tag }}>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "TI · Hero a blocchi",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer",
+      "custom.overlay"
+    ]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Il primo riquadro è quello grande. Su telefono si vedono i primi tre."
+    },
+    {
+      "type": "header",
+      "content": "Spazi"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Sopra",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Sotto",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Riquadro",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto",
+          "info": "Senza foto il riquadro è verde pieno."
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Etichetta"
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Titolo"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Testo"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Pulsante"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Vuoto: la collezione qui sotto."
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collezione"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_discount",
+          "label": "Mostra \"fino al -X%\"",
+          "default": false,
+          "info": "Lo sconto è calcolato sui prodotti disponibili della collezione (i primi 50), con la stessa regola delle card. Se non ci sono sconti non compare. Non nel riquadro grande."
+        },
+        {
+          "type": "select",
+          "id": "discount_style",
+          "label": "Aspetto dello sconto",
+          "default": "line",
+          "options": [
+            {
+              "value": "line",
+              "label": "Nel titolo"
+            },
+            {
+              "value": "big",
+              "label": "Numero grande"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "id": "points",
+          "label": "Punti sotto il pulsante",
+          "info": "Uno per riga, solo nel riquadro grande."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "TI · Hero a blocchi",
+      "blocks": [
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

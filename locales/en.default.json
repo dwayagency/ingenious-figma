@@ -751,6 +751,18 @@
     "brands_none": "No brands found.",
     "brand_featured": "Featured brand",
     "discover": "Discover {{ title }}",
-    "menu": "Menu"
+    "menu": "Menu",
+    "up_to": "up to",
+    "ends_on": "Ends on {{ day }} at {{ time }}",
+    "last_day": "last day",
+    "code": "Code",
+    "copy": "Copy",
+    "copied": "Copied",
+    "week_empty": "Weekly promo: choose the departments. The section shows only if they have discounted products and the promo has not ended.",
+    "discounts_empty": "Discount banners: choose the collections. Only those with discounted products show.",
+    "days_left": {
+      "one": "1 day left",
+      "other": "%n days left"
+    }
   }
 }

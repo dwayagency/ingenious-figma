@@ -109,237 +109,6 @@
         "divider_width": "fixed"
       }
     },
-    "ti_hero": {
-      "type": "grid-banner",
-      "blocks": {
-        "banner_card_1": {
-          "type": "banner-card",
-          "settings": {
-            "color_scheme": "scheme-2",
-            "image_overlay_opacity": 40,
-            "column_span": 4,
-            "row_span": 2,
-            "content_spacing": "medium",
-            "content_gap": "standard",
-            "content_position": "bottom-left",
-            "content_alignment": "left",
-            "content_position_mobile": "middle-center",
-            "content_alignment_mobile": "center",
-            "subheading_style": "",
-            "heading": "La cappa ora è nel piano.",
-            "heading_size": "hd2",
-            "heading_tag": "h1",
-            "heading_size_mobile": "inherit",
-            "heading_size_custom": 18,
-            "text_size": "text-base",
-            "button_style": "btn--primary",
-            "button_icon": "none",
-            "button_size": "btn--medium",
-            "subheading": "Piani aspiranti",
-            "text": "<p>Aspirazione integrata nel piano a induzione: fumi e odori catturati all’origine, niente pensile e una cucina più libera.</p>",
-            "button_label": "Scopri i piani aspiranti",
-            "enable_preload_image": true
-          }
-        },
-        "banner_card_2": {
-          "type": "banner-card",
-          "settings": {
-            "color_scheme": "scheme-2",
-            "image_overlay_opacity": 30,
-            "column_span": 2,
-            "row_span": 1,
-            "content_spacing": "medium",
-            "content_gap": "standard",
-            "content_position": "bottom-left",
-            "content_alignment": "left",
-            "content_position_mobile": "middle-center",
-            "content_alignment_mobile": "center",
-            "subheading_style": "",
-            "heading": "Forni da incasso",
-            "heading_size": "h2",
-            "heading_tag": "div",
-            "heading_size_mobile": "inherit",
-            "heading_size_custom": 18,
-            "text_size": "text-base",
-            "button_style": "btn--plain",
-            "button_icon": "none",
-            "button_size": "btn--medium",
-            "subheading": "",
-            "text": "",
-            "button_label": "Scopri i forni",
-            "enable_preload_image": false
-          }
-        },
-        "banner_card_3": {
-          "type": "banner-card",
-          "settings": {
-            "color_scheme": "scheme-2",
-            "image_overlay_opacity": 0,
-            "column_span": 1,
-            "row_span": 1,
-            "content_spacing": "medium",
-            "content_gap": "standard",
-            "content_position": "bottom-left",
-            "content_alignment": "left",
-            "content_position_mobile": "middle-center",
-            "content_alignment_mobile": "center",
-            "subheading_style": "",
-            "heading": "Forno + piano + cappa",
-            "heading_size": "h4",
-            "heading_tag": "div",
-            "heading_size_mobile": "inherit",
-            "heading_size_custom": 18,
-            "text_size": "text-base",
-            "button_style": "btn--plain",
-            "button_icon": "none",
-            "button_size": "btn--medium",
-            "subheading": "Kit incasso",
-            "text": "",
-            "button_label": "Componi il kit",
-            "enable_preload_image": false
-          }
-        },
-        "banner_card_4": {
-          "type": "banner-card",
-          "settings": {
-            "color_scheme": "scheme-2",
-            "image_overlay_opacity": 30,
-            "column_span": 1,
-            "row_span": 1,
-            "content_spacing": "medium",
-            "content_gap": "standard",
-            "content_position": "bottom-left",
-            "content_alignment": "left",
-            "content_position_mobile": "middle-center",
-            "content_alignment_mobile": "center",
-            "subheading_style": "",
-            "heading": "Lavastoviglie da incasso",
-            "heading_size": "h4",
-            "heading_tag": "div",
-            "heading_size_mobile": "inherit",
-            "heading_size_custom": 18,
-            "text_size": "text-base",
-            "button_style": "btn--plain",
-            "button_icon": "none",
-            "button_size": "btn--medium",
-            "subheading": "",
-            "text": "",
-            "button_label": "Scopri",
-            "enable_preload_image": false
-          }
-        }
-      },
-      "block_order": [
-        "banner_card_1",
-        "banner_card_2",
-        "banner_card_3",
-        "banner_card_4"
-      ],
-      "settings": {
-        "container": "fixed",
-        "color_scheme": "",
-        "section_header_alignment": "center",
-        "section_header_alignment_mobile": "inherit",
-        "heading_width": "fill",
-        "heading_width_px": 880,
-        "heading_width_percent": 100,
-        "heading": "",
-        "heading_size": "h2",
-        "heading_tag": "h2",
-        "description_size": "text-base",
-        "button_style": "btn--primary",
-        "button_icon": "none",
-        "columns": 6,
-        "banner_height": "medium",
-        "gap": "small",
-        "enable_swiper_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 16,
-        "mobile_padding": "auto",
-        "padding_top_mobile": 32,
-        "padding_bottom_mobile": 32,
-        "show_section_divider": false,
-        "divider_width": "fixed",
-        "subheading": "",
-        "description": "",
-        "button_label": ""
-      }
-    },
-    "ti_brands": {
-      "type": "brand-logos",
-      "blocks": {
-        "logo_1": {
-          "type": "logo",
-          "settings": {}
-        },
-        "logo_2": {
-          "type": "logo",
-          "settings": {}
-        },
-        "logo_3": {
-          "type": "logo",
-          "settings": {}
-        },
-        "logo_4": {
-          "type": "logo",
-          "settings": {}
-        },
-        "logo_5": {
-          "type": "logo",
-          "settings": {}
-        },
-        "logo_6": {
-          "type": "logo",
-          "settings": {}
-        },
-        "logo_7": {
-          "type": "logo",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "logo_1",
-        "logo_2",
-        "logo_3",
-        "logo_4",
-        "logo_5",
-        "logo_6",
-        "logo_7"
-      ],
-      "settings": {
-        "container": "fixed",
-        "color_scheme": "scheme-1",
-        "section_header_alignment": "center",
-        "section_header_alignment_mobile": "inherit",
-        "heading_width": "fill",
-        "heading_width_px": 880,
-        "heading_width_percent": 100,
-        "heading": "",
-        "heading_size": "h2",
-        "heading_tag": "h2",
-        "button_style": "btn--underline",
-        "button_icon": "none",
-        "image_padding": "none",
-        "image_width": "full",
-        "columns_desktop": 7,
-        "column_gap": "medium",
-        "row_gap": "inherit",
-        "grid_bordered": false,
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 24,
-        "mobile_padding": "auto",
-        "padding_top_mobile": 32,
-        "padding_bottom_mobile": 32,
-        "show_section_divider": false,
-        "divider_width": "fixed",
-        "subheading": "",
-        "description": "",
-        "button_label": ""
-      },
-      "disabled": true
-    },
     "featured_collection_bdaamt": {
       "type": "featured-collection",
       "blocks": {
@@ -366,7 +135,8 @@
             "text_size": "text-base",
             "button_label": "Scopri",
             "button_style": "btn--primary",
-            "button_icon": "none"
+            "button_icon": "none",
+            "banner_image": "shopify://shop_images/ti-home-kit-cucina.jpg"
           }
         },
         "collection_E83rKg": {
@@ -392,7 +162,8 @@
             "text_size": "text-base",
             "button_label": "Scopri",
             "button_style": "btn--primary",
-            "button_icon": "none"
+            "button_icon": "none",
+            "banner_image": "shopify://shop_images/ti-home-kit-cucina.jpg"
           }
         }
       },
@@ -436,39 +207,6 @@
         "divider_width": "fixed"
       }
     },
-    "promotion_banner_VCkmzP": {
-      "type": "promotion-banner",
-      "blocks": {
-        "subheading_xKzbww": {
-          "type": "subheading",
-          "settings": {
-            "subheading": "Promo della settimana",
-            "subheading_icon": "none"
-          }
-        },
-        "text_QWap4d": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Sconti sull’incasso, reparto per reparto</p>",
-            "text_color": "base-text"
-          }
-        }
-      },
-      "block_order": [
-        "subheading_xKzbww",
-        "text_QWap4d"
-      ],
-      "settings": {
-        "container": "fixed",
-        "color_scheme": "scheme-3",
-        "layout": "horizontal",
-        "content_alignment": "center",
-        "content_alignment_mobile": "center",
-        "padding_top": 40,
-        "padding_bottom": 0
-      },
-      "disabled": true
-    },
     "custom_content_HPgFTK": {
       "type": "custom-content",
       "blocks": {
@@ -490,7 +228,8 @@
             "button_icon": "none",
             "width": "25%",
             "alignment": "center",
-            "block_custom_class": ""
+            "block_custom_class": "",
+            "image": "shopify://shop_images/ti-home-forni.jpg"
           }
         },
         "image_card_with_product_G77z3R": {
@@ -511,7 +250,8 @@
             "button_icon": "none",
             "width": "25%",
             "alignment": "center",
-            "block_custom_class": ""
+            "block_custom_class": "",
+            "image": "shopify://shop_images/ti-home-frigoriferi.jpg"
           }
         },
         "image_card_with_product_3khACH": {
@@ -532,7 +272,8 @@
             "button_icon": "none",
             "width": "25%",
             "alignment": "center",
-            "block_custom_class": ""
+            "block_custom_class": "",
+            "image": "shopify://shop_images/ti-home-cappe.jpg"
           }
         },
         "image_card_with_product_dMnGc4": {
@@ -553,7 +294,8 @@
             "button_icon": "none",
             "width": "25%",
             "alignment": "center",
-            "block_custom_class": ""
+            "block_custom_class": "",
+            "image": "shopify://shop_images/ti-home-lavastoviglie.jpg"
           }
         }
       },
@@ -588,134 +330,6 @@
         "divider_width": "fixed"
       }
     },
-    "collection_list_Azm9te": {
-      "type": "collection-list",
-      "blocks": {
-        "featured_collection_1": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "Forni"
-          }
-        },
-        "featured_collection_2": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "Piani cottura"
-          }
-        },
-        "featured_collection_3": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "Cappe"
-          }
-        },
-        "featured_collection_4": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "Lavastoviglie"
-          }
-        },
-        "featured_collection_5": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "Frigoriferi"
-          }
-        },
-        "featured_collection_6": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "Congelatori"
-          }
-        },
-        "featured_collection_7": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "Macchine caffè"
-          }
-        },
-        "featured_collection_8": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "Lavatrici"
-          }
-        },
-        "featured_collection_9": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "Microonde"
-          }
-        },
-        "featured_collection_10": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "Lavelli"
-          }
-        },
-        "featured_collection_11": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "Accessori"
-          }
-        },
-        "featured_collection_12": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "Miscelatori"
-          }
-        }
-      },
-      "block_order": [
-        "featured_collection_1",
-        "featured_collection_2",
-        "featured_collection_3",
-        "featured_collection_4",
-        "featured_collection_5",
-        "featured_collection_6",
-        "featured_collection_7",
-        "featured_collection_8",
-        "featured_collection_9",
-        "featured_collection_10",
-        "featured_collection_11",
-        "featured_collection_12"
-      ],
-      "custom_css": [],
-      "settings": {
-        "container": "fixed",
-        "color_scheme": "",
-        "section_header_alignment": "left",
-        "section_header_alignment_mobile": "inherit",
-        "subheading": "",
-        "heading": "Acquista per categoria",
-        "highlight_style": "none",
-        "highlight_font_style": "italic",
-        "highlight_style_color": "",
-        "highlight_text_color": "",
-        "heading_size": "h2",
-        "description": "",
-        "text_size": "text-base",
-        "button_label": "Vedi tutte",
-        "button_style": "btn--plain",
-        "button_icon": "caret-right",
-        "card_color_scheme": "",
-        "card_style": "standard",
-        "card_heading_size": "text-base",
-        "card_image_ratio": "adapt",
-        "card_image_width": "large",
-        "rounded_card_image": true,
-        "card_show_border": false,
-        "columns_desktop": 6,
-        "column_gap": "medium",
-        "row_gap": "medium",
-        "grid_bordered": true,
-        "columns_mobile": "3",
-        "swipe_on_mobile": false,
-        "padding_top": 60,
-        "padding_bottom": 0,
-        "show_section_divider": false,
-        "divider_width": "fixed",
-        "button_link": "/collections"
-      }
-    },
     "collection_tabs_VexkkR": {
       "type": "collection-tabs",
       "blocks": {
@@ -726,7 +340,8 @@
             "text": "<p>Forno, piano, cappa e lavastoviglie coordinati per una cucina su misura.</p>",
             "button_label": "Scopri la collezione",
             "button_style": "btn--primary",
-            "button_icon": "none"
+            "button_icon": "none",
+            "image": "shopify://shop_images/ti-home-collezione.jpg"
           }
         },
         "collection_qxfNFe": {
@@ -736,7 +351,8 @@
             "text": "<p>Frigoriferi, congelatori e cantine da incasso.</p>",
             "button_label": "Scopri la collezione",
             "button_style": "btn--primary",
-            "button_icon": "none"
+            "button_icon": "none",
+            "image": "shopify://shop_images/ti-home-frigoriferi.jpg"
           }
         },
         "collection_j3wCpz": {
@@ -746,7 +362,8 @@
             "text": "<p>Lavastoviglie, lavatrici e lavasciuga da incasso.</p>",
             "button_label": "Scopri la collezione",
             "button_style": "btn--primary",
-            "button_icon": "none"
+            "button_icon": "none",
+            "image": "shopify://shop_images/ti-home-lavastoviglie.jpg"
           }
         }
       },
@@ -772,222 +389,6 @@
         "collection_heading_size": "h1",
         "padding_top": 60,
         "padding_bottom": 60,
-        "show_section_divider": false,
-        "divider_width": "fixed"
-      }
-    },
-    "lookbook_slider_9zCdQJ": {
-      "type": "lookbook-slider",
-      "blocks": {
-        "lookbook_card_8cicAx": {
-          "type": "lookbook_card",
-          "settings": {
-            "width": 59,
-            "width_mobile": 90,
-            "heading": "Acquista il look",
-            "highlight_style": "none",
-            "highlight_font_style": "italic",
-            "highlight_style_color": "",
-            "highlight_text_color": "",
-            "heading_size": "h6"
-          }
-        },
-        "lookbook_card_eUB7yN": {
-          "type": "lookbook_card",
-          "settings": {
-            "width": 29,
-            "width_mobile": 65,
-            "heading": "Acquista il look",
-            "highlight_style": "none",
-            "highlight_font_style": "italic",
-            "highlight_style_color": "",
-            "highlight_text_color": "",
-            "heading_size": "h6"
-          }
-        },
-        "lookbook_card_tHgUQt": {
-          "type": "lookbook_card",
-          "settings": {
-            "width": 59,
-            "width_mobile": 90,
-            "heading": "Acquista il look",
-            "highlight_style": "none",
-            "highlight_font_style": "italic",
-            "highlight_style_color": "",
-            "highlight_text_color": "",
-            "heading_size": "h6"
-          }
-        },
-        "lookbook_card_8BaXc6": {
-          "type": "lookbook_card",
-          "settings": {
-            "width": 29,
-            "width_mobile": 65,
-            "heading": "Acquista il look",
-            "highlight_style": "none",
-            "highlight_font_style": "italic",
-            "highlight_style_color": "",
-            "highlight_text_color": "",
-            "heading_size": "h6"
-          }
-        },
-        "lookbook_card_DtRhzC": {
-          "type": "lookbook_card",
-          "settings": {
-            "width": 59,
-            "width_mobile": 90,
-            "heading": "Acquista il look",
-            "highlight_style": "none",
-            "highlight_font_style": "italic",
-            "highlight_style_color": "",
-            "highlight_text_color": "",
-            "heading_size": "h6"
-          }
-        }
-      },
-      "block_order": [
-        "lookbook_card_8cicAx",
-        "lookbook_card_eUB7yN",
-        "lookbook_card_tHgUQt",
-        "lookbook_card_8BaXc6",
-        "lookbook_card_DtRhzC"
-      ],
-      "settings": {
-        "container": "fixed",
-        "color_scheme": "",
-        "section_header_alignment": "left",
-        "section_header_alignment_mobile": "inherit",
-        "subheading": "",
-        "heading": "Lasciati ispirare: cucine complete",
-        "highlight_style": "none",
-        "highlight_font_style": "italic",
-        "highlight_style_color": "",
-        "highlight_text_color": "",
-        "heading_size": "h2",
-        "description": "",
-        "description_size": "text-base",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "btn--primary",
-        "button_icon": "none",
-        "column_gap": "2xs",
-        "enable_slider": true,
-        "slide_height": "medium",
-        "enable_swiper_mobile": true,
-        "show_progress_bar": true,
-        "padding_top": 60,
-        "padding_bottom": 0,
-        "show_section_divider": false,
-        "divider_width": "fixed"
-      }
-    },
-    "custom_content_JxRy7x": {
-      "type": "custom-content",
-      "blocks": {
-        "image_card_mL7WWJ": {
-          "type": "image_card",
-          "settings": {
-            "color_scheme": "scheme-1",
-            "image_ratio": "adapt",
-            "image_overlay_opacity": 0,
-            "content_position": "split-bottom-button",
-            "content_alignment": "left",
-            "content_spacing": "small",
-            "content_gap": "fitted",
-            "subheading": "",
-            "subheading_style": "",
-            "heading": "Forni da incasso",
-            "highlight_style": "none",
-            "highlight_font_style": "italic",
-            "highlight_style_color": "",
-            "highlight_text_color": "",
-            "heading_size": "h2",
-            "heading_size_mobile": "inherit",
-            "heading_size_custom": 18,
-            "description": "<p>Multifunzione, a vapore e pirolitici.</p>",
-            "button_label": "Scopri",
-            "button_style": "btn--primary",
-            "button_icon": "none",
-            "show_badge": false,
-            "badge_color_scheme": "scheme-3",
-            "badge_shape": "circle",
-            "badge_position": "top-right",
-            "badge_subtext": "Risparmi",
-            "badge_text": "40%",
-            "color_scheme_mobile": "scheme-1",
-            "show_text_below": false,
-            "content_alignment_mobile": "left",
-            "width": "50%",
-            "alignment": "center",
-            "block_custom_class": "",
-            "enable_preload_image": false
-          }
-        },
-        "image_card_Vj69GM": {
-          "type": "image_card",
-          "settings": {
-            "color_scheme": "scheme-1",
-            "image_ratio": "adapt",
-            "image_overlay_opacity": 0,
-            "content_position": "split-bottom-button",
-            "content_alignment": "left",
-            "content_spacing": "small",
-            "content_gap": "fitted",
-            "subheading": "",
-            "subheading_style": "",
-            "heading": "Lavastoviglie da incasso",
-            "highlight_style": "none",
-            "highlight_font_style": "italic",
-            "highlight_style_color": "",
-            "highlight_text_color": "",
-            "heading_size": "h2",
-            "heading_size_mobile": "inherit",
-            "heading_size_custom": 18,
-            "description": "<p>A scomparsa totale o parziale, da 45 e 60 cm.</p>",
-            "button_label": "Scopri",
-            "button_style": "btn--primary",
-            "button_icon": "none",
-            "show_badge": false,
-            "badge_color_scheme": "scheme-5",
-            "badge_shape": "circle",
-            "badge_position": "top-right",
-            "badge_subtext": "Risparmi",
-            "badge_text": "30%",
-            "color_scheme_mobile": "scheme-1",
-            "show_text_below": false,
-            "content_alignment_mobile": "left",
-            "width": "50%",
-            "alignment": "center",
-            "block_custom_class": "",
-            "enable_preload_image": false
-          }
-        }
-      },
-      "block_order": [
-        "image_card_mL7WWJ",
-        "image_card_Vj69GM"
-      ],
-      "settings": {
-        "container": "fixed",
-        "color_scheme": "",
-        "enable_sticky_column": false,
-        "section_header_alignment": "left",
-        "section_header_alignment_mobile": "inherit",
-        "subheading": "",
-        "heading": "",
-        "highlight_style": "none",
-        "highlight_font_style": "italic",
-        "highlight_style_color": "",
-        "highlight_text_color": "",
-        "heading_size": "h1",
-        "description": "",
-        "text_size": "text-base",
-        "column_gap": "2xs",
-        "row_gap": "inherit",
-        "swipe_on_mobile": false,
-        "columns_mobile": "1",
-        "padding_top": 40,
-        "padding_bottom": 0,
         "show_section_divider": false,
         "divider_width": "fixed"
       }
@@ -1275,7 +676,8 @@
         "padding_top": 60,
         "padding_bottom": 60,
         "show_section_divider": false,
-        "divider_width": "fixed"
+        "divider_width": "fixed",
+        "image": "shopify://shop_images/ti-home-chi-siamo.jpg"
       }
     },
     "slider_with_multicolumn_aJwbrc": {
@@ -1298,7 +700,8 @@
             "text": "<p>Gas, induzione ed elettrici dei migliori brand.</p>",
             "button_label": "Scopri",
             "button_style": "btn--primary",
-            "button_icon": "none"
+            "button_icon": "none",
+            "image": "shopify://shop_images/ti-home-piano-gas.jpg"
           }
         },
         "slide_cGYakP": {
@@ -1318,7 +721,8 @@
             "text": "<p>Forni, piani e cappe selezionati per qualità, design ed efficienza energetica.</p>",
             "button_label": "Scopri",
             "button_style": "btn--primary",
-            "button_icon": "none"
+            "button_icon": "none",
+            "image": "shopify://shop_images/ti-home-dettaglio-forno.jpg"
           }
         },
         "image_card_BXpdq6": {
@@ -1572,7 +976,8 @@
             "button_label": "",
             "button_link": "",
             "button_style": "btn--underline",
-            "button_icon": "none"
+            "button_icon": "none",
+            "image": "shopify://shop_images/ti-home-consegna.jpg"
           }
         },
         "column_2": {
@@ -1589,7 +994,8 @@
             "button_label": "",
             "button_link": "",
             "button_style": "btn--underline",
-            "button_icon": "none"
+            "button_icon": "none",
+            "image": "shopify://shop_images/ti-home-prezzi.jpg"
           }
         },
         "column_3": {
@@ -1606,7 +1012,8 @@
             "button_label": "",
             "button_link": "",
             "button_style": "btn--underline",
-            "button_icon": "none"
+            "button_icon": "none",
+            "image": "shopify://shop_images/ti-home-usato.jpg"
           }
         },
         "column_4": {
@@ -1623,7 +1030,8 @@
             "button_label": "",
             "button_link": "",
             "button_style": "btn--underline",
-            "button_icon": "none"
+            "button_icon": "none",
+            "image": "shopify://shop_images/ti-home-garanzia.jpg"
           }
         }
       },
@@ -1673,7 +1081,8 @@
           "settings": {
             "color_scheme": "scheme-1",
             "social_media": "instagram",
-            "heading": "trovaincasso"
+            "heading": "trovaincasso",
+            "image": "shopify://shop_images/ti-home-instagram-1.jpg"
           }
         },
         "gallery_PALf8b": {
@@ -1681,7 +1090,8 @@
           "settings": {
             "color_scheme": "scheme-1",
             "social_media": "instagram",
-            "heading": "trovaincasso"
+            "heading": "trovaincasso",
+            "image": "shopify://shop_images/ti-home-instagram-2.jpg"
           }
         },
         "gallery_t8EfbE": {
@@ -1689,7 +1099,8 @@
           "settings": {
             "color_scheme": "scheme-1",
             "social_media": "instagram",
-            "heading": "trovaincasso"
+            "heading": "trovaincasso",
+            "image": "shopify://shop_images/ti-home-instagram-3.jpg"
           }
         },
         "gallery_HjXBVX": {
@@ -1697,7 +1108,8 @@
           "settings": {
             "color_scheme": "scheme-1",
             "social_media": "instagram",
-            "heading": "trovaincasso"
+            "heading": "trovaincasso",
+            "image": "shopify://shop_images/ti-home-instagram-4.jpg"
           }
         },
         "gallery_Hdq7y7": {
@@ -1705,23 +1117,8 @@
           "settings": {
             "color_scheme": "scheme-1",
             "social_media": "instagram",
-            "heading": "trovaincasso"
-          }
-        },
-        "gallery_xaTeHP": {
-          "type": "gallery",
-          "settings": {
-            "color_scheme": "scheme-1",
-            "social_media": "instagram",
-            "heading": "trovaincasso"
-          }
-        },
-        "gallery_gf99Q7": {
-          "type": "gallery",
-          "settings": {
-            "color_scheme": "scheme-1",
-            "social_media": "instagram",
-            "heading": "trovaincasso"
+            "heading": "trovaincasso",
+            "image": "shopify://shop_images/ti-home-instagram-5.jpg"
           }
         }
       },
@@ -1730,9 +1127,7 @@
         "gallery_PALf8b",
         "gallery_t8EfbE",
         "gallery_HjXBVX",
-        "gallery_Hdq7y7",
-        "gallery_xaTeHP",
-        "gallery_gf99Q7"
+        "gallery_Hdq7y7"
       ],
       "custom_css": [],
       "settings": {
@@ -1762,19 +1157,325 @@
         "divider_width": "fixed",
         "button_link": "https://www.instagram.com/trovaincasso"
       }
+    },
+    "ti_hero": {
+      "type": "ti-hero",
+      "blocks": {
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/ti-home-hero-piani-aspiranti.jpg",
+            "eyebrow": "Piani aspiranti",
+            "heading": "La cappa ora\nè nel piano.",
+            "text": "Aspirazione integrata nel piano a induzione: fumi e odori catturati all’origine, niente pensile e una cucina più libera.",
+            "button_label": "Scopri i piani aspiranti",
+            "points": "Spedizione 24/48h\nEstensione garanzia 3 anni"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/ti-home-forni.jpg",
+            "eyebrow": "Cottura",
+            "heading": "Forni da incasso",
+            "button_label": "Scopri i forni",
+            "show_discount": true,
+            "discount_style": "line"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "eyebrow": "Kit incasso 3 in 1",
+            "heading": "Forno + Piano\n+ Cappa",
+            "button_label": "Componi il kit",
+            "show_discount": true,
+            "discount_style": "big"
+          }
+        },
+        "b4": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/ti-home-lavastoviglie.jpg",
+            "eyebrow": "Lavaggio",
+            "heading": "Lavastoviglie da incasso",
+            "button_label": "Scopri"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 16
+      }
+    },
+    "ti_trust": {
+      "type": "ti-trust",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "limit": 7,
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
+    "ti_week": {
+      "type": "ti-week-promo",
+      "blocks": {
+        "b1": {
+          "type": "department",
+          "settings": {}
+        },
+        "b2": {
+          "type": "department",
+          "settings": {}
+        },
+        "b3": {
+          "type": "department",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "eyebrow": "Promo della settimana",
+        "heading": "Sconti sull’incasso, reparto per reparto",
+        "padding_top": 24,
+        "padding_bottom": 40
+      }
+    },
+    "ti_categories": {
+      "type": "ti-categories",
+      "blocks": {
+        "b1": {
+          "type": "category",
+          "settings": {
+            "title": "Offerte del mese",
+            "text": ""
+          }
+        },
+        "b2": {
+          "type": "category",
+          "settings": {
+            "title": "Forni",
+            "text": "Multifunzione e vapore"
+          }
+        },
+        "b3": {
+          "type": "category",
+          "settings": {
+            "title": "Piani cottura",
+            "text": "Gas, induzione, misti"
+          }
+        },
+        "b4": {
+          "type": "category",
+          "settings": {
+            "title": "Cappe",
+            "text": "Parete, isola, piano"
+          }
+        },
+        "b5": {
+          "type": "category",
+          "settings": {
+            "title": "Lavastoviglie",
+            "text": "Da incasso 45 e 60 cm"
+          }
+        },
+        "b6": {
+          "type": "category",
+          "settings": {
+            "title": "Frigoriferi",
+            "text": "Combinati da incasso"
+          }
+        },
+        "b7": {
+          "type": "category",
+          "settings": {
+            "title": "Congelatori",
+            "text": "Verticali da incasso"
+          }
+        },
+        "b8": {
+          "type": "category",
+          "settings": {
+            "title": "Macchine caffè",
+            "text": "Da incasso 45 cm"
+          }
+        },
+        "b9": {
+          "type": "category",
+          "settings": {
+            "title": "Lavelli",
+            "text": "Granito, inox, fragranite"
+          }
+        },
+        "b10": {
+          "type": "category",
+          "settings": {
+            "title": "Lavatrici",
+            "text": "Da incasso"
+          }
+        },
+        "b11": {
+          "type": "category",
+          "settings": {
+            "title": "Microonde",
+            "text": "Combinati e grill"
+          }
+        },
+        "b12": {
+          "type": "category",
+          "settings": {
+            "title": "Accessori",
+            "text": "Filtri, kit, ricambi"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12"
+      ],
+      "settings": {
+        "heading": "Acquista per categoria",
+        "all_link": "/collections",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "ti_discounts": {
+      "type": "ti-discounts",
+      "blocks": {
+        "b1": {
+          "type": "banner",
+          "settings": {
+            "eyebrow": "Offerte",
+            "heading": "Forni da incasso",
+            "text": "sui forni da incasso selezionati",
+            "button_label": "Acquista",
+            "color": "green"
+          }
+        },
+        "b2": {
+          "type": "banner",
+          "settings": {
+            "eyebrow": "Offerte",
+            "heading": "Lavastoviglie da incasso",
+            "text": "sulle lavastoviglie da incasso",
+            "button_label": "Acquista",
+            "color": "yellow"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "ti_looks": {
+      "type": "custom-content",
+      "blocks": {
+        "b1": {
+          "type": "lookbook_card_hotspot",
+          "settings": {
+            "icon_style": "dot",
+            "icon_color": "light",
+            "image": "shopify://shop_images/ti-home-look-1.jpg",
+            "image_ratio": "adapt",
+            "top_1": 37,
+            "left_1": 50,
+            "top_2": 69,
+            "left_2": 50,
+            "width": "33%"
+          }
+        },
+        "b2": {
+          "type": "lookbook_card_hotspot",
+          "settings": {
+            "icon_style": "dot",
+            "icon_color": "light",
+            "image": "shopify://shop_images/ti-home-look-2.jpg",
+            "image_ratio": "adapt",
+            "top_1": 29,
+            "left_1": 41,
+            "top_2": 65,
+            "left_2": 87,
+            "top_3": 79,
+            "left_3": 41,
+            "width": "33%"
+          }
+        },
+        "b3": {
+          "type": "lookbook_card_hotspot",
+          "settings": {
+            "icon_style": "dot",
+            "icon_color": "light",
+            "image": "shopify://shop_images/ti-home-look-3.jpg",
+            "image_ratio": "adapt",
+            "top_1": 49,
+            "left_1": 50,
+            "top_2": 90,
+            "left_2": 50,
+            "width": "33%"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "container": "fixed",
+        "color_scheme": "",
+        "section_header_alignment": "left",
+        "section_header_alignment_mobile": "inherit",
+        "heading": "Lasciati ispirare: cucine complete",
+        "heading_size": "h2",
+        "heading_tag": "h2",
+        "description": "",
+        "column_gap": "2xs",
+        "row_gap": "inherit",
+        "swipe_on_mobile": true,
+        "columns_mobile": "1",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
     }
   },
   "order": [
     "collection_list_slider_6qbNfj",
     "ti_hero",
-    "ti_brands",
+    "ti_trust",
     "featured_collection_bdaamt",
-    "promotion_banner_VCkmzP",
+    "ti_week",
     "custom_content_HPgFTK",
-    "collection_list_Azm9te",
+    "ti_categories",
     "collection_tabs_VexkkR",
-    "lookbook_slider_9zCdQJ",
-    "custom_content_JxRy7x",
+    "ti_looks",
+    "ti_discounts",
     "buttons_with_icon_7zH9F3",
     "featured_collection_RWUfH9",
     "image_with_text_aXhRxw",

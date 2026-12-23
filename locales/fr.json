@@ -752,6 +752,18 @@
     "brands_none": "Aucune marque trouvée.",
     "brand_featured": "Marque à la une",
     "discover": "Découvrir {{ title }}",
-    "menu": "Menu"
+    "menu": "Menu",
+    "up_to": "jusqu’à",
+    "ends_on": "Se termine le {{ day }} à {{ time }}",
+    "last_day": "dernier jour",
+    "code": "Code",
+    "copy": "Copier",
+    "copied": "Copié",
+    "week_empty": "Promo de la semaine : choisissez les rayons. La section n’apparaît que s’ils ont des produits remisés et si la promo n’est pas terminée.",
+    "discounts_empty": "Bannières promo : choisissez les collections. Seules celles avec des produits remisés apparaissent.",
+    "days_left": {
+      "one": "plus qu’1 jour",
+      "other": "plus que %n jours"
+    }
   }
 }
