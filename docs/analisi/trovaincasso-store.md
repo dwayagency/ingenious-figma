@@ -53,3 +53,11 @@ senza materiale indicato.
 
 **Servono dal cliente:** prezzi di servizi e Garanzia+, prezzi precedenti e prezzo minimo a 30 giorni, testi delle guide, prodotti da collegare a "Lasciati
 ispirare" (quelli delle foto non sono nel catalogo).
+
+## Barra verde sopra la testata (Figma `42:985`, `118:2483`)
+
+- **Causa:** il blocco link non aveva un menu, quindi mostrava tutto `main-menu`. Ora usa il menu `barra-superiore` (creato nello store): Aiuto, Contattaci.
+- **Recensioni:** blocco "TI · Recensioni negozio", 4,9/5 e 2.087, letti il 2026-12-23 nel footer di trovaincasso.it. Si aggiornano a mano dall'editor.
+- **Diverso dal Figma:** niente X e TikTok (il negozio non ha questi profili) e niente "Confronta" (nel tema nuovo non ha una pagina sua, si usa nelle categorie).
+- **Telefono:** solo le recensioni, centrate; link e social sono nel menu.
+- Nello store: pagina `aiuto` (modello `page.faq`), pagina `contact` rinominata "Contattaci".

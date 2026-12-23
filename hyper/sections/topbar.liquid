@@ -1,8 +1,19 @@
 {% liquid
   assign position = 'left,center,right' | split: ','
 %}
+{%- comment -%} Trovaincasso: on the phone only the reviews and the centre column show; without them the bar is hidden {%- endcomment -%}
+{%- liquid
+  assign ti_phone = false
+  for block in section.blocks
+    if block.type == 'ti_feedaty' and block.settings.score != blank
+      assign ti_phone = true
+    elsif block.settings.position == 'center'
+      assign ti_phone = true
+    endif
+  endfor
+-%}
 <div
-  class="topbar section--padding color-{{ section.settings.color_scheme }} page-width page-width--{{ section.settings.container }}{% if section.settings.show_separator_line %} topbar--show-separator-line{% endif %}"
+  class="topbar{% unless ti_phone %} ti-topbar--desktop{% endunless %} section--padding color-{{ section.settings.color_scheme }} page-width page-width--{{ section.settings.container }}{% if section.settings.show_separator_line %} topbar--show-separator-line{% endif %}"
   style="{% render 'section-padding', settings: section.settings %}"
 >
   <div class="topbar__inner grid items-center">
@@ -21,6 +32,22 @@
                   </li>
                 {% endfor %}
               </ul>
+            {% when 'ti_feedaty' %}
+              {%- if block.settings.score != blank -%}
+                {%- liquid
+                  assign ti_score = block.settings.score | replace: ',', '.' | times: 20 | at_most: 100
+                  assign ti_tag = 'span'
+                  if block.settings.link != blank
+                    assign ti_tag = 'a'
+                  endif
+                -%}
+                <{{ ti_tag }} class="ti-feedaty"{% if ti_tag == 'a' %} href="{{ block.settings.link }}"{% endif %} {{ block.shopify_attributes }}>
+                  <strong>{{ block.settings.name | escape }}</strong>
+                  <span class="ti-stars" style="--ti-rating: {{ ti_score }}%" aria-hidden="true"></span>
+                  <strong>{{ block.settings.score | escape }}/5</strong>
+                  {%- if block.settings.count != blank -%}<span class="ti-feedaty__count">· {{ block.settings.count | escape }} {{ 'ti.reviews' | t: count: 2 }}</span>{%- endif -%}
+                </{{ ti_tag }}>
+              {%- endif -%}
             {% when 'text' %}
               <div class="topbar__text rte" style="--highlight-text-color: {{ block.settings.highlight_text_color }}; --highlight-text-background-color: {{ block.settings.highlight_text_background_color }};">
                 {% if block.settings.highlight_text != blank %}
@@ -415,10 +442,67 @@
           "default": "right"
         }
       ]
+    },
+    {
+      "type": "ti_feedaty",
+      "name": "TI · Recensioni negozio",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Voto del negozio, da aggiornare a mano con i dati della piattaforma. Senza voto non compare. Su telefono è l'unico elemento della barra."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Piattaforma",
+          "default": "Feedaty"
+        },
+        {
+          "type": "text",
+          "id": "score",
+          "label": "Voto su 5",
+          "info": "Per esempio 4,9."
+        },
+        {
+          "type": "text",
+          "id": "count",
+          "label": "Numero di recensioni",
+          "info": "Per esempio 2.087."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Pagina pubblica delle recensioni."
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Posizione",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Sinistra"
+            },
+            {
+              "value": "center",
+              "label": "Centro"
+            },
+            {
+              "value": "right",
+              "label": "Destra"
+            }
+          ]
+        }
+      ]
     }
   ],
   "enabled_on": {
-    "groups": ["header"]
+    "groups": [
+      "header"
+    ]
   },
   "presets": [
     {
