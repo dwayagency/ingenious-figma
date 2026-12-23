@@ -730,7 +730,8 @@
               endif
             endfor
           -%}
-          <div class="cart__footer-wrapper grid gap-6">
+          <div class="cart__footer-wrapper mc-cart-summary grid gap-6">
+            <h2 class="mc-cart-summary__title">Riepilogo ordine</h2>
             {%- render 'gift-wrapping',
               section_id: section.id,
               gift_wrapping: gift_wrapping,
@@ -820,9 +821,18 @@
                           {%- endif -%}
                         </ul>
                       {%- endif -%}
-                      <div class="totals flex justify-between items-center h5">
+                      {%- comment -%} MisterCucina (Figma 08 · Riepilogo ordine): subtotal and shipping rows before the total {%- endcomment -%}
+                      <div class="mc-cart-summary__row flex justify-between items-center">
+                        <span>Subtotale ({{ cart.item_count }} {% if cart.item_count == 1 %}articolo{% else %}articoli{% endif %})</span>
+                        <span>{{ cart.items_subtotal_price | money_without_currency | append: ' €' }}</span>
+                      </div>
+                      <div class="mc-cart-summary__row flex justify-between items-center">
+                        <span>Spedizione</span>
+                        <span>Calcolata al checkout</span>
+                      </div>
+                      <div class="totals mc-cart-summary__total flex justify-between items-center h5">
                         <span class="totals__subtotal">
-                          {{- 'sections.cart.estimated_total' | t -}}
+                          {%- if cart.taxes_included -%}Totale (IVA inclusa){%- else -%}{{- 'sections.cart.estimated_total' | t -}}{%- endif -%}
                         </span>
                         <span class="totals__subtotal-value">
                           {{- cart.total_price | money_without_currency | append: ' €' -}}

@@ -11,7 +11,8 @@
       "blocks": {
         "cart_note_qpALBg": {
           "type": "cart_note",
-          "settings": {}
+          "settings": {},
+          "disabled": true
         },
         "cart_shipping_rate_bnhQBk": {
           "type": "cart_shipping_rate",
@@ -25,11 +26,16 @@
         "buttons_drwbch": {
           "type": "buttons",
           "settings": {}
+        },
+        "mc_coupon": {
+          "type": "cart_coupon",
+          "settings": {}
         }
       },
       "block_order": [
         "cart_note_qpALBg",
         "cart_shipping_rate_bnhQBk",
+        "mc_coupon",
         "subtotal_LeUiVY",
         "buttons_drwbch"
       ],
