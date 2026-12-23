@@ -1,4 +1,5 @@
 {{ 'collection.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'ti-category.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
 {%- liquid
@@ -62,6 +63,8 @@
         assign image_card_count = image_card_count | plus: 1
       when 'promo_card'
         assign promo_card_count = promo_card_count | plus: 1
+      when 'ti_bundle'
+        assign ti_bundle = block
     endcase
   endfor
 
@@ -114,6 +117,10 @@
   style="{% render 'section-padding', settings: section.settings %}"
 >
   {%- render 'storefront-view-event', resource: collection -%}
+  {%- comment -%} Trovaincasso: fresh "Scegli per" shortcuts for the banner, see assets/ti-category.js {%- endcomment -%}
+  <template id="TiShortcutsSource">
+    {%- render 'ti-filter-shortcuts', collection: collection, names: settings.ti_shortcuts, limit: settings.ti_shortcuts_limit -%}
+  </template>
   {%- paginate collection.products by products_to_display -%}
     {%- if show_toolbar and collection.all_products_count > 0 -%}
       <div class="sticky-element grid gap-5 z-9" style="--sticky-offset: 0px;">
@@ -206,6 +213,10 @@
         >
           <div class="sticky-element z-8" style="--sticky-offset: 7.2rem;">
             {%- render 'facets', context: 'vertical', results: collection, enable_sorting: enable_sorting -%}
+            {%- comment -%} Trovaincasso: "Pacchetto incasso" under the filters {%- endcomment -%}
+            {%- if ti_bundle != blank -%}
+              {%- render 'ti-bundle-box', block: ti_bundle, class: 'ti-bundle--sidebar' -%}
+            {%- endif -%}
           </div>
         </div>
       {%- endif -%}
@@ -451,6 +462,9 @@
             endif
           -%}
         </div>
+        {%- if ti_bundle != blank -%}
+          {%- render 'ti-bundle-box', block: ti_bundle, class: 'ti-bundle--below' -%}
+        {%- endif -%}
       </div>
     </div>
   {%- endpaginate -%}
@@ -1162,7 +1176,6 @@
             }
           ]
         },
-
         {
           "type": "select",
           "id": "heading_size_mobile",
@@ -1634,6 +1647,96 @@
               "label": "t:general.text_size.options__inherit.label"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "ti_bundle",
+      "name": "TI · Pacchetto incasso",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Sotto i filtri su computer, dopo i prodotti su telefono. Compare solo con un link sul pulsante."
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Etichetta",
+          "default": "Pacchetto incasso"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Bollino",
+          "default": "3 in 1"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Titolo",
+          "default": "Forno + piano + cappa"
+        },
+        {
+          "type": "collection",
+          "id": "collection_1",
+          "label": "Collezione 1"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "Nome 1",
+          "default": "Forno"
+        },
+        {
+          "type": "collection",
+          "id": "collection_2",
+          "label": "Collezione 2"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "Nome 2",
+          "default": "Piano"
+        },
+        {
+          "type": "collection",
+          "id": "collection_3",
+          "label": "Collezione 3"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "Nome 3",
+          "default": "Cappa"
+        },
+        {
+          "type": "text",
+          "id": "offer",
+          "label": "Offerta",
+          "info": "Solo se lo sconto esiste davvero in Shopify, per esempio \"fino al -25%\"."
+        },
+        {
+          "type": "text",
+          "id": "offer_note",
+          "label": "Nota dell’offerta",
+          "default": "sul totale, calcolato nel carrello"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Pulsante",
+          "default": "Componi il pacchetto"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Link del pulsante"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Nota finale"
         }
       ]
     }

@@ -1,0 +1,82 @@
+{%- doc -%}
+  Trovaincasso: sub-category chips under the category banner. Source, in order:
+    1. the collection's metafield custom.sottocategorie;
+    2. the category menu: the links under this collection, or its siblings when it is a last level.
+  Collections without products are skipped. With fewer than two chips nothing is printed.
+
+  @param {object} collection - Collection
+  @param {object} [menu] - Category menu (up to 3 levels)
+{%- enddoc -%}
+{%- liquid
+  assign subs = collection.metafields.custom.sottocategorie.value
+  assign all_url = collection.url
+  assign all_active = true
+  assign links = null
+  if subs == blank and menu != blank
+    for link_1 in menu.links
+      if link_1.url == collection.url and link_1.links.size > 0
+        assign links = link_1.links
+        break
+      endif
+      for link_2 in link_1.links
+        if link_2.url == collection.url
+          if link_2.links.size > 0
+            assign links = link_2.links
+          else
+            assign links = link_1.links
+            assign all_url = link_1.url
+            assign all_active = false
+          endif
+          break
+        endif
+        for link_3 in link_2.links
+          if link_3.url == collection.url
+            assign links = link_2.links
+            assign all_url = link_2.url
+            assign all_active = false
+            break
+          endif
+        endfor
+        if links != null
+          break
+        endif
+      endfor
+      if links != null
+        break
+      endif
+    endfor
+  endif
+  assign shown = 0
+-%}
+{%- capture items -%}
+  {%- if subs != blank -%}
+    {%- for sub in subs -%}
+      {%- if sub.products_count == 0 -%}{%- continue -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li><a class="ti-chip" href="{{ sub.url }}">{{ sub.title | escape }}</a></li>
+    {%- endfor -%}
+  {%- elsif links != null -%}
+    {%- for link in links -%}
+      {%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li>
+        <a class="ti-chip{% if link.url == collection.url %} ti-chip--active{% endif %}" href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>
+          {{- link.title | escape -}}
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if shown > 1 -%}
+  <nav class="ti-chips" aria-label="{{ 'ti.subcategories' | t }}">
+    <ul class="ti-chips__list" role="list">
+      <li>
+        <a class="ti-chip{% if all_active %} ti-chip--active{% endif %}" href="{{ all_url }}"{% if all_active %} aria-current="page"{% endif %}>
+          {{- 'ti.all' | t -}}
+          {%- if all_active %} ({{ collection.all_products_count }}){% endif -%}
+        </a>
+      </li>
+      {{ items }}
+    </ul>
+  </nav>
+{%- endif -%}

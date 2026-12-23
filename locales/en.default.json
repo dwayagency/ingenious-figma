@@ -717,6 +717,11 @@
     "reviews": {
       "one": "review",
       "other": "reviews"
-    }
+    },
+    "shortcut_remove": "remove filter",
+    "subcategories": "Subcategories",
+    "all": "All",
+    "progress": "Showing {{ shown }} of {{ total }} products",
+    "load_more": "Load more products"
   }
 }

@@ -18,16 +18,26 @@
     aria-label="{{ 'general.pagination.label' | t }}"
   >
     {%- if type == 'infinite' or type == 'load_more' -%}
+      {%- comment -%} Trovaincasso: how many products are on the page (the nav is replaced at each load) {%- endcomment -%}
+      {%- liquid
+        assign ti_shown = paginate.current_offset | plus: paginate.page_size | at_most: paginate.items
+        assign ti_percent = ti_shown | times: 100 | divided_by: paginate.items
+      -%}
+      <div class="ti-progress">
+        <p role="status">{{ 'ti.progress' | t: shown: ti_shown, total: paginate.items }}</p>
+        <span class="ti-progress__bar" style="--ti-progress: {{ ti_percent }}%" aria-hidden="true"><span></span></span>
+      </div>
       {%- if paginate.next -%}
         <button
-          class="btn btn--primary"
+          class="btn btn--secondary"
           action="{{ shop.url }}{{ paginate.next.url }}"
           type="{{ type }}"
           is="load-more-button"
         >
-          <span class="btn__text">{{ 'general.pagination.show_more' | t }}</span>
+          <span class="btn__text">{{ 'ti.load_more' | t }}</span>
           {%- render 'loading-spinner' -%}
         </button>
+        <noscript><a href="{{ paginate.next.url }}">{{ 'general.pagination.next' | t }}</a></noscript>
       {%- endif -%}
     {%- else -%}
       <ul class="pagination__list list-unstyled flex items-center flex-wrap justify-center" role="list">

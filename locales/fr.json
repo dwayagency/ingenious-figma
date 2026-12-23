@@ -718,6 +718,11 @@
       "one": "avis",
       "other": "avis",
       "many": "avis"
-    }
+    },
+    "shortcut_remove": "retirer le filtre",
+    "subcategories": "Sous-catégories",
+    "all": "Tous",
+    "progress": "{{ shown }} produits affichés sur {{ total }}",
+    "load_more": "Charger plus de produits"
   }
 }

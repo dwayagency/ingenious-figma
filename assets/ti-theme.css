@@ -111,7 +111,9 @@
 .ti-card .product-card__image {
   --ti-photo-inset: 2rem;
   aspect-ratio: 298 / 210;
-  background: none;
+  /* Behind the photo itself: Hyper animates the element around it, which would isolate the blend from a background
+     set further out and leave a white box */
+  background: rgb(var(--color-secondary-background));
 }
 
 .ti-card .product-card__image::before {

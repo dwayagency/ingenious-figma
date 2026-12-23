@@ -38,7 +38,15 @@
         <span aria-hidden="true" class="breadcrumbs--sep breadcrumbs--sep-last"></span>
         <span class="breadcrumbs--last text-subtext">{{ product.title }}</span>
       {%- elsif template contains 'collection' and collection.handle -%}
-        {%- if collection.handle != 'all' -%}
+        {%- comment -%} Trovaincasso: the levels above the category, when the hierarchy metafields are set {%- endcomment -%}
+        {%- capture ti_parents -%}
+          {%- render 'ti-collection-parents', collection: collection, link_class: 'reversed-link', separator: '<span aria-hidden="true" class="breadcrumbs--sep"></span>' -%}
+        {%- endcapture -%}
+        {%- assign ti_parents = ti_parents | strip -%}
+        {%- if ti_parents != blank -%}
+          <span aria-hidden="true" class="breadcrumbs--sep"></span>
+          {{ ti_parents | remove_last: '<span aria-hidden="true" class="breadcrumbs--sep"></span>' }}
+        {%- elsif collection.handle != 'all' -%}
           <span aria-hidden="true" class="breadcrumbs--sep"></span>
           <a href="{{ routes.all_products_collection_url }}" class="reversed-link" data-text-roll="link">
             {{- 'general.breadcrumbs.collections' | t -}}
