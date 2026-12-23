@@ -256,8 +256,8 @@ Il nuovo flusso sostituisce `scripts/sync-horizon-installable.sh`:
 - Per superare Theme Check è stata tolta da `layout/theme.liquid` e `layout/password.liquid` la riga `preconnect` verso
   `cdn.shopify.com`, segnalata come non necessaria.
 - Prima di modificare un JSON già toccato dall'editor: `./scripts/check-editor-drift.sh`.
-- **Stato:** commit pronto, **non ancora** su `template-shopify-trovaincasso`. La copia è in
-  `shopify/sync-trovaincasso/sync-3-vie.patch` (`git am` su quel branch).
+- **Stato:** attivo dal 23/12/2026 su `template-shopify-trovaincasso` (commit `f2ab163`). Primo sync riuscito:
+  `tema-trovaincasso-installabile` è a `1f80926`, identico a `hyper/`.
 
 ## Fonti esterne
 
