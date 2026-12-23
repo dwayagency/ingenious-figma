@@ -12,6 +12,8 @@
   @example
   {% render 'price', product: product %}
 {%- enddoc -%}
+{%- comment -%} Trovaincasso: discounts follow one rule, see snippets/ti-sale.liquid {%- endcomment -%}
+{%- capture ti_sale -%}{%- render 'ti-sale', product: product -%}{%- endcapture -%}
 {%- liquid
   assign selected_variant = product.selected_or_first_available_variant
   if use_variant
@@ -20,7 +22,7 @@
     assign target = product
   endif
 
-  assign compare_at_price = target.compare_at_price
+  assign compare_at_price = ti_sale | strip | split: '|' | first | times: 1
   assign price = target.price
   assign price_min = product.price_min
   assign price_max = product.price_max

@@ -704,5 +704,19 @@
       "send_on": "JJJJ-MM-TT",
       "send_on_label": "Versanddatum (optional)"
     }
+  },
+  "ti": {
+    "energy_class": "Energieklasse",
+    "energy_sheet": "Datenblatt Energieklasse",
+    "energy_sheet_short": "Datenblatt",
+    "sku": "Art.-Nr.",
+    "rating": "{{ rating }} von {{ max }}",
+    "vat": "inkl. MwSt.",
+    "save": "Sie sparen {{ amount }}",
+    "low30_reference": "Durchgestrichener Preis: der niedrigste der letzten 30 Tage",
+    "reviews": {
+      "one": "Bewertung",
+      "other": "Bewertungen"
+    }
   }
 }

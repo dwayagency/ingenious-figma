@@ -1,0 +1,37 @@
+{%- doc -%}
+  Trovaincasso: availability traffic light (Figma `Disponibilità`). Texts in Theme settings › Trovaincasso.
+  Prints nothing when the stock is unknown.
+
+  @param {object} product - Product
+  @param {boolean} [responsive] - Adds the short text used on phones
+{%- enddoc -%}
+{%- capture state -%}{%- render 'ti-product-state', product: product -%}{%- endcapture -%}
+{%- liquid
+  assign state = state | strip
+  assign label = ''
+  case state
+    when 'available'
+      assign label = settings.ti_availability_ready
+      assign short = settings.ti_availability_ready_short
+    when 'backorder'
+      assign label = settings.ti_availability_backorder
+      assign short = settings.ti_availability_backorder_short
+    when 'unavailable'
+      assign label = settings.ti_availability_unavailable
+    when 'discontinued'
+      assign label = settings.ti_availability_discontinued
+      assign state = 'unavailable'
+  endcase
+  assign short = short | default: label
+-%}
+{%- if label != blank -%}
+  <p class="ti-availability ti-availability--{{ state }}">
+    <span class="ti-availability__dot" aria-hidden="true"></span>
+    {%- if responsive and short != label -%}
+      <span class="ti-desk">{{ label | escape }}</span>
+      <span class="ti-mob">{{ short | escape }}</span>
+    {%- else -%}
+      <span>{{ label | escape }}</span>
+    {%- endif -%}
+  </p>
+{%- endif -%}

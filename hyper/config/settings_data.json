@@ -237,7 +237,7 @@
     "button_hover_effect": "default",
     "link_hover_effect": "default",
     "pcard_image_ratio": "1/1",
-    "pcard_button_style": "btn--primary",
+    "pcard_button_style": "btn--white",
     "product_new_tags": "novita",
     "product_hot_tags": "",
     "product_coming_tags": "",
@@ -248,7 +248,8 @@
     "social_instagram_link": "https://www.instagram.com/trovaincasso",
     "social_twitter_link": "",
     "social_tiktok_link": "",
-    "social_youtube_link": ""
+    "social_youtube_link": "",
+    "pcard_show_badge_soldout": false
   },
   "presets": {
     "Hyper": {

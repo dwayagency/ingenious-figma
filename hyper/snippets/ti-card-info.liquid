@@ -1,0 +1,90 @@
+{%- doc -%}
+  Trovaincasso: content of the product card (Figma `Card prodotto · griglia` 220:11410 and `· lista` 220:11522),
+  rendered by `card-product` in place of Hyper's vendor / type / title / price.
+  Every value is real product data; what is missing is not shown. Styles in assets/ti-theme.css.
+
+  @param {object} product - Product
+  @param {string} product_url - Link of the card
+  @param {string} card_link_id - Id of the title link, used by the buttons' aria-labelledby
+  @param {boolean} [show_vendor]
+  @param {boolean} [show_price]
+{%- enddoc -%}
+{%- capture sale -%}{%- render 'ti-sale', product: product -%}{%- endcapture -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign sale = sale | strip
+  assign on_sale = false
+  if sale != blank
+    assign on_sale = true
+    assign sale_parts = sale | split: '|'
+    assign reference = sale_parts[0] | times: 1
+    assign saving = sale_parts[2] | times: 1
+    assign low30 = sale_parts[3] | times: 1
+  endif
+
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+-%}
+<div class="ti-card__main">
+  {%- if show_vendor and product.vendor != blank or v.sku != blank -%}
+    <div class="ti-card__head">
+      {%- if show_vendor and product.vendor != blank -%}
+        <a class="ti-card__brand" href="{{ product.vendor | url_for_vendor }}">{% render 'ti-brand-logo', vendor: product.vendor %}</a>
+      {%- endif -%}
+      {%- if v.sku != blank -%}
+        <span class="ti-card__sku"><span class="ti-desk">{{ 'ti.sku' | t }}&nbsp;</span>{{ v.sku | escape }}</span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <h3 class="product-card__title text-pcard-title">
+    <a
+      id="{{ card_link_id }}"
+      class="reversed-link block text-limit-2-lines"
+      href="{{ product_url }}"
+      title="{{ product.title | escape }}"
+    >
+      <span class="reversed-link__text">{{ product.title | escape }}</span>
+    </a>
+  </h3>
+  {%- if rating != blank and rating_count > 0 -%}
+    {%- liquid
+      assign rating_max = rating.scale_max | times: 1.0
+      assign rating_percent = rating.rating | times: 100.0 | divided_by: rating_max | round: 1
+      assign rating_text = rating.rating | round: 1 | replace: '.', ','
+      assign rating_max_text = rating.scale_max | round
+    -%}
+    <p class="ti-card__rating">
+      <span class="ti-stars" style="--ti-rating: {{ rating_percent }}%" role="img" aria-label="{{ 'ti.rating' | t: rating: rating_text, max: rating_max_text }}"></span>
+      <span class="ti-card__score" aria-hidden="true">{{ rating_text }}</span>
+      <span class="ti-card__reviews">({{ rating_count }}<span class="ti-desk">&nbsp;{{ 'ti.reviews' | t: count: rating_count }}</span>)</span>
+    </p>
+  {%- endif -%}
+  {%- render 'ti-card-specs', product: product -%}
+</div>
+<div class="ti-card__buy">
+  {%- render 'ti-availability', product: product, responsive: true -%}
+  {%- if show_price -%}
+    <div class="ti-card__prices{% if on_sale %} ti-card__prices--sale{% endif %}">
+      {%- if on_sale -%}
+        <p class="ti-card__was">
+          <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+          <s>{{ reference | money }}</s>
+          <span class="ti-card__off">-{{ sale_parts[1] }}%</span>
+        </p>
+      {%- endif -%}
+      <p class="ti-card__price-row">
+        <span class="visually-hidden">
+          {%- if on_sale %}{{ 'products.product.price.sale_price' | t }}{% else %}{{ 'products.product.price.regular_price' | t }}{% endif -%}
+        </span>
+        <span class="ti-card__price">{{ v.price | money }}</span>
+        {%- if cart.taxes_included -%}<span class="ti-card__vat">{{ 'ti.vat' | t }}</span>{%- endif -%}
+      </p>
+      {%- if on_sale -%}
+        {%- assign saving_money = saving | money -%}
+        <p class="ti-card__save">{{ 'ti.save' | t: amount: saving_money }}</p>
+        {%- if low30 > 0 -%}<p class="ti-card__note">{{ 'ti.low30_reference' | t }}</p>{%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- render 'ti-energy-class', product: product -%}
+</div>

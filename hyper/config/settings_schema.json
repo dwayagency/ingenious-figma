@@ -21,14 +21,14 @@
       {
         "type": "checkbox",
         "id": "enable_rtl",
-        "label": "t:settings_schema.general.settings.enable_rtl.label",  
+        "label": "t:settings_schema.general.settings.enable_rtl.label",
         "default": false
       },
       {
         "type": "text",
         "id": "language_support_rtl",
         "label": "t:settings_schema.general.settings.language_support_rtl.label",
-        "default": "he,ar", 
+        "default": "he,ar",
         "info": "t:settings_schema.general.settings.language_support_rtl.info"
       },
       {
@@ -228,7 +228,7 @@
           },
           {
             "type": "header",
-            "content": "Other colors" 
+            "content": "Other colors"
           },
           {
             "type": "color",
@@ -1339,7 +1339,7 @@
           {
             "value": "card",
             "label": "t:settings_schema.product_cards.settings.style.options__2.label"
-          } 
+          }
         ],
         "default": "standard",
         "label": "t:settings_schema.product_cards.settings.style.label"
@@ -1363,7 +1363,7 @@
           }
         ],
         "default": "left"
-      }, 
+      },
       {
         "type": "select",
         "id": "pcard_title_line_limit",
@@ -1480,7 +1480,7 @@
           {
             "value": "card",
             "label": "t:settings_schema.product_cards.settings.list_layout.style.options__2.label"
-          } 
+          }
         ],
         "default": "standard",
         "label": "t:settings_schema.product_cards.settings.list_layout.style.label"
@@ -1499,7 +1499,7 @@
         "type": "header",
         "content": "t:settings_schema.product_cards.settings.header__quick_add.content"
       },
-      { 
+      {
         "type": "checkbox",
         "id": "pcard_show_cart_button",
         "label": "t:settings_schema.product_cards.settings.action_show_add_to_cart.label",
@@ -2213,6 +2213,84 @@
         "id": "currency_code_enabled",
         "label": "t:settings_schema.currency_format.settings.currency_code_enabled.label",
         "default": true
+      }
+    ]
+  },
+  {
+    "name": "Trovaincasso",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Disponibilità"
+      },
+      {
+        "type": "paragraph",
+        "content": "Lo stato viene dalle scorte del prodotto. Un testo vuoto nasconde lo stato. I testi brevi sono per il telefono."
+      },
+      {
+        "type": "text",
+        "id": "ti_availability_ready",
+        "label": "Disponibile",
+        "default": "Disponibile · spedizione in 24/48h"
+      },
+      {
+        "type": "text",
+        "id": "ti_availability_ready_short",
+        "label": "Disponibile, breve",
+        "default": "Disponibile · 24/48h"
+      },
+      {
+        "type": "text",
+        "id": "ti_availability_backorder",
+        "label": "Su ordinazione",
+        "default": "Su ordinazione · circa 30 giorni"
+      },
+      {
+        "type": "text",
+        "id": "ti_availability_backorder_short",
+        "label": "Su ordinazione, breve",
+        "default": "Su ordinazione · 30 gg"
+      },
+      {
+        "type": "text",
+        "id": "ti_availability_unavailable",
+        "label": "Non disponibile",
+        "default": "Non disponibile"
+      },
+      {
+        "type": "text",
+        "id": "ti_availability_discontinued",
+        "label": "Fuori produzione",
+        "default": "Prodotto fuori produzione"
+      },
+      {
+        "type": "header",
+        "content": "Sconti"
+      },
+      {
+        "type": "text",
+        "id": "ti_low_price_key",
+        "label": "Metafield del prezzo più basso dei 30 giorni",
+        "default": "custom.prezzo_minimo_30_giorni",
+        "info": "Tipo denaro o decimale. Percentuale e risparmio si calcolano su questo prezzo."
+      },
+      {
+        "type": "checkbox",
+        "id": "ti_sale_needs_30d",
+        "label": "Sconti solo con il prezzo dei 30 giorni",
+        "default": true,
+        "info": "Attivo: senza quel dato il prodotto non viene mostrato in sconto. Spento: si usa il prezzo di confronto."
+      },
+      {
+        "type": "header",
+        "content": "Card prodotto"
+      },
+      {
+        "type": "textarea",
+        "id": "ti_card_specs",
+        "label": "Caratteristiche nella vista lista",
+        "default": "icecat.filter_width: Larghezza\nicecat.filter_cooking_zones: Zone cottura\nicecat.filter_power: Potenza\nicecat.filter_extraction_type: Aspirazione\nicecat.filter_net_capacity: Capacità netta\nicecat.filter_load_capacity: Capacità di carico\nicecat.filter_spin_speed: Centrifuga\nicecat.filter_place_settings: Coperti\nicecat.filter_sink_bowls: Vasche\nicecat.filter_sink_material: Materiale\nicecat.filter_placement: Installazione\nicecat.filter_color: Colore",
+        "info": "Una per riga: namespace.chiave: Etichetta. Si vedono le prime 4 con un valore."
       }
     ]
   }

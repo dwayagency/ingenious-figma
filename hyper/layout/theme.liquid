@@ -59,6 +59,7 @@
 
       echo 'vendor.css' | asset_url | stylesheet_tag: preload: true
       echo 'theme.css' | asset_url | stylesheet_tag: preload: true
+      echo 'ti-theme.css' | asset_url | stylesheet_tag
 
       if enable_rtl 
         echo 'rtl.css' | asset_url | stylesheet_tag: preload: true

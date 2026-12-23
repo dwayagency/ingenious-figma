@@ -1,0 +1,42 @@
+{%- doc -%}
+  Trovaincasso: the single rule for discounts. Prints `reference|percent|saving|low30` (amounts in cents) when the
+  product may be shown as discounted, nothing otherwise. Read it with capture + strip + split: '|'.
+
+  - A discount exists only when the merchant sets a compare-at price above the price.
+  - The reference is the lowest price of the last 30 days (metafield in Theme settings › Trovaincasso): percentage and
+    saving are calculated on it. When that price is not above the current one, there is no discount to announce.
+  - Without the metafield: no discount when "Sconti solo con il prezzo dei 30 giorni" is on, else the compare-at price
+    is the reference and `low30` is 0.
+
+  @param {object} product - Product (no variants: the selected or first available variant is used)
+{%- enddoc -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  if v.compare_at_price > v.price
+    assign key_parts = settings.ti_low_price_key | default: 'custom.prezzo_minimo_30_giorni' | strip | split: '.'
+    assign low_field = product.metafields[key_parts[0]][key_parts[1]]
+    assign low = 0
+    if low_field.value != blank
+      if low_field.type == 'money'
+        assign low = low_field.value | times: 1
+      else
+        assign low = low_field.value | times: 100 | round
+      endif
+    endif
+
+    assign reference = 0
+    if low > 0
+      assign reference = low
+    elsif settings.ti_sale_needs_30d == false
+      assign reference = v.compare_at_price
+    endif
+
+    if reference > v.price
+      assign saving = reference | minus: v.price
+      assign percent = saving | times: 100 | divided_by: reference | floor
+      if percent > 0
+        echo reference | append: '|' | append: percent | append: '|' | append: saving | append: '|' | append: low
+      endif
+    endif
+  endif
+-%}

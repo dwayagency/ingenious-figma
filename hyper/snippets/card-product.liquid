@@ -49,6 +49,10 @@
   if enable_quick_add == null
     assign enable_quick_add = settings.pcard_show_cart_button
   endif
+  # Trovaincasso: a discontinued product cannot be bought
+  if product.metafields.mc.fuori_produzione.value == true
+    assign enable_quick_add = false
+  endif
 
   if enable_quick_view == null
     assign enable_quick_view = settings.pcard_show_quickview_button
@@ -128,7 +132,7 @@
   assign card_btn_view_details_id = card_id | replace: '[cardId]', 'ViewDetails'
 -%}
 <div
-  class="product-card product-card-style-{{ pcard_style }}{% if pcard_style == 'card' %} color-{{ settings.pcard_color_scheme }}{% endif %}{{ card_wrapper_class }}{% if list_on_mobile %} product-card-list-on-mobile{% endif %}{% if color_inherit %} color-inherit{% endif %}"
+  class="product-card ti-card product-card-style-{{ pcard_style }}{% if pcard_style == 'card' %} color-{{ settings.pcard_color_scheme }}{% endif %}{{ card_wrapper_class }}{% if list_on_mobile %} product-card-list-on-mobile{% endif %}{% if color_inherit %} color-inherit{% endif %}"
 >
   <div class="product-card__wrapper h-full">
     {%- unless view_context == false or product == blank -%}
@@ -233,7 +237,7 @@
             >
               <div class="btn__text flex gap-1 items-center">
                 <span class="product-card__atc-icon product-card__action-icon inline-flex md:hidden">
-                  {%- render 'icon-cart', name: settings.cart_icon, size: 'small' -%}
+                  {%- render 'icon-plus', size: 'small' -%}
                 </span>
                 <span class="product-card__atc-text product-card__action-text">
                   {%- if use_short_text_for_atc_button -%}
@@ -275,7 +279,7 @@
             >
               <div class="btn__text flex gap-1 items-center">
                 <span class="product-card__atc-icon product-card__action-icon inline-flex md:hidden">
-                  {%- render 'icon-cart', name: settings.cart_icon, size: 'small' -%}
+                  {%- render 'icon-plus', size: 'small' -%}
                 </span>
                 <span class="product-card__atc-text product-card__action-text">
                   {%- if variant.available -%}
@@ -315,43 +319,14 @@
       {%- endif -%}
     </div>
     <div class="product-card__info text-{{ settings.pcard_content_alignment }}">
-      {%- if show_vendor and product.vendor != blank -%}
-        <p class="product-card__vendor text-sm-extra m-0">
-          <a
-            href="{{ product.vendor | url_for_vendor }}"
-            class="reversed-link"
-            aria-label="{{ 'accessibility.vendor' | t }}{{ product.vendor }}"
-          >
-            {{- product.vendor -}}
-          </a>
-        </p>
-      {%- endif -%}
-      {%- if show_type and product.type != blank -%}
-        <p class="product-card__type text-sm-extra m-0">
-          <a
-            href="{{ product.type | url_for_type }}"
-            class="reversed-link"
-            aria-label="{{ 'accessibility.product_type' | t }}{{ product.type }}"
-          >
-            {{- product.type -}}
-          </a>
-        </p>
-      {%- endif -%}
-      <h3 class="product-card__title text-pcard-title">
-        <a
-          id="{{ card_link_id }}"
-          class="reversed-link block {% if settings.pcard_title_line_limit != 'none' %} text-limit-{{ settings.pcard_title_line_limit }}{% endif %}"
-          href="{{- product_url -}}"
-        >
-          <span class="reversed-link__text">{{ product_title_escape }}</span>
-        </a>
-      </h3>
-      {%- if show_specs -%}
-        {%- render 'product-card-specs', product: product -%}
-      {%- endif -%}
-      {%- if show_price -%}
-        {% render 'price', product: product, alignment: settings.pcard_content_alignment %}
-      {%- endif -%}
+      {%- comment -%} Trovaincasso: brand logo, code, rating, availability, price and energy class {%- endcomment -%}
+      {%- render 'ti-card-info',
+        product: product,
+        product_url: product_url,
+        card_link_id: card_link_id,
+        show_vendor: show_vendor,
+        show_price: show_price
+      -%}
       {%- if show_color_swatches -%}
         {%- render 'pcard-color-swatch',
           product: product,

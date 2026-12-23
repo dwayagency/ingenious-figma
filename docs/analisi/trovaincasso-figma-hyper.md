@@ -281,6 +281,33 @@ Il nuovo flusso sostituisce `scripts/sync-horizon-installable.sh`:
 
 **Verifiche:** Theme Check 0 errori, struttura valida, 205 blocchi conformi agli schemi. Resa a schermo **non** verificata: serve uno store.
 
+### Card prodotto (Figma `220:11410`, `220:11464`, `220:11522`, `220:11620`)
+
+Anteprima (codice e CSS del tema, dati di prova): [trovaincasso-card-prodotto.png](../screenshots/theme/trovaincasso-card-prodotto.png).
+
+| Elemento | Fonte | Se manca |
+|---|---|---|
+| Logo marca | `product.vendor` → `assets/ti-brand-<marca>.svg` (14 marche) | Nome in maiuscolo |
+| Codice | SKU | Nascosto |
+| Stelle e recensioni | `reviews.rating`, `reviews.rating_count` | Nascoste |
+| Disponibilità | Scorte Shopify, `mc.fuori_produzione` | Nascosta se le scorte non sono tracciate |
+| Sconto e risparmio | Prezzo di confronto + `custom.prezzo_minimo_30_giorni` | Nessuno sconto |
+| Classe energetica | `icecat.filter_energy_class`, poi `custom.classe_energetica` | Nascosta |
+| Link alla scheda | `custom.etichetta_energetica`, poi `custom.scheda_eprel` | Solo la freccia |
+| Caratteristiche (vista lista) | `icecat.filter_*`, elenco in Impostazioni tema › Trovaincasso | Nascoste |
+
+**Regola degli sconti** (`snippets/ti-sale.liquid`), unica per card, badge e scheda prodotto: lo sconto si annuncia solo se
+esiste un prezzo di confronto **e** il prezzo più basso dei 30 giorni è superiore a quello attuale. Percentuale e risparmio si
+calcolano su quest'ultimo, arrotondati per difetto. L'interruttore "Sconti solo con il prezzo dei 30 giorni" è acceso.
+
+**Differenze volute dal Figma:** la nota sul prezzo dei 30 giorni è sui prodotti in sconto; testi di almeno 12 px; pulsante "+"
+da 38 px sul telefono. Non presenti: chip dei servizi, consegna stimata, costo di spedizione, Confronta e Preferiti nella vista
+lista (mancano i dati o la funzione).
+
+**Verifiche:** 5 prodotti di prova in griglia e lista, larghezze 390, 980, 1280, 1340 e 1590 px, nessuno sbordo; 8 casi sulla
+regola degli sconti; Theme Check 0 errori. Da provare su uno store: aggiunta al carrello e formato valuta
+(Impostazioni › Generali: `{{amount_with_comma_separator}} €`).
+
 ## Fonti esterne
 
 - [Font disponibili in Shopify](https://shopify.dev/docs/storefronts/themes/architecture/settings/fonts)
