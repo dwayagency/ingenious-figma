@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {
+        "container": "fixed",
+        "text_alignment": "start",
+        "padding_top": 16,
+        "padding_bottom": 8
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 16,
+        "padding_bottom": 16,
+        "container": "fixed",
+        "text_alignment": "left"
+      }
+    },
+    "brands": {
+      "type": "ti-brands",
+      "settings": {}
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main",
+    "brands"
+  ]
+}

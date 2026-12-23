@@ -1,0 +1,32 @@
+{%- doc -%}
+  Trovaincasso: a sub-category of the menu with its types (Figma 152:4747). Collections without products are left out.
+  The types are the links under it or, when the menu has no more levels, the collection's custom.sottocategorie.
+
+  @param {object} link - Sub-category link
+{%- enddoc -%}
+{%- liquid
+  assign types = null
+  if link.links == blank and link.type == 'collection_link'
+    assign types = link.object.metafields.custom.sottocategorie.value
+  endif
+-%}
+{%- capture items -%}
+  {%- for child in link.links -%}
+    {%- if child.type == 'collection_link' and child.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+    <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+  {%- endfor -%}
+  {%- for type in types -%}
+    {%- if type.products_count == 0 -%}{%- continue -%}{%- endif -%}
+    <li><a href="{{ type.url }}">{{ type.title | escape }}</a></li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign items = items | strip -%}
+<div class="ti-menu-group">
+  <a class="ti-menu-group__title" href="{{ link.url }}">{{ link.title | escape }}</a>
+  {%- if items != blank -%}
+    <ul role="list">
+      {{ items }}
+      <li><a class="ti-menu-more" href="{{ link.url }}">{{ 'ti.see_all_short' | t }}<span class="visually-hidden">: {{ link.title | escape }}</span> <span aria-hidden="true">→</span></a></li>
+    </ul>
+  {%- endif -%}
+</div>

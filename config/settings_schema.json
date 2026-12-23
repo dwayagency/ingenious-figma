@@ -2429,6 +2429,23 @@
         "id": "ti_warranty_benefits",
         "label": "Vantaggi di Garanzia+",
         "info": "Uno per riga. Solo quelli previsti dalle condizioni del contratto."
+      },
+      {
+        "type": "header",
+        "content": "Marche"
+      },
+      {
+        "type": "textarea",
+        "id": "ti_brands_top",
+        "label": "Marche con logo in alto",
+        "default": "Samsung, Bosch, Smeg, Neff, Franke, Elica, Whirlpool, Candy, Schock, Foster, Beko",
+        "info": "Separate da virgola, nell'ordine voluto. Compaiono solo le marche presenti nel catalogo."
+      },
+      {
+        "type": "textarea",
+        "id": "ti_brands_exclude",
+        "label": "Marche da escludere",
+        "info": "Separate da virgola, per esempio il fornitore dei servizi. Il nome del negozio è già escluso."
       }
     ]
   }

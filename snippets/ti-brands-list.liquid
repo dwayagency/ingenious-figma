@@ -1,0 +1,48 @@
+{%- doc -%}
+  Trovaincasso: every brand A–Z with its letter index, from the products' vendors (`shop.vendors`). The shop's own name and the
+  brands in Theme settings › Trovaincasso › Marche da escludere are left out. The header renders it once for menu and drawer.
+{%- enddoc -%}
+{%- liquid
+  assign vendors = shop.vendors | sort_natural
+  assign excluded = settings.ti_brands_exclude | append: ',' | append: shop.name | downcase | split: ','
+  assign excluded_keys = ','
+  for name in excluded
+    assign key = name | strip | handleize
+    assign excluded_keys = excluded_keys | append: key | append: ','
+  endfor
+  assign letters = ''
+  assign letter = ''
+-%}
+{%- capture groups -%}
+  {%- for vendor in vendors -%}
+    {%- liquid
+      assign key = vendor | handleize | prepend: ',' | append: ','
+      if vendor == blank or excluded_keys contains key
+        continue
+      endif
+      assign first = vendor | handleize | slice: 0 | upcase
+      if '0123456789' contains first
+        assign first = '0–9'
+      endif
+    -%}
+    {%- if first != letter -%}
+      {%- if letter != '' -%}</ul></div>{%- endif -%}
+      {%- assign letter = first -%}
+      {%- assign letters = letters | append: letter | append: ',' -%}
+      <div class="ti-brands__group" data-letter="{{ letter }}"><p>{{ letter }}</p><ul role="list">
+    {%- endif -%}
+    <li data-brand="{{ vendor | downcase | escape }}"><a href="{% render 'ti-brand-url', vendor: vendor %}">{{ vendor | escape }}</a></li>
+  {%- endfor -%}
+  {%- if letter != '' -%}</ul></div>{%- endif -%}
+{%- endcapture -%}
+{%- if letter != '' -%}
+  <div class="ti-brands__az">
+    <p class="ti-brands__title">{{ 'ti.brands_az' | t }}</p>
+    <div class="ti-brands__letters no-js-hidden">
+      {%- assign letters = letters | split: ',' -%}
+      {%- for item in letters -%}<button type="button" data-jump="{{ item }}">{{ item }}</button>{%- endfor -%}
+    </div>
+  </div>
+  <div class="ti-brands__list">{{ groups }}</div>
+  <p class="ti-brands__none" role="status" hidden>{{ 'ti.brands_none' | t }}</p>
+{%- endif -%}

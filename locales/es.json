@@ -742,6 +742,16 @@
     "shipping": "Envío",
     "at_checkout": "Se calcula al finalizar la compra",
     "total": "Total",
-    "order_summary": "Resumen del pedido"
+    "order_summary": "Resumen del pedido",
+    "see_all": "Ver todo: {{ title }}",
+    "see_all_short": "Ver todos",
+    "brands_top": "Las marcas más buscadas",
+    "brands_all": "Todas las marcas",
+    "brands_az": "Todas las marcas A–Z",
+    "brands_search": "Buscar una marca…",
+    "brands_none": "No se ha encontrado ninguna marca.",
+    "brand_featured": "Marca destacada",
+    "discover": "Descubrir {{ title }}",
+    "menu": "Menú"
   }
 }

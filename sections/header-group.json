@@ -60,7 +60,21 @@
         "navigation_content_alignment": "start",
         "navigation_padding_top": 0,
         "navigation_padding_bottom": 12
-      }
+      },
+      "blocks": {
+        "ti_categories": {
+          "type": "ti_categories",
+          "settings": {}
+        },
+        "ti_brands": {
+          "type": "ti_brands",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "ti_categories",
+        "ti_brands"
+      ]
     },
     "ti_marquee": {
       "type": "scrolling-promotion",

@@ -21,6 +21,35 @@
         <div class="menu-drawer__menus v-scrollable flex flex-col relative w-full h-full" data-parent>
           <ul class="flex-grow">
             {%- for link in menu_mobile.links -%}
+              {%- comment -%} Trovaincasso: own screens (snippets/ti-drawer-item.liquid); "Tutte le categorie" is this list {%- endcomment -%}
+              {%- liquid
+                if link.type == 'collection_link' and link.object.products_count == 0
+                  continue
+                endif
+                assign ti_kind = ''
+                assign ti_title = link.title | handle
+                for block in blocks
+                  if block.type == 'ti_categories' or block.type == 'ti_brands'
+                    if ti_kind == '' and link.links != blank
+                      assign ti_kind = 'category'
+                    endif
+                    assign ti_block_title = block.settings.menu_title | handle
+                    if ti_block_title == ti_title
+                      assign ti_kind = block.type | remove: 'ti_'
+                      break
+                    endif
+                  endif
+                endfor
+                if ti_kind == 'categories'
+                  continue
+                endif
+              -%}
+              {%- if ti_kind != '' -%}
+                <li class="menu-drawer__item">
+                  {%- render 'ti-drawer-item', kind: ti_kind, link: link, blocks: blocks, brand_list: brand_list -%}
+                </li>
+                {%- continue -%}
+              {%- endif -%}
               <li class="menu-drawer__item">
                 {%- liquid
                   assign enable_mega_menu = false
@@ -109,6 +138,13 @@
               </li>
             {%- endfor -%}
           </ul>
+          {%- if section.settings.ti_mobile_links.links != blank -%}
+            <div class="ti-drawer__links">
+              {%- for link in section.settings.ti_mobile_links.links -%}
+                <a href="{{ link.url }}">{{ link.title | escape }}</a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
           <div class="drawer__footer menu-drawer__footer flex justify-center flex-col gap-y-6">
             <div class="grid gap-4">
               {%- if custom_link and custom_link.settings.label != blank -%}

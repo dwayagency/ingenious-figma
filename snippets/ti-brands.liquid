@@ -1,0 +1,68 @@
+{%- doc -%}
+  Trovaincasso: brands (Figma 306:21050, 306:21455): logos of the most wanted, search, A–Z, featured brand. Used by the desktop
+  menu, the phone menu and the Marche page. The most wanted are chosen in Theme settings › Trovaincasso; only brands that have
+  products are shown.
+
+  @param {string} brand_list - Output of ti-brands-list
+  @param {string} [all_url] - Marche page, for the "Tutte le marche" tile
+  @param {number} [limit] - Most logos to show
+  @param {object} [block] - Header block with the featured brand
+{%- enddoc -%}
+{%- liquid
+  assign limit = limit | default: 24
+  assign vendor_keys = ','
+  for vendor in shop.vendors
+    assign key = vendor | handleize
+    assign vendor_keys = vendor_keys | append: key | append: ','
+  endfor
+  assign top = settings.ti_brands_top | split: ','
+  assign shown = 0
+-%}
+{%- capture tiles -%}
+  {%- for name in top -%}
+    {%- liquid
+      assign brand = name | strip
+      assign key = brand | handleize | prepend: ',' | append: ','
+      if brand == blank or shown >= limit
+        continue
+      endif
+      unless vendor_keys contains key
+        continue
+      endunless
+      assign shown = shown | plus: 1
+    -%}
+    <li><a class="ti-brands__tile" href="{% render 'ti-brand-url', vendor: brand %}">{%- render 'ti-brand-logo', vendor: brand -%}</a></li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign featured = block.settings.featured_brand | strip -%}
+<ti-brands class="ti-brands">
+  <div class="ti-brands__main">
+    <div class="ti-brands__head">
+      {%- if shown > 0 -%}<p class="ti-brands__title ti-brands__title--top">{{ 'ti.brands_top' | t }}</p>{%- endif -%}
+      <label class="ti-brands__search no-js-hidden">
+        {%- render 'icon-search', size: 'small' -%}
+        <span class="visually-hidden">{{ 'ti.brands_search' | t }}</span>
+        <input type="search" placeholder="{{ 'ti.brands_search' | t }}" autocomplete="off">
+      </label>
+    </div>
+    {%- if shown > 0 -%}
+      <ul class="ti-brands__top" role="list">
+        {{ tiles }}
+        {%- if all_url != blank -%}
+          <li><a class="ti-brands__tile ti-brands__tile--all" href="{{ all_url }}">{{ 'ti.brands_all' | t }} <span aria-hidden="true">→</span></a></li>
+        {%- endif -%}
+      </ul>
+    {%- endif -%}
+    {{ brand_list }}
+  </div>
+  {%- if featured != blank -%}
+    <div class="ti-brands__featured">
+      <p class="ti-brands__eyebrow">{{ 'ti.brand_featured' | t }}</p>
+      {%- render 'ti-brand-logo', vendor: featured -%}
+      {%- if block.settings.featured_text != blank -%}<p class="ti-brands__text">{{ block.settings.featured_text | escape }}</p>{%- endif -%}
+      <a class="btn btn--primary" href="{% if block.settings.featured_link != blank %}{{ block.settings.featured_link }}{% else %}{% render 'ti-brand-url', vendor: featured %}{% endif %}">
+        <span class="btn__text">{{ 'ti.discover' | t: title: featured | escape }}</span>
+      </a>
+    </div>
+  {%- endif -%}
+</ti-brands>

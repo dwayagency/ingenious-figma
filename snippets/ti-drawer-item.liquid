@@ -1,0 +1,63 @@
+{%- doc -%}
+  Trovaincasso: item of the phone menu that opens its own screen (Figma 164:6872, 306:21455), with Hyper's `menu-drawer-details`.
+
+  @param {string} kind - `category` or `brands`
+  @param {object} link - Menu item
+  @param {object[]} blocks - Header blocks
+  @param {string} [brand_list] - Output of ti-brands-list
+{%- enddoc -%}
+<details is="menu-drawer-details" level="top">
+  <summary class="menu-drawer__item-link menu-drawer__item-link-heading flex items-center justify-between">
+    <span>{{ link.title | escape }}</span>
+    {%- render 'icon-caret-right', size: '2xs' -%}
+  </summary>
+  <div class="menu-drawer__submenu absolute z-1 flex flex-col w-full h-full" data-parent>
+    <button type="button" class="menu-drawer__item-back-link font-navigation flex items-center gap-2 w-full">
+      {%- render 'icon-caret-left', size: 'small' -%}
+      {{ 'ti.menu' | t }}
+    </button>
+    <div class="ti-drawer v-scrollable h-full" data-parent>
+      <p class="ti-drawer__title">{{ link.title | escape }}</p>
+      {%- if kind == 'brands' -%}
+        {%- render 'ti-brands', brand_list: brand_list, limit: 9 -%}
+      {%- else -%}
+        <ul class="ti-drawer__list" role="list">
+          {%- for child in link.links -%}
+            {%- liquid
+              if child.type == 'collection_link' and child.object.products_count == 0
+                continue
+              endif
+            -%}
+            {%- capture types -%}
+              {%- for type in child.links -%}
+                {%- if type.type == 'collection_link' and type.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+                <li><a href="{{ type.url }}">{{ type.title | escape }}</a></li>
+              {%- endfor -%}
+            {%- endcapture -%}
+            {%- assign types = types | strip -%}
+            <li>
+              {%- if types != blank -%}
+                <details is="accordion-details" class="accordion-details">
+                  <summary class="accordion-details__summary flex items-center justify-between">
+                    <span>{{ child.title | escape }}</span>
+                    {%- render 'icon-plus-toggle', size: '2xs' -%}
+                  </summary>
+                  <div class="accordion-details__content">
+                    <ul role="list">
+                      {{ types }}
+                      <li><a class="ti-menu-more" href="{{ child.url }}">{{ 'ti.see_all' | t: title: child.title | escape }} <span aria-hidden="true">→</span></a></li>
+                    </ul>
+                  </div>
+                </details>
+              {%- else -%}
+                <a class="ti-drawer__link" href="{{ child.url }}">{{ child.title | escape }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        <a class="btn btn--primary w-full" href="{{ link.url }}"><span class="btn__text">{{ 'ti.see_all' | t: title: link.title | escape }}</span></a>
+        {%- render 'ti-menu-promo', title: link.title, blocks: blocks -%}
+      {%- endif -%}
+    </div>
+  </div>
+</details>

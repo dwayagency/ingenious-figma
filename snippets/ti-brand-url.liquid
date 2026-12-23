@@ -1,0 +1,14 @@
+{%- doc -%}
+  Trovaincasso: address of a brand: the collection with the same handle when it has products, otherwise the vendor page.
+
+  @param {string} vendor - Brand
+{%- enddoc -%}
+{%- liquid
+  assign handle = vendor | handleize
+  assign brand = collections[handle]
+  if brand != blank and brand.products_count > 0
+    echo brand.url
+  else
+    echo vendor | url_for_vendor
+  endif
+-%}

@@ -741,6 +741,16 @@
     "shipping": "Shipping",
     "at_checkout": "Calculated at checkout",
     "total": "Total",
-    "order_summary": "Order summary"
+    "order_summary": "Order summary",
+    "see_all": "See all {{ title }}",
+    "see_all_short": "See all",
+    "brands_top": "Most popular brands",
+    "brands_all": "All brands",
+    "brands_az": "All brands A–Z",
+    "brands_search": "Search for a brand…",
+    "brands_none": "No brands found.",
+    "brand_featured": "Featured brand",
+    "discover": "Discover {{ title }}",
+    "menu": "Menu"
   }
 }
