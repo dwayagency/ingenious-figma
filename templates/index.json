@@ -6,67 +6,78 @@
         "featured_collection_1": {
           "type": "featured_collection",
           "settings": {
-            "title": "Forni"
+            "title": "Forni",
+            "collection": "b2c-forni"
           }
         },
         "featured_collection_2": {
           "type": "featured_collection",
           "settings": {
-            "title": "Piani cottura"
+            "title": "Piani cottura",
+            "collection": "b2c-piani-cottura"
           }
         },
         "featured_collection_3": {
           "type": "featured_collection",
           "settings": {
-            "title": "Cappe"
+            "title": "Cappe",
+            "collection": "b2c-cappe"
           }
         },
         "featured_collection_4": {
           "type": "featured_collection",
           "settings": {
-            "title": "Lavastoviglie"
+            "title": "Lavastoviglie",
+            "collection": "b2c-lavastoviglie"
           }
         },
         "featured_collection_5": {
           "type": "featured_collection",
           "settings": {
-            "title": "Frigoriferi"
+            "title": "Frigoriferi",
+            "collection": "b2c-frigoriferi"
           }
         },
         "featured_collection_6": {
           "type": "featured_collection",
           "settings": {
-            "title": "Congelatori"
+            "title": "Congelatori",
+            "collection": "b2c-congelatori"
           }
         },
         "featured_collection_7": {
           "type": "featured_collection",
           "settings": {
-            "title": "Macchine caffè"
+            "title": "Macchine caffè",
+            "collection": "b2c-macchine-da-caffe"
           }
         },
         "featured_collection_8": {
           "type": "featured_collection",
           "settings": {
-            "title": "Lavatrici"
+            "title": "Lavatrici",
+            "collection": "b2c-lavatrici"
           }
         },
         "featured_collection_9": {
           "type": "featured_collection",
           "settings": {
-            "title": "Microonde"
+            "title": "Microonde",
+            "collection": "b2c-forni-a-microonde"
           }
         },
         "featured_collection_10": {
           "type": "featured_collection",
           "settings": {
-            "title": "Lavelli"
+            "title": "Lavelli",
+            "collection": "b2c-lavelli"
           }
         },
         "featured_collection_11": {
           "type": "featured_collection",
           "settings": {
-            "title": "Accessori"
+            "title": "Accessori",
+            "collection": "b2c-accessori"
           }
         }
       },
@@ -136,7 +147,9 @@
             "button_label": "Scopri",
             "button_style": "btn--primary",
             "button_icon": "none",
-            "banner_image": "shopify://shop_images/ti-home-kit-cucina.jpg"
+            "banner_image": "shopify://shop_images/ti-home-kit-cucina.jpg",
+            "collection": "novita",
+            "card_link": "shopify://collections/b2c-cottura"
           }
         },
         "collection_E83rKg": {
@@ -163,7 +176,9 @@
             "button_label": "Scopri",
             "button_style": "btn--primary",
             "button_icon": "none",
-            "banner_image": "shopify://shop_images/ti-home-kit-cucina.jpg"
+            "banner_image": "shopify://shop_images/ti-home-kit-cucina.jpg",
+            "collection": "piu-venduti",
+            "card_link": "shopify://collections/b2c-cottura"
           }
         }
       },
@@ -229,7 +244,8 @@
             "width": "25%",
             "alignment": "center",
             "block_custom_class": "",
-            "image": "shopify://shop_images/ti-home-forni.jpg"
+            "image": "shopify://shop_images/ti-home-forni.jpg",
+            "product": "hisense-bi611a8b-77-l-nero"
           }
         },
         "image_card_with_product_G77z3R": {
@@ -251,7 +267,8 @@
             "width": "25%",
             "alignment": "center",
             "block_custom_class": "",
-            "image": "shopify://shop_images/ti-home-frigoriferi.jpg"
+            "image": "shopify://shop_images/ti-home-frigoriferi.jpg",
+            "product": "hisense-ri1p205newe-frigorifero-con-congelatore-da-incasso-205-l-bianco"
           }
         },
         "image_card_with_product_3khACH": {
@@ -273,7 +290,8 @@
             "width": "25%",
             "alignment": "center",
             "block_custom_class": "",
-            "image": "shopify://shop_images/ti-home-cappe.jpg"
+            "image": "shopify://shop_images/ti-home-cappe.jpg",
+            "product": "airforce-f0-d2-bl-a-60-cappa-aspirante-a-parete-nero-385-m-h"
           }
         },
         "image_card_with_product_dMnGc4": {
@@ -295,7 +313,8 @@
             "width": "25%",
             "alignment": "center",
             "block_custom_class": "",
-            "image": "shopify://shop_images/ti-home-lavastoviglie.jpg"
+            "image": "shopify://shop_images/ti-home-lavastoviglie.jpg",
+            "product": "hotpoint-ariston-lavastoviglie-lympia-da-incasso-60-cm-hdi-lym-d2s-k"
           }
         }
       },
@@ -341,7 +360,8 @@
             "button_label": "Scopri la collezione",
             "button_style": "btn--primary",
             "button_icon": "none",
-            "image": "shopify://shop_images/ti-home-collezione.jpg"
+            "image": "shopify://shop_images/ti-home-collezione.jpg",
+            "collection": "b2c-cottura"
           }
         },
         "collection_qxfNFe": {
@@ -352,7 +372,8 @@
             "button_label": "Scopri la collezione",
             "button_style": "btn--primary",
             "button_icon": "none",
-            "image": "shopify://shop_images/ti-home-frigoriferi.jpg"
+            "image": "shopify://shop_images/ti-home-frigoriferi.jpg",
+            "collection": "b2c-freddo"
           }
         },
         "collection_j3wCpz": {
@@ -363,7 +384,8 @@
             "button_label": "Scopri la collezione",
             "button_style": "btn--primary",
             "button_icon": "none",
-            "image": "shopify://shop_images/ti-home-lavastoviglie.jpg"
+            "image": "shopify://shop_images/ti-home-lavastoviglie.jpg",
+            "collection": "b2c-lavaggio"
           }
         }
       },
@@ -400,70 +422,80 @@
           "type": "button_item",
           "settings": {
             "button_label": "Forni pirolitici",
-            "icon": "check"
+            "icon": "check",
+            "button_link": "/search?q=pirolitico&type=product"
           }
         },
         "button_item_2": {
           "type": "button_item",
           "settings": {
             "button_label": "Piani a gas",
-            "icon": "check"
+            "icon": "check",
+            "button_link": "shopify://collections/b2c-piani-a-gas"
           }
         },
         "button_item_3": {
           "type": "button_item",
           "settings": {
             "button_label": "Piani a induzione",
-            "icon": "check"
+            "icon": "check",
+            "button_link": "shopify://collections/b2c-piani-a-induzione"
           }
         },
         "button_item_4": {
           "type": "button_item",
           "settings": {
             "button_label": "Cappe a isola",
-            "icon": "check"
+            "icon": "check",
+            "button_link": "shopify://collections/b2c-cappe-a-isola"
           }
         },
         "button_item_5": {
           "type": "button_item",
           "settings": {
             "button_label": "Lavastoviglie 45 cm",
-            "icon": "check"
+            "icon": "check",
+            "button_link": "/collections/b2c-lavastoviglie?filter.p.m.icecat.filter_width=45+cm"
           }
         },
         "button_item_6": {
           "type": "button_item",
           "settings": {
             "button_label": "Frigo combinati",
-            "icon": "check"
+            "icon": "check",
+            "button_link": "shopify://collections/b2c-frigoriferi-combinati"
           }
         },
         "button_item_7": {
           "type": "button_item",
           "settings": {
             "button_label": "Microonde",
-            "icon": "check"
+            "icon": "check",
+            "button_link": "shopify://collections/b2c-forni-a-microonde"
           }
         },
         "button_item_8": {
           "type": "button_item",
           "settings": {
             "button_label": "Macchine caffè",
-            "icon": "check"
+            "icon": "check",
+            "button_link": "shopify://collections/b2c-macchine-da-caffe"
           }
         },
         "button_item_9": {
           "type": "button_item",
           "settings": {
             "button_label": "Lavelli inox",
-            "icon": "check"
+            "icon": "check",
+            "button_link": "shopify://collections/b2c-lavelli-in-acciaio-inox"
           }
         },
         "button_item_10": {
           "type": "button_item",
           "settings": {
             "button_label": "Miscelatori",
-            "icon": "check"
+            "icon": "check",
+            "button_link": "shopify://collections/b2c-miscelatori"
           }
         }
       },
@@ -529,7 +561,8 @@
             "text_size": "text-base",
             "button_label": "",
             "button_style": "btn--primary",
-            "button_icon": "none"
+            "button_icon": "none",
+            "collection": "promo"
           }
         }
       },
@@ -567,7 +600,8 @@
         "padding_top": 60,
         "padding_bottom": 0,
         "show_section_divider": false,
-        "divider_width": "fixed"
+        "divider_width": "fixed",
+        "button_link": "shopify://collections/promo"
       }
     },
     "image_with_text_aXhRxw": {
@@ -701,7 +735,8 @@
             "button_label": "Scopri",
             "button_style": "btn--primary",
             "button_icon": "none",
-            "image": "shopify://shop_images/ti-home-piano-gas.jpg"
+            "image": "shopify://shop_images/ti-home-piano-gas.jpg",
+            "button_link": "shopify://collections/b2c-piani-cottura"
           }
         },
         "slide_cGYakP": {
@@ -722,7 +757,8 @@
             "button_label": "Scopri",
             "button_style": "btn--primary",
             "button_icon": "none",
-            "image": "shopify://shop_images/ti-home-dettaglio-forno.jpg"
+            "image": "shopify://shop_images/ti-home-dettaglio-forno.jpg",
+            "button_link": "shopify://collections/b2c-cottura"
           }
         },
         "image_card_BXpdq6": {
@@ -738,7 +774,9 @@
             "heading_size": "h5",
             "heading_size_mobile": "inherit",
             "heading_size_custom": 18,
-            "text": ""
+            "text": "",
+            "card_link": "shopify://collections/b2c-forni",
+            "image": "shopify://shop_images/ti-home-forni.jpg"
           }
         },
         "image_card_yb3htw": {
@@ -754,7 +792,9 @@
             "heading_size": "h5",
             "heading_size_mobile": "inherit",
             "heading_size_custom": 18,
-            "text": ""
+            "text": "",
+            "card_link": "shopify://collections/b2c-cappe",
+            "image": "shopify://shop_images/ti-home-cappe.jpg"
           }
         },
         "image_card_7KqpyL": {
@@ -770,7 +810,9 @@
             "heading_size": "h5",
             "heading_size_mobile": "inherit",
             "heading_size_custom": 18,
-            "text": ""
+            "text": "",
+            "card_link": "shopify://collections/b2c-lavastoviglie",
+            "image": "shopify://shop_images/ti-home-lavastoviglie.jpg"
           }
         },
         "image_card_ag7Eb3": {
@@ -786,7 +828,9 @@
             "heading_size": "h5",
             "heading_size_mobile": "inherit",
             "heading_size_custom": 18,
-            "text": ""
+            "text": "",
+            "card_link": "shopify://collections/b2c-macchine-da-caffe",
+            "image": "shopify://shop_images/ti-home-instagram-5.jpg"
           }
         }
       },
@@ -827,7 +871,8 @@
             "text_size": "h2",
             "text_opacity": 100,
             "use_custom_color": true,
-            "custom_color": "#044d3c"
+            "custom_color": "#044d3c",
+            "text_link": "shopify://collections/b2c-forni"
           }
         },
         "image_pmGhNr": {
@@ -835,7 +880,8 @@
           "settings": {
             "image_height": 72,
             "image_rounded": false,
-            "image_height_mobile": 60
+            "image_height_mobile": 60,
+            "image": "shopify://shop_images/ti-home-forni.jpg"
           }
         },
         "text_gENJV7": {
@@ -845,7 +891,8 @@
             "text_size": "h2",
             "text_opacity": 100,
             "use_custom_color": true,
-            "custom_color": "#044d3c"
+            "custom_color": "#044d3c",
+            "text_link": "shopify://collections/b2c-piani-cottura"
           }
         },
         "image_KBetgG": {
@@ -853,7 +900,8 @@
           "settings": {
             "image_height": 72,
             "image_rounded": false,
-            "image_height_mobile": 60
+            "image_height_mobile": 60,
+            "image": "shopify://shop_images/ti-home-piano-gas.jpg"
           }
         },
         "text_ETiRz6": {
@@ -863,7 +911,8 @@
             "text_size": "h2",
             "text_opacity": 100,
             "use_custom_color": true,
-            "custom_color": "#044d3c"
+            "custom_color": "#044d3c",
+            "text_link": "shopify://collections/b2c-cappe"
           }
         },
         "image_ypAQyf": {
@@ -871,7 +920,8 @@
           "settings": {
             "image_height": 72,
             "image_rounded": false,
-            "image_height_mobile": 60
+            "image_height_mobile": 60,
+            "image": "shopify://shop_images/ti-home-cappe.jpg"
           }
         }
       },
@@ -1169,7 +1219,8 @@
             "heading": "La cappa ora\nè nel piano.",
             "text": "Aspirazione integrata nel piano a induzione: fumi e odori catturati all’origine, niente pensile e una cucina più libera.",
             "button_label": "Scopri i piani aspiranti",
-            "points": "Spedizione 24/48h\nEstensione garanzia 3 anni"
+            "points": "Spedizione 24/48h\nEstensione garanzia 3 anni",
+            "link": "shopify://collections/b2c-piani-con-cappa-integrata"
           }
         },
         "b2": {
@@ -1180,7 +1231,8 @@
             "heading": "Forni da incasso",
             "button_label": "Scopri i forni",
             "show_discount": true,
-            "discount_style": "line"
+            "discount_style": "line",
+            "collection": "b2c-forni"
           }
         },
         "b3": {
@@ -1188,9 +1240,10 @@
           "settings": {
             "eyebrow": "Kit incasso 3 in 1",
             "heading": "Forno + Piano\n+ Cappa",
-            "button_label": "Componi il kit",
+            "button_label": "Scegli i prodotti",
             "show_discount": true,
-            "discount_style": "big"
+            "discount_style": "big",
+            "link": "shopify://collections/b2c-cottura"
           }
         },
         "b4": {
@@ -1199,7 +1252,8 @@
             "image": "shopify://shop_images/ti-home-lavastoviglie.jpg",
             "eyebrow": "Lavaggio",
             "heading": "Lavastoviglie da incasso",
-            "button_label": "Scopri"
+            "button_label": "Scopri",
+            "collection": "b2c-lavastoviglie"
           }
         }
       },
@@ -1221,7 +1275,8 @@
       "settings": {
         "limit": 7,
         "padding_top": 0,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "all_link": "shopify://pages/marche"
       }
     },
     "ti_week": {
@@ -1229,15 +1284,21 @@
       "blocks": {
         "b1": {
           "type": "department",
-          "settings": {}
+          "settings": {
+            "collection": "b2c-forni"
+          }
         },
         "b2": {
           "type": "department",
-          "settings": {}
+          "settings": {
+            "collection": "b2c-piani-cottura"
+          }
         },
         "b3": {
           "type": "department",
-          "settings": {}
+          "settings": {
+            "collection": "b2c-lavastoviglie"
+          }
         }
       },
       "block_order": [
@@ -1259,84 +1320,96 @@
           "type": "category",
           "settings": {
             "title": "Offerte del mese",
-            "text": ""
+            "text": "",
+            "collection": "promo"
           }
         },
         "b2": {
           "type": "category",
           "settings": {
             "title": "Forni",
-            "text": "Multifunzione e vapore"
+            "text": "Multifunzione e vapore",
+            "collection": "b2c-forni"
           }
         },
         "b3": {
           "type": "category",
           "settings": {
             "title": "Piani cottura",
-            "text": "Gas, induzione, misti"
+            "text": "Gas, induzione, misti",
+            "collection": "b2c-piani-cottura"
           }
         },
         "b4": {
           "type": "category",
           "settings": {
             "title": "Cappe",
-            "text": "Parete, isola, piano"
+            "text": "Parete, isola, piano",
+            "collection": "b2c-cappe"
           }
         },
         "b5": {
           "type": "category",
           "settings": {
             "title": "Lavastoviglie",
-            "text": "Da incasso 45 e 60 cm"
+            "text": "Da incasso 45 e 60 cm",
+            "collection": "b2c-lavastoviglie"
           }
         },
         "b6": {
           "type": "category",
           "settings": {
             "title": "Frigoriferi",
-            "text": "Combinati da incasso"
+            "text": "Combinati da incasso",
+            "collection": "b2c-frigoriferi"
           }
         },
         "b7": {
           "type": "category",
           "settings": {
             "title": "Congelatori",
-            "text": "Verticali da incasso"
+            "text": "Verticali da incasso",
+            "collection": "b2c-congelatori"
           }
         },
         "b8": {
           "type": "category",
           "settings": {
             "title": "Macchine caffè",
-            "text": "Da incasso 45 cm"
+            "text": "Da incasso 45 cm",
+            "collection": "b2c-macchine-da-caffe"
           }
         },
         "b9": {
           "type": "category",
           "settings": {
             "title": "Lavelli",
-            "text": "Granito, inox, fragranite"
+            "text": "Granito, inox, fragranite",
+            "collection": "b2c-lavelli"
           }
         },
         "b10": {
           "type": "category",
           "settings": {
             "title": "Lavatrici",
-            "text": "Da incasso"
+            "text": "Da incasso",
+            "collection": "b2c-lavatrici"
           }
         },
         "b11": {
           "type": "category",
           "settings": {
             "title": "Microonde",
-            "text": "Combinati e grill"
+            "text": "Combinati e grill",
+            "collection": "b2c-forni-a-microonde"
           }
         },
         "b12": {
           "type": "category",
           "settings": {
             "title": "Accessori",
-            "text": "Filtri, kit, ricambi"
+            "text": "Filtri, kit, ricambi",
+            "collection": "b2c-accessori"
           }
         }
       },
@@ -1371,7 +1444,8 @@
             "heading": "Forni da incasso",
             "text": "sui forni da incasso selezionati",
             "button_label": "Acquista",
-            "color": "green"
+            "color": "green",
+            "collection": "b2c-forni"
           }
         },
         "b2": {
@@ -1381,7 +1455,8 @@
             "heading": "Lavastoviglie da incasso",
             "text": "sulle lavastoviglie da incasso",
             "button_label": "Acquista",
-            "color": "yellow"
+            "color": "yellow",
+            "collection": "b2c-lavastoviglie"
           }
         }
       },

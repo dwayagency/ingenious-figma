@@ -1,4 +1,19 @@
 {{ 'section-featured-collection.css' | asset_url | stylesheet_tag }}
+{%- comment -%} Trovaincasso: no title over an empty row when every collection chosen has no products (e.g. no real offers) {%- endcomment -%}
+{%- liquid
+  assign ti_filled = false
+  for block in section.blocks
+    if block.type == 'collection'
+      assign ti_collection = collections[block.settings.collection]
+      if ti_collection == blank or ti_collection.all_products_count > 0
+        assign ti_filled = true
+      endif
+    endif
+  endfor
+-%}
+{%- unless ti_filled or request.design_mode -%}
+  {%- style -%}#shopify-section-{{ section.id }} { display: none; }{%- endstyle -%}
+{%- endunless -%}
 
 {%- liquid
   assign button_style = section.settings.button_style
