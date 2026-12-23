@@ -7,6 +7,8 @@ Store di sviluppo `trovaincasso-4v2pimfm.myshopify.com`, letto con l'Admin API i
 - Il tema collegato al branch `tema-trovaincasso-installabile` è quello **attivo**: ogni pubblicazione va subito in linea (store protetto da password).
 - 654 file su 656 aggiornati. **Rifiutati da Shopify** `sections/main-product.liquid` e `templates/product.json`: il blocco "TI · Disponibilità ed
   energia" superava i 25 caratteri. Il sync su GitHub risultava riuscito. Nome accorciato; `scripts/theme_preflight.py` ora controlla la lunghezza.
+- Un file rifiutato non viene rinviato da solo quando si corregge la causa altrove: GitHub invia solo i file cambiati. Va modificato anche quello
+  (`product.json` è stato riformattato per questo).
 - Dopo ogni pubblicazione confrontare i file dello store con il branch (`theme.files.checksumMd5`). `templates/index.json` risulta diverso solo per
   l'ordine delle chiavi.
 
