@@ -268,7 +268,7 @@ Il nuovo flusso sostituisce `scripts/sync-horizon-installable.sh`:
 | Angoli | 6 px per pulsanti, campi e card: `snippets/ti-brand-styles.liquid` |
 | Logo | `assets/ti-logo-verde.svg`, usato in testata e pagina password finché non se ne carica uno in Impostazioni tema › Logo; `ti-logo-bianco.svg` è pronto per i fondi scuri |
 | Testata | Barra gialla scorrevole, barra verde con link e social, testata |
-| Home | 19 sezioni in ordine Figma; hero a blocchi con `grid-banner`. Due sezioni con recensioni demo tolte |
+| Home | 18 sezioni in ordine Figma; hero a blocchi con `grid-banner`. Due sezioni con recensioni demo tolte |
 | Prodotto, categoria, carrello | Tolti i contenuti demo, il selettore varianti e la spedizione gratuita; 24 prodotti per pagina; pagamento rapido spento |
 | FAQ, contatti, password | Testi in italiano con i contatti reali |
 | Template | 16 template demo eliminati (recuperabili da Git) |
