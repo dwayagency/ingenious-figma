@@ -906,3 +906,9 @@
 .ti-card__promo strong {
   font-size: 1.5rem;
 }
+
+/* "Perché scegliere / Trovaincasso" on two lines, as in the Figma */
+.index-template [id$='buttons_with_icon_c8CzHV'] .section__heading {
+  max-width: 30rem;
+  margin-inline: auto;
+}
