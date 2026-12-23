@@ -21,12 +21,12 @@ Legenda:
 | 01 Home `1:1443` / M01 `115:2836` | `/` | ≈ | Le sezioni ci sono tutte, nello stesso ordine. Mancano per scelta: biglietto CUCINA30, «Preferiti dai clienti», «Dicono di noi», Feedaty |
 | 02 Collezione `41:1026` / M02 `116:3062` | `/collections/b2c-forni` | ≈ | Hero, pillole, barra strumenti, card promo, griglia 4 colonne e «Carica altri» uguali. Filtri diversi (vedi §2.2) |
 | 03 Prodotto `43:1421` / M03 `116:3398` | scheda Hisense GM773XF (lo Smeg CX91GMBL non è in catalogo) | ≈ | Struttura uguale; diversi blocchi tolti per scelta (vedi §2.3) |
-| 04 Mini-carrello `43:1932` | drawer | ✗ | Mancano checkbox dei servizi, Garanzia+ e confezione regalo |
+| 04 Mini-carrello `43:1932` | drawer | ≈ (fatto 23/12) | Checkbox dei servizi sotto ogni prodotto, Garanzia+ sotto i prodotti, checkout arancione. Manca la confezione regalo |
 | 06 Menu `151:5211` | «Tutte le categorie» | = | Colonne, sottocategorie, «Vedi tutti» e card foto uguali; contenuti dal menu reale |
 | 06b Marche `305:22816` | voce «Marche» | non verificato | Il passaggio del mouse non apre il pannello: la voce porta alla pagina Marche |
-| 07 Categoria L1 `151:5431` | `/collections/b2c-cottura` | ✗ | Figma: pagina di presentazione. Sito: griglia con filtri |
+| 07 Categoria L1 `151:5431` | `/collections/b2c-cottura` | ≈ (fatto 23/12) | Pagina di presentazione: card sottocategoria con le tipologie, «I più venduti», marche, guida. «Vedi tutti» apre la griglia con i filtri |
 | 08 Carrello `153:5685` / M10 `163:8061` | `/cart` | ≈ (corretto) | Card prodotti con intestazione, «Riepilogo ordine», pulsante arancione, Garanzia+ e fattura sotto |
-| 09 Ricerca `153:6093` | `/search?q=induzione` | ✗ | Mancano tab Prodotti / Categorie / Pagine, chip categorie e «Pagine e guide»; filtri chiusi |
+| 09 Ricerca `153:6093` | `/search?q=induzione` | ≈ (fatto 23/12) | Riepilogo «N prodotti · N categorie», tab, chip «Cerchi una categoria?», «Pagine e guide» (se ci sono), filtri aperti, «Carica altri» |
 | 10 Accedi `155:6346` | `/account/login` | ✗ (piattaforma) | Il sito usa la pagina di accesso di Shopify (nuovi account cliente), personalizzabile solo dal pannello |
 | 11 Ordini `155:6676` | account | non verificato | Richiede un cliente con ordini |
 | 12 Spedizioni `155:7027` | `/pages/spedizioni` | ≈ (corretto) | Tolte le immagini segnaposto. Tabella tariffe assente (tariffe non confermate) |
@@ -111,9 +111,9 @@ Legenda:
 
 | # | Cosa | Lavoro | Serve |
 |---|---|---|---|
-| A1 | Categoria L1 (07) come pagina di presentazione | template collezione L1 dedicato: card sottocategoria da menu/metafield, «più venduti», marche, guida | conferma; nessun dato nuovo |
-| A2 | Ricerca (09): tab Prodotti / Categorie / Pagine, chip e «Pagine e guide» | sezione di ricerca personalizzata | conferma |
-| A3 | Mini-carrello (04): servizi e Garanzia+ | riuso delle checkbox del carrello nel drawer | conferma |
+| A1 | ~~Categoria L1 (07)~~ | fatto: sezione `mc-collection-l1` (le L1 sono le voci di 2° livello del menu `main-menu` con figli; con ordinamento, filtri o pagina 2 torna la griglia) | — |
+| A2 | ~~Ricerca (09)~~ | fatto: categorie e pagine dalla ricerca predittiva di Shopify; la tab «Pagine» compare solo se ci sono pagine | — |
+| A3 | ~~Mini-carrello (04)~~ | fatto: stesse checkbox del carrello; le righe servizio non sono ripetute nel drawer | — |
 | A4 | Barra in basso su mobile (non presente nel Figma) | si spegne dal tema | decisione |
 | A5 | Filtri «Alimentazione» e «Colore» | configurazione in Search & Discovery (pannello) | operatore |
 | A6 | Footer: contatti completi e pagine legali | dati e testi del cliente | cliente |

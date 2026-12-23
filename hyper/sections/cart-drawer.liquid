@@ -191,6 +191,7 @@
                               {%- if mc_child_parent != blank -%}{% render 'mc-cart-child-title', item: item %}{%- else -%}<a href="{{ item.url }}" class="cart-item__title text-pcard-title reversed-link">{{- item.product.title | escape -}}</a>{%- endif -%}
                               {%- render 'mc-cart-line-meta', item: item, position: 'after' -%}
                             </div>
+                            {%- if mc_child_parent == blank -%}{% render 'mc-cart-services', item: item %}{%- endif -%}
                             {%- liquid
                               assign mc_show_opts = false
                               if item.product.has_only_default_variant == false or item.properties.size != 0 or item.selling_plan_allocation != null
@@ -531,6 +532,8 @@
                 -%}
               </ul>
             </cart-items>
+            {%- comment -%} Figma 04 (43:1932): Garanzia+ under the products in the mini-cart {%- endcomment -%}
+            {%- if cart != empty -%}<div class="mc-drawer-warranty">{% render 'mc-cart-warranty' %}</div>{%- endif -%}
 
             {%- if section.settings.enable_cart_recommendations and cart != empty -%}
               {%- liquid
