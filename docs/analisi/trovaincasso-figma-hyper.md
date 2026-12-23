@@ -389,6 +389,36 @@ suoi servizi, servizio non disponibile, fattura incompleta, conservata e inviata
 nessuno sbordo da 390 a 1920 px; 18 test del modulo fattura. **Da provare su uno store:** righe figlie, attributi nell'ordine,
 coupon, pagamenti rapidi.
 
+### Megamenu e Marche (Figma `152:4747`, `306:21050`, `118:3111`, `164:6872`, `306:21455`)
+
+Anteprima (codice, CSS e JavaScript del tema, dati di prova): [trovaincasso-menu.png](../screenshots/theme/trovaincasso-menu.png).
+
+**Un solo menu.** Le categorie vengono dal menu principale dello store (`main-menu`), non dal tema. Voci, nell'ordine:
+Tutte le categorie · Cottura · Cappe · Freddo · Lavaggio · Lavelli e miscelatori · Piccoli elettrodomestici · Accessori · Marche · Promo.
+
+- Sotto ogni categoria: sottocategorie e tipologie (3 livelli, il massimo di Shopify). "Tutte le categorie", "Marche" e "Promo" non hanno
+  sottovoci.
+- "Piccoli elettrodomestici" e "Accessori" hanno un livello in più: le loro tipologie vengono da `custom.sottocategorie` della
+  collezione (solo su computer; su telefono si arriva alla sottocategoria).
+- Le collezioni senza prodotti non compaiono.
+
+**Impostazioni.** Testata: blocchi "TI · Tutte le categorie", "TI · Marche" (con marca in evidenza), "TI · Foto nel menu" (una per
+categoria), link di servizio per il telefono. Impostazioni tema › Trovaincasso: marche con logo in alto, marche da escludere.
+Il titolo della voce nel menu deve essere uguale a quello scritto nel blocco.
+
+**Marche.** Elenco da `shop.vendors`, senza il nome del negozio. Il link va alla collezione con lo stesso handle, se ha prodotti,
+altrimenti alla pagina del fornitore. Pagina: modello `page.marche`, da assegnare a una pagina "Marche".
+
+**File di Hyper modificati:** `sections/header.liquid`, `snippets/desktop-menu.liquid`, `snippets/menu-drawer.liquid`. Senza i blocchi TI
+torna il menu di Hyper.
+
+**Diverso dal Figma:** ogni categoria della testata apre anche il proprio pannello; "Settimana Neff" e "Piani aspiranti" non sono nel
+tema (dati demo); su telefono resta la testata di Hyper, senza la fascia verde.
+
+**Verifiche** (browser, albero B2C del cliente, 41 marche): mouse, tastiera, Esc, tocco su tablet e telefono, ricerca marca senza accenti,
+rami vuoti, nessun blocco, nessuno sbordo da 1024 a 1920 px. **Da provare su uno store:** `shop.vendors` reale, tempi con il catalogo
+completo.
+
 ## Fonti esterne
 
 - [Font disponibili in Shopify](https://shopify.dev/docs/storefronts/themes/architecture/settings/fonts)

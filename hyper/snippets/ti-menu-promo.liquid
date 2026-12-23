@@ -1,0 +1,35 @@
+{%- doc -%}
+  Trovaincasso: photo card of a category in the menu, from the header blocks "Foto nel menu". Nothing without a photo.
+
+  @param {string} title - Category title in the menu
+  @param {object[]} blocks - Header blocks
+{%- enddoc -%}
+{%- liquid
+  assign title_handle = title | handle
+  for block in blocks
+    if block.type != 'ti_menu_promo' or block.settings.image == blank
+      continue
+    endif
+    assign category_handle = block.settings.category | handle
+    if category_handle == title_handle
+      assign promo = block
+      break
+    endif
+  endfor
+-%}
+{%- if promo -%}
+  {%- liquid
+    assign tag = 'div'
+    if promo.settings.link != blank
+      assign tag = 'a'
+    endif
+  -%}
+  <{{ tag }} class="ti-menu-promo"{% if tag == 'a' %} href="{{ promo.settings.link }}"{% endif %} {{ promo.shopify_attributes }}>
+    {{ promo.settings.image | image_url: width: 680 | image_tag: loading: 'lazy', widths: '340, 510, 680', sizes: '340px' }}
+    <span class="ti-menu-promo__text">
+      {%- if promo.settings.eyebrow != blank -%}<span class="ti-menu-promo__eyebrow">{{ promo.settings.eyebrow | escape }}</span>{%- endif -%}
+      {%- if promo.settings.heading != blank -%}<span class="ti-menu-promo__title">{{ promo.settings.heading | escape }}</span>{%- endif -%}
+      {%- if promo.settings.button_label != blank and tag == 'a' -%}<span class="ti-menu-promo__button">{{ promo.settings.button_label | escape }}</span>{%- endif -%}
+    </span>
+  </{{ tag }}>
+{%- endif -%}

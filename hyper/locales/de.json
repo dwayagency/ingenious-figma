@@ -741,6 +741,16 @@
     "shipping": "Versand",
     "at_checkout": "Wird an der Kasse berechnet",
     "total": "Gesamt",
-    "order_summary": "Bestellübersicht"
+    "order_summary": "Bestellübersicht",
+    "see_all": "Alle anzeigen: {{ title }}",
+    "see_all_short": "Alle anzeigen",
+    "brands_top": "Beliebteste Marken",
+    "brands_all": "Alle Marken",
+    "brands_az": "Alle Marken A–Z",
+    "brands_search": "Marke suchen…",
+    "brands_none": "Keine Marke gefunden.",
+    "brand_featured": "Marke im Fokus",
+    "discover": "{{ title }} entdecken",
+    "menu": "Menü"
   }
 }

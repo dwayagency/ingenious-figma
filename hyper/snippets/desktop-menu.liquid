@@ -1,6 +1,42 @@
 <nav class="header__menu flex" role="navigation" aria-label="Primary">
   <ul class="flex flex-wrap">
     {%- for link in menu.links -%}
+      {%- comment -%} Trovaincasso: own panels (snippets/ti-mega.liquid); a collection without products is left out {%- endcomment -%}
+      {%- liquid
+        if link.type == 'collection_link' and link.object.products_count == 0
+          continue
+        endif
+        assign ti_kind = ''
+        assign ti_block = null
+        assign ti_title = link.title | handle
+        for block in blocks
+          if block.type == 'ti_categories' or block.type == 'ti_brands'
+            if ti_kind == '' and link.links != blank
+              assign ti_kind = 'category'
+            endif
+            assign ti_block_title = block.settings.menu_title | handle
+            if ti_block_title == ti_title
+              assign ti_kind = block.type | remove: 'ti_' | replace: 'categories', 'all'
+              assign ti_block = block
+              break
+            endif
+          endif
+        endfor
+      -%}
+      {%- if ti_kind != '' -%}
+        <li class="inline-flex items-center">
+          {%- render 'ti-mega',
+            kind: ti_kind,
+            link: link,
+            menu: menu,
+            blocks: blocks,
+            block: ti_block,
+            trigger: section.settings.menu_trigger,
+            brand_list: brand_list
+          -%}
+        </li>
+        {%- continue -%}
+      {%- endif -%}
       {%- liquid
         assign enable_mega_menu = false
         assign is_hl_item = false

@@ -741,6 +741,16 @@
     "shipping": "Vận chuyển",
     "at_checkout": "Tính khi thanh toán",
     "total": "Tổng cộng",
-    "order_summary": "Tóm tắt đơn hàng"
+    "order_summary": "Tóm tắt đơn hàng",
+    "see_all": "Xem tất cả {{ title }}",
+    "see_all_short": "Xem tất cả",
+    "brands_top": "Thương hiệu được tìm nhiều nhất",
+    "brands_all": "Tất cả thương hiệu",
+    "brands_az": "Tất cả thương hiệu A–Z",
+    "brands_search": "Tìm thương hiệu…",
+    "brands_none": "Không tìm thấy thương hiệu.",
+    "brand_featured": "Thương hiệu nổi bật",
+    "discover": "Khám phá {{ title }}",
+    "menu": "Menu"
   }
 }

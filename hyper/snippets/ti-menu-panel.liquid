@@ -1,0 +1,19 @@
+{%- doc -%}
+  Trovaincasso: panel of a category in the desktop menu: title, "Vedi tutto", sub-categories with their types, photo.
+
+  @param {object} link - Category link
+  @param {object[]} blocks - Header blocks
+{%- enddoc -%}
+<div class="ti-menu-panel__main">
+  <div class="ti-menu-panel__head">
+    <p class="ti-menu-panel__title">{{ link.title | escape }}</p>
+    <a class="ti-menu-more" href="{{ link.url }}">{{ 'ti.see_all' | t: title: link.title | escape }} <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="ti-menu-panel__groups">
+    {%- for child in link.links -%}
+      {%- if child.type == 'collection_link' and child.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+      {%- render 'ti-menu-group', link: child -%}
+    {%- endfor -%}
+  </div>
+</div>
+{%- render 'ti-menu-promo', title: link.title, blocks: blocks -%}

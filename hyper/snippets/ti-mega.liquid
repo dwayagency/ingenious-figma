@@ -1,0 +1,93 @@
+{%- doc -%}
+  Trovaincasso: desktop megamenu (Figma 152:4747 and 306:21050), inside Hyper's own `details-mega`. Everything comes from the
+  store menu: no category is written in the theme.
+
+  @param {string} kind - `all` (every category, with the side list), `category` or `brands`
+  @param {object} link - Menu item
+  @param {object} menu - Whole menu
+  @param {object[]} blocks - Header blocks
+  @param {object} [block] - The item's own block (`all` and `brands`)
+  @param {string} trigger - `hover` or `click`
+  @param {string} [brand_list] - Output of ti-brands-list
+{%- enddoc -%}
+<details is="details-mega" trigger="{{ trigger }}" level="top" class="ti-mega ti-mega--{{ kind }}" {{ block.shopify_attributes }}>
+  <summary data-link="{{ link.url }}" class="z-2 font-navigation">
+    <span class="menu__item flex items-center relative">
+      <span class="flex items-center menu__item-text reversed-link" data-text-roll="link">
+        {{- link.title | escape -}}
+        {%- render 'icon-caret-down', size: '2xs' -%}
+      </span>
+    </span>
+  </summary>
+  <div class="mega-menu v-scrollable">
+    <div class="mega-menu__container color-{{ settings.overlay_color_scheme }}">
+      <div class="page-width ti-mega__inner">
+        {%- case kind -%}
+          {%- when 'brands' -%}
+            {%- render 'ti-brands', brand_list: brand_list, all_url: link.url, limit: 11, block: block -%}
+          {%- when 'category' -%}
+            <div class="ti-menu-panel is-active">{%- render 'ti-menu-panel', link: link, blocks: blocks -%}</div>
+          {%- else -%}
+            {%- liquid
+              assign self_handle = link.title | handle
+              assign group_handles = ''
+              assign group_titles = block.settings.group_titles | split: ','
+              for group_title in group_titles
+                assign group_handle = group_title | strip | handle
+                assign group_handles = group_handles | append: ',' | append: group_handle | append: ','
+              endfor
+              assign rows = 1
+            -%}
+            {%- capture side -%}
+              {%- if block.settings.main_group != blank -%}
+                {%- assign rows = rows | plus: 1 -%}
+                <li class="ti-menu-side__group">{{ block.settings.main_group | escape }}</li>
+              {%- endif -%}
+              {%- for item in menu.links -%}
+                {%- liquid
+                  assign item_handle = item.title | handle
+                  assign item_key = ',' | append: item_handle | append: ','
+                  if item.links == blank or item_handle == self_handle or group_handles contains item_key
+                    continue
+                  endif
+                  if item.type == 'collection_link' and item.object.products_count == 0
+                    continue
+                  endif
+                  assign rows = rows | plus: 1
+                -%}
+                <li class="ti-menu-side__item">
+                  <a href="{{ item.url }}">{{ item.title | escape }}{% render 'icon-caret-right', size: '2xs' %}</a>
+                  <div class="ti-menu-panel">{%- render 'ti-menu-panel', link: item, blocks: blocks -%}</div>
+                </li>
+              {%- endfor -%}
+              {%- for group in menu.links -%}
+                {%- liquid
+                  assign item_handle = group.title | handle
+                  assign item_key = ',' | append: item_handle | append: ','
+                  unless group_handles contains item_key and group.links != blank
+                    continue
+                  endunless
+                  if group.type == 'collection_link' and group.object.products_count == 0
+                    continue
+                  endif
+                  assign rows = rows | plus: 1
+                -%}
+                <li class="ti-menu-side__group"><a href="{{ group.url }}">{{ group.title | escape }}</a></li>
+                {%- for item in group.links -%}
+                  {%- if item.type == 'collection_link' and item.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
+                  {%- assign rows = rows | plus: 1 -%}
+                  <li class="ti-menu-side__item">
+                    <a href="{{ item.url }}">{{ item.title | escape }}{% render 'icon-caret-right', size: '2xs' %}</a>
+                    <div class="ti-menu-panel">{%- render 'ti-menu-panel', link: item, blocks: blocks -%}</div>
+                  </li>
+                {%- endfor -%}
+              {%- endfor -%}
+            {%- endcapture -%}
+            <ti-menu-side style="--rows: {{ rows }};">
+              <ul class="ti-menu-side" role="list">{{ side }}</ul>
+            </ti-menu-side>
+        {%- endcase -%}
+      </div>
+    </div>
+  </div>
+</details>
