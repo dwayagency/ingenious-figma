@@ -1,0 +1,34 @@
+{%- doc -%}
+  Trovaincasso: main specs of a product, for the list view of the product card. Fields and labels come from
+  Theme settings › Trovaincasso, one `namespace.key: Label` per line; the first 4 with a value are shown.
+
+  @param {object} product - Product
+{%- enddoc -%}
+{%- liquid
+  assign lines = settings.ti_card_specs | newline_to_br | strip_newlines | split: '<br />'
+  assign printed = 0
+-%}
+{%- capture items -%}
+  {%- for line in lines -%}
+    {%- liquid
+      if printed == 4
+        break
+      endif
+      assign line_parts = line | split: ':'
+      assign key_parts = line_parts[0] | strip | split: '.'
+      assign field = product.metafields[key_parts[0]][key_parts[1]]
+      if field.value == blank or field.type contains 'reference'
+        continue
+      endif
+      assign value = field | metafield_text | strip
+      if value == blank or value == 'N/D'
+        continue
+      endif
+      assign printed = printed | plus: 1
+    -%}
+    <li>{{ line_parts[1] | strip | escape }}: {{ value | escape }}</li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if printed > 0 -%}
+  <ul class="ti-card__specs">{{ items }}</ul>
+{%- endif -%}

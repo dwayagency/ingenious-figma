@@ -704,5 +704,19 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Gửi vào ngày (tùy chọn)"
     }
+  },
+  "ti": {
+    "energy_class": "Nhãn năng lượng",
+    "energy_sheet": "Thông tin nhãn năng lượng",
+    "energy_sheet_short": "Nhãn năng lượng",
+    "sku": "Mã",
+    "rating": "{{ rating }} trên {{ max }}",
+    "vat": "Đã gồm VAT",
+    "save": "Tiết kiệm {{ amount }}",
+    "low30_reference": "Giá gạch: thấp nhất trong 30 ngày qua",
+    "reviews": {
+      "one": "đánh giá",
+      "other": "đánh giá"
+    }
   }
 }

@@ -1,0 +1,47 @@
+{%- doc -%}
+  Trovaincasso: EU energy class arrow (Figma `Classe energetica`) and link to the energy label / EPREL sheet.
+  Class: icecat.filter_energy_class, then custom.classe_energetica. Only A–G, A+, A++ and A+++ are accepted.
+  Link: custom.etichetta_energetica, then custom.scheda_eprel (file or URL); without a document there is no link.
+
+  @param {object} product - Product
+{%- enddoc -%}
+{%- liquid
+  assign field = product.metafields.icecat.filter_energy_class
+  if field.value == blank
+    assign field = product.metafields.custom.classe_energetica
+  endif
+  if field.type contains 'list'
+    assign klass = field.value | first
+  else
+    assign klass = field.value
+  endif
+  assign klass = klass | append: '' | upcase | remove: 'CLASSE' | strip
+  assign allowed = 'A+++,A++,A+,A,B,C,D,E,F,G' | split: ','
+
+  assign doc = product.metafields.custom.etichetta_energetica
+  if doc.value == blank
+    assign doc = product.metafields.custom.scheda_eprel
+  endif
+  assign doc_url = ''
+  if doc.value != blank
+    if doc.type == 'file_reference'
+      assign doc_url = doc | file_url
+    else
+      assign doc_url = doc.value
+    endif
+  endif
+-%}
+{%- if allowed contains klass -%}
+  <p class="ti-energy">
+    <span class="ti-energy__arrow ti-energy__arrow--{{ klass | slice: 0 | downcase }}{{ klass.size }}">
+      <span class="visually-hidden">{{ 'ti.energy_class' | t }}&nbsp;</span>
+      {{- klass -}}
+    </span>
+    {%- if doc_url != blank -%}
+      <a class="ti-energy__link" href="{{ doc_url }}" target="_blank" rel="noopener">
+        <span class="ti-desk">{{ 'ti.energy_sheet' | t }}</span>
+        <span class="ti-mob">{{ 'ti.energy_sheet_short' | t }}</span>
+      </a>
+    {%- endif -%}
+  </p>
+{%- endif -%}

@@ -704,5 +704,20 @@
       "send_on": "AAAA-MM-GG",
       "send_on_label": "Invia il (facoltativo)"
     }
+  },
+  "ti": {
+    "energy_class": "Classe energetica",
+    "energy_sheet": "Scheda classe energetica",
+    "energy_sheet_short": "Scheda energetica",
+    "sku": "Cod.",
+    "rating": "{{ rating }} su {{ max }}",
+    "vat": "IVA inclusa",
+    "save": "Risparmi {{ amount }}",
+    "low30_reference": "Prezzo barrato: il più basso degli ultimi 30 giorni",
+    "reviews": {
+      "one": "recensione",
+      "other": "recensioni",
+      "many": "recensioni"
+    }
   }
 }

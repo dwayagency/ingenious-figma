@@ -704,5 +704,19 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "ti": {
+    "energy_class": "Energy class",
+    "energy_sheet": "Energy class sheet",
+    "energy_sheet_short": "Energy sheet",
+    "sku": "Code",
+    "rating": "{{ rating }} out of {{ max }}",
+    "vat": "VAT included",
+    "save": "You save {{ amount }}",
+    "low30_reference": "Struck price: the lowest of the last 30 days",
+    "reviews": {
+      "one": "review",
+      "other": "reviews"
+    }
   }
 }

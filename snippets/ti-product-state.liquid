@@ -1,0 +1,28 @@
+{%- doc -%}
+  Trovaincasso: single source of the product state. Prints one word:
+    discontinued  metafield mc.fuori_produzione = true (wins over the stock)
+    available     stock tracked and above 0
+    backorder     stock tracked, 0 or less, still sellable (inventory policy "continue")
+    unavailable   not sellable
+    unknown       stock not tracked: no label
+    addon         service or warranty (tag mc-addon): no label
+  Same data as MisterCucina: Shopify inventory written by the middleware.
+
+  @param {object} product - Product
+{%- enddoc -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  if product.tags contains 'mc-addon'
+    echo 'addon'
+  elsif product.metafields.mc.fuori_produzione.value == true
+    echo 'discontinued'
+  elsif v.available == false
+    echo 'unavailable'
+  elsif v.inventory_management == blank
+    echo 'unknown'
+  elsif v.inventory_quantity > 0
+    echo 'available'
+  else
+    echo 'backorder'
+  endif
+-%}

@@ -1,3 +1,5 @@
+{%- comment -%} Trovaincasso: discounts follow one rule, see snippets/ti-sale.liquid {%- endcomment -%}
+{%- capture ti_sale -%}{%- render 'ti-sale', product: product -%}{%- endcapture -%}
 {%- liquid
   assign target = product.selected_or_first_available_variant
 
@@ -67,7 +69,7 @@
   }
 {%- elsif in_stock -%}
   {%- liquid
-    assign compare_at_price = target.compare_at_price
+    assign compare_at_price = ti_sale | strip | split: '|' | first | times: 1
     assign price = target.price | default: 1999
 
     assign on_sale = false

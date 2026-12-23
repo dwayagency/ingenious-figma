@@ -1,0 +1,32 @@
+{%- doc -%}
+  Trovaincasso: brand logo from the product vendor (Figma `Logo marca`), as an image file `assets/ti-brand-<handle>.svg`.
+  Brands without a file show their name in bold capitals.
+  To add a brand: upload the SVG and add its handle and size (at 20 px height) to `logos`.
+
+  @param {string} vendor - Product vendor
+{%- enddoc -%}
+{%- liquid
+  assign handle = vendor | handleize
+  assign logos = 'beko:91x20,bosch:90x20,candy:93x20,electrolux:88x20,elica:68x20,foster:77x20,franke:56x20,haier:65x20,indesit:75x20,neff:71x20,samsung:88x20,schock:100x20,smeg:101x20,whirlpool:73x24' | split: ','
+  assign size = ''
+  for logo in logos
+    assign logo_parts = logo | split: ':'
+    if logo_parts[0] == handle
+      assign size = logo_parts[1] | split: 'x'
+      break
+    endif
+  endfor
+-%}
+{%- if size != blank -%}
+  {%- assign file = 'ti-brand-' | append: handle | append: '.svg' -%}
+  <img
+    class="ti-brand-logo"
+    src="{{ file | asset_url }}"
+    width="{{ size[0] }}"
+    height="{{ size[1] }}"
+    alt="{{ vendor | escape }}"
+    loading="lazy"
+  >
+{%- else -%}
+  <span class="ti-brand-name">{{ vendor | escape }}</span>
+{%- endif -%}

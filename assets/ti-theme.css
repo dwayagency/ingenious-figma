@@ -1,0 +1,505 @@
+/* Trovaincasso: product card (Figma `Card prodotto`, page 1:3). Colours come from the colour schemes and from the
+   tokens in snippets/ti-brand-styles.liquid. 1rem = 10px in Hyper. */
+
+/* ---------- Pieces shared with other pages ---------- */
+@media (min-width: 768px) {
+  .ti-mob { display: none; }
+}
+
+@media (max-width: 767.98px) {
+  .ti-desk { display: none; }
+}
+
+.ti-brand-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 2rem;
+}
+
+.ti-brand-name {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 2rem;
+  text-transform: uppercase;
+}
+
+.ti-availability {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.ti-availability__dot {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-inline-start: 0.3rem;
+  border-radius: 50%;
+  background: var(--ti-status);
+  box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--ti-status) 18%, transparent);
+}
+
+.ti-availability--available { --ti-status: var(--ti-status-available); }
+.ti-availability--backorder { --ti-status: var(--ti-status-backorder); }
+.ti-availability--unavailable { --ti-status: var(--ti-status-unavailable); }
+
+.ti-energy {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.ti-energy__arrow {
+  flex: none;
+  padding: 0 1.9rem 0 0.9rem;
+  border-radius: 0.3rem 0 0 0.3rem;
+  background: var(--ti-energy);
+  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%);
+  color: var(--ti-energy-text, #fff);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 2rem;
+}
+
+.ti-energy__arrow--a1, .ti-energy__arrow--a4 { --ti-energy: #00843d; }
+.ti-energy__arrow--b1, .ti-energy__arrow--a3 { --ti-energy: #4ba846; --ti-energy-text: #000; }
+.ti-energy__arrow--c1, .ti-energy__arrow--a2 { --ti-energy: #bfd730; --ti-energy-text: #000; }
+.ti-energy__arrow--d1 { --ti-energy: #fff200; --ti-energy-text: #000; }
+.ti-energy__arrow--e1 { --ti-energy: #fdb913; --ti-energy-text: #000; }
+.ti-energy__arrow--f1 { --ti-energy: #f37021; --ti-energy-text: #000; }
+.ti-energy__arrow--g1 { --ti-energy: #ed1c24; }
+
+.ti-energy__link {
+  color: rgb(var(--color-foreground));
+  font-size: 1.2rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.ti-stars {
+  --ti-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Cpath d='M8 1.333l2.06 4.174 4.607.673-3.334 3.247.787 4.586L8 11.847l-4.12 2.166.787-4.586L1.333 6.18l4.607-.673z'/%3E%3C/svg%3E");
+  flex: none;
+  width: 9rem;
+  height: 1.6rem;
+  background: linear-gradient(90deg, var(--ti-star-on) var(--ti-rating), var(--ti-star-off) var(--ti-rating));
+  -webkit-mask: var(--ti-star) 0 0 / 1.8rem 1.6rem repeat-x;
+  mask: var(--ti-star) 0 0 / 1.8rem 1.6rem repeat-x;
+}
+
+/* ---------- Card, grid ---------- */
+.ti-card,
+.ti-card .product-card__wrapper {
+  height: 100%;
+}
+
+.ti-card .product-card__wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.ti-card .product-card__image-wrapper {
+  flex: none;
+  background: rgb(var(--color-secondary-background));
+}
+
+.ti-card .product-card__image {
+  --ti-photo-inset: 2rem;
+  aspect-ratio: 298 / 210;
+  background: none;
+}
+
+.ti-card .product-card__image::before {
+  content: none;
+}
+
+.ti-card .product-card__image > :is(img, svg) {
+  inset: var(--ti-photo-inset);
+  width: calc(100% - 2 * var(--ti-photo-inset));
+  height: calc(100% - 2 * var(--ti-photo-inset));
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.ti-card .product-card__image--second {
+  position: absolute;
+  background: rgb(var(--color-secondary-background));
+}
+
+.ti-card .product-card__badge {
+  inset-inline-start: 1.2rem;
+  top: 1.2rem;
+  flex-direction: row;
+}
+
+.ti-card .f-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 0.6rem;
+  font-weight: 500;
+}
+
+.ti-card .f-badge--sale {
+  font-size: 1.8rem;
+  line-height: 2.3rem;
+}
+
+.ti-card .product-card__info {
+  flex: 1;
+  gap: 1rem;
+  padding: 1.6rem;
+}
+
+.ti-card p {
+  margin: 0;
+}
+
+.ti-card__main,
+.ti-card__buy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.ti-card__buy {
+  flex: 1;
+}
+
+.ti-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-height: 2rem;
+}
+
+.ti-card__brand {
+  flex: none;
+  max-width: 70%;
+  color: inherit;
+}
+
+.ti-card__sku,
+.ti-card__reviews,
+.ti-card__vat,
+.ti-card__note {
+  color: rgb(var(--color-subtext));
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.ti-card__sku {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ti-card .product-card__title {
+  min-height: 3em;
+  line-height: 1.5;
+}
+
+.ti-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ti-card__score {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.ti-card__specs {
+  display: none;
+  margin: 0;
+  padding-inline-start: 1.8rem;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  list-style: disc;
+}
+
+.ti-card__prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.ti-card__was {
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 0.8rem;
+  color: rgb(var(--color-subtext));
+  font-size: 1.3rem;
+}
+
+.ti-card__off {
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
+  background: var(--ti-save-bg);
+  color: var(--ti-on-accent);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.6rem;
+}
+
+.ti-card__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+}
+
+.ti-card__price {
+  font-size: 3.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.ti-card__prices--sale .ti-card__price {
+  color: rgb(var(--color-product-price-sale));
+}
+
+.ti-card__save {
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.4rem;
+  background: var(--ti-accent);
+  color: var(--ti-on-accent);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.6rem;
+}
+
+.ti-card .product-card__list-actions > .btn--secondary {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .ti-card .product-card__wrapper {
+    border: 0.1rem solid rgb(var(--color-border));
+    border-radius: var(--pcard-radius);
+    overflow: hidden;
+  }
+
+  .ti-card .product-card__image-wrapper {
+    border-radius: 0;
+  }
+
+  /* The button is always visible under the price: the one over the photo is for phones only */
+  .ti-card .product-card__main-actions {
+    display: none;
+  }
+
+  .ti-card .product-card__list-actions {
+    display: flex;
+    padding: 0 1.6rem 1.6rem;
+  }
+
+  .ti-card .product-card__info:has(+ .product-card__list-actions) {
+    padding-bottom: 1rem;
+  }
+}
+
+/* Narrow columns (4 per row on a laptop): the short texts of the phone */
+@container ti-card (max-width: 25rem) {
+  .ti-card__price {
+    font-size: 2.6rem;
+  }
+
+  .ti-card .ti-desk {
+    display: none;
+  }
+
+  .ti-card .ti-mob {
+    display: inline;
+  }
+
+  .ti-card .product-card__list-atc {
+    padding-inline: 0.8rem;
+  }
+}
+
+.ti-card {
+  container: ti-card / inline-size;
+}
+
+@media (max-width: 767.98px) {
+  .ti-card .product-card__image-wrapper {
+    border-radius: 0.8rem;
+  }
+
+  .ti-card .product-card__image {
+    --ti-photo-inset: 1.2rem;
+    aspect-ratio: 171 / 145;
+  }
+
+  .ti-card .product-card__badge {
+    inset-inline-start: 0.8rem;
+    top: 0.8rem;
+  }
+
+  .ti-card .f-badge,
+  .ti-card .f-badge--sale {
+    padding: 0.3rem 0.7rem;
+    font-size: 1.2rem;
+    line-height: 1.6rem;
+  }
+
+  .ti-card .product-card__info {
+    gap: 0.6rem;
+    padding: 1rem 0 0.4rem;
+  }
+
+  .ti-card__main,
+  .ti-card__buy {
+    gap: 0.6rem;
+  }
+
+  .ti-card .ti-brand-logo {
+    height: 1.4rem;
+  }
+
+  .ti-card .ti-brand-name {
+    font-size: 1.2rem;
+  }
+
+  .ti-card .product-card__title {
+    font-size: 1.4rem;
+  }
+
+  .ti-card .ti-availability {
+    gap: 0.7rem;
+    font-size: 1.2rem;
+  }
+
+  .ti-card .ti-availability__dot {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  .ti-card__price,
+  .ti-card__prices .ti-card__price {
+    font-size: 2.4rem;
+  }
+
+  .ti-card__save {
+    padding: 0.2rem 0.6rem;
+  }
+
+  .ti-card .ti-stars {
+    width: 6.5rem;
+    height: 1.2rem;
+    -webkit-mask-size: 1.3rem 1.2rem;
+    mask-size: 1.3rem 1.2rem;
+  }
+}
+
+/* ---------- Card, list view ---------- */
+#ProductsList[data-layout='list'] .ti-card .product-card__wrapper {
+  align-items: stretch;
+  gap: 1.2rem;
+  padding: 1.2rem;
+  border: 0.1rem solid rgb(var(--color-border));
+  border-radius: var(--pcard-radius);
+  flex-direction: row;
+}
+
+#ProductsList[data-layout='list'].products-list--list-standard .f-column:has(.ti-card) {
+  margin-bottom: 1.6rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+#ProductsList[data-layout='list'] .ti-card,
+#ProductsList[data-layout='list'] .ti-card .product-card__wrapper {
+  height: auto;
+}
+
+#ProductsList[data-layout='list'] .ti-card .product-card__title {
+  min-height: 0;
+}
+
+#ProductsList[data-layout='list'] .ti-card .product-card__image-wrapper {
+  align-self: flex-start;
+  width: 11.6rem;
+  margin: 0;
+  border-radius: 0.8rem;
+}
+
+#ProductsList[data-layout='list'] .ti-card .product-card__image {
+  aspect-ratio: 116 / 150;
+}
+
+@media (min-width: 768px) {
+  #ProductsList[data-layout='list'] .ti-card .product-card__wrapper {
+    display: grid;
+    grid-template: 'media main buy' 1fr 'media main action' auto / 24rem minmax(0, 1fr) minmax(24rem, 32rem);
+    gap: 0 2.8rem;
+    padding: 2rem;
+  }
+
+  #ProductsList[data-layout='list'] .ti-card .product-card__image-wrapper {
+    grid-area: media;
+    width: 24rem;
+    max-width: none;
+  }
+
+  #ProductsList[data-layout='list'] .ti-card .product-card__image {
+    aspect-ratio: 1;
+  }
+
+  #ProductsList[data-layout='list'] .ti-card .product-card__info {
+    display: contents;
+  }
+
+  #ProductsList[data-layout='list'] .ti-card__main {
+    grid-area: main;
+  }
+
+  #ProductsList[data-layout='list'] .ti-card__head {
+    justify-content: flex-start;
+    gap: 1.2rem;
+  }
+
+  #ProductsList[data-layout='list'] .ti-card .product-card__title {
+    font-size: 1.8rem;
+    line-height: 1.3;
+  }
+
+  #ProductsList[data-layout='list'] .ti-card__specs {
+    display: block;
+  }
+
+  #ProductsList[data-layout='list'] .ti-card__buy {
+    grid-area: buy;
+    padding: 2rem 2rem 1rem;
+    border-radius: 1rem 1rem 0 0;
+    background: rgb(var(--color-secondary-background));
+  }
+
+  #ProductsList[data-layout='list'] .ti-card__prices {
+    order: -1;
+    align-self: stretch;
+    margin: 0;
+    padding-bottom: 1rem;
+    border-bottom: 0.1rem solid rgb(var(--color-border));
+  }
+
+  #ProductsList[data-layout='list'] .ti-card .product-card__list-actions {
+    grid-area: action;
+    padding: 0 2rem 2rem;
+    border-radius: 0 0 1rem 1rem;
+    background: rgb(var(--color-secondary-background));
+  }
+}

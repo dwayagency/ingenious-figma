@@ -1,6 +1,8 @@
+{%- comment -%} Trovaincasso: discounts follow one rule, see snippets/ti-sale.liquid {%- endcomment -%}
+{%- capture ti_sale -%}{%- render 'ti-sale', product: product -%}{%- endcapture -%}
 {%- liquid
   assign selected_variant = product.selected_or_first_available_variant
-  assign compare_at_price = selected_variant.compare_at_price
+  assign compare_at_price = ti_sale | strip | split: '|' | first | times: 1
   assign price = selected_variant.price
   assign on_sale = false
   if compare_at_price > price
@@ -28,7 +30,8 @@
         case settings.pcard_sale_badge_type
           when 'show_percentage'
             if compare_at_price > price
-              assign amount = compare_at_price | minus: price | times: 100 | divided_by: compare_at_price
+              assign ti_sale_parts = ti_sale | strip | split: '|'
+              assign amount = ti_sale_parts[1] | times: 1
             endif
             assign sale_badge = amount | times: -1 | append: '%'
           when 'show_amount'
