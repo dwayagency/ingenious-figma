@@ -91,6 +91,24 @@ def check_template(rel, data, root):
         for bid in s.get("block_order", []) or []:
             if bid not in blocks:
                 errors.append(f"{rel}: section '{sid}' block_order references missing block '{bid}'")
+        check_inline(rel, sid, s, root)
+
+
+def check_inline(rel, sid, s, root):
+    """Shopify refuses the whole file when an inline_richtext setting holds a block tag or a <br>."""
+    try:
+        src = open(os.path.join(root, "sections", f"{s.get('type')}.liquid"), encoding="utf-8").read()
+        schema = json.loads(SCHEMA.search(src).group(1))
+    except Exception:  # noqa: a missing or broken section is reported elsewhere
+        return
+    kinds = {b.get("type"): b.get("settings", []) for b in schema.get("blocks", [])}
+    items = [(sid, schema.get("settings", []), s.get("settings", {}))]
+    items += [(f"{sid}/{b}", kinds.get(v.get("type"), []), v.get("settings", {})) for b, v in (s.get("blocks") or {}).items()]
+    for where, defs, values in items:
+        for d in defs:
+            value = (values or {}).get(d.get("id"))
+            if d.get("type") == "inline_richtext" and isinstance(value, str) and re.search(r"<(?:br|p|div|h\d|ul|ol|li)\b", value):
+                errors.append(f"{rel}: '{where}' setting '{d['id']}' holds a tag Shopify refuses in inline text: {value[:60]}")
 
 
 SCHEMA = re.compile(r"{%-?\s*schema\s*-?%}(.*?){%-?\s*endschema\s*-?%}", re.S)
